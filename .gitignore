@@ -1,0 +1,55 @@
+# ============================================================================
+# Project: QB-FCAI-3 — Professor-Based Exam Preparation & Study Platform
+# ============================================================================
+
+# --- Local-only agent resources (NEVER committed) ---
+.agent/
+.opencode/
+
+# --- Node / Next.js ---
+node_modules/
+.next/
+out/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Build outputs ---
+web/out/
+web/.next/
+
+# # --- External reference clone (not part of this project) ---
+subjects/_ref_web-study/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+--- Temporary extraction / working files (non-distributable) ---
+scripts/**/tmp*/
+*.tmp
+**/ocr-workdir/
+**/__extraction__/
+
+# --- IDE ---
+.vscode/*
+!.vscode/tasks.json
+.idea/
+*.swp
+*.swo
+
+# --- Environment ---
+.env
+.env.local
+.env.*.local
+
+# ============================================================================
+# NOT ignored (essential, distributable — keep in repo):
+# content/         <- raw course materials (tracked if shareable; otherwise documented in NOTICE.md)
+# data/            <- processed datasets (tracked)
+# web/public/content/ <- synced PDFs (tracked or built)
+# docs/            <- documentation (tracked)
+# scripts/         <- ingestion & build tooling (tracked)
+# ============================================================================
