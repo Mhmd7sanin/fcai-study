@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  lint-and-test:
+  lint-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -26,31 +26,19 @@ jobs:
 
       - name: Copy PDF worker assets
         working-directory: web
-        run: npm run copy-pdf-worker 2>/dev/null || true
+        run: npm run copy-pdf-worker
 
       - name: Lint (ESLint)
         working-directory: web
-        run: npm run lint 2>/dev/null || echo "Lint skipped (no eslint config yet)"
-
-      - name: Run unit tests (Vitest)
-        working-directory: web
-        run: npm test 2>/dev/null || echo "Tests skipped (no tests yet)"
+        run: npm run lint
 
       - name: Build static export
         working-directory: web
-        run: npm run build 2>/dev/null || echo "Build skipped (no build config yet)"
+        run: npm run build
 
-  content-validation:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
         with:
-          python-version: '3.12'
-
-      - name: Run content integrity validation
-        run: |
-          echo "Content validation placeholder — ingestion scripts to be added in Phase 2"
+          name: static-export
+          path: web/out/
+          retention-days: 7

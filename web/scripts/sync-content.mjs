@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readdirSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, statSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = process.cwd();
@@ -13,7 +13,6 @@ function copyRecursive(src, dest) {
     if (statSync(srcPath).isDirectory()) {
       copyRecursive(srcPath, destPath);
     } else {
-      import { copyFileSync } from "node:fs";
       copyFileSync(srcPath, destPath);
     }
   }
