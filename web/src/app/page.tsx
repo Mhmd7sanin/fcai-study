@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, GraduationCap, ShieldCheck, Clock } from "lucide-react";
+import { GraduationCap, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const SUBJECTS = [
@@ -31,7 +31,7 @@ export default function HomePage() {
       <nav className="border-b border-border px-4 py-4">
         <div className="container flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-muted-foreground" />
+            <div className="w-5 h-5" />
             <span className="text-sm font-medium tracking-tight uppercase letter-spacing-tight">
               Study Platform
             </span>
@@ -71,11 +71,6 @@ export default function HomePage() {
                   >
                     {subject.icon}
                   </div>
-                  {disabled && (
-                    <div className="ml-2 flex h-8 w-8 items-center justify-center rounded-full bg-muted">
-                      <Clock className="w-3.5 h-3.5 text-muted-foreground" />
-                    </div>
-                  )}
                 </div>
                 <h2 className="text-xl font-serif font-semibold text-foreground group-hover:text-primary transition-colors">
                   {subject.name}
@@ -86,11 +81,7 @@ export default function HomePage() {
 
                 <div className="mt-auto flex items-center justify-between pt-4 border-t border-border">
                   <span className="text-xs font-medium uppercase tracking-wider">
-                    {disabled
-                      ? "Coming soon"
-                      : subject.examDate
-                        ? "Final exam · Jan 15, 2027"
-                        : "Final exam"}
+                    {disabled ? "Coming soon" : "Final exam · Jan 15, 2027"}
                   </span>
                   {!disabled && (
                     <span className="text-xs font-medium text-primary">
@@ -98,14 +89,6 @@ export default function HomePage() {
                     </span>
                   )}
                 </div>
-
-                {disabled && (
-                  <div className="absolute inset-0 bg-background/80 backdrop-blur-sm flex items-center justify-center rounded-lg pointer-events-none">
-                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                      Coming soon
-                    </span>
-                  </div>
-                )}
               </Link>
             );
           })}

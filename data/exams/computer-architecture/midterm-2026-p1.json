@@ -1,0 +1,10 @@
+{
+  "id": "midterm-2026-p1",
+  "title": "Midterm 2026 (Part 1)",
+  "type": "midterm",
+  "subjectId": "computer-architecture",
+  "durationMinutes": 60,
+  "questionIds": ["q-mid2026p1-01", "q-mid2026p1-02"],
+  "pdfUrl": "/content/computer-architecture/originals/exams/midterm/Midterm 2026(part1).pdf",
+  "sourceNote": "Question data extracted from actual midterm exam PDF"
+}

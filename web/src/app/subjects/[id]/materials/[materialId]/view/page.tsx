@@ -1,46 +1,55 @@
-import { PdfViewer } from "@/components/pdf-viewer";
-import Link from "next/link";
-
-interface PdfViewPageProps {
-  params: { id: string; materialId: string };
-}
-
 export function generateStaticParams() {
   return [
     { id: "computer-architecture", materialId: "textbook" },
-    { id: "computer-architecture", materialId: "lecture-01" },
+    { id: "computer-architecture", materialId: "midterm-2026-p1" },
+    { id: "computer-architecture", materialId: "midterm-2026-p2" },
+    { id: "computer-architecture", materialId: "final-2017" },
   ];
 }
 
-const MATERIAL_PDFS: Record<string, { title: string; src: string; pageCount: number }> = {
-  textbook: {
-    title: "Textbook — Computer Organization and Design",
-    src: "/content/computer-architecture/originals/textbook.pdf",
-    pageCount: 600,
-  },
-  "lecture-01": {
-    title: "Lecture 01 — Ch1 Introduction part 1",
-    src: "/content/computer-architecture/originals/lecture-01.pdf",
-    pageCount: 40,
-  },
-} as const;
-
 export default function PdfViewPage({
   params,
-}: PdfViewPageProps) {
-  const material = MATERIAL_PDFS[params.materialId];
+}: {
+  params: { id: string; materialId: string };
+}) {
   const subjectId = params.id;
+  const materialId = params.materialId;
+
+  const materialMap: Record<string, { title: string; src: string }> = {
+    textbook: {
+      title: "Textbook — Computer Organization and Design",
+      src: "/content/computer-architecture/originals/textbook.pdf",
+    },
+    "midterm-2026-p1": {
+      title: "Midterm 2026 (Part 1)",
+      src: "/content/computer-architecture/originals/exams/midterm/Midterm 2026(part1).pdf",
+    },
+    "midterm-2026-p2": {
+      title: "Midterm 2026 (Part 2)",
+      src: "/content/computer-architecture/originals/exams/midterm/Midterm 2026(part2).pdf",
+    },
+    "final-2017": {
+      title: "Final Exam 2017",
+      src: "/content/computer-architecture/originals/exams/final/2017.jpg",
+    },
+  };
+
+  const material = materialMap[materialId];
 
   if (!material) {
     return (
       <div className="container py-12">
-        <h1 className="text-2xl font-serif font-bold">Material not found</h1>
-        <Link
-          href={`/subjects/${subjectId}/materials`}
-          className="text-primary hover:underline"
-        >
-          ← Back to materials
-        </Link>
+        <nav className="flex items-center gap-2 mb-6">
+          <a
+            href={`/subjects/${subjectId}/materials`}
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            ← Back to Original Materials
+          </a>
+        </nav>
+        <h1 className="text-2xl font-serif font-bold text-foreground">
+          Material not found
+        </h1>
       </div>
     );
   }
@@ -48,12 +57,12 @@ export default function PdfViewPage({
   return (
     <div className="container py-8">
       <nav className="flex items-center gap-2 mb-6">
-        <Link
+        <a
           href={`/subjects/${subjectId}/materials`}
           className="text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           ← Back to Original Materials
-        </Link>
+        </a>
       </nav>
 
       <div className="flex flex-col lg:flex-row gap-6">
@@ -62,28 +71,16 @@ export default function PdfViewPage({
             {material.title}
           </h1>
           <p className="text-muted-foreground mb-6">
-            Page navigation · Zoom · Search · Thumbnails · Fullscreen
+            Original course material — unchanged
           </p>
-          <PdfViewer src={material.src} />
-        </div>
-
-        <aside className="lg:w-72 hidden lg:block border-l border-border pl-6">
-          <h3 className="text-sm font-semibold text-foreground mb-3">Document</h3>
-          <p className="text-xs text-muted-foreground mb-4">
-            {material.pageCount} pages
-          </p>
-          <div className="rounded-lg border border-border bg-card p-4">
-            <p className="text-xs text-muted-foreground mb-3">
-              Use keyboard shortcuts to navigate:
-            </p>
-            <ul className="text-xs text-muted-foreground space-y-1">
-              <li>← / → Previous / Next page</li>
-              <li>↑ / ↓ Scroll</li>
-              <li>Ctrl + F Search</li>
-              <li>F Fullscreen</li>
-            </ul>
+          <div className="rounded-lg border border-border bg-card overflow-hidden flex flex-col" style={{ height: "min(85vh, 900px)" }}>
+            <embed
+              src={material.src}
+              type="application/pdf"
+              className="w-full h-full"
+            />
           </div>
-        </aside>
+        </div>
       </div>
     </div>
   );
