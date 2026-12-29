@@ -78,17 +78,21 @@ describe("exams and mock templates", () => {
   it("defines only the final mock template with five seeded mocks", () => {
     const final = index.mockTemplates.find((t) => t.id === "final")!;
     expect(index.mockTemplates).toEqual([final]);
-    expect(final.durationMinutes).toBe(120);
-    expect(final.slots).toHaveLength(6);
+    expect(final.durationMinutes).toBeGreaterThan(0);
+    expect(final.slots.length).toBeGreaterThan(0);
+    // The blueprint profile must point at real final exams sharing its duration.
+    expect(index.generation?.blueprintSource).toBe("professor-uploaded-finals");
+    expect(index.generation?.sourceExamIds.length).toBeGreaterThan(0);
+    for (const sourceId of index.generation!.sourceExamIds) {
+      const source = index.exams.find((e) => e.id === sourceId)!;
+      expect(source.group).toBe("final");
+      expect(source.durationMinutes).toBe(final.durationMinutes);
+    }
 
     const mocks = index.exams.filter((e) => e.group === "mock");
-    expect(mocks.map((m) => m.id)).toEqual([
-      "mock-001",
-      "mock-002",
-      "mock-003",
-      "mock-004",
-      "mock-005",
-    ]);
+    expect(mocks).toHaveLength(5);
+    expect(new Set(mocks.map((m) => m.seed)).size).toBe(5);
+    for (const m of mocks) expect(m.id).toMatch(/^mock-\d{3}$/);
     for (const mock of mocks) {
       expect(mock.seed).toBeTypeOf("number");
       expect(mock.questionIds).toEqual([]);

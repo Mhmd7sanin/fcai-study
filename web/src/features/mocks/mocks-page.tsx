@@ -27,13 +27,18 @@ export function MocksPage({ subject }: { subject: Subject }) {
   }
 
   const predefined = index.exams.filter((e) => e.group === "mock");
+  const template = index.mockTemplates[0];
 
   return (
     <div>
       <PageHeader
         eyebrow="Exams"
         title="Mocks"
-        description="Seeded, generated papers modelled on the real final blueprint — six long questions, 120 minutes. Every mock supports a timed simulation and an untimed practice run."
+        description={
+          template
+            ? `Seeded, generated papers modelled on the real final blueprint — ${template.slots.length} long questions, ${template.durationMinutes} minutes. Every mock supports a timed simulation and an untimed practice run.`
+            : "Seeded, generated papers modelled on the real final blueprint. Every mock supports a timed simulation and an untimed practice run."
+        }
       />
 
       <section aria-labelledby="ready-heading" className="mb-12">

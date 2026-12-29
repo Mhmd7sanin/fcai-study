@@ -144,6 +144,8 @@ export const ChapterSchema = z
       z.object({ id: z.string().min(1), title: z.string().min(1) }).strict()
     ),
     excludedSections: z.array(z.string()).optional(),
+    // Sections the question bank need not cover (e.g. historical-notes sections).
+    coverageExemptSections: z.array(z.string()).optional(),
   })
   .strict();
 

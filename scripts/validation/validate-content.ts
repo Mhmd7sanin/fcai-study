@@ -86,6 +86,20 @@ const ExamsIndexSchema = z.object({
         .min(1),
     })
   ),
+  // Per-subject exam-format profile: where the mock blueprint comes from.
+  // Changing the professor's exam format starts here (see
+  // docs/content-pipeline/updating-subject-content.md).
+  generation: z
+    .object({
+      blueprintSource: z.literal("professor-uploaded-finals"),
+      sourceExamIds: z.array(z.string().min(1)).min(1),
+      deviationNote: z.string().optional(),
+      topicVocabulary: z.array(z.string().min(1)).min(1),
+      defaultScopes: z.array(z.string().min(1)).optional(),
+      countMode: z.string().min(1).optional(),
+      notes: z.string().optional(),
+    })
+    .strict(),
 });
 
 const GuidesIndexSchema = z.object({
@@ -224,13 +238,21 @@ async function validateSubject(subject: z.infer<typeof SubjectSchema>) {
     unique(exams.mockTemplates.map((t) => t.id), `${id} mock templates`);
     // Product rules for every subject (see docs/content-pipeline/adding-a-subject.md):
     // exactly one mock template (final-style) and exactly five predefined mocks.
-    if (
-      exams.mockTemplates.length !== 1 ||
-      exams.mockTemplates[0]?.id !== "final" ||
-      exams.mockTemplates[0]?.durationMinutes !== 120 ||
-      exams.mockTemplates[0]?.slots.length !== 6
-    ) {
-      fail(`${id} mock templates: must define exactly one final-style template (120 min, 6 slots)`);
+    // The template's duration/slots are NOT hardcoded here: they must match the
+    // professor's uploaded finals listed in generation.sourceExamIds.
+    if (exams.mockTemplates.length !== 1 || exams.mockTemplates[0]?.id !== "final") {
+      fail(`${id} mock templates: must define exactly one final-style template`);
+    }
+    const examById = new Map(exams.exams.map((e) => [e.id, e]));
+    for (const sourceId of exams.generation.sourceExamIds) {
+      const source = examById.get(sourceId);
+      if (!source || source.group !== "final") {
+        fail(`${id} generation: sourceExam ${sourceId} is not a final exam in this index`);
+      } else if (source.durationMinutes !== exams.mockTemplates[0]?.durationMinutes) {
+        fail(
+          `${id} generation: template duration ${exams.mockTemplates[0]?.durationMinutes} min != ${sourceId} duration ${source.durationMinutes} min — update the template to match the professor's final`
+        );
+      }
     }
     const predefinedMocks = exams.exams.filter((e) => e.group === "mock");
     if (predefinedMocks.length !== 5) {

@@ -13,12 +13,12 @@ export function ExamList({ subject }: { subject: Subject }) {
     {
       key: "midterm",
       title: "Midterms",
-      blurb: "Shorter papers from the current semester — 60 minutes each.",
+      blurb: "Shorter papers from the current semester",
     },
     {
       key: "final",
       title: "Finals",
-      blurb: "Past final papers in the order they were sat — 120 minutes each.",
+      blurb: "Past final papers in the order they were sat",
     },
   ] as const;
 
@@ -42,7 +42,11 @@ export function ExamList({ subject }: { subject: Subject }) {
                 {items.length} {items.length === 1 ? "paper" : "papers"}
               </p>
             </div>
-            <p className="mt-2 text-sm text-ink-soft">{g.blurb}</p>
+            <p className="mt-2 text-sm text-ink-soft">
+              {g.blurb}
+              {items.length > 0 &&
+                ` — ${[...new Set(items.map((e) => e.durationMinutes))].join(" · ")} min each.`}
+            </p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {items.map((exam) => {
                 const qs = exam.questionIds

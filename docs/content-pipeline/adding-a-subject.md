@@ -38,7 +38,10 @@ In `data/exams/<id>/index.json`:
   exam(s) for this subject** — derive the slot topics, question count,
   duration and mark pattern from those papers (Original Materials + the
   exams index), so predefined and generated mocks resemble the real finals.
-  State the source in the template `description`/`sourceNote`.
+  Record them in `generation.sourceExamIds` (plus `generation.topicVocabulary`
+  and any `generation.deviationNote`); the validator checks the template
+  duration against those source finals. Later format changes follow
+  [`updating-subject-content.md`](updating-subject-content.md).
 - If this subject's finals differ from that standard pattern (different
   question count or marks, only one final uploaded, scope exclusions, …),
   do not guess: the differences will be written in the subject's syllabus

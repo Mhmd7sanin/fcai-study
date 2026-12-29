@@ -43,9 +43,8 @@
 | Template | Duration | Slots (topics) |
 |---|---|---|
 | `final` — Final-style paper | 120 min | Performance & parallelism (`performance`); MIPS assembly (`mips-assembly`); Machine code & encoding (`machine-code`); Pipelining & hazards (`pipeline-hazards`); Caches & memory hierarchy (`cache-memory`); Datapath & control (`datapath-control`) |
-| `midterm` — Midterm-style paper | 60 min | MIPS assembly; Machine code & encoding; Datapath, control or hazards (`datapath-control`, `pipeline-hazards`); Performance reasoning (`performance`) |
 
-Predefined mocks `mock-001..003` use template `final` with seeds 1001–1003 and
+Predefined mocks `mock-001..005` use template `final` with seeds 1001–1005 and
 `questionIds: []` — their papers are generated at runtime (same code path as builder mocks).
 
 ---
@@ -77,8 +76,9 @@ midterm-2026-p1 (4), midterm-2026-p2 (3). Essay questions with ≥ 5 marks: 53, 
 ### Topic vocabulary (used by the mock generator)
 
 `performance`, `mips-assembly`, `machine-code`, `pipeline-hazards`, `cache-memory`,
-`datapath-control`, `isa-fundamentals`, `locality`, `concepts`. Every question carries at
-least one; other values produce a validator warning.
+`datapath-control`, `isa-fundamentals`, `locality`, `concepts` — declared per subject in
+`generation.topicVocabulary` in `data/exams/<id>/index.json` (the validator reads it from
+there; topics outside it produce a warning). Every question carries at least one.
 
 ### Field conventions
 
@@ -97,10 +97,10 @@ least one; other values produce a validator warning.
 ### Part files (`data/questions/coa/parts/`)
 
 `authored-ch1.json`, `authored-ch2.json`, `authored-ch4.json`, `authored-ch5.json`,
-`historical-a.json`, `historical-b.json`, `historical-c.json`. `assemble.ts` merges all
-parts, rejects duplicate ids, sorts by id and rewrites `bank.json` (version 2) before running
+`historical-a.json`, `historical-b.json`, `historical-c.json`. `assemble.ts [subjectId]` merges all
+parts for that subject (or every available subject), rejects duplicate ids, sorts by id and rewrites `bank.json` (version from the subject record) before running
 the validator with `--coverage`. Edit parts first, then run `assemble.ts` — never hand-edit
-`bank.json`.
+`bank.json`. See `updating-subject-content.md`.
 
 ---
 
@@ -123,7 +123,7 @@ Implemented in `web/src/lib/mocks.ts` (+ `web/src/lib/seed.ts`):
    `fallback` and the UI/preview warns.
 5. **Persistence:** builder “Start…” creates a `practice`- or `simulation`-origin session and
    a `GeneratedExamRecord` (`gen-…`) in Dexie storing template, seed, scope, `questionIds`,
-   `bankVersion`; predefined mocks (`mock-001..003`) regenerate from their seed on demand.
+   `bankVersion`; predefined mocks (`mock-001..005`) regenerate from their seed on demand.
 6. **Session creation:** mock sessions use the template's `durationMinutes` for timed
    simulations; the scope label is stored on the session (`scopeLabel`).
 
@@ -139,8 +139,8 @@ Coverage matrix (`coverage-matrix.json`) lists per chapter/section the status
    coverage).
 3. `npm run validate:content` (cross-dataset checks) and `npm test` in `web/` (content test
    guards the synced registry).
-4. Bump `questionBankVersion` in `data/subjects/coa.subject.json` and
-   `data/exams/coa/index.json` (and `BANK_VERSION` in `assemble.ts`) together whenever the
+4. Bump `questionBankVersion` in `data/subjects/<id>.subject.json` and
+   `data/exams/<id>/index.json` together whenever the
    bank changes; generated papers record the version they were built with.
 
 See `validation-rules.md` for the exact rules enforced.

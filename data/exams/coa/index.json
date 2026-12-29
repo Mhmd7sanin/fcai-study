@@ -253,6 +253,26 @@
     }
   ],
   "generation": {
+    "blueprintSource": "professor-uploaded-finals",
+    "sourceExamIds": [
+      "final-2009",
+      "final-2011",
+      "final-2013",
+      "final-2014",
+      "final-2016",
+      "final-2017"
+    ],
+    "topicVocabulary": [
+      "performance",
+      "mips-assembly",
+      "machine-code",
+      "pipeline-hazards",
+      "cache-memory",
+      "datapath-control",
+      "isa-fundamentals",
+      "locality",
+      "concepts"
+    ],
     "defaultScopes": [
       "full",
       "chapter",

@@ -14,22 +14,8 @@ import { QuestionBankSchema, QuestionSchema, type QuestionInput } from "../share
 
 const ROOT = process.cwd();
 const DATA = path.join(ROOT, "data");
-const SUBJECT_PATH = path.join(DATA, "subjects", "coa.subject.json");
-const EXAMS_PATH = path.join(DATA, "exams", "coa", "index.json");
-const MATERIALS_PATH = path.join(DATA, "materials", "coa", "index.json");
-const COVERAGE_PATH = path.join(DATA, "questions", "coa", "coverage-matrix.json");
-
-const TOPIC_VOCAB = new Set([
-  "performance",
-  "mips-assembly",
-  "machine-code",
-  "pipeline-hazards",
-  "cache-memory",
-  "datapath-control",
-  "isa-fundamentals",
-  "locality",
-  "concepts",
-]);
+// Subject paths and the topic vocabulary are resolved per subject in main():
+// everything subject-specific comes from data/, never from constants here.
 
 type RawQuestion = Record<string, any>;
 
@@ -56,14 +42,74 @@ function main() {
   const args = process.argv.slice(2);
   const writeCoverage = args.includes("--coverage");
   const fileArg = args.find((a) => !a.startsWith("--"));
+  const subjectFlag = args
+    .find((a) => a.startsWith("--subject="))
+    ?.slice("--subject=".length);
+
+  // No target and no subject: validate every available subject's bank.
+  if (!fileArg && !subjectFlag) {
+    const subjectsDir = path.join(DATA, "subjects");
+    const ids = fs
+      .readdirSync(subjectsDir)
+      .filter((f) => f.endsWith(".subject.json"))
+      .map((f) => readJson(path.join(subjectsDir, f)))
+      .filter((s) => s.status === "available")
+      .map((s) => s.id as string)
+      .filter((id) => fs.existsSync(path.join(DATA, "questions", id, "bank.json")));
+    const tsxCli = path.join(ROOT, "node_modules", "tsx", "dist", "cli.mjs");
+    let failed = false;
+    for (const id of ids) {
+      const bankPath = path.join(DATA, "questions", id, "bank.json");
+      const extra = writeCoverage ? ["--coverage"] : [];
+      const code = require("node:child_process").spawnSync(
+        process.execPath,
+        [tsxCli, path.join(ROOT, "scripts", "question-processing", "validate.ts"), bankPath, `--subject=${id}`, ...extra],
+        { stdio: "inherit", cwd: ROOT }
+      ).status;
+      if (code !== 0) failed = true;
+    }
+    if (failed) process.exit(1);
+    return;
+  }
+
   const target = fileArg
     ? path.resolve(fileArg)
-    : path.join(DATA, "questions", "coa", "bank.json");
+    : path.join(DATA, "questions", subjectFlag ?? "coa", "bank.json");
   const isBankMode = !fileArg;
+
+  // Resolve the subject from --subject, the target file, or its path.
+  let subjectId = subjectFlag;
+  if (!subjectId && fs.existsSync(target)) {
+    try {
+      const sniffed = readJson(target);
+      subjectId =
+        sniffed.subjectId ??
+        (Array.isArray(sniffed) ? sniffed[0]?.subjectId : undefined);
+    } catch {
+      // fall through to the path-based guess below
+    }
+  }
+  if (!subjectId) {
+    const segments = target.split(path.sep);
+    const qi = segments.lastIndexOf("questions");
+    subjectId = qi >= 0 && segments[qi + 1] ? segments[qi + 1] : "coa";
+  }
+  const SUBJECT_PATH = path.join(DATA, "subjects", `${subjectId}.subject.json`);
+  const EXAMS_PATH = path.join(DATA, "exams", subjectId, "index.json");
+  const MATERIALS_PATH = path.join(DATA, "materials", subjectId, "index.json");
+  const coveragePath = path.join(DATA, "questions", subjectId, "coverage-matrix.json");
 
   const subject = readJson(SUBJECT_PATH);
   const examsIndex = readJson(EXAMS_PATH);
   const materialsIndex = readJson(MATERIALS_PATH);
+  // Generator vocabulary is per-subject data (exams generation profile),
+  // falling back to the topics the mock template slots ask for.
+  const TOPIC_VOCAB = new Set<string>(
+    examsIndex.generation?.topicVocabulary ??
+      (examsIndex.mockTemplates ?? []).flatMap((tpl: any) =>
+        tpl.slots.flatMap((s: any) => s.topics as string[])
+      )
+  );
 
   const chapters = new Map<string, any>(subject.chapters.map((c: any) => [c.id, c]));
   const lectures = new Map<string, any>(subject.lectures.map((l: any) => [l.id, l]));
@@ -229,12 +275,12 @@ function main() {
       }
     }
 
-    // Coverage: every core section (except ch1 §1.12–1.13) needs at least one question
+    // Coverage: every core section needs at least one question, except sections the subject record lists as coverageExemptSections
     for (const chapter of subject.chapters) {
       const qs = questions.filter((q) => q.chapterId === chapter.id) as RawQuestion[];
       if (qs.length < 6) errors.push(`chapter ${chapter.id}: only ${qs.length} questions (need >= 6)`);
       for (const section of chapter.sections) {
-        if (chapter.id === "ch1" && (section.id === "1.12" || section.id === "1.13")) continue;
+        if ((chapter.coverageExemptSections ?? []).includes(section.id)) continue;
         const count = qs.filter((q) => q.sectionId === section.id).length;
         if (count === 0) errors.push(`coverage gap: ${chapter.id} §${section.id} ${section.title} has no question`);
       }
@@ -276,9 +322,9 @@ function main() {
           };
         }),
       };
-      fs.mkdirSync(path.dirname(COVERAGE_PATH), { recursive: true });
-      fs.writeFileSync(COVERAGE_PATH, JSON.stringify(matrix, null, 2) + "\n");
-      console.log(`Coverage matrix written: ${path.relative(ROOT, COVERAGE_PATH)}`);
+      fs.mkdirSync(path.dirname(coveragePath), { recursive: true });
+      fs.writeFileSync(coveragePath, JSON.stringify(matrix, null, 2) + "\n");
+      console.log(`Coverage matrix written: ${path.relative(ROOT, coveragePath)}`);
     }
   }
 

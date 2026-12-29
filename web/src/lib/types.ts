@@ -121,6 +121,16 @@ export interface ExamsIndex {
   bankVersion: number;
   exams: ExamDef[];
   mockTemplates: MockTemplate[];
+  /** Per-subject exam-format profile (see data/exams/<id>/index.json). */
+  generation?: {
+    blueprintSource: string;
+    sourceExamIds: string[];
+    deviationNote?: string;
+    topicVocabulary: string[];
+    defaultScopes?: string[];
+    countMode?: string;
+    notes?: string;
+  };
 }
 
 export interface StudyGuide {

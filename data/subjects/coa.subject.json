@@ -84,6 +84,10 @@
           "id": "1.13",
           "title": "Exercises"
         }
+      ],
+      "coverageExemptSections": [
+        "1.12",
+        "1.13"
       ]
     },
     {

@@ -1,4 +1,14 @@
-whole ch1.
-ch2 till 2.14 but no 2.8,2.9 in the book.
-ch4 till 4.10 only in the book.
-ch5 till 5.5.
+Chapter 1 (Introduction): what is an Operating System,Computer System structure,what operating systems do,interrupts,interrupt handling,storage structure,caching,i/o,computer system architecture,mutliprogramming,multitasking,operating system operations,process management,memory management,storage management,protection and security,computing environment,open source
+
+Chapter 2 (Operating System Structures):Operating system services,cli,GUI,system calls,types of system calls,system programs,os design and implementation,os system structure,modules,system boot
+
+Chapter 3 (Processes): process concept,process state,pcb,process scheduling,schedulers,context switch,process operations,interprocess communication,producer-consumer problem,bounded buffer,synchronization,buffering,sockets,remote procedure calls,pipes 
+
+Chapter 5 (Process Synchronization):
+Producer,consumer,race condition,critical section problem,peterson's solution,synchronization hardware,mutex locks,semaphores,deadlock and starvation,bounded-buffer problem,readers-writers problem,dining-philosophers problem
+
+Chapter 6 (CPU Scheduling): basic concepts,cpu scheduler,dispatcher,scheduling criteria, fcfs scheduling,sjf scheduling, srtf,priority scheduling,rr,multilevel queue,multiple processor scheduling,algorithm evaluation,queueing models,simulations
+
+Chapter 8 (Main Memory): Base and Limit Registers, Address Binding, logical vs physical address space, memory management unit,dynamic relocation,dynamic linking,swapping,contiguous allocation, dynamic storage-allocation problem:first-fit,best-fit,worst-fit,fragmentation,segmentation,paging, effective access time,memory protection,shared pages,hashed page tables,inverted page tables
+
+Chapter 9 (Virtual Memory) : demand paging,page fault,copy on write,page replacement,fifo algorithm,optimal algorithm,lru algorithm,second chance algorithm,lfu and mfu algorithms,page buffering algorithms,allocation of frames:fixed,priority,global vs local,thrashing,working set model,page fault frequency

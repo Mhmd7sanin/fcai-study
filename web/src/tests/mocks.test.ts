@@ -35,7 +35,7 @@ describe("generateMockPaper", () => {
   it("reproduces the seeded predefined mocks", () => {
     const mock = index.exams.find((e) => e.id === "mock-001")!;
     const paper = generateMockPaper(finalTemplate, questions, { kind: "full" }, mock.seed!);
-    expect(paper.questionIds.length).toBe(6);
+    expect(paper.questionIds.length).toBe(finalTemplate.slots.length);
   });
 
   it("restricts chapter and lecture scopes to their pool", () => {
