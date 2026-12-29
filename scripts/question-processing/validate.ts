@@ -1,133 +1,299 @@
 #!/usr/bin/env node
 /**
- * Question bank validation script.
- * Validates all questions in bank.json against Zod schemas.
- * Rejects invalid content — never silently skips.
+ * Content validation for the CAO question bank.
+ *
+ * Usage:
+ *   npx tsx scripts/question-processing/validate.ts [path-to-bank-or-part.json] [--coverage]
+ *
+ * Accepts either a full bank ({ subjectId, version, questions: [] }) or a part file
+ * (a bare array of questions). Rejects invalid content — never silently skips.
  */
+import * as fs from "node:fs";
+import * as path from "node:path";
+import { QuestionBankSchema, QuestionSchema, type QuestionInput } from "../shared/schema";
 
-import * as fs from "fs";
-import * as path from "path";
-import { z } from "zod";
+const ROOT = process.cwd();
+const DATA = path.join(ROOT, "data");
+const SUBJECT_PATH = path.join(DATA, "subjects", "coa.subject.json");
+const EXAMS_PATH = path.join(DATA, "exams", "coa", "index.json");
+const MATERIALS_PATH = path.join(DATA, "materials", "coa", "index.json");
+const COVERAGE_PATH = path.join(DATA, "questions", "coa", "coverage-matrix.json");
 
-// --- Zod schemas (matching docs/architecture/content-schema.md) ---
-
-const QuestionBaseSchema = z.object({
-  id: z.string().min(1),
-  subjectId: z.string().min(1),
-  chapterId: z.string().optional(),
-  lectureId: z.string().optional(),
-  sectionId: z.string().optional(),
-  questionType: z.enum(["mcq", "msq", "true_false", "essay"]),
-  difficulty: z.enum(["easy", "medium", "hard"]),
-  marks: z.number().int().positive(),
-  questionText: z.string().min(1),
-  sourceType: z.enum([
-    "historical_exam",
-    "textbook_exercise",
-    "lab",
-    "lecture_example",
-    "reframed",
-    "new",
-  ]),
-  sourceFilename: z.string().min(1),
-  sourcePage: z.number().int().positive().optional(),
-  historicalExamRef: z.string().optional(),
-  relatedConcepts: z.array(z.string()).default([]),
-  generationStatus: z.enum(["draft", "validated", "superseded"]).default("draft"),
-  validationStatus: z.enum(["pending", "passed", "failed"]).default("pending"),
-  diagramRefs: z.array(z.string()).default([]),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-});
-
-const MCQSchema = QuestionBaseSchema.extend({
-  questionType: z.literal("mcq"),
-  options: z.array(z.object({ id: z.string(), text: z.string() })).min(2),
-  correctOptionId: z.string(),
-  explanation: z.string().min(1),
-});
-
-const MSQSchema = QuestionBaseSchema.extend({
-  questionType: z.literal("msq"),
-  options: z.array(z.object({ id: z.string(), text: z.string() })).min(2),
-  correctOptionIds: z.array(z.string()).min(1),
-  optionExplanations: z.record(z.string()),
-});
-
-const TrueFalseSchema = QuestionBaseSchema.extend({
-  questionType: z.literal("true_false"),
-  correctAnswer: z.boolean(),
-  explanation: z.string().min(1),
-});
-
-const EssaySchema = QuestionBaseSchema.extend({
-  questionType: z.literal("essay"),
-  modelAnswer: z.string().min(1),
-  markingScheme: z.array(z.object({ step: z.string(), marks: z.number() })),
-  commonMistakes: z.array(z.string()).default([]),
-  selfAssessmentOptions: z.array(z.enum(["correct", "partially_correct", "incorrect"])),
-});
-
-const QuestionSchema = z.discriminatedUnion("questionType", [
-  MCQSchema,
-  MSQSchema,
-  TrueFalseSchema,
-  EssaySchema,
+const TOPIC_VOCAB = new Set([
+  "performance",
+  "mips-assembly",
+  "machine-code",
+  "pipeline-hazards",
+  "cache-memory",
+  "datapath-control",
+  "isa-fundamentals",
+  "locality",
+  "concepts",
 ]);
 
-// --- Validation ---
+type RawQuestion = Record<string, any>;
 
-interface ValidationResult {
-  passed: boolean;
-  errors: string[];
-  questionId: string;
+function readJson(p: string): any {
+  return JSON.parse(fs.readFileSync(p, "utf8"));
 }
 
-function validateQuestion(q: unknown): ValidationResult {
-  const result = QuestionSchema.safeParse(q);
-  if (result.success) {
-    return { passed: true, errors: [], questionId: (q as any).id };
+function normalize(text: string): string {
+  return text.toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+function validateWithSchema(raw: unknown, label: string, errors: string[]) {
+  const parsed = QuestionSchema.safeParse(raw);
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) {
+      errors.push(`${label}: ${issue.path.join(".") || "(root)"} — ${issue.message}`);
+    }
+    return null;
   }
-  const errors = result.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`);
-  return { passed: false, errors, questionId: (q as any).id ?? "unknown" };
+  return parsed.data as QuestionInput;
 }
 
-function validateBank(bankPath: string) {
-  const bank = JSON.parse(fs.readFileSync(bankPath, "utf-8"));
-  const questions: unknown[] = bank.questions;
+function main() {
+  const args = process.argv.slice(2);
+  const writeCoverage = args.includes("--coverage");
+  const fileArg = args.find((a) => !a.startsWith("--"));
+  const target = fileArg
+    ? path.resolve(fileArg)
+    : path.join(DATA, "questions", "coa", "bank.json");
+  const isBankMode = !fileArg;
 
-  console.log(`Validating ${questions.length} questions from ${bankPath}...\n`);
+  const subject = readJson(SUBJECT_PATH);
+  const examsIndex = readJson(EXAMS_PATH);
+  const materialsIndex = readJson(MATERIALS_PATH);
 
-  let passed = 0;
-  let failed = 0;
-  const allErrors: Array<{ questionId: string; errors: string[] }> = [];
+  const chapters = new Map<string, any>(subject.chapters.map((c: any) => [c.id, c]));
+  const lectures = new Map<string, any>(subject.lectures.map((l: any) => [l.id, l]));
+  const examById = new Map<string, any>(
+    examsIndex.exams.filter((e: any) => e.group !== "mock").map((e: any) => [e.id, e])
+  );
+  const materialByBasename = new Map<string, any>();
+  for (const m of materialsIndex.materials) {
+    const base = path.basename(m.sourceFile || "");
+    if (base) materialByBasename.set(base, m);
+  }
+
+  let rawQuestions: unknown[] = [];
+  let bankVersion: number | undefined;
+  if (isBankMode) {
+    const bank = readJson(target);
+    const parsed = QuestionBankSchema.safeParse(bank);
+    if (!parsed.success) {
+      console.error("Bank envelope invalid:");
+      for (const issue of parsed.error.issues) console.error(`  - ${issue.path.join(".")}: ${issue.message}`);
+      process.exit(1);
+    }
+    rawQuestions = bank.questions;
+    bankVersion = bank.version;
+  } else {
+    const content = readJson(target);
+    rawQuestions = Array.isArray(content) ? content : content.questions;
+    if (!Array.isArray(rawQuestions)) {
+      console.error(`No question array found in ${target}`);
+      process.exit(1);
+    }
+  }
+
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const questions: QuestionInput[] = [];
+
+  rawQuestions.forEach((raw, i) => {
+    const label = `questions[${i}] ${(raw as RawQuestion)?.id ?? "?"}`;
+    const parsed = validateWithSchema(raw, label, errors);
+    if (parsed) questions.push(parsed);
+  });
+
+  // ---- Per-question semantic checks -----------------------------------------
+  const idSeen = new Map<string, number>();
+  const textSeen = new Map<string, string>();
 
   for (const q of questions) {
-    const result = validateQuestion(q);
-    if (result.passed) {
-      passed++;
-    } else {
-      failed++;
-      allErrors.push(result);
+    const qq = q as RawQuestion;
+    const id = qq.id as string;
+
+    idSeen.set(id, (idSeen.get(id) ?? 0) + 1);
+    const norm = normalize(qq.questionText.replace(/```[\s\S]*?```/g, " "));
+    if (textSeen.has(norm)) errors.push(`${id}: duplicate question text with ${textSeen.get(norm)}`);
+    else textSeen.set(norm, id);
+
+    const chapter = chapters.get(qq.chapterId);
+    if (!chapter) errors.push(`${id}: unknown chapterId ${qq.chapterId}`);
+    if (qq.lectureId) {
+      const lec = lectures.get(qq.lectureId);
+      if (!lec) errors.push(`${id}: unknown lectureId ${qq.lectureId}`);
     }
-  }
+    if (qq.sectionId && chapter) {
+      const valid = chapter.sections.some((s: any) => s.id === qq.sectionId);
+      const excluded = (chapter.excludedSections ?? []).includes(qq.sectionId);
+      if (!valid) errors.push(`${id}: section ${qq.sectionId} not in chapter ${qq.chapterId}`);
+      if (excluded) errors.push(`${id}: section ${qq.sectionId} is excluded by the syllabus`);
+    }
 
-  console.log(`Passed: ${passed}`);
-  console.log(`Failed: ${failed}`);
+    for (const topic of qq.topics) {
+      if (!TOPIC_VOCAB.has(topic)) warnings.push(`${id}: topic "${topic}" is outside the mock-generator vocabulary`);
+    }
+    for (const concept of qq.concepts) {
+      if (!concept || concept.trim().length < 2) errors.push(`${id}: empty concept`);
+    }
+    if (qq.marks > 40) errors.push(`${id}: marks ${qq.marks} look implausible`);
 
-  if (allErrors.length > 0) {
-    console.log("\n--- Validation Errors ---");
-    for (const { questionId, errors } of allErrors) {
-      console.log(`\nQuestion ${questionId}:`);
-      for (const err of errors) {
-        console.log(`  - ${err}`);
+    if (qq.type === "mcq" || qq.type === "msq" || qq.type === "true_false") {
+      const optionIds = qq.options.map((o: any) => o.id);
+      if (new Set(optionIds).size !== optionIds.length) errors.push(`${id}: duplicate option ids`);
+      for (const cid of qq.correctOptionIds) {
+        if (!optionIds.includes(cid)) errors.push(`${id}: correct option "${cid}" not in options`);
+      }
+      if (qq.type === "true_false") {
+        if (qq.correctOptionIds[0] !== "true" && qq.correctOptionIds[0] !== "false") {
+          errors.push(`${id}: true_false correctOptionIds must be "true" or "false"`);
+        }
+      }
+      if (qq.type === "msq") {
+        const keys = Object.keys(qq.optionExplanations).sort();
+        const expected = [...optionIds].sort();
+        if (JSON.stringify(keys) !== JSON.stringify(expected)) {
+          errors.push(`${id}: optionExplanations keys must match every option id`);
+        }
+        if (qq.correctOptionIds.length < 2) errors.push(`${id}: msq needs at least two correct options`);
+      }
+      if (qq.type === "mcq" && qq.options.length < 3) warnings.push(`${id}: mcq has fewer than 3 options`);
+    }
+
+    if (qq.type === "essay") {
+      const sum = qq.markingScheme.reduce((a: number, s: any) => a + s.marks, 0);
+      if (Math.abs(sum - qq.marks) > 0.01) {
+        errors.push(`${id}: markingScheme sums to ${sum} but marks is ${qq.marks}`);
+      }
+      if (!qq.commonMistakes?.length) errors.push(`${id}: essay needs commonMistakes`);
+    }
+
+    // Source reference checks
+    const src = qq.source;
+    if (src.type === "historical_exam") {
+      if (!src.examRef) errors.push(`${id}: historical_exam requires source.examRef`);
+      else if (!examById.has(src.examRef)) errors.push(`${id}: unknown examRef ${src.examRef}`);
+      if (!src.filename) errors.push(`${id}: historical_exam requires source.filename`);
+      if (!src.examQuestion) warnings.push(`${id}: historical_exam without source.examQuestion`);
+    }
+    if (src.filename) {
+      const base = path.basename(src.filename);
+      const mat = materialByBasename.get(base);
+      if (!mat) warnings.push(`${id}: source.filename "${src.filename}" does not match a material file`);
+      else if (src.page !== undefined && mat.pageCount && src.page > mat.pageCount) {
+        errors.push(`${id}: source.page ${src.page} exceeds page count ${mat.pageCount} of ${base}`);
       }
     }
-    process.exit(1);
+    if (!src.filename && !src.section && !src.examRef) {
+      errors.push(`${id}: source needs at least one locator (filename, section or examRef)`);
+    }
+    if (qq.status !== "verified") warnings.push(`${id}: status is ${qq.status}`);
   }
 
-  console.log("\n✓ All questions validated successfully");
+  for (const [id, count] of idSeen) {
+    if (count > 1) errors.push(`duplicate question id: ${id} (${count}×)`);
+  }
+
+  // ---- Bank-level integrity --------------------------------------------------
+  if (isBankMode) {
+    const byId = new Map<string, QuestionInput>(questions.map((q) => [(q as RawQuestion).id, q]));
+
+    for (const exam of examsIndex.exams.filter((e: any) => e.group !== "mock")) {
+      for (const qid of exam.questionIds ?? []) {
+        if (!byId.has(qid)) errors.push(`exam ${exam.id}: references missing question ${qid}`);
+      }
+      if (exam.duplicateOf) {
+        const original = examById.get(exam.duplicateOf);
+        if (!original) errors.push(`exam ${exam.id}: duplicateOf unknown exam ${exam.duplicateOf}`);
+        else if (JSON.stringify(original.questionIds) !== JSON.stringify(exam.questionIds)) {
+          errors.push(`exam ${exam.id}: duplicate paper must reference the same question ids as ${exam.duplicateOf}`);
+        }
+      }
+      if (!exam.questionIds?.length) errors.push(`exam ${exam.id}: has no questions`);
+    }
+
+    const eligible = questions.filter((q) => q.type === "essay" && q.marks >= 5) as RawQuestion[];
+    for (const template of examsIndex.mockTemplates) {
+      for (const slot of template.slots) {
+        const matches = eligible.filter((q) => (q.topics as string[]).some((t) => slot.topics.includes(t)));
+        if (matches.length === 0) {
+          errors.push(`mock template ${template.id} slot "${slot.label}": no eligible essay (marks >= 5) for topics ${slot.topics.join(", ")}`);
+        }
+        const distinct = new Set(matches.map((m) => m.id));
+        if (slot.topics.length === 1 && distinct.size < 3) {
+          warnings.push(`mock template ${template.id} slot "${slot.label}": only ${distinct.size} eligible essays — mocks will repeat across seeds`);
+        }
+      }
+    }
+
+    // Coverage: every core section (except ch1 §1.12–1.13) needs at least one question
+    for (const chapter of subject.chapters) {
+      const qs = questions.filter((q) => q.chapterId === chapter.id) as RawQuestion[];
+      if (qs.length < 6) errors.push(`chapter ${chapter.id}: only ${qs.length} questions (need >= 6)`);
+      for (const section of chapter.sections) {
+        if (chapter.id === "ch1" && (section.id === "1.12" || section.id === "1.13")) continue;
+        const count = qs.filter((q) => q.sectionId === section.id).length;
+        if (count === 0) errors.push(`coverage gap: ${chapter.id} §${section.id} ${section.title} has no question`);
+      }
+    }
+
+    if (writeCoverage) {
+      const matrix = {
+        subjectId: subject.id,
+        bankVersion: bankVersion ?? subject.questionBankVersion,
+        generatedAt: new Date().toISOString(),
+        totalQuestions: questions.length,
+        byType: questions.reduce((acc: Record<string, number>, q) => {
+          acc[q.type] = (acc[q.type] ?? 0) + 1;
+          return acc;
+        }, {}),
+        bySourceType: questions.reduce((acc: Record<string, number>, q) => {
+          acc[q.source.type] = (acc[q.source.type] ?? 0) + 1;
+          return acc;
+        }, {}),
+        chapters: subject.chapters.map((chapter: any) => {
+          const qs = questions.filter((q) => q.chapterId === chapter.id) as RawQuestion[];
+          return {
+            chapterId: chapter.id,
+            title: chapter.title,
+            range: chapter.range,
+            questionCount: qs.length,
+            sections: chapter.sections.map((section: any) => {
+              const sq = qs.filter((q) => q.sectionId === section.id);
+              const excluded = (chapter.excludedSections ?? []).includes(section.id);
+              return {
+                id: section.id,
+                title: section.title,
+                status: excluded ? "excluded" : sq.length > 0 ? "covered" : "gap",
+                questionCount: sq.length,
+                questionIds: sq.map((q) => q.id),
+                concepts: [...new Set(sq.flatMap((q) => q.concepts))],
+              };
+            }),
+          };
+        }),
+      };
+      fs.mkdirSync(path.dirname(COVERAGE_PATH), { recursive: true });
+      fs.writeFileSync(COVERAGE_PATH, JSON.stringify(matrix, null, 2) + "\n");
+      console.log(`Coverage matrix written: ${path.relative(ROOT, COVERAGE_PATH)}`);
+    }
+  }
+
+  console.log(`\nValidated ${questions.length} questions from ${path.relative(ROOT, target)}`);
+  console.log(`Errors: ${errors.length} · Warnings: ${warnings.length}`);
+  if (warnings.length) {
+    console.log("\nWarnings:");
+    for (const w of warnings) console.log(`  ! ${w}`);
+  }
+  if (errors.length) {
+    console.log("\nErrors:");
+    for (const e of errors) console.log(`  x ${e}`);
+    process.exit(1);
+  }
+  console.log("\nOK — content is valid.");
 }
 
-const bankPath = process.argv[2] || path.join(process.cwd(), "data", "questions", "computer-architecture", "bank.json");
-validateBank(bankPath);
+main();

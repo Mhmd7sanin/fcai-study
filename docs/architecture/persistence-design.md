@@ -1,157 +1,160 @@
 # Persistence Design
 
-**Project:** Professor-Based Exam Preparation & Study Platform  
-**Date:** 2026-12-27  
-**Status:** Proposed
+**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Store:** Dexie 4 over IndexedDB, database name `qb-prep`
+**Date:** 2026-12-29
+**Status:** Implemented (`web/src/lib/db.ts`, `records.ts`, `attempts.ts`, `backup.ts`)
 
 ---
 
-## 1. Primary Store: Dexie + IndexedDB
+## 1. Why IndexedDB (Dexie), not localStorage
 
-**Why Dexie (vs reference's localStorage):**
-- localStorage: ~5MB quota, no migrations, no bulk ops, no export/import, destroyed on site-data clear.
-- Dexie: versioned stores, schema migrations, TypeScript-friendly, observable queries, larger quota, survives refresh.
+| Requirement | localStorage | Dexie/IndexedDB |
+|---|---|---|
+| Large attempts, snapshots, timings | 5 MB quota, synchronous | Large quota, async, structured |
+| Schema evolution | none | Versioned schema + `.upgrade()` |
+| Queries | manual JSON | Indexed queries (`status`, `examId`, `completedAt`, …) |
+| Export/import | manual | Full table dumps validated with Zod |
+| Survives refresh/restart | yes | yes |
 
-**localStorage (secondary):** App settings only (theme, sidebar collapsed, first-visit). Never attempts/results/large datasets.
+`localStorage` is **not used** for any data. A `settings` table (`key → value`) exists in
+Dexie for future preferences (not required today). No remote storage, cookies or accounts.
 
 ---
 
-## 2. Dexie Schema (v1)
+## 2. Schema (Dexie)
 
 ```ts
-// core/database/schema.ts
-export const DB_VERSION = 1;
-
-const db = new Dexie("StudyPlatform") as Dexie & {
-  examSessions: Dexie.Table<ExamSession, string>;
-  examResults: Dexie.Table<ExamResult, string>;
-  generatedExams: Dexie.Table<GeneratedExamSpec, string>;
-  savedQuestions: Dexie.Table<SavedQuestion, string>;
-  studyProgress: Dexie.Table<StudyProgress, string>;
-};
-
-db.version(1).stores({
-  examSessions: "id, subjectId, status, startedAt, deadlineAt",
-  examResults: "id, subjectId, examRefId, finishedAt, mode",
-  generatedExams: "id, subjectId, seed",
-  savedQuestions: "id, subjectId, savedAt",
-  studyProgress: "id, subjectId, chapterId, lectureId",
+// web/src/lib/db.ts — database "qb-prep"
+this.version(1).stores({
+  sessions:       "id, subjectId, status, updatedAt, examId",
+  results:        "id, subjectId, completedAt, sessionId, examId",
+  generatedExams: "id, subjectId, createdAt",
+  savedQuestions: "questionId, subjectId, savedAt",
+  progress:       "questionId, subjectId, lastPracticedAt",
+  settings:       "key",
 });
+
+// v2 — migration only (indexes unchanged): every session gets `flagged: {}`.
+this.version(2).stores({ /* same indexes */ })
+  .upgrade((tx) => tx.table("sessions").toCollection()
+    .modify((s) => { if (!s.flagged) s.flagged = {}; }));
 ```
 
-**Indexes chosen for query patterns:**
-- `examSessions` by subjectId + status (resume in-progress exam)
-- `examResults` by subjectId + finishedAt (historical review)
-- `generatedExams` by seed (deterministic regeneration)
-- `savedQuestions` by subjectId (saved list)
-- `studyProgress` by subjectId + chapterId/lectureId
+| Table | Primary key | Indexes | Holds |
+|---|---|---|---|
+| `sessions` | `id` (`ses-…`) | `subjectId`, `status`, `updatedAt`, `examId` | Live/paused/completed attempts |
+| `results` | `id` (`res-…`) | `subjectId`, `completedAt`, `sessionId`, `examId` | Immutable result snapshots |
+| `generatedExams` | `id` (`gen-…`) | `subjectId`, `createdAt` | Saved generated mock papers |
+| `savedQuestions` | `questionId` | `subjectId`, `savedAt` | Bookmarks (one per question) |
+| `progress` | `questionId` | `subjectId`, `lastPracticedAt` | Attempts/correct counts per question |
+| `settings` | `key` | — | Reserved key/value preferences |
+
+Record shapes: see `docs/architecture/data-model.md` §3.
+
+### Migration rules
+
+- Schema changes are additive; a column is never dropped in the same release that stops
+  reading it.
+- Data migrations run in `.upgrade()` and are idempotent (v2 fills `flagged` only if absent).
+- `questionBankVersion` (content) is independent of the Dexie schema version; sessions and
+  results store `bankVersion` for provenance.
+- Tests use `fake-indexeddb` with a fresh database name per test (`QbDatabase` accepts a
+  name) so migrations/operations are exercised for real.
 
 ---
 
-## 3. Repository Pattern (per feature)
+## 3. Access Layer
 
-Each feature owns its persistence adapter:
+All writes go through helpers in `web/src/lib/` rather than raw UI calls:
 
-```
-persistence/
-  {feature}Repository.ts        # Port interface (<60 lines)
-  {feature}RepositoryImpl.ts    # Dexie adapter (<100 lines)
-```
-
-Example contract:
-
-```ts
-// Port
-export interface ExamSessionRepository {
-  save(session: ExamSession): Promise<void>;
-  findById(id: string): Promise<ExamSession | null>;
-  findInProgressBySubject(subjectId: string): Promise<ExamSession[]>;
-  delete(id: string): Promise<void>;
-}
-
-// Dexie impl
-export class DexieExamSessionRepository implements ExamSessionRepository {
-  async save(session: ExamSession) { await db.examSessions.put(session); }
-  ...
-}
-```
+| Module | Responsibility |
+|---|---|
+| `db.ts` | `QbDatabase` class, `db` singleton, versions |
+| `attempts.ts` | Sessions/results/generated papers/saved/progress CRUD, `submitSession`, `updateEssayAssessment`, `toggleSavedQuestion`, `clearAllData` |
+| `session.ts` | Session creation, answer selection, navigation timing, pause/resume, expiry, `completeSession` |
+| `session-clock.ts` | Pure timing math (active time, remaining, pause extension) |
+| `session-result.ts` | Builds the immutable `ResultRecord` snapshot |
+| `grade.ts` | Answer status, partial credit, `summarize`, `timingStats` |
+| `backup.ts` | Export/import/validate backups |
 
 ---
 
-## 4. Migrations
+## 4. Timing Persistence (critical)
 
-Schema version separate from `questionBankVersion`.
-
-| Version | Change |
-|---------|--------|
-| 1 | Initial: examSessions, examResults, generatedExams, savedQuestions, studyProgress |
-| 2 (planned) | Add essay selfAssessment index; add attempt duration fields |
-
-**Migration rule:** Additive only. Never drop a column in the same deploy as code that reads it.
-
----
-
-## 5. Timing Persistence (critical for exams)
-
-For timed exams, persist the **absolute deadline** (`deadlineAt`), not a countdown counter. On resume:
-- `remainingMs = deadlineAt - now`
-- Survives refresh, tab suspend, browser restart.
-
-Per-question `thinkingMs` frozen at check/submit. Pause intervals tracked separately and excluded from thinking time.
+- **Simulation deadline is absolute:** `deadlineAt = startedAt + durationMinutes·60_000`.
+  On load, remaining = `deadlineAt − now`; refresh, tab suspension and browser restart do not
+  change it.
+- **Pause:** `status = "paused"`, `pausedAt = now`; countdown frozen. **Resume:** extends
+  `deadlineAt` by `now − pausedAt` and accumulates `totalPausedMs`; new per-question segment
+  starts at `now`.
+- **Per-question time:** `SessionAnswer.timeSpentMs` accumulates completed segments;
+  `segmentStartedAt` marks the on-screen question. On rehydrate, any stale segment is closed
+  and a fresh one starts at `now` — closed-tab time never counts as thinking time.
+- **Expiry:** `isExpired(session, now)` is true when `now >= deadlineAt`; the engine
+  auto-submits and flags `autoSubmitted`.
+- **Totals:** `totalTimeMs` = active time excluding pauses, capped at the paper duration for
+  timed attempts. Practice mode never expires (elapsed timer only).
+- **Timer accuracy:** the UI ticks with `useNow(1000)` for display; all math uses
+  `Date.now()` and persisted timestamps, so tests drive the clock deterministically.
 
 ---
 
-## 6. Immutability of Results
+## 5. Immutability of Results
 
-`ExamResult` stores a full snapshot:
-- questionsSnapshot (full question copies at attempt time)
-- answersSnapshot
-- config
-- generatedExamSpec (if mock)
+`completeSession` → `buildResultRecord` copies the full `questions` array and every
+`answers` entry (selection, essay text, self-assessment, time spent, flag) into a
+`ResultRecord` at submit time. The results page reads only this record.
 
-This ensures historical results are unchanged when the question bank is updated.
+- Bank edits after submit cannot alter an old result.
+- Essay self-assessment (`Full marks` / `Partially correct` / `Incorrect`) updates the
+  record's essay status in place; partial credit is 0.5 × marks; the score is derived on
+  read by `summarize`.
+- `progress` is updated once per question on submit (idempotent via the session's resultId).
 
 ---
 
-## 7. Export / Import
+## 6. Backup / Restore / Erase
 
-Future-compatible format:
+`web/src/lib/backup.ts` — format:
 
 ```json
 {
-  "format": "study-platform-export",
-  "version": 1,
-  "exportedAt": "2026-...",
-  "subjectData": {
-    "computer-architecture": {
-      "examSessions": [...],
-      "examResults": [...],
-      "savedQuestions": [...],
-      "studyProgress": {...}
-    }
+  "format": "qb-student-backup",
+  "formatVersion": 1,
+  "exportedAt": "2026-…",
+  "app": "Q-Bank",
+  "data": {
+    "sessions": [], "results": [], "generatedExams": [],
+    "savedQuestions": [], "progress": [], "settings": []
   }
 }
 ```
 
-- Export: downloadable JSON (user-triggered).
-- Import: file upload → restore into Dexie (version-checked).
-- Does NOT include public question bank or PDFs (those are app content, re-downloadable).
+- **Export:** downloads `qb-backup-YYYY-MM-DD.json` (student data only — no bank or PDFs).
+- **Import:** file picker → Zod validation (format, version, array shapes) → **Merge**
+  (puts records, keeping existing others) or **Replace** (clears tables first). Invalid
+  files are rejected with a readable message; nothing is written.
+- **Erase everything:** two-step confirmation inside the backup dialog → clears all tables.
+- All of this happens locally; no upload.
+
+---
+
+## 7. Failure Modes
+
+| Failure | Behaviour |
+|---|---|
+| IndexedDB unavailable / quota exceeded / private-mode restriction | Writes reject; UI surfaces the error (backup dialog shows the message) and the app keeps working in memory for the current page; export remains the recovery path |
+| Browser clears site data | Progress lost by design; documented; export is the backup path |
+| Corrupted session record | Engine shows "Attempt not found"/error state with links back; other records unaffected |
+| Invalid backup file | Rejected by Zod validation before any write |
+| Old backup version | Rejected with format/version error message |
+| Content update (`sync`) | Never touches IndexedDB; old results keep their snapshots |
 
 ---
 
 ## 8. Privacy
 
-- No analytics/tracking of individual answers.
-- No external transmission.
-- No remote storage.
-- All data same-origin, browser-only.
-
----
-
-## 9. Failure Modes
-
-| Failure | Behavior |
-|---------|----------|
-| Private mode / quota exceeded | Dexie write fails → in-memory fallback; warn user; export still possible |
-| Browser clears site data | All student progress lost (documented); export/import is the recovery path |
-| Corrupted Dexie DB | Delete & rebuild; questions are public content, re-ingestible |
+- All data stays in the browser, same-origin, per-device.
+- No analytics, no tracking IDs, no network requests carrying student data.
+- Clearing site data or using "Erase everything" removes progress immediately.

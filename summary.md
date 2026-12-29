@@ -3,7 +3,17 @@
 **Prepared by:** arch-dev-planner  
 **Date:** 2026-12-27  
 **Phase:** Phase 0 — Discovery & Research (Complete)  
-**Status:** Proposed — awaiting review and feedback
+**Status:** Historical — superseded by the implementation documents (see note below)
+
+> **Note (2026-12-29):** This file preserves the original Phase 0 plan as written before
+> implementation. Several details changed while building: the stack is now a project-owned
+> UI kit (no shadcn/ui, Motion, Recharts or date-fns), persistence is Dexie only (no
+> localStorage), raw materials live in `subjects/coa/` (subject code `coa`, not
+> `computer-architecture`), the CAO exam date is 5 Jan 2027 09:00–11:00 Cairo time, and the
+> roadmap was executed as 13 vertical slices. For the as-built state see
+> [`docs/implementation/progress.md`](docs/implementation/progress.md),
+> [`docs/decisions/architecture-decisions.md`](docs/decisions/architecture-decisions.md) and
+> [`docs/research/technology-evaluation.md`](docs/research/technology-evaluation.md).
 
 ---
 

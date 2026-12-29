@@ -10,7 +10,8 @@ import { execSync } from "child_process";
 
 const ROOT = process.cwd();
 const TYPST_SRC_DIR = path.join(ROOT, "scripts", "study-guide-generation", "typst");
-const OUT_DIR = path.join(ROOT, "web", "public", "content", "computer-architecture", "study-guides");
+// Build output lives with the dataset; web/scripts/sync-content.mjs copies it into the app.
+const OUT_DIR = path.join(ROOT, "data", "study-guides", "coa", "pdfs");
 
 function checkTypst(): boolean {
   try {

@@ -2,12 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
-  lint-and-build:
+  content:
+    name: Content validation
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -16,25 +17,62 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: web/package-lock.json
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
 
-      - name: Install dependencies
+      - name: Install tooling
+        run: npm ci
+
+      - name: Validate question bank
+        run: npm run validate:questions
+
+      - name: Validate content datasets
+        run: npm run validate:content
+
+  web:
+    name: Web checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
+
+      - name: Install web dependencies
         working-directory: web
         run: npm ci
 
-      - name: Copy PDF worker assets
-        working-directory: web
-        run: npm run copy-pdf-worker
-
-      - name: Lint (ESLint)
+      - name: Lint
         working-directory: web
         run: npm run lint
+
+      - name: Typecheck
+        working-directory: web
+        run: npm run typecheck
+
+      - name: Unit & integration tests
+        working-directory: web
+        run: npm test
 
       - name: Build static export
         working-directory: web
         run: npm run build
+
+      - name: Install Playwright browser
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+
+      - name: E2E tests against static export
+        working-directory: web
+        run: npx playwright test
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4

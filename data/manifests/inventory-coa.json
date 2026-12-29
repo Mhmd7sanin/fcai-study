@@ -1,0 +1,214 @@
+[
+  {
+    "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf",
+    "relativePath": "Book\\Computer Organization and Design_ The Hardware_Software Interface.pdf",
+    "size": 23632019,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 1024
+  },
+  {
+    "filename": "Exam syllabus.txt",
+    "relativePath": "Exam syllabus.txt",
+    "size": 101,
+    "mimeType": "text/plain",
+    "type": "text"
+  },
+  {
+    "filename": "2009.pdf",
+    "relativePath": "exams\\final\\2009.pdf",
+    "size": 1021746,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 1
+  },
+  {
+    "filename": "2011.jpg",
+    "relativePath": "exams\\final\\2011.jpg",
+    "size": 74429,
+    "mimeType": "image/jpeg",
+    "type": "image"
+  },
+  {
+    "filename": "2012.pdf",
+    "relativePath": "exams\\final\\2012.pdf",
+    "size": 720829,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 1
+  },
+  {
+    "filename": "2013.pdf",
+    "relativePath": "exams\\final\\2013.pdf",
+    "size": 227435,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 2
+  },
+  {
+    "filename": "2014.pdf",
+    "relativePath": "exams\\final\\2014.pdf",
+    "size": 225952,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 1
+  },
+  {
+    "filename": "2016.pdf",
+    "relativePath": "exams\\final\\2016.pdf",
+    "size": 765840,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 1
+  },
+  {
+    "filename": "2017.jpg",
+    "relativePath": "exams\\final\\2017.jpg",
+    "size": 91529,
+    "mimeType": "image/jpeg",
+    "type": "image"
+  },
+  {
+    "filename": "Midterm 2026(part1).pdf",
+    "relativePath": "exams\\midterm\\Midterm 2026(part1).pdf",
+    "size": 103336,
+    "mimeType": "application/pdf",
+    "type": "pdf"
+  },
+  {
+    "filename": "Midterm 2026(part2).pdf",
+    "relativePath": "exams\\midterm\\Midterm 2026(part2).pdf",
+    "size": 27132,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 1
+  },
+  {
+    "filename": "Lab 1 - C Programming.pdf",
+    "relativePath": "labs\\Lab 1 - C Programming.pdf",
+    "size": 125374,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 8
+  },
+  {
+    "filename": "Lab 2 - Arithmetic for Computers.pdf",
+    "relativePath": "labs\\Lab 2 - Arithmetic for Computers.pdf",
+    "size": 97655,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 4
+  },
+  {
+    "filename": "Lab 3 - MIPS System Calls and Arithmetic.pdf",
+    "relativePath": "labs\\Lab 3 - MIPS System Calls and Arithmetic.pdf",
+    "size": 99304,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 6
+  },
+  {
+    "filename": "Lab 4 - QtSpim Conditional Operations.pdf",
+    "relativePath": "labs\\Lab 4 - QtSpim Conditional Operations.pdf",
+    "size": 113624,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 8
+  },
+  {
+    "filename": "Lab 5 - Loops.pdf",
+    "relativePath": "labs\\Lab 5 - Loops.pdf",
+    "size": 76119,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 6
+  },
+  {
+    "filename": "Lecture 01 - Ch1 Introduction part 1.pdf",
+    "relativePath": "lectures\\Lecture 01 - Ch1 Introduction part 1.pdf",
+    "size": 3765222,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 47
+  },
+  {
+    "filename": "Lecture 02 - Computer Performance and MIPS Instruction.pdf",
+    "relativePath": "lectures\\Lecture 02 - Computer Performance and MIPS Instruction.pdf",
+    "size": 2914578,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 54
+  },
+  {
+    "filename": "Lecture 03 - MIPS Instruction.pdf",
+    "relativePath": "lectures\\Lecture 03 - MIPS Instruction.pdf",
+    "size": 2938400,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 31
+  },
+  {
+    "filename": "Lecture 04 - Branch and Loop.pdf",
+    "relativePath": "lectures\\Lecture 04 - Branch and Loop.pdf",
+    "size": 2309270,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 20
+  },
+  {
+    "filename": "Lecture 05 - MIPS Representation.pdf",
+    "relativePath": "lectures\\Lecture 05 - MIPS Representation.pdf",
+    "size": 4625296,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 40
+  },
+  {
+    "filename": "Lecture 06 - The Processor Introduction and Single Cycle.pdf",
+    "relativePath": "lectures\\Lecture 06 - The Processor Introduction and Single Cycle.pdf",
+    "size": 5084392,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 48
+  },
+  {
+    "filename": "Lecture 07 - Processor single cycle control.pdf",
+    "relativePath": "lectures\\Lecture 07 - Processor single cycle control.pdf",
+    "size": 3773340,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 39
+  },
+  {
+    "filename": "Lecture 08 - Jump and Performance.pdf",
+    "relativePath": "lectures\\Lecture 08 - Jump and Performance.pdf",
+    "size": 2274352,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 21
+  },
+  {
+    "filename": "Lecture 09 - Pipeline.pdf",
+    "relativePath": "lectures\\Lecture 09 - Pipeline.pdf",
+    "size": 4897769,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 53
+  },
+  {
+    "filename": "Lecture 10 - Hazards.pdf",
+    "relativePath": "lectures\\Lecture 10 - Hazards.pdf",
+    "size": 3690604,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 44
+  },
+  {
+    "filename": "Lecture 11 - Hazards Datapath.pdf",
+    "relativePath": "lectures\\Lecture 11 - Hazards Datapath.pdf",
+    "size": 2600617,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 37
+  }
+]

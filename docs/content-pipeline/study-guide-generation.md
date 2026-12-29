@@ -1,136 +1,110 @@
-# Visual Study Guide & PDF Generation Workflow
+# Visual Study Guides & PDF Generation
 
-**Project:** Professor-Based Exam Preparation & Study Platform  
-**Date:** 2026-12-27  
-**Status:** Proposed
+**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Date:** 2026-12-29
+**Status:** Implemented — 4 guides compiled with Typst 0.15.1
 
 ---
 
-## 1. Purpose
+## 1. Purpose & Separation
 
-Visual Study Guides are **professionally generated educational PDFs**, separate from the professor's original documents. Their purpose is to explain material in the clearest possible way — not merely summarize.
+Visual Study Guides are **original explanatory PDFs** authored for this project and typeset
+with Typst. They explain each syllabus chapter in the clearest possible form (definitions,
+worked examples, comparison tables, pipeline/memory diagrams) — they are not summaries and
+they **never replace** the professor's materials.
 
 Two independent collections in the Study section:
-- **Original Materials:** Professor's PDFs, textbook excerpts, labs (unchanged originals).
-- **Visual Study Guides:** AI-assisted explanation PDFs generated chapter-by-chapter.
 
-Never replace the original document with the generated document.
-
----
-
-## 2. Generation Procedure (per chapter/lecture)
-
-### Step 1 — Establish the exact range
-Example: Computer Architecture — Chapter 1, Sections 1.1–1.15 (per syllabus.txt).
-Extract all headings and subheadings within that range.
-
-### Step 2 — Build a coverage map
-List: main headings, subheadings, definitions, concepts, processes, examples, diagrams, important comparisons, equations.
-
-### Step 3 — Explain each topic (best format per concept)
-- Simple conceptual explanation
-- Step-by-step explanation
-- Comparison table
-- Real-world analogy
-- Worked example
-- Visual diagram / flowchart / graph
-- Mathematical derivation
-- Worked numerical problem
-
-Do not force one style onto every topic.
-
-### Step 4 — Supplement difficult concepts
-Brief prerequisite explanation only if needed. Mark supplementary info as outside course scope. Do not expand the syllabus.
-
-### Step 5 — Generate original educational visuals (Officer)
-Delegate to Officer for: CPU datapath, memory hierarchy, pipeline diagrams, instruction-cycle flowcharts, state-transition diagrams, process/thread illustrations, comparison tables, timelines.
-
-Every diagram must:
-- Represent the concept correctly
-- Have clear labels
-- Use consistent terminology
-- Be readable at normal PDF zoom
-- Have an appropriate caption
-- Be referenced from the explanation
-
-Prefer original SVG/vector diagrams. Generated images only when they improve understanding and are technically accurate. No decorative illustrations.
-
-### Step 6 — Validate
-Topic-to-explanation mapping. Flag: missing subheadings, weak explanations, unsupported claims, incorrect diagrams, missing source references.
-
-### Step 7 — Generate the PDF (Typst)
-Professionally typeset PDF including:
-- Title page / polished opening
-- Table of contents
-- Hierarchical headings
-- Consistent typography
-- Clear section numbering
-- Explanatory diagrams
-- Tables
-- Highlighted definitions
-- Worked examples
-- References
-- Page numbers
-- Appropriate spacing and margins
-
-No excessive decorative colors or generic AI styling.
-
-### Step 8 — Publish in the application
-PDF appears in subject's Visual Study Guides section, viewed with the same EmbedPDF viewer as Original Materials.
-
----
-
-## 3. PDF Generation Pipeline Selection
-
-**Selected: Typst** (Option A)
-
-| Criterion | Typst | HTML→PDF (Playwright) |
+| Collection | Source | Location |
 |---|---|---|
-| Layout precision | Excellent (purpose-built typesetting) | Excellent (CSS) |
-| SVG/image support | Native SVG | Excellent |
-| Typography | High-quality, academic | Good (web fonts) |
-| Arabic/Unicode | Good | Good |
-| Reproducibility | High (single binary, deterministic) | High (pinned browser) |
-| Maintainability | Typst markup (new skill to learn) | HTML/CSS (team already knows) |
-| Build automation | CLI, simple | Heavier (Chromium bundle) |
-
-**Decision:** Typst primary. Playwright/HTML kept as documented fallback only if Typst cannot meet a specific need. Do not introduce two engines without a real requirement.
-
-**Pipeline:** `scripts/study-guide-generation/build-guide.ts` → Typst source → `scripts/pdf-generation/typst-pipeline.ts` → PDF → `web/public/content/<subject>/study-guides/`.
+| **Original Materials** | Professor's untouched PDFs/scans/text | `subjects/coa/` → `/content/coa/originals/...` |
+| **Visual Study Guides** | Typst sources in this repo | `scripts/study-guide-generation/typst/*.typ` → `data/study-guides/coa/pdfs/` → `/content/coa/study-guides/...` |
 
 ---
 
-## 4. Agent Responsibilities
+## 2. Published Guides
 
-| Agent | Responsibility |
-|---|---|
-| Prob | Research difficult concepts, verify explanations, find reliable references, identify misconceptions. Textbook scope always controls. |
-| Officer | Create original SVG/vector diagrams when visual explanation helps. Technically correct, labeled, captioned. |
-| Arch-dev-planner | Verify every topic covered, explanations accurate, diagrams correct, scope not exceeded, document readable. |
+| Guide id | Chapter | Sections | Pages | Source file |
+|---|---|---|---|---|
+| `ch1-computer-abstractions` | ch1 Computer Abstractions and Technology | 1.1–1.11 | 22 | `ch1-computer-abstractions.typ` |
+| `ch2-instructions` | ch2 Instructions: Language of the Computer | 2.1–2.14 (excl. 2.8, 2.9) | 22 | `ch2-instructions.typ` |
+| `ch4-processor` | ch4 The Processor | 4.1–4.10 | 24 | `ch4-processor.typ` |
+| `ch5-memory-hierarchy` | ch5 Large and Fast: Exploiting Memory Hierarchy | 5.1–5.5 | 21 | `ch5-memory-hierarchy.typ` |
+
+Metadata lives in `data/study-guides/coa/index.json` (`id`, `title`, `chapterId`,
+`sectionRange`, `description`, `pdfUrl`, `pageCount`, `generatedAt`). Page counts in the
+index are validated against the actual PDFs.
+
+Coverage notes written during authoring (topic-by-topic mapping to source sections):
+`data/extraction/coa/guides/ch{1,2,4,5}-*-coverage.md`.
 
 ---
 
-## 5. Output Location
+## 3. Procedure (per chapter)
 
+1. **Establish the exact range** from `Exam syllabus.txt` and the chapter's section list in
+   `data/subjects/coa.subject.json`. Excluded sections (2.8, 2.9) are not covered; ch1
+   §1.12–1.13 are historical notes/exercises and not part of the guide.
+2. **Build a coverage map** (`data/extraction/coa/guides/<guide>-coverage.md`): headings,
+   definitions, processes, comparisons, equations, examples, diagrams.
+3. **Explain each topic** in the format that fits: plain explanation, worked example,
+   comparison table, step-by-step trace, diagram, or derivation. Textbook is the reference;
+   no syllabus expansion (supplementary notes are marked as such).
+4. **Draw original visuals natively in Typst** using the template's helpers (`diagram`,
+   `data-table`, `field-row`, `stage`, `arrow`) — vectors only, no decorative images.
+5. **Typeset the PDF** with the shared template `scripts/study-guide-generation/typst/lib/guide.typ`.
+6. **Validate** topic coverage and compile cleanly; record final page count in the index.
+7. **Publish**: PDFs stay in `data/study-guides/coa/pdfs/`; `npm run sync` copies them to
+   `web/public/content/coa/study-guides/` and the index to `web/src/content/coa/guides.json`.
+
+---
+
+## 4. Typst Pipeline
+
+- **Engine:** Typst 0.15.1, single binary, deterministic output. Chosen over HTML→PDF
+  (Playwright) for precise academic typesetting, native SVG/math, and no browser bundle
+  (ADR-05).
+- **Template (`lib/guide.typ`):** A4, 19 mm margins, Libertinus Serif body / DejaVu Sans
+  labels / New Computer Modern Math, paper/ink palette matching the app (ink `#1c1b18`,
+  navy `#1f3a5f`, rust `#a24a1f`, green `#2f5d50`), cover header (chapter label, title,
+  range, description, lectures, "what the exam cares about"), table of contents, running
+  footer with chapter label + page number, and reusable blocks:
+  `definition`, `keypoint`, `example`, `exam-note`, `pitfall`, `source-note` (citations),
+  `diagram` (captioned figure, 100% width), `data-table`, `field-row`, `stage`/`arrow`
+  (pipeline/datapath diagrams), `code-block`.
+- **Build command:**
+
+```bash
+npm run build:guides -- ch1-computer-abstractions
+# → data/study-guides/coa/pdfs/ch1-computer-abstractions.pdf
+npm run sync   # copy into web/public/content + registry
 ```
-web/public/content/computer-architecture/study-guides/
-├── ch1-introduction.pdf
-├── ch2-mips-arithmetic.pdf
-├── ch3-processor.pdf
-├── ch4-pipeline.pdf
-├── ch5-hazards.pdf
-└── index.json   # study guide manifest (id, title, chapterId, url, generatedAt)
-```
 
-The `index.json` drives the Visual Study Guides section listing.
+`scripts/pdf-generation/typst-pipeline.ts` lists available guides when no id is given and
+fails loudly if Typst or the source file is missing.
+
+- **Web viewer:** the same `PdfViewer` (EmbedPDF + self-hosted `pdfium.wasm`) renders guide
+  PDFs; the guide page also links the chapter's practice questions and the original
+  materials.
 
 ---
 
-## 6. Quality Gates (per guide)
+## 5. Quality Gates (per guide)
 
-- [ ] Every syllabus section in range has an explanation
-- [ ] Every diagram technically verified
-- [ ] Source references present (filename, page, chapter)
-- [ ] No content outside syllabus scope (supplementary marked)
-- [ ] PDF paginates correctly, TOC matches headings
-- [ ] Viewable in EmbedPDF viewer
+- [x] Every non-excluded syllabus section in range has an explanation
+- [x] Definitions, comparisons, worked examples and diagrams checked against the textbook
+- [x] Source notes present (section/page references) — no fabricated references
+- [x] No content beyond syllabus scope (supplementary notes marked)
+- [x] TOC matches headings; footer page numbers; compiles without Typst warnings that break layout
+- [x] `pageCount` in the index equals the PDF's real page count (checked by `validate:content`)
+- [x] Opens in the EmbedPDF viewer; PDF served same-origin from `/content/coa/study-guides/`
+
+---
+
+## 6. Agent / Tooling Notes
+
+Guide authoring used research and writing sessions constrained to the textbook and course
+files; coverage notes were written per chapter before typesetting. Visuals are original
+Typst vector code authored in-repo (no external images, no AI-generated raster art). The
+guide PDFs and their Typst sources are published in the repository so anyone can rebuild
+or extend them with the commands above.

@@ -1,3 +1,5 @@
+// Copies the PDF engine asset (PDFium WASM) from node_modules into public/
+// so the static export can serve it alongside the app.
 import { existsSync, copyFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
@@ -8,10 +10,6 @@ mkdirSync(publicDir, { recursive: true });
 
 const assets = [
   { from: "node_modules/@embedpdf/pdfium/dist/pdfium.wasm", to: "pdfium.wasm" },
-  {
-    from: "node_modules/pdfjs-dist/build/pdf.worker.min.mjs",
-    to: "pdf.worker.min.mjs",
-  },
 ];
 
 for (const { from, to } of assets) {

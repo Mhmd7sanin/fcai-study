@@ -1,0 +1,964 @@
+[
+  {
+    "id": "coa-ch5-001",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.1",
+    "topics": [
+      "locality",
+      "concepts"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "A program executes the same loop body many times, and within each iteration it reads consecutive elements of an array. Which statement best describes the locality exhibited by these two behaviors?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Both the repeated loop body and the sequential array accesses are examples of spatial locality only."
+      },
+      {
+        "id": "b",
+        "text": "Repeated execution of the loop body is temporal locality; sequential array accesses are spatial locality."
+      },
+      {
+        "id": "c",
+        "text": "Repeated execution of the loop body is spatial locality; sequential array accesses are temporal locality."
+      },
+      {
+        "id": "d",
+        "text": "Locality applies only to instruction fetches, so neither behavior is an example of locality."
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Temporal locality means a recently referenced item is likely to be referenced again soon, as with the loop body and loop variables across iterations. Spatial locality means nearby addresses are likely to be referenced soon, as with consecutive array elements. Programs show both kinds of locality for instructions and data.",
+    "source": {
+      "type": "textbook",
+      "section": "§5.1",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "temporal locality",
+      "spatial locality"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-002",
+    "type": "essay",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.1",
+    "topics": [
+      "locality",
+      "cache-memory"
+    ],
+    "difficulty": "medium",
+    "marks": 6,
+    "questionText": "Explain the principle of locality and distinguish temporal locality from spatial locality. Describe how a memory hierarchy exploits both types of locality, and define hit rate, miss rate, hit time, and miss penalty.",
+    "explanation": "The memory hierarchy works because programs access a small, localized portion of their address space at any time. Temporal locality motivates keeping recently used blocks near the processor, spatial locality motivates fetching multi-word blocks, and the performance terms quantify the resulting hit and miss behavior.",
+    "modelAnswer": "**Locality.** Programs do not access all of their code and data uniformly; at any instant they touch a relatively small portion of their address space.\n\n- *Temporal locality*: if an item is referenced, it tends to be referenced again soon (for example, the instructions of a loop or a repeatedly used variable).\n- *Spatial locality*: if an item is referenced, nearby addresses tend to be referenced soon (for example, sequential instructions or consecutive elements of an array).\n\n**Memory hierarchy.** A memory hierarchy organizes storage into levels: small, fast, expensive-per-bit memories (SRAM caches) close to the processor, then larger, slower, cheaper levels (DRAM main memory, flash, magnetic disk). A level closer to the processor is generally a subset of the level below it, and data moves between adjacent levels in units called blocks (or lines).\n\n**Definitions.** The hit rate is the fraction of memory accesses found in a level; the miss rate is 1 − hit rate, the fraction not found there. Hit time is the time required to access a level, including the time to determine whether the access is a hit or a miss. Miss penalty is the time required to fetch the block from the lower level, deliver it to the processor, and insert it into the level that missed.\n\n**How it works.** The hierarchy exploits temporal locality by keeping recently accessed blocks close to the processor and exploits spatial locality by fetching blocks containing multiple contiguous words. With a sufficiently high hit rate, the processor sees an access time close to that of the fastest level while enjoying a capacity close to that of the largest (and cheapest) level.",
+    "markingScheme": [
+      {
+        "criterion": "Defines temporal locality correctly (recently referenced item likely referenced again soon)",
+        "marks": 1
+      },
+      {
+        "criterion": "Defines spatial locality correctly (nearby addresses likely referenced soon)",
+        "marks": 1
+      },
+      {
+        "criterion": "Describes the hierarchy: faster/smaller/more expensive per bit near the processor, larger/slower/cheaper further away, data copied between adjacent levels in blocks, upper level is a subset of lower levels",
+        "marks": 1
+      },
+      {
+        "criterion": "Defines hit rate and miss rate (miss rate = 1 − hit rate)",
+        "marks": 1
+      },
+      {
+        "criterion": "Defines hit time and miss penalty accurately, including hit detection in hit time and fetch/transfer/insertion in miss penalty",
+        "marks": 1
+      },
+      {
+        "criterion": "Explains how the hierarchy exploits locality (recent blocks for temporal locality, multi-word blocks for spatial locality) to approach the speed of the fastest level with the capacity of the largest",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Confusing temporal locality with spatial locality.",
+      "Claiming that lower levels of the hierarchy are faster and smaller than upper levels.",
+      "Defining miss penalty as only the memory latency and omitting transfer and insertion into the cache.",
+      "Stating that the upper level stores all the data instead of being a subset of the lower level."
+    ],
+    "source": {
+      "type": "textbook",
+      "section": "§5.1",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "memory hierarchy",
+      "locality",
+      "block"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-003",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.2",
+    "topics": [
+      "concepts",
+      "cache-memory"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "Why does DRAM require periodic refresh, whereas SRAM does not?",
+    "options": [
+      {
+        "id": "a",
+        "text": "DRAM must be refreshed because its magnetic domains gradually lose alignment over time."
+      },
+      {
+        "id": "b",
+        "text": "DRAM must be refreshed only at power-up to initialize its cells to zero."
+      },
+      {
+        "id": "c",
+        "text": "DRAM stores each bit as charge on a capacitor, which leaks away, so rows must be periodically read and written back."
+      },
+      {
+        "id": "d",
+        "text": "DRAM uses six transistors per bit whose latches must be refreshed by the clock."
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "A DRAM cell is one transistor plus a capacitor, and the stored charge leaks away, so the cell must be periodically read and written back. Because DRAM uses two-level decoding, an entire row can be refreshed with a read cycle followed by a write cycle. SRAM uses a six-to-eight-transistor cell that retains its value as long as power is applied and needs no refresh.",
+    "source": {
+      "type": "textbook",
+      "section": "§5.2",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "dram",
+      "refresh"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-004",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.2",
+    "topics": [
+      "concepts",
+      "cache-memory"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "Which statement about flash memory is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Flash is volatile and loses its contents when power is removed, like DRAM."
+      },
+      {
+        "id": "b",
+        "text": "Flash is a type of EEPROM whose bits can wear out after many writes; controllers use wear leveling to spread writes across blocks."
+      },
+      {
+        "id": "c",
+        "text": "Flash is faster than SRAM, which is why flash is used for first-level caches."
+      },
+      {
+        "id": "d",
+        "text": "Flash has no write-wear limitation, whereas magnetic disks wear out after repeated writes."
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Flash is nonvolatile, is a form of EEPROM, and has limited write endurance, so flash controllers remap heavily written blocks to less-used blocks (wear leveling). Flash is much slower than SRAM and DRAM but cheaper per bit, and it is magnetic disks that have no write-wear problem.",
+    "source": {
+      "type": "textbook",
+      "section": "§5.2",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "flash memory",
+      "wear leveling"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-005",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.2",
+    "topics": [
+      "concepts",
+      "performance"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "A magnetic disk rotates at 7200 RPM. Assuming the desired sector is equally likely to be anywhere on the track, what is the average rotational latency?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4.17 ms"
+      },
+      {
+        "id": "b",
+        "text": "8.33 ms"
+      },
+      {
+        "id": "c",
+        "text": "0.12 ms"
+      },
+      {
+        "id": "d",
+        "text": "2.08 ms"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "One full revolution takes 60 / 7200 s = 8.33 ms. Average rotational latency is assumed to be half a rotation, so it equals 8.33 / 2 ≈ 4.17 ms.",
+    "source": {
+      "type": "textbook",
+      "section": "§5.2",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "magnetic disk",
+      "rotational latency"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-006",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.3",
+    "topics": [
+      "cache-memory"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "A direct-mapped cache has 64 blocks, and each block holds 16 bytes. To which cache block does byte address 1200 map?",
+    "options": [
+      {
+        "id": "a",
+        "text": "10"
+      },
+      {
+        "id": "b",
+        "text": "12"
+      },
+      {
+        "id": "c",
+        "text": "75"
+      },
+      {
+        "id": "d",
+        "text": "11"
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "The block address is the byte address divided by the block size: 1200 / 16 = 75. The cache block is block address modulo the number of blocks: 75 mod 64 = 11, and this block holds byte addresses 1200 through 1215.",
+    "source": {
+      "type": "textbook",
+      "section": "§5.3",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "direct-mapped cache",
+      "address mapping"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-007",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.3",
+    "topics": [
+      "cache-memory"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "A direct-mapped cache holds 16 KiB of data with 4-word blocks, where each word is 32 bits, and the processor uses 32-bit byte addresses. How many bits are in each tag field?",
+    "options": [
+      {
+        "id": "a",
+        "text": "16 bits"
+      },
+      {
+        "id": "b",
+        "text": "20 bits"
+      },
+      {
+        "id": "c",
+        "text": "18 bits"
+      },
+      {
+        "id": "d",
+        "text": "22 bits"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "A 4-word block of 32-bit words is 16 bytes, so the byte offset is log2(16) = 4 bits. The cache has 16 KiB / 16 B = 1024 = 2^10 blocks, so the index is 10 bits. The tag is therefore 32 − 10 − 4 = 18 bits.",
+    "source": {
+      "type": "textbook",
+      "section": "§5.3",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "cache tag",
+      "direct-mapped cache"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-008",
+    "type": "msq",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.3",
+    "topics": [
+      "cache-memory"
+    ],
+    "difficulty": "medium",
+    "marks": 3,
+    "questionText": "Which of the following statements about cache write policies and write buffers are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A write-through cache always updates both the cache and the next lower level of the memory hierarchy on a store."
+      },
+      {
+        "id": "b",
+        "text": "A write-back cache writes a modified block to the lower level only when that block is replaced."
+      },
+      {
+        "id": "c",
+        "text": "For the same program, a write-through cache generates less memory traffic than a write-back cache."
+      },
+      {
+        "id": "d",
+        "text": "A write buffer lets the processor continue after a write-through store while memory is updated; the processor stalls only when the buffer is full."
+      }
+    ],
+    "correctOptionIds": [
+      "a",
+      "b",
+      "d"
+    ],
+    "optionExplanations": {
+      "a": "Correct. Write-through keeps the cache and lower level consistent by writing the data to both on every store.",
+      "b": "Correct. Write-back updates only the cached block on a store and writes the modified block back when it is replaced.",
+      "c": "Incorrect. Write-through sends every store to main memory, so it generates more memory traffic than write-back, which writes back only replaced modified blocks.",
+      "d": "Correct. The processor places the store in the write buffer and continues; it must stall only if the buffer is full and cannot accept the write."
+    },
+    "explanation": "Write-through updates both the cache and lower memory on every store and relies on a write buffer to hide memory latency, while write-back writes only to the cache and defers the lower-level write until replacement, reducing memory traffic.",
+    "source": {
+      "type": "textbook",
+      "section": "§5.3",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "write-through",
+      "write-back",
+      "write buffer"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-009",
+    "type": "true_false",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.3",
+    "topics": [
+      "cache-memory",
+      "concepts"
+    ],
+    "difficulty": "medium",
+    "marks": 1,
+    "questionText": "True or False: Increasing the cache block size always improves overall cache performance, because a larger block lowers the miss rate and never increases the miss penalty.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ],
+    "explanation": "Larger blocks exploit spatial locality and usually lower the miss rate at first, but the time to transfer the block increases the miss penalty. If a block becomes large relative to the cache, the number of blocks shrinks and competition for them can also make the miss rate rise.",
+    "source": {
+      "type": "textbook",
+      "section": "§5.3",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "cache block size",
+      "miss penalty"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-010",
+    "type": "essay",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.3",
+    "topics": [
+      "cache-memory"
+    ],
+    "difficulty": "hard",
+    "marks": 8,
+    "questionText": "A direct-mapped cache has 1 MiB of data capacity, uses 4-word blocks with 32-bit words, and the processor uses 64-bit byte addresses. The cache is write-through (so no dirty bits are needed). Determine the offset, index, and tag field widths, the number of bits required per block, and the total size of the cache in bits, bytes, and MiB. Show your steps.",
+    "explanation": "The 1 MiB capacity is 2^20 bytes, so 16-byte blocks give 2^16 blocks with a 16-bit index and a 4-bit offset; the 64-bit address leaves a 44-bit tag. Each block stores 128 data bits plus 44 tag bits and 1 valid bit, so the cache needs about 1.35 MiB of storage including overhead.",
+    "modelAnswer": "Given: data capacity C = 1 MiB = 2^20 bytes; block size B = 4 words × 4 bytes = 16 bytes = 2^4 bytes; address width A = 64 bits; word size = 32 bits.\n\n1. **Offset bits:** log2(B) = log2(16) = 4 bits.\n2. **Number of blocks:** C / B = 2^20 / 2^4 = 2^16 = 65,536 blocks. In a direct-mapped cache each block is one cache entry (one line), so there are 65,536 lines.\n3. **Index bits:** log2(65,536) = 16 bits.\n4. **Tag bits:** A − index − offset = 64 − 16 − 4 = 44 bits.\n5. **Bits per block:** data = 4 words × 32 bits = 128 bits; tag = 44 bits; valid = 1 bit; total = 128 + 44 + 1 = 173 bits. (A write-back design would also need 1 dirty bit, giving 174 bits, but this cache is write-through.)\n6. **Total cache size in bits:** 65,536 × 173 = 11,337,728 bits.\n7. **Total cache size in bytes:** 11,337,728 / 8 = 1,417,216 bytes = 1,417,216 / 2^20 ≈ 1.35 MiB. This is about 1.35 times the 1 MiB data capacity, so tag and valid-bit overhead adds roughly 35%.",
+    "markingScheme": [
+      {
+        "criterion": "Computes the offset field: log2(16 bytes) = 4 bits",
+        "marks": 1
+      },
+      {
+        "criterion": "Computes the number of cache blocks: 1 MiB / 16 B = 65,536 blocks",
+        "marks": 1
+      },
+      {
+        "criterion": "Computes the index field: log2(65,536) = 16 bits",
+        "marks": 1
+      },
+      {
+        "criterion": "Computes the tag field: 64 − 16 − 4 = 44 bits",
+        "marks": 1
+      },
+      {
+        "criterion": "Computes storage per block: 128 data bits + 44 tag bits + 1 valid bit = 173 bits",
+        "marks": 1
+      },
+      {
+        "criterion": "Computes total storage in bits: 65,536 × 173 = 11,337,728 bits",
+        "marks": 2
+      },
+      {
+        "criterion": "Converts to bytes and MiB: 1,417,216 bytes ≈ 1.35 MiB (accept 1.42 MB decimal or equivalent)",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Using the 32-bit word size as the address width instead of the given 64-bit address.",
+      "Omitting the valid bit (or adding a dirty bit even though the cache is specified as write-through) when computing bits per block.",
+      "Confusing the 1 MiB data capacity with total cache storage, or using 10^6 bytes instead of 2^20 bytes for 1 MiB.",
+      "Reporting the number of blocks (65,536) as the index bit count instead of taking log2 of the block count."
+    ],
+    "source": {
+      "type": "reframed",
+      "section": "§5.3",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf",
+      "note": "Reframed from the professor's finals (2014 Q5 and 2016 Q2), which ask for the real size of a direct-mapped cache."
+    },
+    "concepts": [
+      "direct-mapped cache",
+      "cache capacity",
+      "address breakdown"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-011",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.4",
+    "topics": [
+      "cache-memory",
+      "performance"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "A cache has a hit time of 1 clock cycle, a miss rate of 4% per memory access, and a miss penalty of 50 clock cycles. Using AMAT = hit time + miss rate × miss penalty, what is the average memory access time in clock cycles?",
+    "options": [
+      {
+        "id": "a",
+        "text": "2.0 cycles"
+      },
+      {
+        "id": "b",
+        "text": "3.0 cycles"
+      },
+      {
+        "id": "c",
+        "text": "3.04 cycles"
+      },
+      {
+        "id": "d",
+        "text": "51 cycles"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "AMAT = hit time + miss rate × miss penalty = 1 + 0.04 × 50 = 1 + 2 = 3.0 clock cycles. The miss-rate term contributes 2 cycles per access on average.",
+    "source": {
+      "type": "textbook",
+      "section": "§5.4",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "amat",
+      "cache performance"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-012",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.4",
+    "topics": [
+      "cache-memory"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Three caches each consist of four one-word blocks: one fully associative, one two-way set-associative using LRU replacement, and one direct-mapped. For the block address sequence 0, 8, 0, 6, 8, how many misses does the two-way set-associative cache incur?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5 misses"
+      },
+      {
+        "id": "b",
+        "text": "3 misses"
+      },
+      {
+        "id": "c",
+        "text": "4 misses"
+      },
+      {
+        "id": "d",
+        "text": "2 misses"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "With two sets, blocks 0, 8, 0, 6, and 8 all map to set 0. References 0 and 8 miss and fill the set; the second 0 hits; 6 misses and replaces 8 (LRU); the final 8 misses and replaces 0, for 4 misses total. For comparison, the direct-mapped cache has 5 misses and the fully associative cache has 3.",
+    "source": {
+      "type": "textbook",
+      "section": "§5.4",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "set-associative cache",
+      "lru replacement"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-013",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.4",
+    "topics": [
+      "cache-memory",
+      "performance"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "In a two-level cache, 2% of all memory references miss in the first-level cache, and 0.5% of all references miss in both levels (the global miss rate). What is the local miss rate of the second-level cache?",
+    "options": [
+      {
+        "id": "a",
+        "text": "25%"
+      },
+      {
+        "id": "b",
+        "text": "2%"
+      },
+      {
+        "id": "c",
+        "text": "0.5%"
+      },
+      {
+        "id": "d",
+        "text": "4%"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "The local miss rate of the second-level cache is its misses divided by the accesses it receives: 0.5% / 2% = 0.25, or 25%. The first-level cache filters out most references, so the second level's local miss rate is much higher than the global miss rate.",
+    "source": {
+      "type": "textbook",
+      "section": "§5.4",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "multilevel cache",
+      "local miss rate"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-014",
+    "type": "msq",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.4",
+    "topics": [
+      "cache-memory"
+    ],
+    "difficulty": "medium",
+    "marks": 3,
+    "questionText": "Which of the following statements about cache associativity are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "For a fixed total cache size, doubling associativity halves the number of sets."
+      },
+      {
+        "id": "b",
+        "text": "For a fixed total cache size, each doubling of associativity removes one bit from the index and adds one bit to the tag."
+      },
+      {
+        "id": "c",
+        "text": "Higher associativity can reduce conflict misses, but it may increase hit time because parallel comparators and a multiplexor are needed."
+      },
+      {
+        "id": "d",
+        "text": "A fully associative cache uses a larger index field than a direct-mapped cache of the same size."
+      }
+    ],
+    "correctOptionIds": [
+      "a",
+      "b",
+      "c"
+    ],
+    "optionExplanations": {
+      "a": "Correct. A cache has (number of sets) × (associativity) = total blocks, so doubling associativity halves the number of sets for the same total size.",
+      "b": "Correct. Halving the number of sets removes one index bit, and because the block offset is unchanged, that bit moves into the tag.",
+      "c": "Correct. Greater associativity allows more placement choices (fewer conflict misses), but all tags in the set are searched in parallel, requiring more comparators and a multiplexor that add delay.",
+      "d": "Incorrect. A fully associative cache has only one set, so it has no index field; the entire address (excluding the block offset) is compared against every block tag."
+    },
+    "explanation": "All block placement schemes are variations on set associativity: direct-mapped is one-way, fully associative is one set, and increasing associativity trades index bits for tag bits and extra comparison hardware.",
+    "source": {
+      "type": "textbook",
+      "section": "§5.4",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "set-associative cache",
+      "associativity"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-015",
+    "type": "true_false",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.4",
+    "topics": [
+      "cache-memory"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "True or False: A fully associative cache needs only one tag comparator, whereas a direct-mapped cache needs one comparator per cache block.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ],
+    "explanation": "The statement reverses the hardware requirements. A direct-mapped cache accesses a single indexed location and needs only one comparator, while a fully associative cache must compare the tag against every block in parallel, requiring a comparator per block.",
+    "source": {
+      "type": "textbook",
+      "section": "§5.4",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "fully associative cache",
+      "tag comparison"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-016",
+    "type": "essay",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.4",
+    "topics": [
+      "cache-memory",
+      "performance"
+    ],
+    "difficulty": "hard",
+    "marks": 8,
+    "questionText": "A processor has a base CPI of 1.5 assuming all memory references hit in the cache. The instruction cache has a 2% miss rate, the data cache has a 5% miss rate per data reference, loads and stores together make up 30% of all instructions, and the miss penalty is 80 clock cycles for every miss. Calculate the CPI including memory stalls and the speedup that a perfect cache would provide.",
+    "explanation": "Instruction misses cost 0.02 × 80 = 1.6 stall cycles per instruction, and data misses cost 0.30 × 0.05 × 80 = 1.2, for 2.8 stall cycles per instruction. Total CPI is 1.5 + 2.8 = 4.3, so a perfect cache (CPI 1.5) would be 4.3 / 1.5 ≈ 2.87 times faster.",
+    "modelAnswer": "Memory-stall cycles per instruction are computed separately for instructions and data.\n\n**Instruction stalls:** every instruction is fetched, so\nstall cycles per instruction = 1 × 0.02 × 80 = 1.6 cycles.\n\n**Data stalls:** only 30% of instructions reference data, so\nstall cycles per instruction = 0.30 × 0.05 × 80 = 1.2 cycles.\n\n**Total memory-stall cycles per instruction:** 1.6 + 1.2 = 2.8 cycles.\n\n**CPI with stalls:** CPI = base CPI + stalls per instruction = 1.5 + 2.8 = 4.3.\n\n**Speedup with a perfect cache:** a perfect cache has no stalls, so its CPI is 1.5. With the same instruction count and clock rate, speedup = 4.3 / 1.5 ≈ 2.87. Thus the perfect cache would make the processor about 2.87 times faster (memory stalls account for 2.8 / 4.3 ≈ 65% of execution time).",
+    "markingScheme": [
+      {
+        "criterion": "Instruction stall cycles per instruction: 0.02 × 80 = 1.6 cycles",
+        "marks": 2
+      },
+      {
+        "criterion": "Data stall cycles per instruction: 0.30 × 0.05 × 80 = 1.2 cycles",
+        "marks": 2
+      },
+      {
+        "criterion": "Total stall cycles (2.8) and CPI with stalls: 1.5 + 2.8 = 4.3",
+        "marks": 2
+      },
+      {
+        "criterion": "Speedup with perfect cache: 4.3 / 1.5 ≈ 2.87",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting to weight the data miss rate by the 30% load/store frequency.",
+      "Adding stall cycles to a base CPI of 1.0 instead of the stated 1.5.",
+      "Computing the speedup as 1.5 / 4.3 (inverted ratio).",
+      "Treating the 2% instruction miss rate as misses per memory reference rather than per instruction fetched."
+    ],
+    "source": {
+      "type": "textbook",
+      "section": "§5.4",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "cache stalls",
+      "cpi",
+      "miss penalty"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-017",
+    "type": "essay",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.4",
+    "topics": [
+      "cache-memory",
+      "performance"
+    ],
+    "difficulty": "hard",
+    "marks": 10,
+    "questionText": "A processor runs at 2 GHz with a base CPI of 1.0 assuming every memory reference hits in the primary cache. Main memory access time is 80 ns including all miss handling, and 3% of instructions miss in the primary cache. A secondary cache with a 4 ns access time (for either a hit or a miss) is added; it is large enough to reduce the miss rate to main memory to 0.5% of instructions. Calculate the CPI with only the primary cache, the CPI with both cache levels, and the speedup obtained by adding the secondary cache.",
+    "explanation": "A 2 GHz clock gives a 0.5 ns cycle, so main memory costs 160 cycles and the secondary cache costs 8 cycles. CPI falls from 1.0 + 0.03 × 160 = 5.8 to 1.0 + 0.03 × 8 + 0.005 × 160 = 2.04, a speedup of about 2.84.",
+    "modelAnswer": "**Clock cycle time:** 1 / 2 GHz = 0.5 ns.\n\n**Miss penalty to main memory:** 80 ns / 0.5 ns = 160 clock cycles.\n\n**CPI with the primary cache only:**\ntotal CPI = base CPI + (primary miss rate per instruction × memory penalty)\n= 1.0 + 0.03 × 160 = 1.0 + 4.8 = 5.8.\n\n**Miss penalty to the secondary cache:** 4 ns / 0.5 ns = 8 clock cycles.\n\n**CPI with both cache levels:** every primary miss (3% of instructions) pays at least the 8-cycle access to the secondary cache, and those that miss in both caches (0.5% of instructions) also pay the 160-cycle main-memory penalty:\ntotal CPI = 1.0 + 0.03 × 8 + 0.005 × 160 = 1.0 + 0.24 + 0.80 = 2.04.\n\nEquivalently: primary misses served by the secondary cache = (3% − 0.5%) × 8 = 0.20 cycles per instruction; primary misses that go to main memory = 0.5% × (8 + 160) = 0.84 cycles per instruction; total = 1.0 + 0.20 + 0.84 = 2.04.\n\n**Speedup from adding the secondary cache:** 5.8 / 2.04 ≈ 2.84. The two-level cache makes the processor about 2.84 times faster (execution time falls to about 35% of the single-level time).",
+    "markingScheme": [
+      {
+        "criterion": "Clock cycle time: 1 / 2 GHz = 0.5 ns",
+        "marks": 1
+      },
+      {
+        "criterion": "Main-memory miss penalty: 80 ns / 0.5 ns = 160 clock cycles",
+        "marks": 2
+      },
+      {
+        "criterion": "CPI with primary cache only: 1.0 + 0.03 × 160 = 5.8",
+        "marks": 2
+      },
+      {
+        "criterion": "Secondary-cache miss penalty: 4 ns / 0.5 ns = 8 clock cycles",
+        "marks": 1
+      },
+      {
+        "criterion": "CPI with two levels: 1.0 + 0.03 × 8 + 0.005 × 160 = 2.04 (accept equivalent decomposition)",
+        "marks": 2
+      },
+      {
+        "criterion": "Speedup: 5.8 / 2.04 ≈ 2.84",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Using the 0.5% global miss rate as the fraction of instructions that access the secondary cache; all primary misses (3%) access it.",
+      "Omitting the 8-cycle secondary-cache access time from the penalty of a miss that goes to main memory, or charging 160 + 8 cycles for every primary miss.",
+      "Mixing nanoseconds and clock cycles instead of dividing each time by the 0.5 ns cycle time.",
+      "Inverting the speedup ratio (2.04 / 5.8 instead of 5.8 / 2.04)."
+    ],
+    "source": {
+      "type": "textbook",
+      "section": "§5.4",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "multilevel cache",
+      "miss penalty"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-018",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.5",
+    "topics": [
+      "concepts"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "A Hamming single-error-correcting (SEC) code protects a 32-bit data word. What is the minimum number of parity bits required?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5 parity bits"
+      },
+      {
+        "id": "b",
+        "text": "7 parity bits"
+      },
+      {
+        "id": "c",
+        "text": "6 parity bits"
+      },
+      {
+        "id": "d",
+        "text": "4 parity bits"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "For p parity bits and d data bits, SEC requires 2^p ≥ p + d + 1 so the syndrome can identify any of the p + d bit positions plus the no-error case. With d = 32, p = 5 gives 32 < 38 (insufficient), while p = 6 gives 64 ≥ 39, so 6 parity bits are needed.",
+    "source": {
+      "type": "textbook",
+      "section": "§5.5",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "hamming code",
+      "ecc",
+      "parity bits"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch5-019",
+    "type": "msq",
+    "subjectId": "coa",
+    "chapterId": "ch5",
+    "sectionId": "5.5",
+    "topics": [
+      "concepts"
+    ],
+    "difficulty": "medium",
+    "marks": 3,
+    "questionText": "Which of the following statements about dependability, availability, and error-correcting codes for memory are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reliability is a measure of continuous service accomplishment (time to failure, MTTF), while availability accounts for both time to failure and time to repair."
+      },
+      {
+        "id": "b",
+        "text": "Availability can be quantified as MTTF / (MTTF + MTTR)."
+      },
+      {
+        "id": "c",
+        "text": "SEC/DED adds one more parity bit over a SEC code so that single-bit errors can be corrected and double-bit errors can be detected but not corrected."
+      },
+      {
+        "id": "d",
+        "text": "A simple one-bit parity code can correct a single-bit error and detect a double-bit error."
+      }
+    ],
+    "correctOptionIds": [
+      "a",
+      "b",
+      "c"
+    ],
+    "optionExplanations": {
+      "a": "Correct. Reliability concerns continuous service accomplishment (time to failure) and is measured by MTTF, whereas availability compares accomplishment time with total time including repair.",
+      "b": "Correct. Availability = MTTF / (MTTF + MTTR); reducing MTTR improves availability just as increasing MTTF does.",
+      "c": "Correct. SEC/DED has minimum Hamming distance 4: it corrects a single-bit error and detects (without correcting) a double-bit error. This is why many server DIMMs are 72 bits wide for 64 data bits.",
+      "d": "Incorrect. A one-bit parity code can detect odd numbers of bit errors but cannot locate or correct them, and a two-bit error leaves parity unchanged and goes undetected."
+    },
+    "explanation": "Dependability uses redundancy: reliability and MTTF describe continuous failure-free service, availability adds repair time via MTTF / (MTTF + MTTR), and Hamming SEC/DED extends simple parity so memory can correct single-bit errors and detect double-bit errors.",
+    "source": {
+      "type": "textbook",
+      "section": "§5.5",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "reliability",
+      "availability",
+      "sec-ded"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  }
+]

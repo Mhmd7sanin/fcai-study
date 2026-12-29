@@ -1,122 +1,114 @@
 # Content Ingestion Pipeline
 
-**Project:** Professor-Based Exam Preparation & Study Platform  
-**Subject:** Computer Architecture and Organization (Phase 2)  
-**Date:** 2026-12-27  
-**Status:** Proposed
+**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Subject:** Computer Architecture and Organization (`coa`, CS331)
+**Date:** 2026-12-29
+**Status:** Implemented for CAO (OS not started)
 
 ---
 
-## 1. Source Inventory (Verified from `subjects/Computer arch/`)
+## 1. Source Inventory (`subjects/coa/`, 27 files)
 
-| Path | Type | Count | Purpose |
+Verified with `npm run inventory` → `data/manifests/inventory-coa.json` (24 PDF, 2 images,
+1 text, 64 MB):
+
+| Path | Type | Count | Role |
 |---|---|---|---|
-| `Book/Computer Organization and Design_ The Hardware_Software Interface.pdf` | Textbook | 1 (~23MB) | PRIMARY knowledge source |
-| `Exam syllabus.txt` | Syllabus | 1 | Chapter/section boundaries |
-| `lectures/Lecture 01..11 - *.pdf` | Lectures | 11 | Course emphasis, MIPS, processor, pipeline, hazards |
-| `labs/Lab 1..5 - *.pdf` | Labs | 5 | C programming, MIPS, QtSpim, loops |
-| `exams/final/2009..2017.{pdf,jpg}` | Finals | 7 (2 are JPG scans) | Professor final style |
-| `exams/midterm/Midterm 2026(part1,2).pdf` | Midterms | 2 | Professor midterm style |
+| `Book/Computer Organization and Design_ The Hardware_Software Interface.pdf` | Textbook (Patterson & Hennessy, 5th ed., 1024 pp) | 1 | **Primary knowledge source** |
+| `Exam syllabus.txt` | Syllabus text | 1 | Scope authority |
+| `lectures/Lecture 01…11 - *.pdf` | Lecture slides | 11 | Course emphasis: MIPS, datapath, pipeline, hazards, caches |
+| `labs/Lab 1…5 - *.pdf` | Labs | 5 | C, arithmetic, MIPS syscalls/QtSpim, conditionals, loops |
+| `exams/final/` | Finals 2009, 2011, 2012, 2013, 2014, 2016, 2017 | 7 files (2 JPG scans: 2011, 2017) | Professor final style |
+| `exams/midterm/` | Midterm 2026 Part 1 (JPEG named `.pdf`), Part 2 | 2 | Professor midterm style |
+| `Final Exams Schedule General Programs - Fall 2026-2027 - V1.pdf` | Schedule | 1 | Real exam date for CAO (and OS in coming-soon config) |
 
-**Organization type:** Lecture-based (11 lectures map to chapters). Syllabus: ch1 whole; ch2 till 2.14 (no 2.8, 2.9); ch4 till 4.10; ch5 till 5.5.
+**Syllabus scope:** ch1 whole; ch2 up to 2.14 excluding 2.8 and 2.9; ch4 up to 4.10; ch5 up
+to 5.5. **Organization:** lecture-based (11 lectures), chapters carry the textbook section
+IDs used for coverage.
 
 ---
 
-## 2. Ingestion Workflow (per subject)
+## 2. Workflow as Executed
 
-### Step 1 — Inventory all files
-Script `scripts/ingestion/inventory.ts`:
-- List every file under `content/<subject>/`.
-- Record filename, size, MIME type, page count (PDF), dimensions (images).
-- Output `manifests/inventory.json`.
+| Step | Tool / artefact | Output |
+|---|---|---|
+| 1. Inventory | `npm run inventory` (`scripts/ingestion/inventory.ts`) | `data/manifests/inventory-coa.json` with type, size, MIME, PDF page count |
+| 2. Read sources | Textbook TOC + lecture/lab PDFs + exam scans inspected page by page | Verified chapter/section list, lecture titles, exam structure |
+| 3. Transcribe exams | Manual/agent transcription, visually verified | `data/extraction/coa/exam-transcriptions.md` (verbatim questions, marks, printed dates, `[sic]` and inference notes) |
+| 4. Subject config | Author `data/subjects/coa.subject.json` | 4 chapters with sections + excluded sections, 11 lectures, 5 labs, real exam schedule |
+| 5. Materials catalog | Author `data/materials/coa/index.json` | 28 material entries in 6 categories (textbook 1, lecture 11, lab 5, past-exam 9, schedule 1, syllabus 1), real `sourceFile` paths, real page counts |
+| 6. Study guide coverage notes | Chapter-by-chapter coverage check | `data/extraction/coa/guides/ch{1,2,4,5}-*-coverage.md` |
+| 7. Study guides | Typst sources in `scripts/study-guide-generation/typst/` | `data/study-guides/coa/pdfs/*.pdf` + `data/study-guides/coa/index.json` |
+| 8. Exam index | Author `data/exams/coa/index.json` | 10 historical exams + 3 predefined mocks + 2 mock templates |
+| 9. Question authoring | Parts written against the textbook/exams | `data/questions/coa/parts/*.json` (7 files: authored ch1/ch2/ch4/ch5 + historical a/b/c) |
+| 10. Assemble | `npx tsx scripts/question-processing/assemble.ts` | Merges parts → `bank.json` (sorted, unique ids), runs validator with `--coverage` |
+| 11. Validate | `npm run validate:questions`, `npm run validate:content`, `npm run coverage` | 0 errors, 0 warnings; `coverage-matrix.json` regenerated |
+| 12. Sync to web | `npm run sync` (`web/scripts/sync-content.mjs`) | `web/src/content/*.json` + `index.ts`, `web/public/content/coa/...` |
 
-### Step 2 — Identify file types & page counts
-- PDFs: page count via pdf.js.
-- Images (JPG exams): OCR required.
-- Textbook: large PDF (~23MB), extract per-page.
+### Source findings recorded during ingestion
 
-### Step 3 — Extract text and images
-- Text: pdf.js text extraction per page.
-- Images: embedded image extraction for diagrams.
-- **Scanned documents (2011.jpg, 2017.jpg finals):** OCR via Tesseract; visually inspect questionable pages.
-
-### Step 4 — Identify chapter/section boundaries
-- Use syllabus.txt as the authority.
-- Map PDF pages to chapters using heading detection.
-- Never fabricate page references.
-
-### Step 5 — Identify lecture organization
-- 11 lectures already named and numbered.
-- Map lectures to chapters (e.g. Lecture 06-08 = Processor = ch4/5).
-
-### Step 6 — Extract all exam questions
-- Parse each past exam into structured questions.
-- Tag each with `sourceType: "historical_exam"`, `sourceFilename`, `sourcePage`, `historicalExamRef`.
-
-### Step 7 — Extract lab questions and exercises
-- Tag with `sourceType: "lab"`.
-
-### Step 8 — Identify diagrams, tables, examples
-- Flag pages containing diagrams for Officer (visual asset creation).
-- Do NOT rely exclusively on extracted text for diagram pages.
-
-### Step 9 — Map content to chapters and lectures
-- Produce `data/questions/<subject>/bank.json` + `coverage-matrix.json`.
-
-### Step 10 — Detect duplicated/repeated questions
-- Stem deduplication (reference `stem-match.ts`, `run-stem-repetition.mjs`).
-- Mark `appearances[]` across exams.
-
-### Step 11 — Create structured content manifests
-- `manifests/catalog.json` (runtime index).
-- `manifests/exams.json`, `manifests/lectures.json`.
-
-### Step 12 — Validate extraction quality
-- Zod schemas on all entities.
-- Content-validation tests in CI.
-- Corrupted/invalid content flagged, never silently ignored.
+- **`2012.pdf` is the same paper as `2011.jpg`** (header: Fall 2011, 10 January 2012). Both
+  files are kept; exam `final-2012` has `duplicateOf: "final-2011"` and shares its question
+  ids. The material entry is kept for the 2012 file.
+- **`2011.jpg` and `2017.jpg`** are image scans; they remain `kind: "image"` in the viewer
+  and were transcribed for the bank.
+- **`Midterm 2026(part1).pdf` is a JPEG with a `.pdf` extension**; the catalog keeps
+  `kind: "image"`.
+- **2013 Question 5 prompt** was not legible in the scan; the transcription flags the
+  inferred prompt explicitly. No date, mark or question was invented.
+- All historical papers are **essay/written-answer only**, 2 hours for finals and 60 minutes
+  for the midterms; printed marks per question are reproduced exactly.
+- The printed `dateLabel` on each exam is the date printed on that paper (e.g. Final 2009
+  sat on 16 Jan 2010), not a fabricated date.
 
 ---
 
 ## 3. Source Preservation Rules
 
-| Rule | Implementation |
+| Rule | How it is enforced |
 |---|---|
-| Original documents unchanged | `content/` is read-only for the app. |
-| Raw separate from processed | `content/` (raw) → `data/` (processed) → `web/public/` (synced). |
-| No manual edits to public app-data | `web/public/` regenerated by `scripts/synchronization/sync-to-public.ts`. |
-| Reproducible sync | All scripts deterministic; same input → same output. |
-| Source references kept | Every question retains filename, page, chapter, lecture, source type. No fabricated pages. |
+| Raw originals are never modified | `subjects/coa/` is read-only; sync copies files byte-for-byte |
+| Raw ≠ processed ≠ published | `subjects/` (raw) → `data/` (authored/validated) → `web/src/content` + `web/public/content` (generated, gitignored) |
+| Published files are regenerated | `web/scripts/sync-content.mjs` wipes and rebuilds its outputs on every run |
+| Source references kept | Every question has `source`; validator rejects questions without a locator and pages beyond the file's page count |
+| Deterministic pipeline | Inventory, validation, coverage and sync are deterministic (coverage `generatedAt` timestamps aside) |
+| Originals stay separate from guides | Visual study guides are original PDFs under `study-guides/`, never replacements for `originals/` |
 
 ---
 
-## 4. Ingestion Scripts (to be built)
+## 4. Scripts
 
-```
-scripts/ingestion/inventory.ts        # file inventory + page counts
-scripts/extraction/extract-text.ts    # pdf.js text extraction
-scripts/extraction/ocr.ts             # Tesseract for scanned JPGs
-scripts/extraction/diagram-detect.ts  # flag diagram pages
-scripts/question-processing/extract-questions.ts  # parse exam questions
-scripts/question-processing/validate.ts           # Zod validation
-scripts/question-processing/coverage.ts           # coverage matrix
-scripts/synchronization/sync-to-public.ts         # data/ → public/ (reference: sync-content.mjs)
-scripts/validation/content-integrity.ts           # CI gate
-```
+| Script | Command | Purpose |
+|---|---|---|
+| `scripts/ingestion/inventory.ts` | `npm run inventory [subject]` | Walk `subjects/<id>/`, write `data/manifests/inventory-<id>.json` |
+| `scripts/question-processing/assemble.ts` | `npx tsx scripts/question-processing/assemble.ts` | Merge `parts/*.json` → `bank.json`, then validate with coverage |
+| `scripts/question-processing/validate.ts` | `npm run validate:questions [file] [--coverage]` | Schema + semantic + bank-level rules |
+| `scripts/validation/validate-content.ts` | `npm run validate:content` | Cross-dataset validation (subjects, materials, exams, guides, coverage) |
+| `scripts/pdf-generation/typst-pipeline.ts` | `npm run build:guides -- <guide-id>` | Compile a Typst guide into `data/study-guides/coa/pdfs/` |
+| `web/scripts/sync-content.mjs` | `npm run sync` | Copy datasets/files into the web app + write typed registry |
+| `web/scripts/copy-pdf-worker.mjs` | `npm run copy-pdf-worker` (from `web/`) | Copy `pdfium.wasm` to `public/` |
+
+Extraction/transcription itself (reading scanned papers, authoring questions) is manual or
+agent-assisted and recorded in `data/extraction/`; there is no automated OCR dependency in
+the build.
 
 ---
 
 ## 5. Output Datasets
 
-```
+```text
 data/
-├── subjects/computer-architecture.subject.json
-├── questions/computer-architecture/bank.json
-├── questions/computer-architecture/coverage-matrix.json
-├── exams/computer-architecture/midterm-2026.json
-├── exams/computer-architecture/final-2025.json
-├── manifests/catalog.json
-└── study-guides/computer-architecture/index.json
+├── subjects/coa.subject.json
+├── subjects/os.subject.json              # status: coming-soon (placeholder only)
+├── materials/coa/index.json              # 28 materials
+├── exams/coa/index.json                  # 10 historical + 3 mocks + 2 templates
+├── study-guides/coa/index.json + pdfs/   # 4 guides
+├── questions/coa/bank.json               # 126 questions, version 2
+├── questions/coa/coverage-matrix.json
+├── questions/coa/parts/*.json            # 7 authored parts
+├── extraction/coa/exam-transcriptions.md
+├── extraction/coa/guides/*-coverage.md
+└── manifests/inventory-coa.json
 ```
 
-All validated by Zod before sync to `web/public/data/`.
+Everything under `data/` is tracked; everything the web app generates from it is not.

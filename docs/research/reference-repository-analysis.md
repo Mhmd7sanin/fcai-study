@@ -2,8 +2,12 @@
 
 **Source inspected:** `subjects/_ref_web-study/` (full clone of https://github.com/zzokm/web-study)  
 **Live app:** https://webtech.yehia.dev/  
-**Analysis date:** 2026-12-27  
+**Analysis date:** 2026-12-27 (adaptation notes refreshed 2026-12-29 to match the shipped app)  
 **Scope:** Complete source tree (data/, scripts/, docs/, web/) — not screenshots or README only.
+
+> Everything in sections 1–8 describes the **reference repository** as it was inspected. Where
+> this project's adaptation differs, the final decision is stated in the "Our decision" /
+> "Our adaptation" notes and in `docs/decisions/architecture-decisions.md`.
 
 ---
 
@@ -48,7 +52,7 @@ Source locations:
 
 Package deps of note (from `web/package.json`): `@embedpdf/react-pdf-viewer`, `zod`, `shiki`, `recharts`, `next-themes`, `cmdk`, `embla-carousel-react`, `react-markdown`, `remark-gfm`, `input-otp`, `react-day-picker`, `react-resizable-panels`, `tw-animate-css`, `class-variance-authority`, `clsx`, `tailwind-merge`.
 
-Missing vs. our requirements: **Dexie/IndexedDB** (reference uses localStorage only — we must upgrade for larger datasets), **motion** (not present — we will add for restrained animations), **typst** (not present — we will evaluate for PDF generation).
+Missing vs. our requirements: **Dexie/IndexedDB** (reference uses localStorage only — we upgraded to IndexedDB), **typst** (not present — adopted for study-guide PDF generation), **multi-subject data model** (reference is single-subject). Animation libraries were evaluated and deliberately **not** added: two CSS transitions cover the only motion in the app (ADR-08).
 
 ---
 
@@ -213,7 +217,7 @@ The reference uses **localStorage only**, NOT IndexedDB/Dexie:
 - localStorage quota ~5MB — risky for many attempts + results + bookmarks.
 - Clearing site data destroys all progress (documented).
 
-**Our decision:** Use **Dexie/IndexedDB** as primary persistence (per project requirements), keeping localStorage only for tiny preferences. Implement schema migrations + versioned storage + export/import.
+**Our decision (implemented):** **Dexie/IndexedDB** (`qb-prep`) is the only student store — sessions, results, generated papers, saved questions, progress and a `settings` table, with schema versions 1 → 2 and migrations plus JSON export/import. **No localStorage is used at all.**
 
 **Source:** `web/src/lib/practice-progress.ts`, `practice-results.ts`, `practice-active-session.ts`, `mock-exam-storage.ts`, `saved-questions.ts`, `practice-session-pointer.ts`.
 
@@ -232,7 +236,7 @@ The reference uses **localStorage only**, NOT IndexedDB/Dexie:
 
 **Rule:** "Do not edit `web/public/data/` by hand — it is regenerated on sync." Raw materials in `data/`, processed catalog in `public/`.
 
-**Our adaptation:** Reproducible sync scripts under `scripts/ingestion/`, `scripts/extraction/`, `scripts/validation/`. Content in `content/` (raw, untouched) → processed datasets in `data/` → synced to `web/public/`.
+**Our adaptation (implemented):** raw, untouched materials live in `subjects/<id>/` (`subjects/coa/`); validated datasets in `data/` (`subjects/`, `materials/`, `exams/`, `questions/`, `study-guides/`); `scripts/ingestion/inventory.ts`, `scripts/question-processing/{validate,assemble}.ts`, `scripts/validation/validate-content.ts` and `scripts/pdf-generation/typst-pipeline.ts` produce and check them; `web/scripts/sync-content.mjs` copies `data/` into `web/src/content/` (typed registry) and `web/public/content/` (files). Extraction notes are recorded in `data/extraction/` — transcription is manual/agent-assisted, not an automated script.
 
 ---
 
@@ -301,7 +305,7 @@ The reference uses **localStorage only**, NOT IndexedDB/Dexie:
 | PDF viewer | EmbedPDF only; basic iframe alternative not evaluated | Evaluate EmbedPDF vs pdf.js directly; prioritize zoom/search/thumbnails/fullscreen/a11y |
 | Study guides | None (only original docs) | Dedicated Visual Study Guides section with generated PDFs |
 | Essay questions | AI rubric-judge (`writtenRubric`, `written-question-judge.ts`) | Self-assessment (Correct/Partial/Incorrect), no AI grading |
-| Animations | None (static UI) | Restrained Motion animations for transitions/feedback |
+| Animations | None (static UI) | Two restrained CSS transitions (dialog entrance, chevron), disabled under `prefers-reduced-motion`; a Motion dependency was evaluated and rejected (ADR-08) |
 | Design identity | shadcn default-ish, analytics-heavy | Distinct editorial/academic identity; no analytics/tracking |
 | Question types | MCQ / T/F / written only | Extensible type system ready for numerical, code-tracing, matching, ordering, diagram |
 
@@ -337,7 +341,7 @@ The reference uses **localStorage only**, NOT IndexedDB/Dexie:
 - The **uploaded Computer Architecture materials** (textbook PDF, lectures, labs, exams, syllabus) are the professor's course materials. We must treat them as non-redistributable, personal-study content.
 - Generated study guides and question banks derived from them are derivative works for personal academic use — do not publish/redistribute.
 - The application source code we write is new/original; we can license it as we choose (recommend MIT or similar for the app code).
-- Include a `NOTICE.md`-style third-party content notice in our repo documenting that `content/` materials are not part of the app license.
+- Include a `NOTICE.md` third-party content notice in our repo documenting that `subjects/` raw materials and derived study content are not part of the app license (see the repo's `NOTICE.md`).
 
 ---
 

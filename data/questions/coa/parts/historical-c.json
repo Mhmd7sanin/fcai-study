@@ -1,0 +1,416 @@
+[
+  {
+    "id": "coa-m26a-q1",
+    "subjectId": "coa",
+    "type": "essay",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "lectureId": "lec-03",
+    "topics": [
+      "mips-assembly"
+    ],
+    "concepts": [
+      "array indexing",
+      "byte offset",
+      "load-store sequence",
+      "multicore",
+      "multi-process",
+      "synchronization",
+      "race condition"
+    ],
+    "difficulty": "medium",
+    "marks": 6,
+    "questionText": "**Question 1 [6 marks]**\n\na. On a multicore system a program needs to modify the 3rd element of an array by adding the content of register 12 to it. The address of the array is in register 9. Write the code with comments to implement this part on the MIPS R2000 processor. **[3 marks]**\n\nb. If the system is not multicore but the program is multi-processes, would the implementation be different? Explain your answer. **[3 marks]**",
+    "explanation": "Find the offset of the third word (index 2 → 2×4 = 8), then do a load–add–store through a temporary register. Part (b) checks the distinction between multicore parallelism and OS-level interleaving of processes on one core: the instructions are identical, but shared-data updates need synchronization in both cases.",
+    "modelAnswer": "### a. MIPS R2000 code [3 marks]\n\nThe array is an array of 32-bit words, so each element occupies 4 bytes. The **3rd element** is at index `2` (zero-based indexing), so its byte offset from the base address is `2 × 4 = 8`.\n\n- `$9` = `$t1` holds the base address of the array.\n- `$12` = `$t4` holds the value to add.\n\n```mips\n# Array base address is in $9 ($t1); the value to add is in $12 ($t4)\nlw  $t0, 8($9)        # $t0 = array[2]  (3rd element: base + 2*4 = base + 8)\nadd $t0, $t0, $t4     # $t0 = array[2] + register 12\nsw  $t0, 8($9)        # array[2] = $t0  (store the result back to memory)\n```\n\n`$t0` (`$8`) is a temporary register holding the loaded element between the load and the store.\n\n### b. Multicore vs. multi-process on a single core [3 marks]\n\nThe **implementation (the MIPS instruction sequence) is identical**. Whether the code runs on a core of a multicore CPU or as one of several processes scheduled on a single-core CPU, the processor executes the same three instructions (`lw`, `add`, `sw`); the instruction set and the code do not change.\n\nWhat differs is **concurrency**, not the instructions:\n\n- **Multicore:** threads/processes can execute at the **same time** on different cores. If two cores update the same shared array element, their `lw`/`add`/`sw` sequences can interleave; without protection, one update can overwrite the other (lost update / race condition). The program therefore needs **synchronization** (locks, or an atomic read-modify-write such as `ll`/`sc`) around the shared update.\n- **Multi-process on one core:** the OS scheduler **interleaves** the processes by context switching — only one runs at a time. However, a context switch can happen between the `lw` and the `sw`, so the same read-modify-write race is still possible and synchronization is still required for correctness if the element is shared.\n- If the element is private to the process (no other process touches it), no synchronization is needed in either setting, and the code is exactly the same.",
+    "markingScheme": [
+      {
+        "criterion": "(a) Correct byte offset 8 for the 3rd element (index 2 × 4 bytes per word)",
+        "marks": 1
+      },
+      {
+        "criterion": "(a) Correct lw/add/sw sequence using base register $9 and value register $12, with comments",
+        "marks": 2
+      },
+      {
+        "criterion": "(b) States that the implementation / MIPS instruction sequence is the same for multicore and multi-process",
+        "marks": 1
+      },
+      {
+        "criterion": "(b) Explains true parallel execution on multicore vs. OS-scheduled interleaving on a single core, and the resulting need for synchronization (race conditions) when data is shared",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Using offset 3 or 12 (e.g., lw $t0, 3($9) or 12($9)) for the 3rd element instead of offset 8 (index 2 × 4 bytes).",
+      "Forgetting to store the result back with sw (leaving it in $t0), or adding register 12 to the wrong register.",
+      "In (b), claiming that the MIPS code must be different on a multicore processor.",
+      "In (b), claiming that processes on a single core can never race because only one instruction runs at a time — a context switch can occur between the lw and the sw."
+    ],
+    "source": {
+      "type": "historical_exam",
+      "filename": "Midterm 2026(part1).pdf",
+      "page": 1,
+      "examRef": "midterm-2026-p1",
+      "examQuestion": "Q1"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-m26a-q2",
+    "subjectId": "coa",
+    "type": "essay",
+    "chapterId": "ch2",
+    "sectionId": "2.12",
+    "lectureId": "lec-02",
+    "topics": [
+      "isa-fundamentals",
+      "mips-assembly"
+    ],
+    "concepts": [
+      "C-MIPS correspondence",
+      "array indexing",
+      "pointers",
+      "register-to-variable mapping"
+    ],
+    "difficulty": "medium",
+    "marks": 6,
+    "questionText": "**Question 2 [6 marks]**\n\nWrite a C program equivalent to the program in Question 1.",
+    "explanation": "Map the base register to a pointer/array and register 12 to a variable, then express the array update with zero-based index 2. The compiler pattern is exactly lw 8($9), add, sw 8($9).",
+    "modelAnswer": "### Equivalent C program\n\nThe array base address in register 9 becomes a pointer/array argument, and the value in register 12 becomes an ordinary C variable (parameter or local/global). The 3rd element is `array[2]` in C because indexing starts at 0.\n\n```c\n/* Direct translation of the three MIPS instructions:\n   $9  = base address of array   ->  int *array\n   $12 = value to add            ->  int r12\n   $8  = temporary register      ->  compiler-managed temporary        */\nvoid update(int *array, int r12) {\n    array[2] = array[2] + r12;   /* 3rd element (index 2), byte offset 2*4 = 8 */\n}\n```\n\nIf the problem is written as a complete program (for example in the lab/SPIM context), the base address can be a global or local array and the register-12 value a normal variable:\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    int array[10] = {0};   /* the base address of this array plays the role of $9 */\n    int r12 = 5;           /* the value that was in register 12                   */\n\n    array[2] = array[2] + r12;   /* modify the 3rd element: array[2] += r12 */\n\n    printf(\"array[2] = %d\\n\", array[2]);\n    return 0;\n}\n```\n\n**How it maps to MIPS:** the base address of `array` is held in `$9`; `array[2]` is accessed at byte offset `8($9)`; the compiler loads it with `lw $t0, 8($9)`, adds the variable representing `$12` with `add $t0, $t0, $t4`, and stores it back with `sw $t0, 8($9)`.",
+    "markingScheme": [
+      {
+        "criterion": "Declares an array or pointer whose base address represents the address held in register 9",
+        "marks": 1
+      },
+      {
+        "criterion": "Represents the value in register 12 as a variable/parameter (e.g., r12)",
+        "marks": 1
+      },
+      {
+        "criterion": "Uses zero-based index 2 (not 3) for the 3rd element",
+        "marks": 1
+      },
+      {
+        "criterion": "Writes the correct read-modify-write statement array[2] = array[2] + r12; (or array[2] += r12;)",
+        "marks": 2
+      },
+      {
+        "criterion": "Valid C syntax and correct correspondence with the lw/add/sw instruction sequence",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Using array[3] instead of array[2] — the 3rd element is at index 2 in C.",
+      "Using register 12 as an array index or address (e.g., array[2 + r12]) rather than as the value to add.",
+      "Forgetting to assign the sum back to array[2] (e.g., writing only array[2] + r12;).",
+      "Not identifying which C object corresponds to the base address in register 9."
+    ],
+    "source": {
+      "type": "historical_exam",
+      "filename": "Midterm 2026(part1).pdf",
+      "page": 1,
+      "examRef": "midterm-2026-p1",
+      "examQuestion": "Q2"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-m26a-q3",
+    "subjectId": "coa",
+    "type": "essay",
+    "chapterId": "ch2",
+    "sectionId": "2.5",
+    "lectureId": "lec-05",
+    "topics": [
+      "machine-code"
+    ],
+    "concepts": [
+      "I-format",
+      "R-format",
+      "opcode",
+      "funct field",
+      "MIPS machine code",
+      "hexadecimal encoding"
+    ],
+    "difficulty": "medium",
+    "marks": 6,
+    "questionText": "**Question 3 [6 marks]**\n\nTranslate the Assembly code of Question 1 to Machine Code for the MIPS R2000.",
+    "explanation": "Encode each of the three Question 1 instructions field by field: lw/sw are I-format with opcodes 35/43, rs=9, rt=8, imm=8; add is R-format with rs=8, rt=12, rd=8, funct=32. Convert each 32-bit field string to hex to cross-check.",
+    "modelAnswer": "The three instructions from Question 1:\n\n```mips\nlw  $t0, 8($9)      # I-format\nadd $t0, $t0, $t4   # R-format\nsw  $t0, 8($9)      # I-format\n```\n\nRegister numbers: `$t0 = $8`, `$t1 = $9`, `$t4 = $12`.\n\n### 1. `lw $t0, 8($9)` — I-format\n\n| Field | op (6) | rs (5) | rt (5) | immediate (16) |\n|---|---|---|---|---|\n| Value | 35 | 9 (`$t1`) | 8 (`$t0`) | 8 |\n| Binary | `100011` | `01001` | `01000` | `0000000000001000` |\n\n- Binary with fields: `100011 01001 01000 0000000000001000`\n- Full 32-bit binary: `10001101001010000000000000001000`\n- Hexadecimal: **`0x8D280008`** (unsigned decimal 2,368,208,904)\n\n### 2. `add $t0, $t0, $t4` — R-format\n\n| Field | op (6) | rs (5) | rt (5) | rd (5) | shamt (5) | funct (6) |\n|---|---|---|---|---|---|---|\n| Value | 0 | 8 (`$t0`) | 12 (`$t4`) | 8 (`$t0`) | 0 | 32 |\n| Binary | `000000` | `01000` | `01100` | `01000` | `00000` | `100000` |\n\n- Binary with fields: `000000 01000 01100 01000 00000 100000`\n- Full 32-bit binary: `00000001000011000100000000100000`\n- Hexadecimal: **`0x010C4020`** (decimal 17,580,064)\n\n### 3. `sw $t0, 8($9)` — I-format\n\n| Field | op (6) | rs (5) | rt (5) | immediate (16) |\n|---|---|---|---|---|\n| Value | 43 | 9 (`$t1`) | 8 (`$t0`) | 8 |\n| Binary | `101011` | `01001` | `01000` | `0000000000001000` |\n\n- Binary with fields: `101011 01001 01000 0000000000001000`\n- Full 32-bit binary: `10101101001010000000000000001000`\n- Hexadecimal: **`0xAD280008`** (unsigned decimal 2,905,079,816)\n\n### Summary\n\n| Instruction | Format | Machine code (binary) | Hex |\n|---|---|---|---|\n| `lw $t0, 8($9)` | I | `100011 01001 01000 0000000000001000` | `0x8D280008` |\n| `add $t0, $t0, $t4` | R | `000000 01000 01100 01000 00000 100000` | `0x010C4020` |\n| `sw $t0, 8($9)` | I | `101011 01001 01000 0000000000001000` | `0xAD280008` |",
+    "markingScheme": [
+      {
+        "criterion": "lw $t0, 8($9): correct I-format fields (op=35/100011, rs=9/01001, rt=8/01000, imm=8) and machine code 0x8D280008",
+        "marks": 2
+      },
+      {
+        "criterion": "add $t0, $t0, $t4: correct R-format fields (op=0, rs=8/01000, rt=12/01100, rd=8/01000, shamt=0, funct=32/100000) and machine code 0x010C4020",
+        "marks": 2
+      },
+      {
+        "criterion": "sw $t0, 8($9): correct I-format fields (op=43/101011, rs=9/01001, rt=8/01000, imm=8) and machine code 0xAD280008",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Swapping rs and rt in lw/sw (base register $9 must be rs; $t0 is rt).",
+      "Using funct 34 (sub) instead of funct 32 (add), or putting $t0 in the wrong field of the R-format instruction.",
+      "Swapping the opcodes of lw (35) and sw (43).",
+      "Using offset 3 or 12 for the 3rd element instead of offset 8."
+    ],
+    "source": {
+      "type": "historical_exam",
+      "filename": "Midterm 2026(part1).pdf",
+      "page": 1,
+      "examRef": "midterm-2026-p1",
+      "examQuestion": "Q3"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-m26a-q4",
+    "subjectId": "coa",
+    "type": "essay",
+    "chapterId": "ch1",
+    "sectionId": "1.6",
+    "lectureId": "lec-02",
+    "topics": [
+      "performance"
+    ],
+    "concepts": [
+      "CPU performance equation",
+      "CPI",
+      "instruction count",
+      "instruction mix",
+      "clock cycle time",
+      "execution time"
+    ],
+    "difficulty": "medium",
+    "marks": 4,
+    "questionText": "**Question 4 [4 marks]**\n\nA program runs in 20 seconds. Upon rewriting or recompiling the program we could reduce the number of machine instructions by 40%. When we ran it on the same computer it executed in 16.8 seconds. Explain how that happened.",
+    "explanation": "With clock cycle time fixed, T is proportional to I × CPI. Instruction count falls to 0.6× while time falls only to 0.84×, so CPI must have risen to 0.84/0.60 = 1.4× (up 40%). The explanation is a heavier instruction mix after removing cheap instructions.",
+    "modelAnswer": "Use the CPU performance equation:\n\n**T = I × CPI × C**\n\nwhere `I` = instruction count, `CPI` = average cycles per instruction, and `C` = clock cycle time (`1/C` is the clock rate). The computer is **the same**, so the clock rate / cycle time `C` is unchanged.\n\n- Old execution time: `T_old = I × CPI_old × C = 20 s`\n- New instruction count: `I_new = I − 0.40 I = 0.60 I`\n- New execution time: `T_new = 16.8 s = 0.84 × 20 s = 0.84 T_old`\n- Same computer: `C` is unchanged.\n\nTherefore:\n\n`CPI_new / CPI_old = (T_new / T_old) / (I_new / I_old) = 0.84 / 0.60 = 1.4`\n\nSo **`CPI_new = 1.4 × CPI_old`**: the average CPI increased by **40%**. The speedup is only `20 / 16.8 ≈ 1.19×` (a 16% reduction in time), not the `1 / 0.6 ≈ 1.67×` (12 s) one would expect if CPI had stayed constant.\n\n**How it happened:** the program now executes 40% fewer instructions, but the instructions that remain take, on average, 40% more cycles each. The rewriting/recompilation removed mostly *cheap* instructions (e.g., simple ALU operations, moves, loop/branch overhead), while the remaining instruction mix is dominated by *expensive* instructions (loads/stores that access memory, multiplication/division, floating-point operations, or more complex sequences the optimizer chose in order to reduce instruction count). Changing the instruction mix changes the average CPI, so a cut in instruction count does not translate one-to-one into a cut in execution time.\n\n**Conclusion:** execution time depends on the product `I × CPI × C`, not on instruction count alone. Here 40% fewer instructions combined with 40% higher average CPI leaves a net saving of only 16%: 20 s → 16.8 s.",
+    "markingScheme": [
+      {
+        "criterion": "Uses the CPU performance equation T = I × CPI × C (or T = I × CPI / clock rate) and notes that clock/cycle time is unchanged on the same computer",
+        "marks": 1
+      },
+      {
+        "criterion": "Computes I_new = 0.60 I and T_new = 16.8 / 20 = 0.84 T",
+        "marks": 1
+      },
+      {
+        "criterion": "Derives CPI_new / CPI_old = 0.84 / 0.60 = 1.4, i.e., average CPI increased by 40%",
+        "marks": 1
+      },
+      {
+        "criterion": "Interprets the result: fewer but on average more expensive instructions (removed instructions were cheap / new instruction mix has higher CPI), so time falls by only 16%",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Assuming a 40% cut in instruction count must give a 40% cut in time (to 12 s), which ignores CPI.",
+      "Claiming the computer's clock rate dropped — the problem states it is the same computer.",
+      "Inverting the ratio (0.60/0.84 ≈ 0.714) and concluding CPI decreased by about 29%.",
+      "Not using the CPU performance equation or failing to account for the change in instruction mix."
+    ],
+    "source": {
+      "type": "historical_exam",
+      "filename": "Midterm 2026(part1).pdf",
+      "page": 1,
+      "examRef": "midterm-2026-p1",
+      "examQuestion": "Q4"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-m26b-q1",
+    "subjectId": "coa",
+    "type": "essay",
+    "chapterId": "ch4",
+    "sectionId": "4.4",
+    "lectureId": "lec-06",
+    "topics": [
+      "datapath-control"
+    ],
+    "concepts": [
+      "single-cycle processor",
+      "instruction memory",
+      "data memory",
+      "structural hazard",
+      "Harvard architecture",
+      "multi-cycle processor"
+    ],
+    "difficulty": "medium",
+    "marks": 6,
+    "questionText": "**Question 1 [6 marks]**\n\nIn the single-cycle implementation of a processor, can we use one memory instead of two? Justify your answer.",
+    "explanation": "Focus on lw/sw: one clock cycle must contain both the instruction fetch and the data-memory access. One single-ported memory cannot do both, so separate memories (or a multi-ported/unified memory, or a multi-cycle datapath where the accesses occur in different cycles) are needed.",
+    "modelAnswer": "**No — not in the single-cycle implementation with a single-ported memory, because it would create a structural hazard.**\n\nIn a single-cycle processor every instruction must complete within one clock cycle:\n\n- **Instruction fetch** reads the instruction from memory at address `PC`.\n- A **`lw`** instruction must then, in the *same* clock cycle, compute the address `base + offset` in the ALU and read the data word from memory (`MemRead`). A **`sw`** likewise needs a data-memory write in the same cycle.\n- `beq` and R-type instructions need only the instruction fetch, but `lw`/`sw` need **two memory accesses in one cycle**.\n\nA single memory has one address input and one data port, so it can perform only one read or write at a time. It cannot supply the instruction word to the datapath and also read/write the data word in the same cycle. That resource conflict is a **structural hazard** — the single-cycle timing (each instruction in one clock period) cannot be met.\n\nIn the standard single-cycle datapath, **instruction memory** and **data memory** are two separate memories/blocks precisely to avoid this conflict: the instruction can be fetched while data memory is used independently. This split is often described as a Harvard-style organization (separate instruction and data paths/caches).\n\n**What could make one memory work?**\n\n1. **Keep two independent ports** on a unified memory/cache (or split instruction and data caches): logically one memory, physically able to serve two accesses in one cycle — essentially the same hardware as two memories.\n2. **Use a multi-cycle design instead of single-cycle**: the instruction fetch (cycle 1) and the data-memory access (a later cycle, e.g., cycle 4 for `lw`) use the *same* single memory in **different cycles**. Non-architectural registers (IR, MDR, ALUOut) hold values between cycles. Multi-cycle processors therefore commonly use one unified memory.\n3. In a **pipelined** design, one unified single-ported memory would also create a structural hazard between an instruction in IF and an earlier instruction in MEM; separate instruction and data memories/caches (or a two-port cache) are needed there as well.\n\nSo: the answer is **no for the standard single-cycle single-ported-memory implementation**; the two memories are needed to complete `lw`/`sw` in one cycle. A single memory becomes possible if it is multi-ported, or if the design is changed to multi-cycle where the two accesses happen in different cycles.",
+    "markingScheme": [
+      {
+        "criterion": "Answers No (cannot with one single-ported memory in the single-cycle design)",
+        "marks": 1
+      },
+      {
+        "criterion": "Identifies that lw/sw need instruction fetch and data-memory access in the same clock cycle",
+        "marks": 2
+      },
+      {
+        "criterion": "Explains the conflict as a structural hazard / single memory has only one address port and can do one access per cycle",
+        "marks": 1
+      },
+      {
+        "criterion": "Explains that separate instruction and data memories (Harvard/split) avoid the conflict, and/or gives a valid alternative (multi-cycle where the accesses occur in different cycles, or multi-ported memory)",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Saying yes and proposing a MUX before the memory address — a MUX only selects one address, so the memory still performs only one access per cycle.",
+      "Confusing single-cycle with multi-cycle: multi-cycle can use one memory because instruction fetch and data access happen in different clock cycles.",
+      "Claiming the conflict only matters for sw or beq — lw (and sw) need both instruction fetch and data access in the same cycle.",
+      "Omitting the justification that a single memory has only one port, i.e., the structural hazard."
+    ],
+    "source": {
+      "type": "historical_exam",
+      "filename": "Midterm 2026(part2).pdf",
+      "page": 1,
+      "examRef": "midterm-2026-p2",
+      "examQuestion": "Q1"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-m26b-q2",
+    "subjectId": "coa",
+    "type": "essay",
+    "chapterId": "ch4",
+    "sectionId": "4.4",
+    "lectureId": "lec-07",
+    "topics": [
+      "datapath-control"
+    ],
+    "concepts": [
+      "control word decoding",
+      "control signals",
+      "R-format instruction",
+      "ALUOp",
+      "funct field",
+      "main control unit"
+    ],
+    "difficulty": "hard",
+    "marks": 8,
+    "questionText": "**Question 2 [8 marks]**\n\nIf the 9-bit control input of the processor is set to (290)₁₀, what does that tell you about the instruction being executed? Explain your answer.",
+    "explanation": "Write 290 as 9-bit binary (100100010) and split it in the class's signal order: RegDst=1, ALUSrc=0, MemtoReg=0, RegWrite=1, MemRead=0, MemWrite=0, Branch=0, ALUOp=10. These are precisely the R-format control values: the ALU result goes to rd, and ALUOp=10 delegates the ALU operation to the funct field.",
+    "modelAnswer": "### 1. Convert (290)₁₀ to 9-bit binary\n\n`290 = 256 + 32 + 2 = 2⁸ + 2⁵ + 2¹`\n\n`(290)₁₀ = 100100010₂`  (9 bits: bit 8 … bit 0)\n\n### 2. Decode using the class's 9-bit control word\n\nThe control word order is MSB → LSB:\n\n`RegDst, ALUSrc, MemtoReg, RegWrite, MemRead, MemWrite, Branch, ALUOp1, ALUOp0`\n\n| Bit | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |\n|---|---|---|---|---|---|---|---|---|---|\n| Control signal | RegDst | ALUSrc | MemtoReg | RegWrite | MemRead | MemWrite | Branch | ALUOp1 | ALUOp0 |\n| Bit value | **1** | **0** | **0** | **1** | **0** | **0** | **0** | **1** | **0** |\n\nSo the decoded signals are:\n\n| Signal | Value | Meaning |\n|---|---|---|\n| RegDst | 1 | Destination register is `rd` (bits 15–11), not `rt` |\n| ALUSrc | 0 | Second ALU operand is register `rt`'s value (read data 2), not the sign-extended immediate |\n| MemtoReg | 0 | Value written back to the register file comes from the ALU result, not from data memory |\n| RegWrite | 1 | Register file is written (a result is stored) |\n| MemRead | 0 | No data-memory read |\n| MemWrite | 0 | No data-memory write |\n| Branch | 0 | Not a branch; `PCSrc = 0`, next PC = PC + 4 |\n| ALUOp1, ALUOp0 | 10 | ALU operation is determined by the instruction's **funct** field (bits 5–0) |\n\n### 3. What instruction is it?\n\nThis is exactly the **R-format row** of the main control truth table: an R-type (register–register) instruction with opcode `000000` that writes its ALU result into `rd`.\n\n- It is **not** `lw` (which would need RegDst=0, ALUSrc=1, MemtoReg=1, MemRead=1).\n- It is **not** `sw` (which would need ALUSrc=1, MemWrite=1, RegWrite=0).\n- It is **not** `beq` (which would need Branch=1, ALUOp=01); neither the memory nor the branch logic is used.\n\nBecause `ALUOp = 10`, the ALU control unit looks at the `funct` field to choose the operation. The exact instruction cannot be known from the control word alone — the other instruction fields decide it:\n\n| funct (decimal) | funct (binary) | R-type instruction |\n|---|---|---|\n| 32 | `100000` | `add` |\n| 34 | `100010` | `sub` |\n| 36 | `100100` | `and` |\n| 37 | `100101` | `or` |\n| 42 | `101010` | `slt` |\n\nFor example, if `funct = 32` the instruction is `add rd, rs, rt`; if `funct = 34` it is `sub rd, rs, rt`.\n\n**Conclusion:** the control word `(290)₁₀ = 100100010₂` tells us the processor is executing an **R-type register-to-register instruction whose write-back is enabled and which uses the funct field to select the ALU operation** — e.g., `add`, `sub`, `and`, `or`, or `slt` — with no data-memory or branch activity.",
+    "markingScheme": [
+      {
+        "criterion": "Converts (290)₁₀ to the 9-bit binary 100100010",
+        "marks": 1
+      },
+      {
+        "criterion": "Uses the correct signal order (RegDst, ALUSrc, MemtoReg, RegWrite, MemRead, MemWrite, Branch, ALUOp1, ALUOp0) when splitting the bits",
+        "marks": 2
+      },
+      {
+        "criterion": "Lists all signal values correctly: RegDst=1, ALUSrc=0, MemtoReg=0, RegWrite=1, MemRead=0, MemWrite=0, Branch=0, ALUOp=10",
+        "marks": 2
+      },
+      {
+        "criterion": "Concludes it is an R-format (register–register) instruction writing to rd, with no memory or branch operation",
+        "marks": 1
+      },
+      {
+        "criterion": "Explains that ALUOp=10 selects the ALU operation from the funct field and gives resulting examples (add/sub/and/or/slt), noting that the exact instruction depends on funct",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Decoding the bits in the textbook's different order (e.g., 3-bit ALUOp first then the 6 single-bit signals) instead of the 9-bit MSB→LSB order used in class.",
+      "Making a bit error in the conversion (e.g., reading 290 as 100010010 or taking ALUOp as 01/00).",
+      "Stating the instruction is definitely add — the control word only identifies R-type; the exact operation depends on the funct field.",
+      "Concluding it is lw or sw because RegWrite=1, ignoring MemRead=0 and MemtoReg=0."
+    ],
+    "source": {
+      "type": "historical_exam",
+      "filename": "Midterm 2026(part2).pdf",
+      "page": 1,
+      "examRef": "midterm-2026-p2",
+      "examQuestion": "Q2"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-m26b-q3",
+    "subjectId": "coa",
+    "type": "essay",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "lectureId": "lec-03",
+    "topics": [
+      "mips-assembly"
+    ],
+    "concepts": [
+      "MIPS arithmetic",
+      "mult and mflo",
+      "HI/LO registers",
+      "shift left",
+      "register conventions",
+      "rectangle area and perimeter"
+    ],
+    "difficulty": "medium",
+    "marks": 8,
+    "questionText": "**Question 3 [8 marks]**\n\nWrite an assembly language program for the MIPS R2000 that takes 2 input numbers as the sides of a rectangle and produces the area and circumference of the rectangle.",
+    "explanation": "Area is a product (use mult/mflo), perimeter is twice the sum (add then add/sll). State where the inputs come from — register-based ($a0/$a1 → $v0/$v1) is the exam-scope answer; a syscall-based I/O version is given as an optional alternative since §2.9 is excluded from the syllabus.",
+    "modelAnswer": "### Assumptions\n\nThe question does not fix a specific I/O mechanism. The main answer below follows the course's register-based MIPS style: the two input sides are passed in `$a0` and `$a1`, and the results are returned in `$v0` (area) and `$v1` (circumference/perimeter). A simulator-style version that reads and prints via `syscall` is given afterwards as an alternative (system calls are in §2.9, which is outside the exam syllabus).\n\nFor a rectangle with sides `a` and `b`:\n- **Area** = `a × b`\n- **Circumference (perimeter)** = `2 × (a + b)`\n\n### Version 1 — register-based program (exam answer)\n\n```mips\n# Rectangle program for the MIPS R2000\n# Inputs : $a0 = side a, $a1 = side b\n# Outputs: $v0 = area = a * b\n#          $v1 = circumference = 2 * (a + b)\n\n        .text\n        .globl main\nmain:\n        # ---- area = a * b ----\n        mult  $a0, $a1        # HI:LO = $a0 * $a1 (64-bit product)\n        mflo  $v0             # $v0 = low 32 bits of the product = area\n\n        # ---- circumference = 2 * (a + b) ----\n        add   $t0, $a0, $a1   # $t0 = a + b\n        add   $v1, $t0, $t0   # $v1 = (a + b) + (a + b) = 2 * (a + b)\n\n        jr    $ra             # return to caller\n```\n\nNotes:\n- `mult` places the 64-bit product in the special `HI`/`LO` registers; `mflo` copies the low 32 bits into a general register. For side lengths whose product fits in 32 bits, this is the area.\n- Multiplying by 2 can also be done with a shift: `sll $v1, $t0, 1` (shift left by 1 = ×2).\n- If the program is run standalone in QtSpim/MARS, it must be started from a caller that sets `$a0`, `$a1` and `$ra`, or ended with the simulator's exit call (`li $v0, 10` / `syscall`).\n\n### Version 2 — alternative with console I/O via syscalls (outside §2.9 exam scope)\n\n```mips\n        .data\npromptA:  .asciiz \"Enter side a: \"\npromptB:  .asciiz \"Enter side b: \"\nmsgArea:  .asciiz \"\\nArea = \"\nmsgPerim: .asciiz \"\\nCircumference = \"\n\n        .text\n        .globl main\nmain:\n        # ---- read side a into $t0 ----\n        li    $v0, 4            # print string\n        la    $a0, promptA\n        syscall\n        li    $v0, 5            # read integer -> result in $v0\n        syscall\n        move  $t0, $v0          # $t0 = a\n\n        # ---- read side b into $t1 ----\n        li    $v0, 4\n        la    $a0, promptB\n        syscall\n        li    $v0, 5\n        syscall\n        move  $t1, $v0          # $t1 = b\n\n        # ---- compute and print area = a * b ----\n        mult  $t0, $t1\n        mflo  $t2               # $t2 = area\n        li    $v0, 4\n        la    $a0, msgArea\n        syscall\n        li    $v0, 1            # print integer ($a0)\n        move  $a0, $t2\n        syscall\n\n        # ---- compute and print circumference = 2 * (a + b) ----\n        add   $t3, $t0, $t1     # $t3 = a + b\n        sll   $t3, $t3, 1       # $t3 = 2 * (a + b)\n        li    $v0, 4\n        la    $a0, msgPerim\n        syscall\n        li    $v0, 1\n        move  $a0, $t3\n        syscall\n\n        # ---- exit ----\n        li    $v0, 10\n        syscall\n```\n\nIn the syscall version `li`/`la`/`move` are assembler pseudo-instructions and the syscall numbers are the simulator conventions from Lab 3 (`4` = print string, `5` = read integer, `1` = print integer, `10` = exit). They are shown for completeness; the register-based Version 1 is the exam-scope answer.",
+    "markingScheme": [
+      {
+        "criterion": "States the formulas: area = a × b and circumference (perimeter) = 2 × (a + b)",
+        "marks": 1
+      },
+      {
+        "criterion": "Places/reads the two input sides in registers (e.g., $a0/$a1 or $t0/$t1) and defines the result locations",
+        "marks": 1
+      },
+      {
+        "criterion": "Computes the area correctly with mult followed by mflo into a result register",
+        "marks": 2
+      },
+      {
+        "criterion": "Computes the circumference correctly: adds the two sides then doubles the sum (add + add/sll or equivalent)",
+        "marks": 2
+      },
+      {
+        "criterion": "Complete program structure: entry/labels, correct operand order, no clobbering of needed values, proper termination (jr $ra or exit syscall)",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Computing the area with add instead of mult, or using mult but forgetting mflo (the product is in HI/LO, not in a general register).",
+      "Returning only a + b for the circumference (forgetting the factor 2), or swapping area and perimeter.",
+      "Overwriting one of the input sides or the area before the second computation (e.g., using $v0 for an intermediate sum after storing area there).",
+      "Reversing MIPS operand order (e.g., add $a0, $a1, $t0) and destroying an input register."
+    ],
+    "source": {
+      "type": "historical_exam",
+      "filename": "Midterm 2026(part2).pdf",
+      "page": 1,
+      "examRef": "midterm-2026-p2",
+      "examQuestion": "Q3"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  }
+]

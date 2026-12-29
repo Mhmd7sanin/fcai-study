@@ -1,0 +1,332 @@
+#!/usr/bin/env node
+/**
+ * Content validation — checks every canonical dataset under data/ plus the raw
+ * subject files and study-guide PDFs they reference.
+ *
+ * Usage: npm run validate:content   (or: npx tsx scripts/validation/validate-content.ts)
+ */
+import * as fs from "node:fs";
+import * as path from "node:path";
+import { z } from "zod";
+import { PDFDocument } from "pdf-lib";
+import { QuestionBankSchema, SubjectSchema } from "../shared/schema";
+
+const ROOT = process.cwd();
+const DATA = path.join(ROOT, "data");
+const SUBJECTS = path.join(ROOT, "subjects");
+
+const errors: string[] = [];
+const warnings: string[] = [];
+
+const fail = (msg: string) => errors.push(msg);
+const warn = (msg: string) => warnings.push(msg);
+
+function readJson(file: string): unknown | null {
+  if (!fs.existsSync(file)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (err) {
+    fail(`${path.relative(ROOT, file)}: invalid JSON (${(err as Error).message})`);
+    return null;
+  }
+}
+
+async function pdfPageCount(file: string): Promise<number | null> {
+  try {
+    const doc = await PDFDocument.load(fs.readFileSync(file), { ignoreEncryption: true });
+    return doc.getPageCount();
+  } catch {
+    return null;
+  }
+}
+
+const MaterialsIndexSchema = z.object({
+  subjectId: z.string().min(1),
+  categories: z.array(
+    z.object({ id: z.string().min(1), title: z.string().min(1), description: z.string().optional() })
+  ),
+  materials: z.array(
+    z.object({
+      id: z.string().min(1),
+      title: z.string().min(1),
+      category: z.string().min(1),
+      kind: z.enum(["pdf", "image", "text"]),
+      url: z.string().optional(),
+      sourceFile: z.string().optional(),
+      text: z.string().optional(),
+      pageCount: z.number().int().positive().optional(),
+      chapterIds: z.array(z.string()).optional(),
+    })
+  ),
+});
+
+const ExamsIndexSchema = z.object({
+  subjectId: z.string().min(1),
+  bankVersion: z.number().int().positive(),
+  exams: z.array(
+    z.object({
+      id: z.string().min(1),
+      title: z.string().min(1),
+      group: z.string().min(1),
+      durationMinutes: z.number().int().positive(),
+      questionIds: z.array(z.string()),
+      materialId: z.string().optional(),
+      templateId: z.string().optional(),
+      seed: z.number().int().positive().optional(),
+    })
+  ),
+  mockTemplates: z.array(
+    z.object({
+      id: z.string().min(1),
+      title: z.string().min(1),
+      description: z.string().min(1),
+      durationMinutes: z.number().int().positive(),
+      slots: z
+        .array(z.object({ topics: z.array(z.string()).min(1), label: z.string().min(1) }))
+        .min(1),
+    })
+  ),
+});
+
+const GuidesIndexSchema = z.object({
+  subjectId: z.string().min(1),
+  guides: z.array(
+    z.object({
+      id: z.string().min(1),
+      title: z.string().min(1),
+      chapterId: z.string().min(1),
+      sectionRange: z.string().min(1),
+      description: z.string().min(1),
+      pdfUrl: z.string().min(1),
+      pageCount: z.number().int().positive(),
+    })
+  ),
+});
+
+function unique(ids: string[], label: string) {
+  const seen = new Set<string>();
+  for (const id of ids) {
+    if (seen.has(id)) fail(`${label}: duplicate id "${id}"`);
+    seen.add(id);
+  }
+}
+
+function parseWith<S extends z.ZodTypeAny>(schema: S, raw: unknown, label: string) {
+  const parsed = schema.safeParse(raw);
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) {
+      fail(`${label}: ${issue.path.join(".") || "(root)"} — ${issue.message}`);
+    }
+    return null;
+  }
+  return parsed.data as z.infer<S>;
+}
+
+async function validateSubject(subject: z.infer<typeof SubjectSchema>) {
+  const id = subject.id;
+  const chapterIds = new Set(subject.chapters.map((c) => c.id));
+  const lectureIds = new Set(subject.lectures.map((l) => l.id));
+  unique(subject.chapters.map((c) => c.id), `${id} chapters`);
+  unique(subject.lectures.map((l) => l.id), `${id} lectures`);
+  unique(subject.labs.map((l) => l.id), `${id} labs`);
+  for (const lec of subject.lectures) {
+    if (!chapterIds.has(lec.chapterId)) fail(`${id} lecture ${lec.id}: unknown chapter ${lec.chapterId}`);
+  }
+  if (subject.status !== "available") return;
+
+  const rawDir = path.join(SUBJECTS, id);
+  const bankPath = path.join(DATA, "questions", id, "bank.json");
+  const bankRaw = readJson(bankPath);
+  if (!bankRaw) {
+    fail(`${id}: missing ${path.relative(ROOT, bankPath)}`);
+    return;
+  }
+  const bank = parseWith(QuestionBankSchema, bankRaw, `${id} bank`);
+  if (!bank) return;
+  if (bank.subjectId !== id) fail(`${id} bank: subjectId "${bank.subjectId}" does not match`);
+  if (bank.version !== subject.questionBankVersion) {
+    fail(`${id} bank: version ${bank.version} != subject.questionBankVersion ${subject.questionBankVersion}`);
+  }
+  unique(bank.questions.map((q) => q.id), `${id} questions`);
+  const questionIds = new Set(bank.questions.map((q) => q.id));
+  const sectionIds = new Map(subject.chapters.map((c) => [c.id, new Set(c.sections.map((s) => s.id))]));
+  for (const q of bank.questions) {
+    if (q.subjectId !== id) fail(`question ${q.id}: subjectId "${q.subjectId}" != "${id}"`);
+    if (!chapterIds.has(q.chapterId)) fail(`question ${q.id}: unknown chapter ${q.chapterId}`);
+    if (q.lectureId && !lectureIds.has(q.lectureId)) fail(`question ${q.id}: unknown lecture ${q.lectureId}`);
+    if (q.sectionId && !sectionIds.get(q.chapterId)?.has(q.sectionId)) {
+      warn(`question ${q.id}: section ${q.sectionId} not listed under ${q.chapterId}`);
+    }
+    if (q.type === "essay") {
+      const sum = q.markingScheme.reduce((s, row) => s + row.marks, 0);
+      if (Math.abs(sum - q.marks) > 1e-9) {
+        fail(`question ${q.id}: marking scheme sums to ${sum}, marks = ${q.marks}`);
+      }
+    } else {
+      const optIds = new Set(q.options.map((o) => o.id));
+      for (const cid of q.correctOptionIds) {
+        if (!optIds.has(cid)) fail(`question ${q.id}: correct option "${cid}" is not an option`);
+      }
+      if (q.type === "true_false") {
+        for (const cid of q.correctOptionIds) {
+          if (cid !== "true" && cid !== "false") fail(`question ${q.id}: true_false answer "${cid}"`);
+        }
+      }
+      if (q.options.length !== optIds.size) fail(`question ${q.id}: duplicate option ids`);
+    }
+  }
+
+  // --- Materials ------------------------------------------------------------
+  const matPath = path.join(DATA, "materials", id, "index.json");
+  const materials = parseWith(MaterialsIndexSchema, readJson(matPath), `${id} materials`);
+  const materialIds = new Set<string>();
+  if (materials) {
+    if (materials.subjectId !== id) fail(`${id} materials: subjectId mismatch`);
+    const categoryIds = new Set(materials.categories.map((c) => c.id));
+    unique(materials.categories.map((c) => c.id), `${id} material categories`);
+    unique(materials.materials.map((m) => m.id), `${id} materials`);
+    for (const m of materials.materials) {
+      materialIds.add(m.id);
+      if (!categoryIds.has(m.category)) fail(`material ${m.id}: unknown category ${m.category}`);
+      if (m.kind === "text") {
+        if (!m.text?.trim()) fail(`material ${m.id}: text material has no text`);
+        continue;
+      }
+      if (!m.url || !m.url.startsWith(`/content/${id}/originals/`)) {
+        fail(`material ${m.id}: url must be under /content/${id}/originals/`);
+      }
+      if (!m.sourceFile) {
+        fail(`material ${m.id}: missing sourceFile`);
+        continue;
+      }
+      const source = path.resolve(rawDir, m.sourceFile);
+      if (!fs.existsSync(source)) {
+        fail(`material ${m.id}: source file missing (${m.sourceFile})`);
+        continue;
+      }
+      if (m.kind === "pdf" && m.pageCount != null) {
+        const actual = await pdfPageCount(source);
+        if (actual == null) warn(`material ${m.id}: could not read PDF pages (${m.sourceFile})`);
+        else if (actual !== m.pageCount) fail(`material ${m.id}: pageCount ${m.pageCount} != actual ${actual}`);
+      }
+    }
+  }
+
+  // --- Exams & mock templates -------------------------------------------------
+  const examsPath = path.join(DATA, "exams", id, "index.json");
+  const exams = parseWith(ExamsIndexSchema, readJson(examsPath), `${id} exams`);
+  if (exams) {
+    if (exams.subjectId !== id) fail(`${id} exams: subjectId mismatch`);
+    if (exams.bankVersion !== subject.questionBankVersion) {
+      fail(`${id} exams: bankVersion ${exams.bankVersion} != ${subject.questionBankVersion}`);
+    }
+    unique(exams.exams.map((e) => e.id), `${id} exams`);
+    unique(exams.mockTemplates.map((t) => t.id), `${id} mock templates`);
+    const templateIds = new Set(exams.mockTemplates.map((t) => t.id));
+    for (const exam of exams.exams) {
+      if (exam.group === "mock") {
+        if (!exam.templateId || !templateIds.has(exam.templateId)) {
+          fail(`mock ${exam.id}: unknown template ${exam.templateId ?? "(none)"}`);
+        }
+        if (exam.seed == null) fail(`mock ${exam.id}: missing seed`);
+        if (exam.questionIds.length !== 0) {
+          fail(`mock ${exam.id}: questionIds must stay empty — generated at runtime from the seed`);
+        }
+      } else {
+        if (exam.questionIds.length === 0) fail(`exam ${exam.id}: has no questions`);
+        for (const qid of exam.questionIds) {
+          if (!questionIds.has(qid)) fail(`exam ${exam.id}: unknown question ${qid}`);
+        }
+        if (exam.materialId && materials && !materialIds.has(exam.materialId)) {
+          fail(`exam ${exam.id}: unknown materialId ${exam.materialId}`);
+        }
+      }
+    }
+  }
+
+  // --- Study guides -----------------------------------------------------------
+  const guidesPath = path.join(DATA, "study-guides", id, "index.json");
+  const guides = parseWith(GuidesIndexSchema, readJson(guidesPath), `${id} study guides`);
+  if (guides) {
+    if (guides.subjectId !== id) fail(`${id} guides: subjectId mismatch`);
+    unique(guides.guides.map((g) => g.id), `${id} guides`);
+    const guidedChapters = new Set(guides.guides.map((g) => g.chapterId));
+    for (const chapter of subject.chapters) {
+      if (!guidedChapters.has(chapter.id)) warn(`${id}: chapter ${chapter.id} has no visual study guide`);
+    }
+    for (const g of guides.guides) {
+      if (!chapterIds.has(g.chapterId)) fail(`guide ${g.id}: unknown chapter ${g.chapterId}`);
+      const file = g.pdfUrl.split("/").pop() ?? "";
+      if (!g.pdfUrl.startsWith(`/content/${id}/study-guides/`) || !file.endsWith(".pdf")) {
+        fail(`guide ${g.id}: pdfUrl must point under /content/${id}/study-guides/`);
+      }
+      const pdf = path.join(DATA, "study-guides", id, "pdfs", file);
+      if (!fs.existsSync(pdf)) {
+        fail(`guide ${g.id}: PDF missing (${path.relative(ROOT, pdf)})`);
+        continue;
+      }
+      const actual = await pdfPageCount(pdf);
+      if (actual == null) warn(`guide ${g.id}: could not read PDF pages`);
+      else if (actual !== g.pageCount) fail(`guide ${g.id}: pageCount ${g.pageCount} != actual ${actual}`);
+    }
+  }
+
+  // --- Coverage matrix ----------------------------------------------------------
+  const matrixPath = path.join(DATA, "questions", id, "coverage-matrix.json");
+  const matrix = readJson(matrixPath) as {
+    chapters?: { sections?: { questionIds?: string[] }[] }[];
+    totalQuestions?: number;
+  } | null;
+  if (!matrix) {
+    warn(`${id}: coverage-matrix.json missing — run "npm run coverage"`);
+  } else {
+    const covered = new Set<string>();
+    for (const ch of matrix.chapters ?? []) {
+      for (const sec of ch.sections ?? []) for (const qid of sec.questionIds ?? []) covered.add(qid);
+    }
+    for (const qid of questionIds) {
+      if (!covered.has(qid)) fail(`coverage matrix: question ${qid} is not listed`);
+    }
+    if (matrix.totalQuestions !== bank.questions.length) {
+      fail(`coverage matrix: totalQuestions ${matrix.totalQuestions} != ${bank.questions.length}`);
+    }
+  }
+}
+
+async function main() {
+  const subjectDir = path.join(DATA, "subjects");
+  const files = fs.existsSync(subjectDir)
+    ? fs.readdirSync(subjectDir).filter((f) => f.endsWith(".subject.json")).sort()
+    : [];
+  if (files.length === 0) fail("data/subjects: no .subject.json files found");
+
+  const subjects: z.infer<typeof SubjectSchema>[] = [];
+  for (const file of files) {
+    const parsed = parseWith(SubjectSchema, readJson(path.join(subjectDir, file)), `subject ${file}`);
+    if (parsed) subjects.push(parsed);
+  }
+  unique(subjects.map((s) => s.id), "subjects");
+  unique(subjects.map((s) => String(s.order)), "subject order");
+
+  for (const subject of subjects) await validateSubject(subject);
+
+  const available = subjects.filter((s) => s.status === "available").map((s) => s.id);
+  console.log(`Subjects: ${subjects.map((s) => `${s.id}(${s.status})`).join(", ")}`);
+  console.log(`Validated available content: ${available.join(", ") || "(none)"}`);
+  console.log(`Errors: ${errors.length} · Warnings: ${warnings.length}`);
+  if (warnings.length) {
+    console.log("\nWarnings:");
+    for (const w of warnings) console.log(`  ! ${w}`);
+  }
+  if (errors.length) {
+    console.log("\nErrors:");
+    for (const e of errors) console.log(`  x ${e}`);
+    process.exit(1);
+  }
+  console.log("\nOK — repository content is valid.");
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

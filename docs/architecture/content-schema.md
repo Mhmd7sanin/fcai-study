@@ -1,152 +1,108 @@
 # Content Schema (Zod)
 
-**Project:** Professor-Based Exam Preparation & Study Platform  
-**Date:** 2026-12-27  
-**Status:** Proposed
+**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Source of truth:** `scripts/shared/schema.ts` (Zod 4)
+**Date:** 2026-12-29
+**Status:** Implemented
 
 ---
 
-## 1. Schema Philosophy
+## 1. Philosophy
 
-- All content entities validated at ingestion via Zod.
-- Invalid content is rejected, not silently skipped.
-- Types inferred from schemas (`z.infer<typeof Schema>`).
-- Question schema is polymorphic by `questionType`.
-- Content versioning (`questionBankVersion`) separate from Dexie schema version.
+- Every content structure is validated before it is accepted; invalid content fails the
+  pipeline (non-zero exit), never gets skipped silently.
+- Strict objects (`.strict()`) reject unknown fields so typos surface during validation.
+- The question schema is a discriminated union on `type`.
+- Runtime types in the web app mirror these shapes (`web/src/lib/types.ts`, verified by
+  `web/src/tests/content.test.ts`).
 
----
+Run validation with:
 
-## 2. SubjectConfig Schema
-
-```ts
-export const SubjectConfigSchema = z.object({
-  id: z.string().min(1),
-  name: z.string().min(1),
-  shortName: z.string().min(1).max(10),
-  description: z.string().min(1),
-  academicYear: z.string().min(1),
-  departmentId: z.string().min(1),
-  organizationType: z.enum(["lecture", "chapter", "mixed"]),
-  examSchedule: z.object({
-    examDate: z.string().datetime().optional(),
-    examTimezone: z.string().default("Africa/Cairo"),
-    midterms: z.array(ExamRefSchema),
-    finals: z.array(ExamRefSchema),
-  }),
-  chapters: z.array(ChapterSchema),
-  lectures: z.array(LectureSchema),
-  materials: z.array(MaterialRefSchema),
-  studyGuides: z.array(StudyGuideRefSchema),
-  exams: z.array(ExamRefSchema),
-  questionBankVersion: z.number().int().positive(),
-});
+```bash
+npm run validate:questions     # bank (or a parts file) + semantic/coverage rules
+npm run validate:content       # all datasets, files, PDFs and the coverage matrix
 ```
 
 ---
 
-## 3. Question Schemas (polymorphic)
+## 2. Question schema (`QuestionSchema`)
 
-```ts
-export const QuestionBaseSchema = z.object({
-  id: z.string().min(1),
-  subjectId: z.string().min(1),
-  chapterId: z.string().optional(),
-  lectureId: z.string().optional(),
-  sectionId: z.string().optional(),
-  questionType: z.enum(["mcq", "msq", "true_false", "essay"]),
-  difficulty: z.enum(["easy", "medium", "hard"]),
-  marks: z.number().int().positive(),
-  questionText: z.string().min(1),
-  sourceType: z.enum([
-    "historical_exam", "textbook_exercise", "lab", "lecture_example", "reframed", "new"
-  ]),
-  sourceFilename: z.string().min(1),
-  sourcePage: z.number().int().positive().optional(),
-  historicalExamRef: z.string().optional(),
-  relatedConcepts: z.array(z.string()).default([]),
-  generationStatus: z.enum(["draft", "validated", "superseded"]).default("draft"),
-  validationStatus: z.enum(["pending", "passed", "failed"]).default("pending"),
-  diagramRefs: z.array(z.string()).default([]),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-});
+### Shared base fields
 
-export const MCQSchema = QuestionBaseSchema.extend({
-  questionType: z.literal("mcq"),
-  options: z.array(z.object({ id: z.string(), text: z.string() })).min(2),
-  correctOptionId: z.string(),
-  explanation: z.string().min(1),
-});
-
-export const MSQSchema = QuestionBaseSchema.extend({
-  questionType: z.literal("msq"),
-  options: z.array(z.object({ id: z.string(), text: z.string() })).min(2),
-  correctOptionIds: z.array(z.string()).min(1),
-  optionExplanations: z.record(z.string()),
-});
-
-export const TrueFalseSchema = QuestionBaseSchema.extend({
-  questionType: z.literal("true_false"),
-  correctAnswer: z.boolean(),
-  explanation: z.string().min(1),
-});
-
-export const EssaySchema = QuestionBaseSchema.extend({
-  questionType: z.literal("essay"),
-  modelAnswer: z.string().min(1),
-  markingScheme: z.array(z.object({ step: z.string(), marks: z.number() })),
-  commonMistakes: z.array(z.string()).default([]),
-  selfAssessmentOptions: z.enum(["correct", "partially_correct", "incorrect"]).array(),
-});
-
-export const QuestionSchema = z.discriminatedUnion("questionType", [
-  MCQSchema, MSQSchema, TrueFalseSchema, EssaySchema,
-]);
-```
-
----
-
-## 4. ExamRef Schema
-
-```ts
-export const ExamRefSchema = z.object({
-  id: z.string().min(1),
-  title: z.string().min(1),
-  type: z.enum(["midterm", "final", "mock"]),
-  pdfUrl: z.string().url().optional(),
-  questionIds: z.array(z.string()),
-  durationMinutes: z.number().int().positive(),
-});
-```
-
----
-
-## 5. Student Data Schemas (Dexie + Zod)
-
-Student data validated on read/write to Dexie.
-
-```ts
-export const ExamSessionSchema = z.object({
-  id: z.string().uuid(),
-  subjectId: z.string().min(1),
-  examRefId: z.string().min(1),
-  mode: z.enum(["practice", "simulation"]),
-  startedAt: z.string().datetime(),
-  deadlineAt: z.string().datetime().optional(),
-  currentQuestionIndex: z.number().int().nonnegative(),
-  status: z.enum(["in_progress", "completed", "abandoned"]),
-});
-```
-
----
-
-## 6. Validation Rules (CI gate)
-
-| Rule | Implementation |
+| Field | Rule |
 |---|---|
-| Every question has sourceFilename | Zod `.min(1)` |
-| sourcePage never fabricated | Optional; audit script flags missing-page historical questions |
-| No duplicate question IDs | Unique constraint check in validation script |
-| Chapter/section within syllabus bounds | Check against syllabus ranges per subject |
-| questionBankVersion incremented on bank change | Semantic version check |
-| All required fields present | Zod `.strict()` on content entities |
+| `id` | `/^[a-z0-9][a-z0-9-]+$/`, unique in the bank |
+| `subjectId` | non-empty string |
+| `chapterId` | `z.enum(["ch1", "ch2", "ch4", "ch5"])` (CAO chapters) |
+| `lectureId`, `sectionId` | optional non-empty strings |
+| `topics` | string array, min 1 (vocabulary checked semantically) |
+| `difficulty` | `easy` \| `medium` \| `hard` |
+| `marks` | positive number |
+| `questionText` | min 10 characters (Markdown / GFM) |
+| `context` | optional `{ code, codeLanguage? }` strict object |
+| `explanation` | min 10 characters |
+| `source` | `SourceRefSchema` (below) |
+| `concepts` | string array, min 1 |
+| `status` | `verified` \| `needs_review` |
+| `createdAt`, `updatedAt` | date strings (min length 10) |
+
+`SourceRefSchema` (strict): `type` ∈ `historical_exam | textbook | lab | lecture | reframed |
+new`, plus optional `filename`, `page` (positive int), `examRef`, `examQuestion`,
+`lectureRef`, `section`, `note`.
+
+### Type-specific fields
+
+| Type | Fields |
+|---|---|
+| `mcq` | `options` ≥ 2 `{id, text}`; `correctOptionIds` exactly 1 |
+| `msq` | `options` ≥ 3; `correctOptionIds` ≥ 2; `optionExplanations` record of non-empty strings |
+| `true_false` | `options` exactly 2 with ids `true`, `false` (in that order); `correctOptionIds` exactly 1 |
+| `essay` | `modelAnswer` ≥ 20 chars; `markingScheme` ≥ 1 `{criterion, marks>0}`; `commonMistakes` ≥ 1; optional `timeLimitMinutes` positive int |
+
+`QuestionBankSchema`: `{ subjectId, version (positive int), generatedAt, questions (≥ 1) }`,
+strict.
+
+---
+
+## 3. Subject schema (`SubjectSchema`)
+
+Strict object: `id`, `status` (`available` | `coming-soon`), `order` (positive int), `name`,
+`shortName`, optional `courseCode`, `description`, `academicYear`, `semester`,
+`departmentId`, `organizationType` (`lecture` | `chapter` | `mixed`), optional `professor`,
+optional `icon` (`cpu` | `layers` | `book` | `terminal` | `database` | `network`), optional
+`accent` (`navy` | `rust` | `moss` | `gold`), `examSchedule` (strict: `examDate` string or
+null, optional `examEnd` string or null, `timezone`, `label`, optional `slot`, `source`),
+optional `syllabus` `{source, summary}`, `chapters` (each strict: `id`, `number`, `title`,
+`range`, `sections[{id,title}]`, optional `excludedSections`), `lectures`
+`{id, title, chapterId}`, `labs` `{id, title}`, `questionBankVersion` (positive int).
+
+---
+
+## 4. Other datasets
+
+Validated in `scripts/validation/validate-content.ts` with local Zod schemas:
+
+- **Materials index:** `{ subjectId, categories[{id, title, description?}], materials[] }`;
+  each material has `id`, `title`, `category`, `kind` (`pdf` | `image` | `text`), optional
+  `url`, `sourceFile`, `text`, `pageCount`, `chapterIds`.
+- **Exams index:** `{ subjectId, bankVersion, exams[], mockTemplates[] }`; each exam has
+  `id`, `title`, `group`, `durationMinutes`, `questionIds`, optional `materialId`,
+  `templateId`, `seed`; each template has `id`, `title`, `description`,
+  `durationMinutes`, `slots[{topics[], label}]` (≥ 1).
+- **Study guides index:** `{ subjectId, guides[] }`; each guide has `id`, `title`,
+  `chapterId`, `sectionRange`, `description`, `pdfUrl`, `pageCount`.
+- **Coverage matrix:** `{ totalQuestions, chapters[].sections[].questionIds }` checked for
+  consistency with the bank.
+
+Full rule list (uniqueness, references, coverage, templates): `docs/content-pipeline/validation-rules.md`.
+
+---
+
+## 5. Runtime validation
+
+- `web/src/lib/backup.ts` validates imported backup files with Zod (`format` ===
+  `"qb-student-backup"`, `formatVersion` === 1, shape of every table array) before writing.
+- `web/src/tests/content.test.ts` re-checks the synced registry: unique question ids, valid
+  exam references, mock templates present, material/guide files present.
+- Student records are written by the app itself through typed helpers; no user-supplied
+  content is executed or rendered as HTML (`react-markdown` with raw HTML disabled).

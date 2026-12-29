@@ -1,0 +1,928 @@
+{
+  "subjectId": "coa",
+  "bankVersion": 2,
+  "generatedAt": "2026-12-29T14:03:04.244Z",
+  "totalQuestions": 126,
+  "byType": {
+    "mcq": 50,
+    "msq": 11,
+    "true_false": 11,
+    "essay": 54
+  },
+  "bySourceType": {
+    "textbook": 85,
+    "reframed": 4,
+    "historical_exam": 37
+  },
+  "chapters": [
+    {
+      "chapterId": "ch1",
+      "title": "Computer Abstractions and Technology",
+      "range": "1.1–1.13",
+      "questionCount": 27,
+      "sections": [
+        {
+          "id": "1.1",
+          "title": "Introduction",
+          "status": "covered",
+          "questionCount": 1,
+          "questionIds": [
+            "coa-ch1-001"
+          ],
+          "concepts": [
+            "embedded-computers",
+            "classes-of-computers"
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Eight Great Ideas in Computer Architecture",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "coa-ch1-002",
+            "coa-ch1-003"
+          ],
+          "concepts": [
+            "eight-great-ideas",
+            "abstraction",
+            "prediction"
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Below Your Program",
+          "status": "covered",
+          "questionCount": 1,
+          "questionIds": [
+            "coa-ch1-004"
+          ],
+          "concepts": [
+            "compiler",
+            "assembler"
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "Under the Covers",
+          "status": "covered",
+          "questionCount": 1,
+          "questionIds": [
+            "coa-ch1-005"
+          ],
+          "concepts": [
+            "datapath",
+            "control",
+            "five-classic-components"
+          ]
+        },
+        {
+          "id": "1.5",
+          "title": "Technologies for Building Processors and Memory",
+          "status": "covered",
+          "questionCount": 1,
+          "questionIds": [
+            "coa-ch1-006"
+          ],
+          "concepts": [
+            "yield",
+            "die-size",
+            "fabrication"
+          ]
+        },
+        {
+          "id": "1.6",
+          "title": "Performance",
+          "status": "covered",
+          "questionCount": 12,
+          "questionIds": [
+            "coa-ch1-007",
+            "coa-ch1-008",
+            "coa-ch1-009",
+            "coa-ch1-010",
+            "coa-ch1-011",
+            "coa-f09-q1",
+            "coa-f09-q6",
+            "coa-f13-q1",
+            "coa-f13-q2",
+            "coa-f13-q3",
+            "coa-f17-q3",
+            "coa-m26a-q4"
+          ],
+          "concepts": [
+            "cpu-time",
+            "cpi",
+            "relative-performance",
+            "instruction-count",
+            "compiler",
+            "performance-equation",
+            "Amdahl's law",
+            "speedup",
+            "parallelism",
+            "serial bottleneck",
+            "parallelizable fraction",
+            "diminishing returns",
+            "CPU time equation",
+            "instruction count",
+            "CPI",
+            "clock cycle time",
+            "benchmarking",
+            "high-resolution timing",
+            "measurement pitfalls",
+            "serial fraction",
+            "multiprocessors",
+            "cost-performance",
+            "floating-point units",
+            "CPU performance equation",
+            "CPU time",
+            "clock rate",
+            "dimensional analysis",
+            "instructions per second",
+            "cycles",
+            "throughput",
+            "instruction mix",
+            "execution time"
+          ]
+        },
+        {
+          "id": "1.7",
+          "title": "The Power Wall",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "coa-ch1-012",
+            "coa-ch1-013"
+          ],
+          "concepts": [
+            "power-wall",
+            "dynamic-power",
+            "cmos",
+            "voltage-scaling"
+          ]
+        },
+        {
+          "id": "1.8",
+          "title": "The Sea Change: The Switch from Uniprocessors to Multiprocessors",
+          "status": "covered",
+          "questionCount": 3,
+          "questionIds": [
+            "coa-ch1-014",
+            "coa-ch1-015",
+            "coa-ch1-016"
+          ],
+          "concepts": [
+            "multicore",
+            "power-wall",
+            "amdahl",
+            "parallel-speedup",
+            "scaling"
+          ]
+        },
+        {
+          "id": "1.9",
+          "title": "Real Stuff: Benchmarking the Intel Core i7",
+          "status": "covered",
+          "questionCount": 1,
+          "questionIds": [
+            "coa-ch1-017"
+          ],
+          "concepts": [
+            "spec",
+            "benchmark",
+            "geometric-mean"
+          ]
+        },
+        {
+          "id": "1.10",
+          "title": "Fallacies and Pitfalls",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "coa-ch1-018",
+            "coa-ch1-019"
+          ],
+          "concepts": [
+            "mips",
+            "execution-time",
+            "fallacies",
+            "power",
+            "utilization"
+          ]
+        },
+        {
+          "id": "1.11",
+          "title": "Concluding Remarks",
+          "status": "covered",
+          "questionCount": 1,
+          "questionIds": [
+            "coa-ch1-020"
+          ],
+          "concepts": [
+            "isa",
+            "execution-time",
+            "parallelism"
+          ]
+        },
+        {
+          "id": "1.12",
+          "title": "Historical Perspective and Further Reading",
+          "status": "gap",
+          "questionCount": 0,
+          "questionIds": [],
+          "concepts": []
+        },
+        {
+          "id": "1.13",
+          "title": "Exercises",
+          "status": "gap",
+          "questionCount": 0,
+          "questionIds": [],
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "chapterId": "ch2",
+      "title": "Instructions: Language of the Computer",
+      "range": "2.1–2.14 (except 2.8, 2.9)",
+      "questionCount": 38,
+      "sections": [
+        {
+          "id": "2.1",
+          "title": "Introduction",
+          "status": "covered",
+          "questionCount": 1,
+          "questionIds": [
+            "coa-ch2-001"
+          ],
+          "concepts": [
+            "isa",
+            "abstraction"
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Operations of the Computer Hardware",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "coa-ch2-002",
+            "coa-m26b-q3"
+          ],
+          "concepts": [
+            "arithmetic instructions",
+            "register operands",
+            "MIPS arithmetic",
+            "mult and mflo",
+            "HI/LO registers",
+            "shift left",
+            "register conventions",
+            "rectangle area and perimeter"
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Operands of the Computer Hardware",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "coa-ch2-003",
+            "coa-m26a-q1"
+          ],
+          "concepts": [
+            "memory operands",
+            "byte addressing",
+            "array indexing",
+            "byte offset",
+            "load-store sequence",
+            "multicore",
+            "multi-process",
+            "synchronization",
+            "race condition"
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "Signed and Unsigned Numbers",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "coa-ch2-004",
+            "coa-ch2-005"
+          ],
+          "concepts": [
+            "two's complement",
+            "signed integers",
+            "unsigned range"
+          ]
+        },
+        {
+          "id": "2.5",
+          "title": "Representing Instructions in the Computer",
+          "status": "covered",
+          "questionCount": 10,
+          "questionIds": [
+            "coa-ch2-006",
+            "coa-ch2-007",
+            "coa-ch2-008",
+            "coa-ch2-009",
+            "coa-f09-q5",
+            "coa-f11-q2",
+            "coa-f11-q3",
+            "coa-f13-q4",
+            "coa-f14-q3",
+            "coa-m26a-q3"
+          ],
+          "concepts": [
+            "r-format",
+            "instruction encoding",
+            "i-format",
+            "instruction formats",
+            "fields",
+            "pc-relative addressing",
+            "two's complement",
+            "C-to-assembly translation",
+            "branch offset",
+            "machine encoding",
+            "field decomposition",
+            "register numbers",
+            "R-type fields",
+            "I-type fields",
+            "J-type fields",
+            "decimal encoding",
+            "jump target field",
+            "binary encoding",
+            "32-bit instruction word",
+            "opcode",
+            "leading zeros",
+            "R/I/J formats",
+            "MIPS I-format",
+            "register fields",
+            "hexadecimal",
+            "two's complement immediate",
+            "sw",
+            "addi",
+            "I-format",
+            "R-format",
+            "funct field",
+            "MIPS machine code",
+            "hexadecimal encoding"
+          ]
+        },
+        {
+          "id": "2.6",
+          "title": "Logical Operations",
+          "status": "covered",
+          "questionCount": 1,
+          "questionIds": [
+            "coa-ch2-010"
+          ],
+          "concepts": [
+            "logical operations",
+            "nor",
+            "bitwise not"
+          ]
+        },
+        {
+          "id": "2.7",
+          "title": "Instructions for Making Decisions",
+          "status": "covered",
+          "questionCount": 6,
+          "questionIds": [
+            "coa-ch2-011",
+            "coa-ch2-012",
+            "coa-ch2-013",
+            "coa-f11-q1",
+            "coa-f13-q5",
+            "coa-f14-q2"
+          ],
+          "concepts": [
+            "slt",
+            "conditional set",
+            "conditional branches",
+            "pseudoinstructions",
+            "loop translation",
+            "array indexing",
+            "byte offset",
+            "sll by 2",
+            "slt and beq",
+            "register allocation",
+            "pointer arithmetic",
+            "MIPS loops",
+            "register clobbering",
+            "function preconditions",
+            "store word",
+            "debugging assembly",
+            "MIPS functions",
+            "calling convention",
+            "stack frame",
+            "jal/jr",
+            "string traversal",
+            "slt and pseudoinstructions"
+          ]
+        },
+        {
+          "id": "2.10",
+          "title": "MIPS Addressing for 32-Bit Immediates and Addresses",
+          "status": "covered",
+          "questionCount": 3,
+          "questionIds": [
+            "coa-ch2-014",
+            "coa-ch2-015",
+            "coa-ch2-023"
+          ],
+          "concepts": [
+            "lui",
+            "32-bit constants",
+            "zero extension",
+            "j-format",
+            "pseudodirect addressing",
+            "pc-relative addressing"
+          ]
+        },
+        {
+          "id": "2.11",
+          "title": "Parallelism and Instructions: Synchronization",
+          "status": "covered",
+          "questionCount": 3,
+          "questionIds": [
+            "coa-ch2-016",
+            "coa-ch2-017",
+            "coa-ch2-024"
+          ],
+          "concepts": [
+            "synchronization",
+            "load linked store conditional",
+            "atomic exchange",
+            "ll-sc"
+          ]
+        },
+        {
+          "id": "2.12",
+          "title": "Translating and Starting a Program",
+          "status": "covered",
+          "questionCount": 3,
+          "questionIds": [
+            "coa-ch2-018",
+            "coa-ch2-019",
+            "coa-m26a-q2"
+          ],
+          "concepts": [
+            "translation hierarchy",
+            "toolchain",
+            "assembler",
+            "linker",
+            "loader",
+            "C-MIPS correspondence",
+            "array indexing",
+            "pointers",
+            "register-to-variable mapping"
+          ]
+        },
+        {
+          "id": "2.13",
+          "title": "A C Sort Example to Put It All Together",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "coa-ch2-020",
+            "coa-ch2-025"
+          ],
+          "concepts": [
+            "word addressing",
+            "shift left",
+            "procedure call",
+            "leaf procedure",
+            "swap"
+          ]
+        },
+        {
+          "id": "2.14",
+          "title": "Arrays versus Pointers",
+          "status": "covered",
+          "questionCount": 3,
+          "questionIds": [
+            "coa-ch2-021",
+            "coa-ch2-022",
+            "coa-f17-q2"
+          ],
+          "concepts": [
+            "pointers",
+            "array addressing",
+            "arrays",
+            "strength reduction",
+            "arrays vs pointers",
+            "index loop",
+            "pointer induction variable",
+            "sltu",
+            "MIPS encoding",
+            "performance comparison"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch4",
+      "title": "The Processor",
+      "range": "4.1–4.10",
+      "questionCount": 37,
+      "sections": [
+        {
+          "id": "4.1",
+          "title": "Introduction",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "coa-ch4-001",
+            "coa-f09-q2"
+          ],
+          "concepts": [
+            "performance equation",
+            "cpi",
+            "single-cycle implementation",
+            "multi-cycle implementation",
+            "clock period",
+            "CPI",
+            "critical path",
+            "hardware reuse",
+            "functional units"
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Logic Design Conventions",
+          "status": "covered",
+          "questionCount": 1,
+          "questionIds": [
+            "coa-ch4-002"
+          ],
+          "concepts": [
+            "combinational logic",
+            "state element",
+            "edge-triggered clocking"
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "Building a Datapath",
+          "status": "covered",
+          "questionCount": 4,
+          "questionIds": [
+            "coa-ch4-003",
+            "coa-ch4-004",
+            "coa-ch4-005",
+            "coa-f09-q3"
+          ],
+          "concepts": [
+            "branch target",
+            "sign extension",
+            "beq datapath",
+            "multiplexor",
+            "address calculation",
+            "single-cycle datapath",
+            "jump target",
+            "PC source selection",
+            "control signals"
+          ]
+        },
+        {
+          "id": "4.4",
+          "title": "A Simple Implementation Scheme",
+          "status": "covered",
+          "questionCount": 9,
+          "questionIds": [
+            "coa-ch4-006",
+            "coa-ch4-007",
+            "coa-ch4-008",
+            "coa-ch4-009",
+            "coa-f11-q4",
+            "coa-f11-q5",
+            "coa-f17-q1",
+            "coa-m26b-q1",
+            "coa-m26b-q2"
+          ],
+          "concepts": [
+            "control word",
+            "r-format",
+            "lw control",
+            "control signals",
+            "single-cycle datapath",
+            "pc logic",
+            "branch and zero",
+            "single-cycle implementation",
+            "CPI = 1",
+            "critical path",
+            "clock period",
+            "timeline",
+            "dynamic instruction count",
+            "multi-cycle implementation",
+            "instruction steps",
+            "variable CPI",
+            "functional unit reuse",
+            "non-pipelined execution",
+            "branch target",
+            "PC-relative addressing",
+            "shift left 2",
+            "sign extension",
+            "byte addressing",
+            "word alignment",
+            "single-cycle processor",
+            "instruction memory",
+            "data memory",
+            "structural hazard",
+            "Harvard architecture",
+            "multi-cycle processor",
+            "control word decoding",
+            "R-format instruction",
+            "ALUOp",
+            "funct field",
+            "main control unit"
+          ]
+        },
+        {
+          "id": "4.5",
+          "title": "An Overview of Pipelining",
+          "status": "covered",
+          "questionCount": 3,
+          "questionIds": [
+            "coa-ch4-010",
+            "coa-ch4-011",
+            "coa-ch4-012"
+          ],
+          "concepts": [
+            "pipeline clock",
+            "ideal speedup",
+            "throughput",
+            "pipelining",
+            "pipeline registers"
+          ]
+        },
+        {
+          "id": "4.6",
+          "title": "Pipelined Datapath and Control",
+          "status": "covered",
+          "questionCount": 3,
+          "questionIds": [
+            "coa-ch4-013",
+            "coa-ch4-014",
+            "coa-f11-q6"
+          ],
+          "concepts": [
+            "pipeline registers",
+            "destination register",
+            "pipelined lw",
+            "control passing",
+            "5-stage pipeline",
+            "pipeline stall",
+            "RAW data hazard",
+            "load-use hazard",
+            "branch flush",
+            "control hazard",
+            "CPI",
+            "pipeline timeline"
+          ]
+        },
+        {
+          "id": "4.7",
+          "title": "Data Hazards: Forwarding versus Stalling",
+          "status": "covered",
+          "questionCount": 9,
+          "questionIds": [
+            "coa-ch4-015",
+            "coa-ch4-016",
+            "coa-ch4-017",
+            "coa-ch4-018",
+            "coa-ch4-019",
+            "coa-f09-q4",
+            "coa-f11-q7",
+            "coa-f14-q4",
+            "coa-f16-q1"
+          ],
+          "concepts": [
+            "forwarding",
+            "ex/mem",
+            "load-use hazard",
+            "stall",
+            "hazard detection unit",
+            "bubble",
+            "forwarding unit",
+            "hazard detection",
+            "pipeline stall",
+            "load-use data hazard",
+            "raw hazard",
+            "war anti-dependence",
+            "branch control hazard",
+            "branch flush",
+            "code scheduling",
+            "RAW data hazard",
+            "control hazard",
+            "WAR/WAW",
+            "structural hazard",
+            "load-use interlock",
+            "branch prediction",
+            "loop unrolling",
+            "single-cycle datapath",
+            "multi-cycle datapath",
+            "5-stage pipeline",
+            "RAW dependency",
+            "CPI",
+            "data hazard",
+            "stall bubble",
+            "branch delay slot"
+          ]
+        },
+        {
+          "id": "4.8",
+          "title": "Control Hazards",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "coa-ch4-020",
+            "coa-ch4-021"
+          ],
+          "concepts": [
+            "control hazard",
+            "branch penalty",
+            "flush",
+            "branch prediction"
+          ]
+        },
+        {
+          "id": "4.9",
+          "title": "Exceptions",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "coa-ch4-022",
+            "coa-ch4-023"
+          ],
+          "concepts": [
+            "exceptions",
+            "epc",
+            "cause register",
+            "exception pipeline",
+            "flush"
+          ]
+        },
+        {
+          "id": "4.10",
+          "title": "Parallelism via Instructions",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "coa-ch4-024",
+            "coa-ch4-025"
+          ],
+          "concepts": [
+            "loop unrolling",
+            "register renaming",
+            "antidependence",
+            "instruction-level parallelism",
+            "multiple issue",
+            "speculation"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch5",
+      "title": "Large and Fast: Exploiting Memory Hierarchy",
+      "range": "5.1–5.5",
+      "questionCount": 24,
+      "sections": [
+        {
+          "id": "5.1",
+          "title": "Introduction",
+          "status": "covered",
+          "questionCount": 5,
+          "questionIds": [
+            "coa-ch5-001",
+            "coa-ch5-002",
+            "coa-f14-q1",
+            "coa-f16-q3",
+            "coa-f17-q4"
+          ],
+          "concepts": [
+            "temporal locality",
+            "spatial locality",
+            "memory hierarchy",
+            "locality",
+            "block",
+            "cache line",
+            "row-major order",
+            "loop interchange",
+            "performance measurement",
+            "array traversal",
+            "MIPS assembly",
+            "R-type/I-type/J-type encoding",
+            "branch offset",
+            "row-major layout",
+            "loop blocking",
+            "pointer traversal"
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "Memory Technologies",
+          "status": "covered",
+          "questionCount": 3,
+          "questionIds": [
+            "coa-ch5-003",
+            "coa-ch5-004",
+            "coa-ch5-005"
+          ],
+          "concepts": [
+            "dram",
+            "refresh",
+            "flash memory",
+            "wear leveling",
+            "magnetic disk",
+            "rotational latency"
+          ]
+        },
+        {
+          "id": "5.3",
+          "title": "The Basics of Caches",
+          "status": "covered",
+          "questionCount": 7,
+          "questionIds": [
+            "coa-ch5-006",
+            "coa-ch5-007",
+            "coa-ch5-008",
+            "coa-ch5-009",
+            "coa-ch5-010",
+            "coa-f14-q5",
+            "coa-f16-q2"
+          ],
+          "concepts": [
+            "direct-mapped cache",
+            "address mapping",
+            "cache tag",
+            "write-through",
+            "write-back",
+            "write buffer",
+            "cache block size",
+            "miss penalty",
+            "cache capacity",
+            "address breakdown",
+            "block size",
+            "tag/index/offset",
+            "valid bit",
+            "dirty bit",
+            "cache size calculation",
+            "address bits",
+            "tag width",
+            "MiB conversion"
+          ]
+        },
+        {
+          "id": "5.4",
+          "title": "Measuring and Improving Cache Performance",
+          "status": "covered",
+          "questionCount": 7,
+          "questionIds": [
+            "coa-ch5-011",
+            "coa-ch5-012",
+            "coa-ch5-013",
+            "coa-ch5-014",
+            "coa-ch5-015",
+            "coa-ch5-016",
+            "coa-ch5-017"
+          ],
+          "concepts": [
+            "amat",
+            "cache performance",
+            "set-associative cache",
+            "lru replacement",
+            "multilevel cache",
+            "local miss rate",
+            "associativity",
+            "fully associative cache",
+            "tag comparison",
+            "cache stalls",
+            "cpi",
+            "miss penalty"
+          ]
+        },
+        {
+          "id": "5.5",
+          "title": "Dependable Memory Hierarchy",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "coa-ch5-018",
+            "coa-ch5-019"
+          ],
+          "concepts": [
+            "hamming code",
+            "ecc",
+            "parity bits",
+            "reliability",
+            "availability",
+            "sec-ded"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "os",
+  "status": "coming-soon",
+  "order": 2,
+  "name": "Operating Systems",
+  "shortName": "OS",
+  "icon": "layers",
+  "accent": "rust",
+  "courseCode": "CS341",
+  "description": "Processes, threads, scheduling, synchronization, memory management and file systems. Content will be added after the Computer Architecture subject is validated.",
+  "academicYear": "3",
+  "semester": "Fall 2026/2027",
+  "departmentId": "computer-science",
+  "organizationType": "mixed",
+  "examSchedule": {
+    "examDate": "2027-01-02T09:00:00+02:00",
+    "examEnd": "2027-01-02T11:00:00+02:00",
+    "timezone": "Africa/Cairo",
+    "label": "Final exam · CS341",
+    "slot": "9:00 – 11:00",
+    "source": "Final Exams Schedule General Programs - Fall 2026-2027 - V1.pdf"
+  },
+  "chapters": [],
+  "lectures": [],
+  "labs": [],
+  "questionBankVersion": 1
+}

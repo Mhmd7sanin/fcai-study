@@ -1,0 +1,45 @@
+{
+  "subjectId": "coa",
+  "guides": [
+    {
+      "id": "ch1-computer-abstractions",
+      "title": "Chapter 1 — Computer Abstractions and Technology",
+      "chapterId": "ch1",
+      "sectionRange": "1.1–1.11",
+      "description": "The eight great ideas, below-your-program, technology trends, performance, the power wall and the move to multiprocessors — with worked Amdahl and CPU-time examples.",
+      "generatedAt": "2026-12-28T00:00:00Z",
+      "pdfUrl": "/content/coa/study-guides/ch1-computer-abstractions.pdf",
+      "pageCount": 22
+    },
+    {
+      "id": "ch2-instructions",
+      "title": "Chapter 2 — Instructions: Language of the Computer",
+      "chapterId": "ch2",
+      "sectionRange": "2.1–2.14 (except 2.8, 2.9)",
+      "description": "Hardware operations and operands, signed numbers, R/I/J instruction encoding, logical and branch instructions, 32-bit immediates, program start-up, and arrays versus pointers — with worked encodings and C→MIPS translations.",
+      "generatedAt": "2026-12-28T00:00:00Z",
+      "pdfUrl": "/content/coa/study-guides/ch2-instructions.pdf",
+      "pageCount": 22
+    },
+    {
+      "id": "ch4-processor",
+      "title": "Chapter 4 — The Processor",
+      "chapterId": "ch4",
+      "sectionRange": "4.1–4.10",
+      "description": "Logic design, building the datapath, single-cycle control (including the class 9-bit control word), pipelining, data and control hazards, forwarding, exceptions and instruction-level parallelism — with worked pipeline tables.",
+      "generatedAt": "2026-12-28T00:00:00Z",
+      "pdfUrl": "/content/coa/study-guides/ch4-processor.pdf",
+      "pageCount": 24
+    },
+    {
+      "id": "ch5-memory-hierarchy",
+      "title": "Chapter 5 — Large and Fast: Exploiting Memory Hierarchy",
+      "chapterId": "ch5",
+      "sectionRange": "5.1–5.5",
+      "description": "Locality, memory technologies, cache basics (direct-mapped, set-associative, fully associative), measuring and improving cache performance (AMAT, CPI stalls), and dependable memory (Hamming SEC/DED) — with worked cache-size calculations.",
+      "generatedAt": "2026-12-28T00:00:00Z",
+      "pdfUrl": "/content/coa/study-guides/ch5-memory-hierarchy.pdf",
+      "pageCount": 21
+    }
+  ]
+}

@@ -1,226 +1,237 @@
 # System Architecture
 
-**Project:** Professor-Based Exam Preparation & Study Platform  
-**Pattern:** MVVM (rich client) + Content-Driven Modular Monolith  
-**Date:** 2026-12-27  
-**Status:** Proposed (pending review)
+**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Pattern:** MVVM (rich client) + content-driven modular monolith, static export
+**Date:** 2026-12-29
+**Status:** Implemented (decisions in `docs/decisions/architecture-decisions.md`)
 
 ---
 
-## 1. Architecture Pattern Decision
-
-**Selected: MVVM (rich client) with a content-driven modular monolith.**
-
-### Why MVVM over MVC / Clean Architecture
+## 1. Decision Summary
 
 | Factor | Decision | Reason |
 |---|---|---|
-| UI richness | Rich client | Exam engine is highly interactive (one question at a time, checking, timing, pause/resume, exam simulation). Needs ViewModel hooks managing per-session state. |
-| Team size | Small (1–2 devs initially) | Clean Architecture's layering overhead is unjustified. MVVM gives separation without ceremony. |
-| Lifecycle | 3+ year, subject-extensible | Content-driven modular monolith lets us add subjects via config + data, not new page code. |
-| Testability | High | ViewModel hooks are pure-ish JS/TS, unit-testable without DOM. |
-| Complexity | Moderate | Exam engine has real domain logic (timing, seeding, resume, modes) — worth isolating in domain/service layer per feature. |
+| Delivery | Pure static export (`next build` → `web/out/`), no server runtime | No accounts, no backend; deployable to any static host |
+| UI | MVVM-style rich client: feature components + hooks + pure logic in `src/lib` | Exam engine needs client timers, Dexie persistence, pause/resume, seeded generation |
+| Structure | Content-driven modular monolith organised by **feature** (not layer) | One feature = one directory with its UI, logic usage and tests |
+| Extensibility | Subjects are data (`data/subjects/*.subject.json` + datasets), never code | Adding OS or future subjects requires no new pages |
+| Persistence | Dexie/IndexedDB `qb-prep` with versioned migrations + JSON backup | Survives refresh, supports migrations, export/import, no remote DB |
+| Content | Build-time datasets synced into `web/src/content` (typed registry) and `web/public/content` (files) | No runtime API; content validation happens before build |
 
-### Why not MVC (server-rendered)
-Exam simulation needs client-side timer, per-question thinking time, pause/resume, and local persistence. Server-rendered MVC would force round-trips for every interaction — incompatible with "no runtime backend" and good UX.
-
-### Why not Clean Architecture / Microservices
-Over-engineering for a single-subject-first, static, browser-based product. Microservices add operational complexity with zero benefit (no backend, no team split). Re-evaluate if we reach 6+ developers or independent deploy needs.
-
----
-
-## 2. Content-Driven Modular Monolith Structure
-
-The application is organized by **feature** (vertical slices), not by technical layer. Each feature owns its schema, API, domain, persistence, validation, UI, and tests.
-
-```
-src/
-├── features/           # One directory per vertical-slice feature
-│   ├── auth/           # (not used — no accounts)
-│   ├── subjects/       # Subject selection + configuration
-│   ├── sidebar/        # Persistent subject workspace sidebar + countdown
-│   ├── materials/      # Original Materials (PDF viewer)
-│   ├── study-guides/   # Visual Study Guides (generated PDF viewer)
-│   ├── exams/          # Historical exam listings + launch
-│   ├── practice/       # Chapter/lecture practice selection
-│   ├── exam-engine/    # Core exam engine (modes, timing, question types)
-│   ├── results/        # Results + review page
-│   ├── saved/          # Saved/bookmarked questions
-│   └── generated-exams/# Seeded professor-style mock generation
-├── shared/             # Cross-feature code
-│   ├── kernel/         # Value objects, base types, result types
-│   ├── middleware/     # Auth(none), rate-limit(none), logging
-│   └── lib/            # date formatting, encryption, http client
-├── core/               # Infrastructure
-│   ├── database/       # Dexie schema + migrations
-│   ├── cache/          # (none needed — static content)
-│   └── config/         # App config, subject registry
-└── content/            # Build-time content (JSON datasets, copied to public/)
-```
-
-### Per-feature directory contract (non-negotiable)
-
-```
-src/features/{feature}/
-├── api/{feature}Controller.ts        # Route handlers (<100 lines)
-├── domain/
-│   ├── {feature}Entity.ts            # Business rules, zero deps (<80 lines)
-│   └── {feature}Service.ts           # Use cases (<150 lines)
-├── persistence/
-│   ├── {feature}Repository.ts        # Port interface (<60 lines)
-│   └── {feature}RepositoryImpl.ts    # Dexie adapter (<100 lines)
-├── validation/
-│   └── {feature}Validator.ts         # Zod schemas (<100 lines)
-├── ui/
-│   ├── use{Feature}ViewModel.ts      # Business hook (<150 lines)
-│   ├── use{Feature}ViewController.ts # UI glue hook (<80 lines)
-│   ├── {Feature}Page.tsx             # View — pure JSX (<100 lines)
-│   └── components/                   # Dumb components (<80 lines each)
-├── {feature}.types.ts                # TS types (<80 lines)
-├── {feature}.api.ts                  # API client calls (<80 lines)
-├── {feature}.store.ts                # Zustand/state slice (<120 lines) — only if cross-component state needed
-├── {feature}.mapper.ts               # DTO <-> domain (<60 lines)
-└── __tests__/
-    ├── {feature}Service.test.ts
-    ├── {feature}Validator.test.ts
-    └── {feature}Page.test.tsx
-```
-
-**Rules:** Every code file < 150 lines. Every feature owns its directory. No horizontal slicing. Every sprint ships user-visible value.
+**Why not a server-app / MVC / Clean Architecture:** there is no server and no request
+pipeline; the domain is small and stable; a separate controller/service/repository layer per
+feature would be ceremony without benefit. **Why not microservices:** no backend, single
+deployment artefact.
 
 ---
 
-## 3. Subject-Extensibility Model
+## 2. Runtime Architecture
 
-A subject is added via **configuration + content datasets only** — no new page components per subject.
+```text
+Browser (static files from any host)
+┌──────────────────────────────────────────────────────────────────────┐
+│ Next.js static export (web/out/)                                     │
+│  app/ routes ──► feature components (client islands where needed)   │
+│     │                    │                                            │
+│     │                    ├─ src/lib/*   pure logic (grading, mocks,  │
+│     │                    │              session, clock, backup, …)   │
+│     │                    └─ Dexie ──► IndexedDB "qb-prep"            │
+│     │                                                                │
+│     └─ src/content/*.json  (bundled at build time by sync-content)   │
+│  public/content/coa/... (PDFs, scans, guide PDFs)                   │
+│  public/pdfium.wasm (EmbedPDF engine, self-hosted)                  │
+└──────────────────────────────────────────────────────────────────────┘
+        ▲ built by
+┌───────┴──────────────────────────────────────────────────────────────┐
+│ Repo pipeline (Node): sync-content.mjs, copy-pdf-worker.mjs,         │
+│ scripts/* validation, Typst guide compilation, data/, subjects/      │
+└──────────────────────────────────────────────────────────────────────┘
+```
 
-### Subject configuration (`data/subjects/<subject-id>.subject.json`)
+No analytics, no external fonts, no CDN requests, no third-party runtime calls.
+
+---
+
+## 3. Source Organisation (`web/src`)
+
+| Area | Path | Responsibility |
+|---|---|---|
+| Routes | `app/` | Prerendered pages, metadata, `generateStaticParams`, Suspense wrappers for `/take` and `/results` |
+| Features | `features/<name>/` | UI + local state for one slice: `home`, `shell`, `workspace`, `materials`, `guides`, `viewer`, `exams`, `mocks`, `practice`, `engine`, `results`, `saved`, `portability` |
+| Domain / logic | `lib/` | `types`, `content`, `records`, `db`, `session`, `session-clock`, `session-result`, `grade`, `mocks`, `seed`, `attempts`, `backup`, `question-utils`, `hooks`, `route-params`, `utils` |
+| UI kit | `components/ui/` | Accessible primitives (`Button`, `Badge`, `Dialog`, `Field`/inputs, `PageHeader`, `LoadingBlock`, `ErrorState`, `EmptyState`, `Markdown`) |
+| Generated content | `content/` | Gitignored registry written by `scripts/sync-content.mjs` (`subjects.json`, `<id>/*.json`, `index.ts`) |
+| Tests | `tests/` | Vitest setup + 6 unit/integration suites |
+
+### Feature modules
+
+| Feature | Key files | Notes |
+|---|---|---|
+| `home` | `subject-card.tsx` | Subject grid cards |
+| `shell` | `subject-shell.tsx`, `sidebar-content.tsx`, `sidebar-nav.tsx`, `countdown.tsx`, `subject-icon.tsx` | Layout, drawer, navigation, Cairo countdown |
+| `workspace` | `workspace-overview.tsx`, `coming-soon-workspace.tsx`, `chapter-index.tsx`, `activity-lists.tsx` | Subject landing |
+| `materials` | `materials-index.tsx`, `material-viewer.tsx` | Original materials |
+| `guides` | `guides-index.tsx`, `guide-viewer.tsx` | Visual study guides |
+| `viewer` | `pdf-viewer.tsx` | EmbedPDF dynamic wrapper |
+| `exams` | `exam-list.tsx`, `exam-setup.tsx`, `exam-setup-parts.tsx` | Lists, setup, history |
+| `mocks` | `mocks-page.tsx`, `mock-builder.tsx`, `generated-list.tsx` | Predefined + builder + saved papers |
+| `practice` | `practice-hub.tsx`, `practice-scope.tsx` | Scope selection |
+| `engine` | `take-route.tsx`, `take-session.tsx`, `question-card.tsx`, `option-list.tsx`, `essay-response.tsx`, `question-palette.tsx`, `use-start-session.ts` | Attempt engine |
+| `results` | `results-route.tsx`, `results-view.tsx`, `question-review.tsx` | Summary + review |
+| `saved` | `saved-list.tsx` | Bookmarks |
+| `portability` | `backup-dialog.tsx` | Export / import / erase |
+
+### Deviation from the initial per-feature layer contract
+
+The Phase 0 template proposed `api/`, `domain/`, `persistence/`, `validation/`, `ui/` folders
+inside each feature. With no server, there are no HTTP controllers, and shared logic is
+small enough to live in `src/lib/*` (pure, directly unit-tested) rather than duplicated
+per-feature. The invariants kept: every feature owns one directory, UI never talks to Dexie
+directly except through `lib/attempts.ts` / `lib/db.ts` helpers, and pure functions are
+tested without DOM. Several large components exceed the 150-line guideline (noted in
+`docs/implementation/progress.md`).
+
+---
+
+## 4. Subject-Extensibility Model
+
+A subject is a config file plus four dataset files:
+
+```text
+data/
+├── subjects/<id>.subject.json          # identity, schedule, chapters, lectures, labs
+├── materials/<id>/index.json           # original files catalog (+ sourceFile, text)
+├── exams/<id>/index.json               # exams, mockTemplates
+├── study-guides/<id>/index.json        # guide metadata → pdfUrl
+└── questions/<id>/
+    ├── bank.json                       # { subjectId, version, generatedAt, questions[] }
+    ├── parts/*.json                    # authored parts (source of bank.json)
+    └── coverage-matrix.json            # generated by `npm run coverage`
+```
+
+`web/scripts/sync-content.mjs` copies these into `src/content/` (rewriting paths as
+needed), copies raw subject files to `public/content/<id>/originals/…` and guide PDFs to
+`public/content/<id>/study-guides/…`, and writes `src/content/index.ts` with typed getters:
+`getSubjects()`, `getSubject(id)`, `getMaterialsIndex(id)`, `getExamsIndex(id)`,
+`getGuidesIndex(id)`, `getBank(id)`.
+
+Example keys in `data/subjects/coa.subject.json`:
 
 ```json
 {
-  "id": "computer-architecture",
-  "name": "Computer Architecture and Organization",
-  "shortName": "CAO",
-  "description": "...",
-  "academicYear": "3",
-  "departmentId": "computer-science",
-  "organizationType": "lecture",   // "lecture" | "chapter" | "mixed"
+  "id": "coa", "status": "available", "order": 1,
+  "name": "Computer Architecture and Organization", "shortName": "CAO",
+  "courseCode": "CS331", "icon": "cpu", "accent": "navy",
+  "organizationType": "lecture", "semester": "Fall 2026/2027",
   "examSchedule": {
-    "midterm": [{ "id": "midterm-2026", "title": "Midterm 2026", "pdf": "..." }],
-    "final": [{ "id": "final-2025", ... }],
-    "examDate": "2027-01-15T10:00:00",
-    "examTimezone": "Africa/Cairo"
+    "examDate": "2027-01-05T09:00:00+02:00",
+    "examEnd": "2027-01-05T11:00:00+02:00",
+    "timezone": "Africa/Cairo", "label": "Final exam · CS331",
+    "slot": "9:00 – 11:00",
+    "source": "Final Exams Schedule General Programs - Fall 2026-2027 - V1.pdf"
   },
-  "chapters": [ { "id": "ch1", "title": "...", "range": "1.1-1.15" } ],
-  "lectures": [ { "id": "lec-01", "title": "...", "pdf": "..." } ],
-  "materials": [ ... ],
-  "studyGuides": [ ... ],
-  "exams": [ ... ],
-  "questionBankVersion": 1
+  "chapters": [{ "id": "ch1", "number": 1, "title": "…", "range": "1.1–1.13", "sections": [] }],
+  "lectures": [{ "id": "lec-01", "title": "…", "chapterId": "ch1" }],
+  "labs": [{ "id": "lab-1", "title": "…" }],
+  "questionBankVersion": 2
 }
 ```
 
-**Relationships supported:**
-- Questions → chapters, lectures, sections, source documents
-- Exams → questions
-- Study guides → source ranges (chapter/lecture sections)
-- Materials → original PDFs
-
-**No assumption:** A subject need not have both chapters and lectures. `organizationType` declares which is primary.
+No page, route or component references a subject id; `coa` and `os` are both rendered by
+`app/subjects/[id]/…` from the registry.
 
 ---
 
-## 4. Separation of Concerns (12 responsibilities)
+## 5. Core Runtime Flows
 
-| # | Responsibility | Location |
+### Start an attempt
+
+```
+Exam setup / Practice scope / Mock builder / Saved list
+  → useStartSession() → createSession(...)               [lib/session.ts]
+  → db.sessions.put(session)                              [lib/db.ts]
+  → router.push(`/take/?session=${session.id}`)
+```
+
+- Simulation: `durationMinutes` + `deadlineAt = now + duration`.
+- Practice: no deadline; elapsed timer only.
+
+### Answer & autosave (`/take`)
+
+```
+take-route loads session from Dexie, rehydrates open timing segments, redirects if completed
+  → take-session renders current question (question-card / option-list / essay-response)
+  → answers mutate local session state; debounced 300ms persist via db.sessions.put
+  → pagehide / visibilitychange flush; pause flushes and sets pausedAt
+  → every tick: if simulation and now >= deadlineAt → auto-submit
+```
+
+### Submit & results
+
+```
+completeSession(session, bankVersion)                     [lib/session-result.ts / lib/session.ts]
+  → grades objective answers, computes timing & score    [lib/grade.ts]
+  → saves ResultRecord snapshot (questions + answers)     [lib/attempts.ts]
+  → marks session completed with resultId, updates progress once
+  → router.replace(`/results/?resultId=${result.id}`)
+Results page reads only the stored snapshot; essay self-assessment updates the snapshot in
+place (partial = half marks).
+```
+
+### Backup
+
+```
+BackupDialog → buildBackup() (Zod-validated format qb-student-backup v1)
+  → download JSON; import (merge/replace) → restore via Zod schema; erase-all clears tables
+```
+
+---
+
+## 6. Security & Privacy Model (no backend)
+
+| Control | OWASP ref | Implementation |
 |---|---|---|
-| 1 | Application UI | `src/features/*/ui/` + `src/shared/` |
-| 2 | Subject configuration | `core/config/` + `data/subjects/*.json` |
-| 3 | Content catalog | `data/manifests/catalog.json` (generated) |
-| 4 | Original documents | `web/public/content/<subject>/originals/` |
-| 5 | Generated study guides | `web/public/content/<subject>/study-guides/` |
-| 6 | Question datasets | `data/questions/<subject>/` |
-| 7 | Exam definitions | `data/exams/<subject>/` |
-| 8 | Question generation/validation tools | `scripts/question-processing/` |
-| 9 | Exam engine | `src/features/exam-engine/` |
-| 10 | Local persistence | `core/database/` (Dexie) + feature repository adapters |
-| 11 | Results and review | `src/features/results/` |
-| 12 | PDF generation | `scripts/pdf-generation/` (Typst) |
+| No auth surface | — | No login, tokens, cookies, or accounts; nothing to bypass |
+| No remote exfiltration | — | Zero analytics/trackers; no network calls carrying student data |
+| XSS in content | A03 | React escapes everything; Markdown via `react-markdown` + `remark-gfm` with raw HTML disabled |
+| Local data exposure | A01 | Student data stays in same-origin IndexedDB; no PII collected |
+| Backup import safety | A08 | `lib/backup.ts` validates format, version and shape with Zod before writing |
+| PDF handling | — | EmbedPDF + self-hosted `pdfium.wasm`; PDFs are same-origin static files; no external viewer |
+| Content integrity | — | Zod validation + semantic rules in CI (`validate:questions`, `validate:content`); invalid content fails the build |
+| Dependency risk | A06 | Dependencies pruned to a minimal set; `npm audit` clean at release (Next.js upgraded to 16.5.3 for advisories) |
 
-**Question renderer is never coupled to a subject.** It renders `Question` entities generically; subject context comes only from metadata.
+**Threat model:** the realistic threats are local data loss (browser data cleared) and
+content errors. Mitigations are export/import, immutable result snapshots and automated
+content validation — not server controls. See `docs/implementation/risk-register.md`.
 
 ---
 
-## 5. Data Flow (Request Lifecycle)
+## 7. Deployment
 
+```text
+web/out/
+├── index.html, 404.html
+├── subjects/coa/<route>/index.html        # 70+ prerendered pages
+├── take/index.html, results/index.html    # client-rendered shells
+├── _next/static/...                       # JS/CSS chunks
+├── content/coa/originals/...              # original PDFs, JPG scans
+├── content/coa/study-guides/*.pdf         # 4 guide PDFs
+└── pdfium.wasm
 ```
-Student opens subject
-  → subjects/Feature loads subject config from data/subjects/<id>.json
-  → sidebar renders Study / Exams / Practice groups from config
-  → countdown reads examSchedule.examDate + Africa/Cairo timezone
 
-Student opens Original Material PDF
-  → materials/Feature renders EmbedPDF viewer
-  → ?page=N deep-link; scroll tracked locally (no analytics)
-
-Student starts an exam
-  → exam-engine/Feature: setup screen (exam name, type, count, duration, modes)
-  → on Start: create exam session in Dexie with deadline = now + duration
-  → render one question at a time (generic Question renderer)
-  → Practice mode: check answer → reveal + explanation immediately
-  → Exam simulation: no reveal; navigate freely; submit → reveal all
-
-Student finishes
-  → results/Feature: snapshot attempt + questions into Dexie (immutable)
-  → show summary, timing breakdown, per-question review
-
-Student returns later
-  → load stored attempt snapshot from Dexie
-  → historical result unchanged even if question bank updates
-```
+- Build: `cd web && npm run build` (runs `copy-pdf-worker` + `sync-content` first). The
+  `web/scripts/serve-out.mjs` helper serves `out/` locally on `127.0.0.1:3100` for E2E and
+  manual checks of the exported build.
+- Any static host works (GitHub Pages, Netlify, S3/CDN, Nginx). `trailingSlash: true` makes
+  directory-index resolution predictable.
+- No runtime environment variables, secrets or server code.
 
 ---
 
-## 6. Security Model (Browser-Only, No Backend)
+## 8. Decision Log
 
-| Control | OWASP Ref | Implementation |
-|---|---|---|
-| No auth/session | — | No login, no tokens, no cookies for students |
-| No remote data exfil | — | No fetch/XHR to student data; all persistence local |
-| XSS in question content | A03:2021 | Question text rendered via React (auto-escaping); dangerous HTML only via vetted `react-markdown` + `remark-gfm` allowlist |
-| Local storage exposure | A01:2021 | Dexie data is same-origin only; no sensitive PII stored (students are anonymous) |
-| PDF safety | — | PDFs served same-origin; EmbedPDF sandboxed; no JS execution in PDFs |
-| Content integrity | — | Ingestion scripts validate manifests; corrupted PDFs flagged, not silently ignored |
-
-**Threat model:** The main threat is local data loss (browser clear) and content inaccuracies — mitigated by export/import and content-validation tests, not by server controls.
-
----
-
-## 7. Deployment Architecture
-
-```
-[Static Host / CDN]
-    └── out/ (Next.js static export)
-        ├── _next/ (JS chunks)
-        ├── content/<subject>/originals/*.pdf
-        ├── content/<subject>/study-guides/*.pdf
-        └── data/<subject>/*.json (catalog + questions + exams)
-```
-
-- No server, no database, no build-time secrets required for runtime.
-- Build-time: ingestion scripts run locally/CI to convert `content/` (raw uploads) → `data/` (processed datasets) → synced to `public/`.
-- Student data never leaves the browser.
-
----
-
-## 8. Decision Log (ADR)
-
-| ADR | Decision | Status |
-|-----|----------|--------|
-| ADR-01 | MVVM + content-driven modular monolith | Proposed |
-| ADR-02 | Next.js 16 + React 19 + TypeScript, static export | Proposed |
-| ADR-03 | Dexie/IndexedDB primary, localStorage preferences only | Proposed |
-| ADR-04 | EmbedPDF for PDF viewer | Proposed |
-| ADR-05 | Typst for study-guide PDF generation | Proposed |
-| ADR-06 | No auth, no backend, no analytics | Proposed (hard requirement) |
-| ADR-07 | Per-feature directory structure, <150 lines/file | Proposed |
+Full ADR list with alternatives and consequences: `docs/decisions/architecture-decisions.md`
+(ADR-01 MVVM/monolith, ADR-02 Next static export, ADR-03 Dexie, ADR-04 EmbedPDF, ADR-05
+Typst, ADR-06 no backend/analytics, ADR-07 content-driven subjects, ADR-08 custom UI kit,
+ADR-09 seeded mock generation, ADR-10 static server for E2E, ADR-11 question schema and
+coverage, ADR-12 trailing-slash export). All are **Accepted**.

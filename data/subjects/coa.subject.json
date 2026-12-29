@@ -1,0 +1,306 @@
+{
+  "id": "coa",
+  "status": "available",
+  "order": 1,
+  "name": "Computer Architecture and Organization",
+  "shortName": "CAO",
+  "icon": "cpu",
+  "accent": "navy",
+  "courseCode": "CS331",
+  "description": "MIPS instructions, processor datapaths, pipelining and hazards, caches and the memory hierarchy — built from Dr. Ahmed Shawky Moussa's lectures, labs and past papers.",
+  "academicYear": "3",
+  "semester": "Fall 2026/2027",
+  "departmentId": "computer-science",
+  "organizationType": "lecture",
+  "professor": "Ahmed Shawky Moussa",
+  "examSchedule": {
+    "examDate": "2027-01-05T09:00:00+02:00",
+    "examEnd": "2027-01-05T11:00:00+02:00",
+    "timezone": "Africa/Cairo",
+    "label": "Final exam · CS331",
+    "slot": "9:00 – 11:00",
+    "source": "Final Exams Schedule General Programs - Fall 2026-2027 - V1.pdf"
+  },
+  "syllabus": {
+    "source": "Exam syllabus.txt",
+    "summary": "Ch 1 whole · Ch 2 §2.1–2.14 (except 2.8, 2.9) · Ch 4 §4.1–4.10 · Ch 5 §5.1–5.5"
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "number": 1,
+      "title": "Computer Abstractions and Technology",
+      "range": "1.1–1.13",
+      "sections": [
+        {
+          "id": "1.1",
+          "title": "Introduction"
+        },
+        {
+          "id": "1.2",
+          "title": "Eight Great Ideas in Computer Architecture"
+        },
+        {
+          "id": "1.3",
+          "title": "Below Your Program"
+        },
+        {
+          "id": "1.4",
+          "title": "Under the Covers"
+        },
+        {
+          "id": "1.5",
+          "title": "Technologies for Building Processors and Memory"
+        },
+        {
+          "id": "1.6",
+          "title": "Performance"
+        },
+        {
+          "id": "1.7",
+          "title": "The Power Wall"
+        },
+        {
+          "id": "1.8",
+          "title": "The Sea Change: The Switch from Uniprocessors to Multiprocessors"
+        },
+        {
+          "id": "1.9",
+          "title": "Real Stuff: Benchmarking the Intel Core i7"
+        },
+        {
+          "id": "1.10",
+          "title": "Fallacies and Pitfalls"
+        },
+        {
+          "id": "1.11",
+          "title": "Concluding Remarks"
+        },
+        {
+          "id": "1.12",
+          "title": "Historical Perspective and Further Reading"
+        },
+        {
+          "id": "1.13",
+          "title": "Exercises"
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "number": 2,
+      "title": "Instructions: Language of the Computer",
+      "range": "2.1–2.14 (except 2.8, 2.9)",
+      "excludedSections": [
+        "2.8",
+        "2.9"
+      ],
+      "sections": [
+        {
+          "id": "2.1",
+          "title": "Introduction"
+        },
+        {
+          "id": "2.2",
+          "title": "Operations of the Computer Hardware"
+        },
+        {
+          "id": "2.3",
+          "title": "Operands of the Computer Hardware"
+        },
+        {
+          "id": "2.4",
+          "title": "Signed and Unsigned Numbers"
+        },
+        {
+          "id": "2.5",
+          "title": "Representing Instructions in the Computer"
+        },
+        {
+          "id": "2.6",
+          "title": "Logical Operations"
+        },
+        {
+          "id": "2.7",
+          "title": "Instructions for Making Decisions"
+        },
+        {
+          "id": "2.10",
+          "title": "MIPS Addressing for 32-Bit Immediates and Addresses"
+        },
+        {
+          "id": "2.11",
+          "title": "Parallelism and Instructions: Synchronization"
+        },
+        {
+          "id": "2.12",
+          "title": "Translating and Starting a Program"
+        },
+        {
+          "id": "2.13",
+          "title": "A C Sort Example to Put It All Together"
+        },
+        {
+          "id": "2.14",
+          "title": "Arrays versus Pointers"
+        }
+      ]
+    },
+    {
+      "id": "ch4",
+      "number": 4,
+      "title": "The Processor",
+      "range": "4.1–4.10",
+      "sections": [
+        {
+          "id": "4.1",
+          "title": "Introduction"
+        },
+        {
+          "id": "4.2",
+          "title": "Logic Design Conventions"
+        },
+        {
+          "id": "4.3",
+          "title": "Building a Datapath"
+        },
+        {
+          "id": "4.4",
+          "title": "A Simple Implementation Scheme"
+        },
+        {
+          "id": "4.5",
+          "title": "An Overview of Pipelining"
+        },
+        {
+          "id": "4.6",
+          "title": "Pipelined Datapath and Control"
+        },
+        {
+          "id": "4.7",
+          "title": "Data Hazards: Forwarding versus Stalling"
+        },
+        {
+          "id": "4.8",
+          "title": "Control Hazards"
+        },
+        {
+          "id": "4.9",
+          "title": "Exceptions"
+        },
+        {
+          "id": "4.10",
+          "title": "Parallelism via Instructions"
+        }
+      ]
+    },
+    {
+      "id": "ch5",
+      "number": 5,
+      "title": "Large and Fast: Exploiting Memory Hierarchy",
+      "range": "5.1–5.5",
+      "sections": [
+        {
+          "id": "5.1",
+          "title": "Introduction"
+        },
+        {
+          "id": "5.2",
+          "title": "Memory Technologies"
+        },
+        {
+          "id": "5.3",
+          "title": "The Basics of Caches"
+        },
+        {
+          "id": "5.4",
+          "title": "Measuring and Improving Cache Performance"
+        },
+        {
+          "id": "5.5",
+          "title": "Dependable Memory Hierarchy"
+        }
+      ]
+    }
+  ],
+  "lectures": [
+    {
+      "id": "lec-01",
+      "title": "Lecture 01 — Ch1 Introduction part 1",
+      "chapterId": "ch1"
+    },
+    {
+      "id": "lec-02",
+      "title": "Lecture 02 — Computer Performance and MIPS Instruction",
+      "chapterId": "ch1"
+    },
+    {
+      "id": "lec-03",
+      "title": "Lecture 03 — MIPS Instruction",
+      "chapterId": "ch2"
+    },
+    {
+      "id": "lec-04",
+      "title": "Lecture 04 — Branch and Loop",
+      "chapterId": "ch2"
+    },
+    {
+      "id": "lec-05",
+      "title": "Lecture 05 — MIPS Representation",
+      "chapterId": "ch2"
+    },
+    {
+      "id": "lec-06",
+      "title": "Lecture 06 — The Processor Introduction and Single Cycle",
+      "chapterId": "ch4"
+    },
+    {
+      "id": "lec-07",
+      "title": "Lecture 07 — Processor single cycle control",
+      "chapterId": "ch4"
+    },
+    {
+      "id": "lec-08",
+      "title": "Lecture 08 — Jump and Performance",
+      "chapterId": "ch4"
+    },
+    {
+      "id": "lec-09",
+      "title": "Lecture 09 — Pipeline",
+      "chapterId": "ch4"
+    },
+    {
+      "id": "lec-10",
+      "title": "Lecture 10 — Hazards",
+      "chapterId": "ch4"
+    },
+    {
+      "id": "lec-11",
+      "title": "Lecture 11 — Hazards Datapath",
+      "chapterId": "ch4"
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-1",
+      "title": "Lab 1 — C Programming"
+    },
+    {
+      "id": "lab-2",
+      "title": "Lab 2 — Arithmetic for Computers"
+    },
+    {
+      "id": "lab-3",
+      "title": "Lab 3 — MIPS System Calls and Arithmetic"
+    },
+    {
+      "id": "lab-4",
+      "title": "Lab 4 — QtSpim Conditional Operations"
+    },
+    {
+      "id": "lab-5",
+      "title": "Lab 5 — Loops"
+    }
+  ],
+  "questionBankVersion": 2
+}

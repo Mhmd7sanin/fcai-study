@@ -1,43 +1,167 @@
 # QB-FCAI-3 — Professor-Based Exam Preparation & Study Platform
 
-A browser-based, static educational platform for university students to prepare for professor-specific examinations.
+A browser-based, **static** educational platform for university students to prepare for
+professor-specific examinations: the professor's own documents, original visual study
+guides, historical papers, seeded mocks and timed practice — with no accounts, no backend
+and no tracking. Everything a student does stays in their browser.
 
 ## Status
 
-**In development — Computer Architecture and Organization (first subject) being built.**
+- **Computer Architecture and Organization** (`coa`, CS331) — **implemented**: original
+  materials, 4 visual study guides, 10 historical papers, generated mocks, 126-question bank,
+  practice, simulations, results/review and saved questions.
+- **Operating Systems** (`os`, CS341) — **coming soon** placeholder only. No OS content is
+  processed until CAO is signed off.
+- See [`docs/implementation/progress.md`](docs/implementation/progress.md) for the detailed
+  state, known limitations and verification steps.
 
 ## Architecture
 
-- **Pattern:** MVVM (rich client) + content-driven modular monolith
-- **Frontend:** Next.js 16 + React 19 + TypeScript + Tailwind 4 + shadcn/ui
-- **Persistence:** Dexie + IndexedDB (local, per-browser; no accounts, no remote sync)
-- **PDF viewer:** EmbedPDF (`@embedpdf/react-pdf-viewer`)
-- **PDF generation:** Typst
-- **Deployment:** Static export, no runtime backend
-
-## Subjects
-
-| Subject | Status |
+| Area | Choice |
 |---|---|
-| Computer Architecture and Organization | In development (first subject) |
-| Operating Systems | Reserved — not started until CAO validated |
-| Mathematics III | Planned |
-| Advanced Software Engineering | Planned |
-| Advanced Data Structures | Planned |
-| Algorithms | Planned |
+| Pattern | MVVM (rich client) + content-driven modular monolith |
+| Framework | Next.js 16.5.3 (App Router, `output: "export"`, `trailingSlash: true`), React 19.2.4, TypeScript 5 |
+| Styling | Tailwind CSS 4, project-owned accessible UI kit (`web/src/components/ui/`) |
+| Persistence | Dexie 4 / IndexedDB (`qb-prep`), no `localStorage`, JSON backup export/import |
+| PDF viewer | EmbedPDF (`@embedpdf/react-pdf-viewer`), self-hosted `pdfium.wasm` |
+| PDF authoring | Typst 0.15.1 (visual study guides) |
+| Content validation | Zod 4 (`scripts/shared/schema.ts`) |
+| Tests | Vitest 4 + Testing Library + fake-indexeddb; Playwright 1.66 against the static export |
+| Deployment | Static export (`web/out/`), any static host; no runtime backend |
+
+Full rationale and trade-offs: [`docs/decisions/architecture-decisions.md`](docs/decisions/architecture-decisions.md).
+
+## Features
+
+- **Home** — calm subject grid (CAO available, OS coming soon) with exam date and backup dialog.
+- **Subject workspace** — persistent sidebar (desktop) / drawer (mobile) with Cairo-timezone
+  exam countdown, Study / Exams / Practice groups, and local backup.
+- **Original Materials** — untouched professor files (textbook, 11 lectures, 5 labs, 9 past
+  exam scans, schedule, syllabus) in an EmbedPDF viewer with `?page=N` deep links.
+- **Visual Study Guides** — professionally typeset Typst PDFs, one per syllabus chapter,
+  kept separate from original materials.
+- **Past papers** — midterm and final listings with real dates where printed, duplicate
+  handling, exam setup (simulation / practice modes) and attempt history.
+- **Mocks** — predefined seeded mocks plus a builder (template, scope, seed) that generates
+  deterministic papers from the question bank at runtime.
+- **Practice** — instant MCQ/MSQ/T-F checking and written-question reveal + self-assessment.
+- **Exam simulation** — countdown persisted by absolute deadline, pause/resume, per-question
+  timing, question palette with flags, auto-submit when time expires.
+- **Results & review** — immutable snapshots, score summary, timing stats, filters, sorting,
+  essay self-assessment, saved-question toggles and full question review.
+- **Saved questions** — bookmark from results or practice, practice a single saved question.
+- **Backup & restore** — merge/replace JSON backup and erase-all, validated with Zod.
 
 ## Repository Layout
 
+```text
+subjects/            Raw course materials, read-only for the app (coa/, os/ placeholder)
+data/                Published datasets (subjects, materials, exams, questions, study guides)
+scripts/             Ingestion, question validation, content validation, Typst build pipeline
+docs/                Research, architecture, design, content pipeline, decisions, implementation
+web/                 Next.js static application (src/, e2e/, scripts/, public/)
+.agent/, .opencode/  Local-only agent resources (gitignored; never required to build)
 ```
-content/          Raw course-material uploads (read-only for the app)
-data/             Processed datasets (ingestion output)
-docs/             Architecture, design, research, and implementation specs
-scripts/          Ingestion, extraction, validation, and sync tooling
-web/              Next.js application (App Router, static export)
-.agent/           Project-specific agent resources (local-only, gitignored)
-.opencode/        OpenCode agents/skills/commands (local-only, gitignored)
+
+## Getting Started
+
+Prerequisites: Node.js 22+ (developed on 24), npm. Typst 0.15+ only if you regenerate study
+guide PDFs.
+
+```bash
+# 1. Root tooling (content validation, inventory, guide builds)
+npm ci
+npm run validate:questions     # schema + semantic + coverage rules on the question bank
+npm run validate:content       # cross-checks subjects, materials, exams, guides, PDFs
+
+# 2. Web app
+cd web
+npm ci
+npm run dev                    # http://localhost:3000 (syncs content first)
+npm run build                  # static export -> web/out/
+npm run serve:out              # serve the export on http://127.0.0.1:3100
 ```
+
+`web` scripts: `dev`, `build`, `lint`, `typecheck`, `test`, `test:e2e`, `sync`,
+`copy-pdf-worker`, `serve:out`. `pretest`, `pretypecheck`, `prebuild` and `predev` run the
+content sync automatically; `pretest:e2e` builds the export first.
+
+Root scripts: `inventory`, `validate:questions`, `validate:content`, `coverage`,
+`build:guides <guide-id>`, `sync`, `test`.
+
+## Testing
+
+| Check | Command | Scope |
+|---|---|---|
+| Question bank validation | `npm run validate:questions` (root) | 126 questions, coverage, templates, exams |
+| Content validation | `npm run validate:content` (root) | all datasets, files, PDF page counts |
+| Lint | `npm run lint` (web) | ESLint, zero warnings |
+| Typecheck | `npm run typecheck` (web) | `tsc --noEmit` |
+| Unit / integration | `npm test` (web) | 39 Vitest tests (grading, sessions, mocks, DB, content, question UI) |
+| End-to-end | `npm run test:e2e` (web) | 4 Playwright specs against the static export |
+
+CI (`.github/workflows/ci.yml`) runs content validation, then lint, typecheck, unit tests,
+static build and Playwright E2E. See [`docs/implementation/testing-strategy.md`](docs/implementation/testing-strategy.md).
+
+## Content Pipeline
+
+```text
+subjects/coa/  (raw, never edited by the app)
+   │  scripts/ingestion/inventory.ts           -> data/manifests/inventory-coa.json
+   │  manual/agent extraction + transcription  -> data/extraction/coa/*.md
+   │  data/questions/coa/parts/*.json          -> assembled bank.json + coverage-matrix.json
+   │  scripts/study-guide-generation/typst/*.typ + lib/guide.typ
+   │       └─ scripts/pdf-generation/typst-pipeline.ts -> data/study-guides/coa/pdfs/*.pdf
+   ▼
+data/  (published datasets, validated by Zod)
+   │  web/scripts/sync-content.mjs
+   ▼
+web/src/content/ + web/public/content/ (generated, gitignored)
+```
+
+Details: [`docs/content-pipeline/ingestion-process.md`](docs/content-pipeline/ingestion-process.md),
+[`question-generation.md`](docs/content-pipeline/question-generation.md),
+[`study-guide-generation.md`](docs/content-pipeline/study-guide-generation.md),
+[`validation-rules.md`](docs/content-pipeline/validation-rules.md).
+
+## Adding a Subject
+
+A subject is **configuration + datasets only** — no new pages or subject-specific logic:
+
+1. `data/subjects/<id>.subject.json` (status, chapters, lectures, exam schedule, icon/accent).
+2. `data/materials/<id>/index.json`, `data/exams/<id>/index.json`,
+   `data/study-guides/<id>/index.json`, `data/questions/<id>/bank.json` + parts.
+3. Run `npm run validate:questions`, `npm run validate:content` and `npm run sync`.
+
+## Documentation
+
+| Area | Documents |
+|---|---|
+| Research | [`reference-repository-analysis.md`](docs/research/reference-repository-analysis.md), [`technology-evaluation.md`](docs/research/technology-evaluation.md), [`design-research.md`](docs/research/design-research.md) |
+| Architecture | [`system-architecture.md`](docs/architecture/system-architecture.md), [`folder-structure.md`](docs/architecture/folder-structure.md), [`data-model.md`](docs/architecture/data-model.md), [`content-schema.md`](docs/architecture/content-schema.md), [`persistence-design.md`](docs/architecture/persistence-design.md) |
+| Design | [`design-system.md`](docs/design/design-system.md), [`navigation.md`](docs/design/navigation.md), [`screen-specifications.md`](docs/design/screen-specifications.md) |
+| Content pipeline | [`ingestion-process.md`](docs/content-pipeline/ingestion-process.md), [`question-generation.md`](docs/content-pipeline/question-generation.md), [`study-guide-generation.md`](docs/content-pipeline/study-guide-generation.md), [`validation-rules.md`](docs/content-pipeline/validation-rules.md) |
+| Decisions | [`architecture-decisions.md`](docs/decisions/architecture-decisions.md) |
+| Implementation | [`roadmap.md`](docs/implementation/roadmap.md), [`testing-strategy.md`](docs/implementation/testing-strategy.md), [`progress.md`](docs/implementation/progress.md), [`risk-register.md`](docs/implementation/risk-register.md) |
+
+`summary.md` at the repository root preserves the original Phase 0 architecture plan; where
+it differs from the shipped code, the documents above and the ADR log are authoritative.
+
+## Local Agent Resources
+
+`.agent/` and `.opencode/` (`agents/`, `skills/`, `commands/`) hold optional project-local
+agent notes and OpenCode helpers. Both directories are **gitignored**. Nothing in them is
+required to build, test or understand the repository, and no manual agent setup is required —
+recreate them from the docs if you want local helpers.
+
+## Privacy
+
+No accounts, no analytics, no network calls for student data. Progress lives in IndexedDB in
+the student's browser; exporting a backup is the only way data leaves the device, and only
+when the student downloads it.
 
 ## License
 
-Application source code is MIT. Course materials in `content/` are **not** part of the app license — see `NOTICE.md`.
+Application source (`web/`), tooling (`scripts/`) and documentation (`docs/`) are MIT. Raw
+course materials under `subjects/` and derived study content are **not** MIT-licensed — see
+[`NOTICE.md`](NOTICE.md).

@@ -1,106 +1,58 @@
-"use client";
-
 import Dexie, { type Table } from "dexie";
+import type {
+  ExamSession,
+  GeneratedExamRecord,
+  ResultRecord,
+  SavedQuestionRecord,
+  SettingRecord,
+  StudyProgressRecord,
+} from "./records";
 
-export const DB_VERSION = 1;
+/**
+ * Local-only student database (IndexedDB via Dexie).
+ * Nothing here ever leaves the browser.
+ */
+export class QbDatabase extends Dexie {
+  sessions!: Table<ExamSession, string>;
+  results!: Table<ResultRecord, string>;
+  generatedExams!: Table<GeneratedExamRecord, string>;
+  savedQuestions!: Table<SavedQuestionRecord, string>;
+  progress!: Table<StudyProgressRecord, string>;
+  settings!: Table<SettingRecord, string>;
 
-export interface ExamSession {
-  id: string;
-  subjectId: string;
-  examRefId: string;
-  mode: "practice" | "simulation";
-  startedAt: string;
-  deadlineAt?: string;
-  pausedAt?: string;
-  totalPausedMs: number;
-  currentQuestionIndex: number;
-  questionOrder: string[];
-  optionOrderByKey: Record<string, string[]>;
-  answers: Record<string, StudentAnswer>;
-  status: "in_progress" | "completed" | "abandoned";
-}
+  constructor(name = "qb-prep") {
+    super(name);
 
-export interface StudentAnswer {
-  questionId: string;
-  selectedOptionIds: string[];
-  essayText?: string;
-  shownAt?: number;
-  checkedAt?: number;
-  thinkingMs?: number;
-  revealed: boolean;
-  selfAssessment?: "correct" | "partially_correct" | "incorrect";
-}
-
-export interface ExamResult {
-  id: string;
-  subjectId: string;
-  examRefId: string;
-  mode: "practice" | "simulation";
-  startedAt: string;
-  finishedAt: string;
-  totalTimeMs: number;
-  totalThinkingMs: number;
-  score: {
-    correct: number;
-    incorrect: number;
-    unanswered: number;
-    marksObtained: number;
-    totalMarks: number;
-    percent: number;
-  };
-  questionsSnapshot: unknown[];
-  answersSnapshot: Record<string, StudentAnswer>;
-  config: unknown;
-  generatedExamSpec?: unknown;
-}
-
-export interface GeneratedExamSpec {
-  id: string;
-  subjectId: string;
-  seed: number;
-  questionCount: number;
-  durationMinutes: number;
-  distribution: unknown;
-  questionIds: string[];
-  version: number;
-}
-
-export interface SavedQuestion {
-  id: string;
-  questionId: string;
-  subjectId: string;
-  savedAt: string;
-  notes?: string;
-}
-
-export interface StudyProgress {
-  id: string;
-  subjectId: string;
-  chapterId?: string;
-  lectureId?: string;
-  studyGuideRead: boolean;
-  materialsViewed: { materialId: string; lastPage: number }[];
-  practiceSessions: string[];
-}
-
-export class StudyPlatformDB extends Dexie {
-  examSessions!: Table<ExamSession, string>;
-  examResults!: Table<ExamResult, string>;
-  generatedExams!: Table<GeneratedExamSpec, string>;
-  savedQuestions!: Table<SavedQuestion, string>;
-  studyProgress!: Table<StudyProgress, string>;
-
-  constructor() {
-    super("StudyPlatformDB");
-    this.version(DB_VERSION).stores({
-      examSessions:
-        "id, subjectId, status, startedAt, deadlineAt, currentQuestionIndex",
-      examResults: "id, subjectId, examRefId, finishedAt, mode",
-      generatedExams: "id, subjectId, seed",
-      savedQuestions: "id, subjectId, savedAt",
-      studyProgress: "id, subjectId, chapterId, lectureId",
+    // v1 — initial schema.
+    this.version(1).stores({
+      sessions: "id, subjectId, status, updatedAt, examId",
+      results: "id, subjectId, completedAt, sessionId, examId",
+      generatedExams: "id, subjectId, createdAt",
+      savedQuestions: "questionId, subjectId, savedAt",
+      progress: "questionId, subjectId, lastPracticedAt",
+      settings: "key",
     });
+
+    // v2 — data migration only (indexes unchanged): every session gets a
+    // `flagged` map for review-marked questions. Existing progress is kept.
+    this.version(2)
+      .stores({
+        sessions: "id, subjectId, status, updatedAt, examId",
+        results: "id, subjectId, completedAt, sessionId, examId",
+        generatedExams: "id, subjectId, createdAt",
+        savedQuestions: "questionId, subjectId, savedAt",
+        progress: "questionId, subjectId, lastPracticedAt",
+        settings: "key",
+      })
+      .upgrade((tx) =>
+        tx
+          .table("sessions")
+          .toCollection()
+          .modify((s: ExamSession) => {
+            if (!s.flagged) s.flagged = {};
+          })
+      );
   }
 }
 
-export const db = new StudyPlatformDB();
+export const db = new QbDatabase();

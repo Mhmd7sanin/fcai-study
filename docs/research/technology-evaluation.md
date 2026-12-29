@@ -1,165 +1,95 @@
 # Technology Evaluation
 
-**Project:** Professor-Based Exam Preparation & Study Platform  
-**Date:** 2026-12-27  
-**Status:** Proposed stack (validated against reference repo + requirements)
+**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Date:** 2026-12-29 (final); started 2026-12-27
+**Status:** Implemented — this document records the evaluated options, the **final** stack as
+shipped, and where the final choices differ from the initial Phase 0 proposal.
+
+The initial proposal (2026-12-27) was validated against the reference repository and then
+revised during implementation. Rejected or dropped items are listed explicitly so the
+history is honest. Exact versions are those installed from the lockfiles at release.
 
 ---
 
-## 1. Frontend
+## 1. Final Stack (as shipped)
 
-### Primary choice: Next.js 16 App Router + React 19 + TypeScript
-
-**Rationale:**
-- Directly validated by the reference repository (`web/package.json`: Next 16.2.7, React 19.2.4).
-- Static export support (`next build --webpack` → `out/`) satisfies the "static hosting, no runtime backend" requirement.
-- App Router gives us route-based layout grouping (subject workspace, exam setup, practice, results, PDF viewer).
-- Server components for content catalog loading; client components for the interactive exam engine.
-
-**Version note:** Next 16 has breaking changes (per `AGENTS.md` in reference). Must read `node_modules/next/dist/docs/` before writing code. Pin exact versions; do not drift.
-
-### Styling: Tailwind CSS v4 + shadcn/ui
-
-**Rationale:**
-- Reference uses Tailwind 4 + shadcn/ui (`@base-ui/react`, `vaul`, `sonner`, `class-variance-authority`, `clsx`, `tailwind-merge`).
-- shadcn gives us accessible primitives (dialog, drawer, sidebar, dropdown-menu, radio-group, switch, separator, etc.) — essential for accessibility requirements.
-- Tailwind-merge + cva for consistent design-token variant API.
-
-### Icons: Lucide React
-
-**Rationale:** Reference standard; consistent, tree-shakable, accessible SVG icons.
-
-### Animation: Motion (framer-motion successor)
-
-**Rationale:** Project explicitly asks to investigate Motion. Use restrained animations only (navigation transitions, panel open/close, question transitions, answer feedback, loading states). Install `motion` latest stable. Avoid decorative/excessive animation.
-
----
-
-## 2. Local Persistence
-
-### Primary: Dexie + IndexedDB
-
-**Rationale:**
-- Reference uses localStorage only (~5MB quota, no migrations, no export/import). Our platform must store attempts, results, time-per-question, bookmarks, saved questions, study progress — exceeding localStorage safely and requiring schema migrations.
-- Dexie is the most mature, TypeScript-friendly IndexedDB wrapper (official React tutorial exists).
-- Supports versioned stores, migrations, bulk operations, and observable queries.
-
-**localStorage (secondary):** Tiny preferences only (theme, sidebar collapsed state, first-visit flags). Never attempts/results/large datasets.
-
-### Not selected: raw IndexedDB, localStorage-only, remote DB
-
-- raw IndexedDB: too verbose, no TS niceties.
-- localStorage-only: fails scale/migration/export requirements.
-- remote DB: violates "no accounts, no remote student database, no sync" requirement.
-
----
-
-## 3. PDF Viewer
-
-### Primary: EmbedPDF (`@embedpdf/react-pdf-viewer`)
-
-**Rationale:** Reference uses it successfully. Supports zoom, page navigation, search, thumbnails, responsive sizing, fullscreen, page-specific navigation (`?page=N`), keyboard accessibility. pdf.js worker + wasm served statically.
-
-**Version:** Pin `@embedpdf/react-pdf-viewer` latest stable + `pdfjs-dist` matching version (reference pins `pdfjs-dist: 4.8.69` via override).
-
-**Not selected as primary:** raw pdf.js (more integration work, same underlying engine), basic iframe (explicitly discouraged if proper viewer is better).
-
----
-
-## 4. Charts
-
-### Primary: Recharts
-
-**Rationale:** Reference uses Recharts for analysis dashboard. Use only where charts genuinely improve understanding (results timing breakdown, per-chapter performance). Not for decoration.
-
----
-
-## 5. PDF Generation (Study Guides)
-
-Two options investigated:
-
-### Option A — Typst
-
-- Modern typesetting system, PDF + SVG output.
-- Strong typography, reproducible, markup-based (not HTML).
-- Good Unicode/Arabic support.
-- Single binary; CLI-based; automatable in build scripts.
-- Less familiar ecosystem than HTML/CSS but purpose-built for scientific/academic documents.
-
-### Option B — HTML → PDF via Playwright
-
-- Precise layout control via HTML/CSS (we already design in HTML/CSS).
-- SVG and image support excellent.
-- Typography via web fonts.
-- Reproducible given pinned Playwright + browsers.
-- Heavier dependency (Chromium bundle).
-
-**Recommendation:** Select **Option A (Typst)** as primary for study-guide PDFs.
-
-**Justification:** Study guides are academic documents (headings, definitions, worked examples, diagrams, page numbers, TOC). Typst is purpose-built for this, produces precise reproducible output, and avoids bundling a browser. HTML→PDF via Playwright is kept as a documented fallback only if Typst cannot meet a specific layout need (do not introduce two engines without a real requirement).
-
-**Not selected:** wkhtmltopdf (unmaintained), Puppeteer (heavier than Playwright for this), browser `window.print()` (unreliable pagination).
-
----
-
-## 6. Schema Validation
-
-### Primary: Zod
-
-**Rationale:** Reference uses Zod ^4.4.3. TypeScript-first, inferred types, good for question schemas, subject config, content manifests. Use for all content validation (ingestion scripts) and runtime API shape validation.
-
----
-
-## 7. Date/Time
-
-### Primary: date-fns v4
-
-**Rationale:** Reference standard. Used for countdown formatting, duration display, ISO timestamps.
-
-**Timezone:** `Intl.DateTimeFormat` with `Africa/Cairo` for exam countdown (reference `exam-start.ts` already implements zoned-time resolution — reuse pattern).
-
----
-
-## 8. Testing
-
-| Level | Tool | Rationale |
-|---|---|---|
-| Unit | Vitest | Reference standard; fast, TS-native |
-| Component | React Testing Library + Vitest | Component behavior |
-| E2E | Playwright | Browser-level exam flows, timing, persistence, PDF viewer |
-| PDF validation | Custom scripts | Page count, text presence, outline |
-
----
-
-## 9. Build / Deploy
-
-- **Build:** `next build --webpack` static export → `out/`.
-- **Deploy:** Any static host (Vercel, Netlify, GitHub Pages, Docker static server, S3+CloudFront). No runtime backend.
-- **CI:** ESLint (`--max-warnings 0`), Vitest, `npm audit` fail-on-moderate+ (reference pattern), build test.
-
----
-
-## 10. Stack Summary (Selected)
-
-| Layer | Selection | Version | Source of evidence |
+| Layer | Selection | Installed version | Reason |
 |---|---|---|---|
-| Framework | Next.js | 16.x | Reference + static-export req |
-| React | React | 19.x | Reference |
-| Language | TypeScript | 5.x | Reference |
-| Styling | Tailwind CSS | 4 | Reference |
-| UI primitives | shadcn/ui | latest | Reference (accessible) |
-| Icons | lucide-react | latest | Reference |
-| Animation | Motion | latest | Project requirement |
-| Persistence | Dexie + IndexedDB | latest | Upgrade from reference localStorage |
-| localStorage | preferences only | — | Preferences only |
-| PDF viewer | @embedpdf/react-pdf-viewer | latest | Reference |
-| pdf.js worker | pdfjs-dist | pinned to viewer | Reference override pattern |
-| Charts | Recharts | latest | Reference |
-| PDF generation | Typst | latest stable | Evaluated Option A |
-| Validation | Zod | 4.x | Reference |
-| Dates | date-fns | 4.x | Reference |
-| Unit test | Vitest | 4.x | Reference |
-| E2E | Playwright | latest | Project requirement |
-| Lint | ESLint | 9.x | Reference |
+| Framework | Next.js (App Router, static export) | `16.5.3` | Prerendered static HTML + client islands; `output: "export"` |
+| UI runtime | React / React DOM | `19.2.4` | Reference-validated; server components for static pages |
+| Language | TypeScript | `5.9.3` (web) / `7.1.2` (root tooling) | Types across app, tests and content scripts |
+| Styling | Tailwind CSS 4 (`@tailwindcss/postcss`) | `4.3.5` | Token-driven `@theme` in `globals.css` |
+| UI primitives | Project-owned kit (`web/src/components/ui/`) + `class-variance-authority`, `clsx`, `tailwind-merge` | cva `0.7.x`, clsx `2.1.x`, tw-merge `3.6.x` | Native `<dialog>`, accessible defaults, paper/ink tokens (ADR-08) |
+| Icons | `lucide-react` | `1.96.0` | Consistent, tree-shakable SVG icons |
+| Persistence | Dexie / IndexedDB (`qb-prep`) | `4.4.7` | Versioned schema + migrations + export/import; no localStorage |
+| PDF viewer | `@embedpdf/react-pdf-viewer` + self-hosted `pdfium.wasm` | `^2.14.3` | Zoom/search/thumbnails/fullscreen, same viewer for originals & guides |
+| Markdown | `react-markdown` + `remark-gfm` (raw HTML disabled) | `10.1.x` / `4.0.x` | Safe rendering of question text, model answers, explanations |
+| Validation | Zod | `4.6.7` (root + web) | Strict schemas for content, backup import and tests |
+| PDF generation | Typst CLI (external, not an npm dep) | `0.15.1` locally | Academic typesetting for visual study guides (ADR-05) |
+| PDF inspection | `pdf-lib` (root devDep) | `1.17.1` | Real page-count verification in `validate:content` |
+| Unit / integration tests | Vitest + jsdom + Testing Library + `fake-indexeddb` | Vitest `4.1.12`, jsdom `29.1.1`, RTL `16.3.3` | Fast TS-native tests, real Dexie via fake IndexedDB |
+| E2E tests | Playwright (Chromium) | `1.66.1` | Runs against the built export served by `serve-out.mjs` |
+| Lint | ESLint 9 + `eslint-config-next` | `9.39.5` / `^16.5.3` | `--max-warnings 0` in CI |
+| Build / deploy | `next build` → `web/out/` static files | — | Any static host; no runtime backend |
+| Content tooling scripts | `tsx` | `4.23.16` | Runs `scripts/**/*.ts` on Node 22/24 |
 
-**Explicitly excluded:** GraphQL, tRPC, gRPC (REST/static only), Next.js Server Actions for data (no backend), any auth library (no accounts), GA4/analytics (no tracking), AI grading (out of scope), Puppeteer/wkhtmltopdf (PDF gen), localStorage as primary DB.
+`web/package.json` dependency list is deliberately small: 12 runtime deps, 17 dev deps.
+
+---
+
+## 2. What Changed vs. the Initial Proposal (and Why)
+
+| Initial proposal | Final decision | Why |
+|---|---|---|
+| shadcn/ui + Base UI + vaul + sonner | **Removed**; project-owned UI kit | The paper/ink design does not fit shadcn's token system; native `<dialog>` covers modals/drawer; unused primitives removed (ADR-08) |
+| Motion (framer-motion) | **Removed**; two CSS transitions | Only dialog entrance + chevron rotation needed; honours `prefers-reduced-motion`; avoids a heavy dependency |
+| Recharts (analysis charts) | **Removed**; stat rows in results | Charts were not required for the 18 screens; results use typographic summary + timing stats |
+| date-fns v4 | **Removed**; `Intl.DateTimeFormat` + small helpers | Only timezone formatting and date math were needed; `Intl` handles `Africa/Cairo` natively |
+| `pdfjs-dist` pin + `pdf.worker.min.mjs` | **Removed**; EmbedPDF ships its own engine | `@embedpdf/react-pdf-viewer` needs only `pdfium.wasm` (copied by `copy-pdf-worker.mjs`); duplicate pdf.js dependency removed |
+| localStorage for preferences | **Not used at all** | Settings table lives in Dexie (`settings: "key"`); one store only |
+| `next build --webpack` | Plain `next build` (Turbopack default in 16.5) | Turbopack is the default builder; build passes without the flag; `turbopack.root` pinned in `next.config.ts` |
+| Next.js ^16.2.7 | **`^16.5.3`** (+ matching `eslint-config-next`) | `npm audit` flagged critical advisories in the earlier 16.2 line; after the bump `npm audit` reports 0 vulnerabilities |
+| `content/Computer arch/` raw folder | `subjects/coa/` | Subject-code folder naming (`coa`) used everywhere; `content/` avoided next to `web/src/content` generated |
+| Question fields `questionType`, `thinkingMs`, `examSessions` | `type` (discriminated union), `timeSpentMs`, `sessions` table | Cleaner schema with strict Zod validation; field names documented in `docs/architecture/data-model.md` |
+| Study guide source `ch1-introduction.typ` | `ch1-computer-abstractions.typ` (+ ch2/ch4/ch5) | Matched the textbook chapter titles; 4 guides compiled |
+
+---
+
+## 3. Options Evaluated and Rejected
+
+| Area | Rejected | Reason |
+|---|---|---|
+| App model | Server-rendered MVC, API routes, server actions | No backend allowed; static export requirement |
+| Persistence | localStorage only; raw IndexedDB; remote DB | Quota/migrations/export needs; "no remote student database" |
+| PDF viewer | Raw pdf.js integration; iframe embed | More code for the same features; iframe gives no search/zoom control; PDF.js WASM via EmbedPDF handles both |
+| PDF generation | HTML→PDF via Playwright; wkhtmltopdf; `window.print()` | Heavier (Chromium bundle), less precise academic typesetting, unmaintained; Typst chosen |
+| Validation | Hand-written checks only | Zod gives strict, typed schemas shared with tests; semantic rules layered on top |
+| Seeded randomness | `Math.random`, external faker libs | Determinism required: FNV-1a hash + `mulberry32` in ~40 lines, no dependency |
+| Date handling | date-fns / moment | Unneeded weight; `Intl` suffices |
+| Charts | Recharts | Not needed by the specified screens; the analysis dashboard of the reference is not part of this product |
+| E2E runtime | `next start` | Not available for static export; `web/scripts/serve-out.mjs` serves `out/` exactly as static hosting would |
+
+---
+
+## 4. Compatibility & Security Notes
+
+- Next `16.5.3` × React `19.2.4` × `eslint-config-next ^16.5.3` — matched versions.
+- `@embedpdf/react-pdf-viewer ^2.14.3` with `pdfium.wasm` from the same package copied to
+  `web/public/pdfium.wasm`; loaded with `wasmUrl` as an absolute URL and `dynamic(..., {
+  ssr: false })`.
+- Zod 4 is used in two places with different minor ranges: root `4.6.7` (content scripts)
+  and web `4.6.7` resolved from `^4.4.3` — no schema incompatibility (schemas are separate).
+- `vitest 4.1.12` requires Node 20+; CI uses Node 22; locally developed on Node 24.
+- `npm audit` result at release: **0 vulnerabilities** in `web/` (Next.js bump was the only
+  required fix). Root devDeps are tooling-only.
+- Browsers: modern Chromium/Firefox/Safari (ES2022, WASM, IndexedDB, `:has`-free CSS,
+  `dialog` element).
+
+---
+
+## 5. Explicitly Excluded
+
+No GraphQL / tRPC / gRPC; no Server Actions for data; no auth library (no accounts); no
+analytics/GA4 or error tracking; no AI grading; no external fonts or CDNs (system font
+stacks only); no dark theme (light paper theme only); no service worker / offline PWA (the
+static files are cacheable by the host's normal headers).

@@ -1,0 +1,1278 @@
+[
+  {
+    "id": "coa-ch4-001",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-06",
+    "sectionId": "4.1",
+    "topics": [
+      "performance",
+      "concepts"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "In the performance equation, which processor implementation choices directly determine the clock cycle time and the cycles per instruction (CPI) for a program?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The compiler and the instruction set architecture"
+      },
+      {
+        "id": "b",
+        "text": "The processor implementation (datapath and control)"
+      },
+      {
+        "id": "c",
+        "text": "The operating system scheduler and the disk subsystem"
+      },
+      {
+        "id": "d",
+        "text": "The benchmark suite used to measure the program"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "The compiler and ISA determine the instruction count for a program, whereas the processor implementation (datapath and control) determines both the clock cycle time and CPI. This is the split described at the start of §4.1.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.1",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "performance equation",
+      "cpi"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "mcq"
+  },
+  {
+    "id": "coa-ch4-002",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-06",
+    "sectionId": "4.2",
+    "topics": [
+      "concepts",
+      "datapath-control"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "In an edge-triggered clocking methodology, state elements (such as registers and memory) are updated only on the active clock edge, while combinational elements have no internal storage and their outputs depend only on their current inputs.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "§4.2 defines combinational elements as having outputs that depend only on current inputs and no internal storage, and an edge-triggered methodology updates state elements only on a clock edge, which prevents feedback from creating races within one clock cycle.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.2",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "combinational logic",
+      "state element",
+      "edge-triggered clocking"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "true_false"
+  },
+  {
+    "id": "coa-ch4-003",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-07",
+    "sectionId": "4.3",
+    "topics": [
+      "datapath-control"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "In the single-cycle MIPS datapath, how is the branch target address for `beq` computed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sign-extend the 16-bit offset, shift it left by 2 bits, and add it to PC + 4"
+      },
+      {
+        "id": "b",
+        "text": "Zero-extend the 16-bit offset and add it directly to the current PC"
+      },
+      {
+        "id": "c",
+        "text": "Shift the 26-bit jump field left by 2 bits and concatenate it with the upper PC bits"
+      },
+      {
+        "id": "d",
+        "text": "Read the target address from the instruction's rs and rt fields"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "A MIPS branch offset is a word offset relative to the instruction following the branch (PC + 4). The datapath therefore sign-extends the 16-bit offset, shifts it left by 2, and adds it to PC + 4 in a dedicated branch adder. Option (c) describes jump addressing, not a branch target.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.3",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "branch target",
+      "sign extension"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "mcq"
+  },
+  {
+    "id": "coa-ch4-004",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-07",
+    "sectionId": "4.3",
+    "topics": [
+      "datapath-control"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Which of the following datapath elements are used when executing `beq $t1, $t2, offset` in the single-cycle MIPS datapath? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Register file (to read $t1 and $t2)"
+      },
+      {
+        "id": "b",
+        "text": "Main ALU (to subtract the two registers and test Zero)"
+      },
+      {
+        "id": "c",
+        "text": "Sign-extension unit, shift-left-2, and a dedicated branch adder (to compute the branch target)"
+      },
+      {
+        "id": "d",
+        "text": "Data memory (to read the branch offset)"
+      },
+      {
+        "id": "e",
+        "text": "PC multiplexor controlled by PCSrc (to select PC + 4 or the branch target)"
+      }
+    ],
+    "correctOptionIds": [
+      "a",
+      "b",
+      "c",
+      "e"
+    ],
+    "optionExplanations": {
+      "a": "Correct: beq reads its two source registers from the register file.",
+      "b": "Correct: the ALU subtracts the two operands and the Zero output indicates equality.",
+      "c": "Correct: the branch target is PC + 4 + (sign-extended offset << 2), computed by a separate adder so it can run in parallel with PC + 4.",
+      "d": "Incorrect: beq does not access data memory; the offset is encoded in the instruction itself.",
+      "e": "Correct: PCSrc = Branch AND Zero selects the branch target when taken, otherwise PC + 4."
+    },
+    "explanation": "The `beq` datapath reads two registers, subtracts them in the ALU to test Zero, computes the branch target with sign-extension, shift-left-2 and a dedicated adder, and uses the PC multiplexor to choose between PC + 4 and the target. It does not touch data memory.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.3",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "beq datapath",
+      "multiplexor",
+      "branch target"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "msq"
+  },
+  {
+    "id": "coa-ch4-005",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-06",
+    "sectionId": "4.3",
+    "topics": [
+      "datapath-control"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Why is the 16-bit offset field of `lw`/`sw` sign-extended to 32 bits before it is added to the base register?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because load/store offsets are signed two's-complement values and may be negative, so the 32-bit address calculation must preserve their sign"
+      },
+      {
+        "id": "b",
+        "text": "Because the 16-bit offset is unsigned and must be padded with zeros"
+      },
+      {
+        "id": "c",
+        "text": "Because sign extension converts the offset into a register number"
+      },
+      {
+        "id": "d",
+        "text": "Because the ALU only accepts 16-bit operands"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "The 16-bit offset in a load or store is a signed two's-complement field. Sign extension replicates its sign bit into the upper 16 bits so that both positive and negative offsets add correctly to the 32-bit base register in the ALU.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.3",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "sign extension",
+      "address calculation"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "mcq"
+  },
+  {
+    "id": "coa-ch4-006",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-07",
+    "sectionId": "4.4",
+    "topics": [
+      "datapath-control"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "The 9-bit control word (290)₁₀ is applied to the single-cycle processor in the bit order (MSB→LSB) RegDst, ALUSrc, MemtoReg, RegWrite, MemRead, MemWrite, Branch, ALUOp1, ALUOp0. Which instruction class is being executed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "R-format (e.g., add)"
+      },
+      {
+        "id": "b",
+        "text": "lw (load word)"
+      },
+      {
+        "id": "c",
+        "text": "sw (store word)"
+      },
+      {
+        "id": "d",
+        "text": "beq (branch on equal)"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "290 = 256 + 32 + 2, so in 9 bits it is 100100010: RegDst=1, ALUSrc=0, MemtoReg=0, RegWrite=1, MemRead=0, MemWrite=0, Branch=0, ALUOp=10. The instruction writes a register from the ALU (using rd), accesses no data memory, does not branch, and ALUOp=10 makes ALU control decode the funct field — an R-format instruction.",
+    "source": {
+      "type": "reframed",
+      "section": "§4.4",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf",
+      "note": "Adapted from Midterm 2026 Part 2 Q2; 9-bit control-word order as taught in Lecture 07."
+    },
+    "concepts": [
+      "control word",
+      "r-format"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "mcq"
+  },
+  {
+    "id": "coa-ch4-007",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-07",
+    "sectionId": "4.4",
+    "topics": [
+      "datapath-control"
+    ],
+    "difficulty": "easy",
+    "marks": 2,
+    "questionText": "For the `lw` instruction, which control-signal values are correct in the 9-bit order RegDst, ALUSrc, MemtoReg, RegWrite, MemRead, MemWrite, Branch, ALUOp1, ALUOp0?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0 1 1 1 1 0 0 0 0"
+      },
+      {
+        "id": "b",
+        "text": "1 0 0 1 0 0 0 1 0"
+      },
+      {
+        "id": "c",
+        "text": "X 1 X 0 0 1 0 0 0"
+      },
+      {
+        "id": "d",
+        "text": "X 0 X 0 0 0 1 0 1"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "lw writes rt (RegDst=0), feeds the sign-extended offset to the ALU (ALUSrc=1), reads data memory (MemRead=1), writes the memory data to the register (MemtoReg=1, RegWrite=1), does not store or branch (MemWrite=0, Branch=0), and uses ALUOp=00 so the ALU adds. The other rows correspond to R-format (b), sw (c), and beq (d).",
+    "source": {
+      "type": "textbook",
+      "section": "§4.4",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "lw control",
+      "control signals"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "mcq"
+  },
+  {
+    "id": "coa-ch4-008",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-07",
+    "sectionId": "4.4",
+    "topics": [
+      "datapath-control"
+    ],
+    "difficulty": "hard",
+    "marks": 8,
+    "questionText": "Explain how the `lw $t1, offset($t2)` instruction executes on the single-cycle MIPS datapath, naming the active datapath elements and the values of the nine control signals (RegDst, ALUSrc, MemtoReg, RegWrite, MemRead, MemWrite, Branch, ALUOp1, ALUOp0). Express the control word as a 9-bit binary value and its decimal equivalent.",
+    "explanation": "A complete answer traces lw through fetch, register read/sign-extension, ALU address calculation, data-memory read, and write-back to rt, then gives the 9-bit word 011110000 (240). The key points are RegDst=0 (rt, not rd), ALUSrc=1, MemRead=1, MemtoReg=1, RegWrite=1, and ALUOp=00 for addition.",
+    "modelAnswer": "`lw $t1, offset($t2)` executes in one clock cycle through the following steps:\n\n1. **Instruction fetch:** The PC supplies the address to instruction memory; the PC + 4 adder computes the next sequential address.\n2. **Decode and register read:** Bits 25:21 select the base register $t2, which is read from the register file. Bits 20:16 identify the destination register rt ($t1). The 16-bit offset is sign-extended to 32 bits.\n3. **Address calculation (EX):** ALUSrc = 1 selects the sign-extended offset as the second ALU operand while Read data 1 supplies $t2. ALUOp = 00 tells ALU control to add, producing the effective address.\n4. **Memory access (MEM):** The ALU result addresses data memory and MemRead = 1 reads the word.\n5. **Write-back (WB):** MemtoReg = 1 selects the memory read data as the value to write, RegDst = 0 selects rt ($t1) as the destination register, and RegWrite = 1 writes the value into $t1 at the clock edge.\n\nControl signals: RegDst=0, ALUSrc=1, MemtoReg=1, RegWrite=1, MemRead=1, MemWrite=0, Branch=0, ALUOp1=0, ALUOp0=0.\n\nNine-bit control word: `0 1 1 1 1 0 0 0 0` = (011110000)₂ = **240₁₀**.",
+    "markingScheme": [
+      {
+        "criterion": "Instruction fetch and decode/sign-extension step (PC, instruction memory, base register read, 16-to-32-bit sign extension)",
+        "marks": 1
+      },
+      {
+        "criterion": "ALU address calculation with ALUSrc=1 and ALUOp=00 (base + sign-extended offset)",
+        "marks": 2
+      },
+      {
+        "criterion": "Data memory read (MemRead=1) and write-back to rt (MemtoReg=1, RegDst=0, RegWrite=1)",
+        "marks": 2
+      },
+      {
+        "criterion": "Remaining control signals correct: MemWrite=0, Branch=0",
+        "marks": 1
+      },
+      {
+        "criterion": "Correct 9-bit control word 011110000 and decimal value 240",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Setting RegDst=1 (assuming the destination is rd) instead of 0 for rt.",
+      "Forgetting MemtoReg=1 or saying lw writes the ALU result directly to the register file.",
+      "Using ALUOp=10 (R-format) instead of ALUOp=00 for the address addition.",
+      "Ordering the 9 bits differently or giving the wrong decimal value (e.g., 136 for sw or 290 for R-format)."
+    ],
+    "source": {
+      "type": "textbook",
+      "section": "§4.4",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "single-cycle datapath",
+      "lw control",
+      "control word"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "essay"
+  },
+  {
+    "id": "coa-ch4-009",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-07",
+    "sectionId": "4.4",
+    "topics": [
+      "datapath-control"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "In the single-cycle MIPS control unit of the textbook, how is the PCSrc signal that selects the next PC generated?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is the AND of the Branch control signal and the ALU's Zero output"
+      },
+      {
+        "id": "b",
+        "text": "It is the OR of RegWrite and the ALU's Zero output"
+      },
+      {
+        "id": "c",
+        "text": "It is taken directly from the instruction opcode without any other input"
+      },
+      {
+        "id": "d",
+        "text": "It is the AND of MemRead and the ALU's Zero output"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "The control unit asserts Branch for `beq`, and an AND gate combines Branch with the ALU Zero output to form PCSrc. The PC takes the branch target only when the instruction is a branch and the comparison found the operands equal; in the 9-bit control-word table this control-unit output appears as Branch.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.4",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "pc logic",
+      "branch and zero"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "mcq"
+  },
+  {
+    "id": "coa-ch4-010",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-09",
+    "sectionId": "4.5",
+    "topics": [
+      "performance"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Using the textbook's timing example (memory access 200 ps, ALU operation 200 ps, register file read or write 100 ps), what clock-cycle times do the single-cycle implementation and the five-stage pipelined implementation require?",
+    "options": [
+      {
+        "id": "a",
+        "text": "800 ps single-cycle and 200 ps pipelined"
+      },
+      {
+        "id": "b",
+        "text": "500 ps single-cycle and 100 ps pipelined"
+      },
+      {
+        "id": "c",
+        "text": "800 ps single-cycle and 160 ps pipelined"
+      },
+      {
+        "id": "d",
+        "text": "600 ps single-cycle and 200 ps pipelined"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "The single-cycle clock must accommodate the slowest instruction, lw: 200 + 100 + 200 + 200 + 100 = 800 ps. Each pipeline stage must fit within one clock cycle, so the cycle is set by the slowest stage (memory or ALU, 200 ps), giving 200 ps — a fourfold improvement in this example rather than the ideal fivefold, because the stages are not perfectly balanced.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.5",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "pipeline clock",
+      "ideal speedup"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "mcq"
+  },
+  {
+    "id": "coa-ch4-011",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-09",
+    "sectionId": "4.5",
+    "topics": [
+      "performance",
+      "concepts"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "If a pipeline has perfectly balanced stages and executes a very large number of instructions, its ideal speedup over the corresponding nonpipelined implementation is approximately equal to the number of pipeline stages.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "Under ideal conditions with balanced stages and many instructions, pipelining speedup is approximately the number of pipe stages. Real speedups fall short because stages may be unbalanced, pipeline registers add overhead, and hazards introduce stalls.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.5",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "ideal speedup",
+      "throughput"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "true_false"
+  },
+  {
+    "id": "coa-ch4-012",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-09",
+    "sectionId": "4.5",
+    "topics": [
+      "performance",
+      "datapath-control"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Which of the following statements about instruction pipelining are correct? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pipelining increases instruction throughput by overlapping the execution of multiple instructions"
+      },
+      {
+        "id": "b",
+        "text": "Pipelining reduces the latency of an individual instruction"
+      },
+      {
+        "id": "c",
+        "text": "Pipeline registers (IF/ID, ID/EX, EX/MEM, MEM/WB) hold intermediate values between stages"
+      },
+      {
+        "id": "d",
+        "text": "The MIPS ISA's fixed 32-bit instruction length makes fetching and decoding easier in a pipeline"
+      },
+      {
+        "id": "e",
+        "text": "Ideal pipelining speedup is approximately the number of stages when stages are balanced and many instructions are executed"
+      }
+    ],
+    "correctOptionIds": [
+      "a",
+      "c",
+      "d",
+      "e"
+    ],
+    "optionExplanations": {
+      "a": "Correct: pipelining overlaps instructions so more instructions complete per unit time.",
+      "b": "Incorrect: pipelining does not shorten a single instruction's latency (and pipeline register overhead can slightly lengthen it); it improves throughput.",
+      "c": "Correct: pipeline registers latch data and control signals at stage boundaries.",
+      "d": "Correct: uniform, regular instruction encoding simplifies IF and ID in the pipeline.",
+      "e": "Correct: ideal speedup is approximately the number of pipe stages; real speedup is less due to imbalance, overhead and hazards."
+    },
+    "explanation": "Pipelining improves throughput, not single-instruction latency, and relies on pipeline registers to carry data and control between stages. Fixed-length MIPS instructions and balanced stages favor pipelining, with ideal speedup approximately equal to the number of stages.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.5",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "pipelining",
+      "pipeline registers",
+      "throughput"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "msq"
+  },
+  {
+    "id": "coa-ch4-013",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-09",
+    "sectionId": "4.6",
+    "topics": [
+      "datapath-control"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "In the pipelined MIPS datapath, why is the destination register number of a load carried forward through the EX/MEM and MEM/WB pipeline registers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because the load writes its result in WB, several cycles after the instruction was decoded, and the register number must still identify rt (or rd) when the write occurs"
+      },
+      {
+        "id": "b",
+        "text": "Because the register file can only be written during the ID stage"
+      },
+      {
+        "id": "c",
+        "text": "Because the ALU needs the destination register number to compute the memory address"
+      },
+      {
+        "id": "d",
+        "text": "Because the destination register number is used to select the next PC value"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "In the pipelined datapath the destination register number must be passed through pipeline registers so that the correct register is written in WB, by which time later instructions have replaced the IF/ID fields. For lw the destination is rt; for R-type it is rd.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.6",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "pipeline registers",
+      "destination register"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "mcq"
+  },
+  {
+    "id": "coa-ch4-014",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-09",
+    "sectionId": "4.6",
+    "topics": [
+      "datapath-control"
+    ],
+    "difficulty": "hard",
+    "marks": 8,
+    "questionText": "Describe how `lw $t1, offset($t2)` moves through the five-stage pipelined MIPS datapath. For each stage, state what work is done and which pipeline register holds the needed values, and explain how the control signals travel with the instruction.",
+    "explanation": "A strong answer walks lw through IF, ID, EX, MEM and WB with the four pipeline registers (IF/ID, ID/EX, EX/MEM, MEM/WB), shows the destination register number traveling to MEM/WB so WB writes rt, and explains that control is generated in ID and passed stage by stage (EX group, MEM group, WB group).",
+    "modelAnswer": "The pipelined datapath has five stages separated by four pipeline registers: IF/ID, ID/EX, EX/MEM and MEM/WB.\n\n- **IF (Instruction Fetch):** The PC addresses instruction memory to fetch `lw`; the PC + 4 adder computes the next sequential address. The fetched instruction and PC + 4 are latched into **IF/ID**.\n- **ID (Instruction Decode):** The instruction fields are decoded: bits 25:21 read base register $t2 from the register file, bits 20:16 identify destination rt ($t1), and the 16-bit offset is passed on for sign extension. The control unit generates the nine control signals from the opcode and places them in **ID/EX** along with the register values, destination register number, and sign-extended offset.\n- **EX (Execute):** ALUSrc = 1 selects the sign-extended offset, and the ALU adds it to $t2 (ALUOp = 00) to form the memory address. The ALU result, the rt destination register number, and the control signals pass into **EX/MEM** (RegDst and ALUSrc/ALUOp are consumed in EX).\n- **MEM (Memory Access):** The ALU result addresses data memory; MemRead = 1 reads the word (MemWrite = 0). The read data, ALU result, rt destination number and remaining control pass into **MEM/WB** (Branch, MemRead and MemWrite are consumed in MEM).\n- **WB (Write-Back):** MemtoReg = 1 selects the memory data, RegDst = 0 had selected rt as the Write register number (carried in the pipeline registers), and RegWrite = 1 writes the word into $t1. RegWrite and MemtoReg are the two WB-stage control signals.\n\nControl therefore does not get regenerated in every stage: it is decoded once in ID, stored in ID/EX, and the relevant groups are consumed in EX, MEM and WB while the rest are forwarded through EX/MEM and MEM/WB.",
+    "markingScheme": [
+      {
+        "criterion": "Names the five stages and the four pipeline registers accurately",
+        "marks": 2
+      },
+      {
+        "criterion": "Correct data flow for lw through IF/ID/EX/MEM/WB (base read, sign-extended offset, ALU address, memory read, write-back to rt)",
+        "marks": 3
+      },
+      {
+        "criterion": "Explains that the destination register number must be carried to MEM/WB so WB writes rt",
+        "marks": 1
+      },
+      {
+        "criterion": "Explains control signals are generated in ID, stored in ID/EX, and passed stage by stage to EX/MEM and MEM/WB",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Claiming control signals are regenerated in each stage instead of being decoded in ID and pipelined along.",
+      "Saying the register is written in MEM or EX rather than in WB.",
+      "Forgetting that the destination register number must be pipelined alongside the data.",
+      "Mixing up pipeline register contents, such as placing the memory read data in EX/MEM instead of MEM/WB."
+    ],
+    "source": {
+      "type": "textbook",
+      "section": "§4.6",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "pipelined lw",
+      "pipeline registers",
+      "control passing"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "essay"
+  },
+  {
+    "id": "coa-ch4-015",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-10",
+    "sectionId": "4.7",
+    "topics": [
+      "pipeline-hazards"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "For the sequence\n```mips\nsub $2, $1, $3\nand $12, $2, $5\n```\nwith full forwarding hardware, where does the forwarding unit get the value of $2 for the `and` instruction's ALU input?",
+    "options": [
+      {
+        "id": "a",
+        "text": "From the EX/MEM pipeline register (the ALU result of `sub`, which is in the MEM stage)"
+      },
+      {
+        "id": "b",
+        "text": "From the MEM/WB pipeline register only (the value being written back by `sub`)"
+      },
+      {
+        "id": "c",
+        "text": "From the instruction memory"
+      },
+      {
+        "id": "d",
+        "text": "From the ID/EX pipeline register"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "When `and` is in EX, `sub` is in MEM, so `sub`'s ALU result is in EX/MEM. The forwarding unit detects EX/MEM.RegisterRd = ID/EX.RegisterRs (=$2) with RegWrite asserted and forwards the EX/MEM ALU result to the ALU input, avoiding a stall.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.7",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "forwarding",
+      "ex/mem"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "mcq"
+  },
+  {
+    "id": "coa-ch4-016",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-10",
+    "sectionId": "4.7",
+    "topics": [
+      "pipeline-hazards"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Consider\n```mips\nlw $2, 20($1)\nand $4, $2, $5\n```\nEven with a full forwarding unit and no compiler scheduling, how many stall cycles are required before `and` can use $2, and why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "One stall cycle; the load data is only available after the MEM stage, so it cannot be forwarded in time to the immediately following EX stage"
+      },
+      {
+        "id": "b",
+        "text": "Zero stall cycles; the forwarding unit can forward the load data directly from EX/MEM to the `and` instruction's EX stage"
+      },
+      {
+        "id": "c",
+        "text": "Two stall cycles; the forwarding unit only works for R-type instructions"
+      },
+      {
+        "id": "d",
+        "text": "Three stall cycles; the register file cannot be read after a load"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "This is a load-use data hazard: `lw` reads memory in MEM while the next instruction needs the value at the start of EX. With forwarding, the hazard detection unit stalls one cycle and then the load value is forwarded from MEM/WB to EX. Without forwarding, an additional stall cycle would be needed.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.7",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "load-use hazard",
+      "stall"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "mcq"
+  },
+  {
+    "id": "coa-ch4-017",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-11",
+    "sectionId": "4.7",
+    "topics": [
+      "pipeline-hazards",
+      "datapath-control"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "When the hazard detection unit detects a load-use hazard in the ID stage, it stalls the PC and IF/ID registers and inserts a bubble by clearing the EX, MEM, and WB control fields in the ID/EX pipeline register.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "The hazard detection unit operates in ID. It freezes the PC and IF/ID registers so the IF and ID instructions are held, and zeroes all control signals in ID/EX; that instruction then moves down the pipeline as a nop (bubble) that writes no register or memory.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.7",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "hazard detection unit",
+      "bubble"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "true_false"
+  },
+  {
+    "id": "coa-ch4-018",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-11",
+    "sectionId": "4.7",
+    "topics": [
+      "pipeline-hazards",
+      "datapath-control"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Which of the following statements about forwarding and stall hardware in the five-stage pipeline are correct? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "The forwarding unit compares EX/MEM.RegisterRd and MEM/WB.RegisterRd with ID/EX.RegisterRs and ID/EX.RegisterRt, and checks that the producer's RegWrite is asserted and its destination is not $0"
+      },
+      {
+        "id": "b",
+        "text": "Multiplexors controlled by the forwarding unit select the ALU inputs from the ID/EX register values, the EX/MEM ALU result, or the MEM/WB write-back value"
+      },
+      {
+        "id": "c",
+        "text": "When both EX/MEM and MEM/WB match the same source register, the older MEM/WB value must be selected"
+      },
+      {
+        "id": "d",
+        "text": "The hazard detection unit generates a stall so that the instruction in ID is held while the EX stage receives a nop bubble"
+      },
+      {
+        "id": "e",
+        "text": "Forwarding removes the need for the hazard detection unit entirely"
+      }
+    ],
+    "correctOptionIds": [
+      "a",
+      "b",
+      "d"
+    ],
+    "optionExplanations": {
+      "a": "Correct: forwarding conditions require matching register numbers, RegWrite asserted, and a nonzero destination register (writes to $0 must not be forwarded).",
+      "b": "Correct: the forwarding unit drives the ForwardA/ForwardB multiplexors to pick the register value, the EX/MEM ALU result, or the MEM/WB value.",
+      "c": "Incorrect: the most recent producer (EX/MEM) takes priority over the older MEM/WB value.",
+      "d": "Correct: the hazard detection unit acts in ID, stalling PC and IF/ID and zeroing controls in ID/EX to create a bubble.",
+      "e": "Incorrect: load-use hazards cannot be resolved by forwarding alone, so the hazard detection and stall logic is still needed."
+    },
+    "explanation": "Forwarding resolves ALU-result hazards by selecting the newest matching pipeline-register value (EX/MEM preferred over MEM/WB) and ignoring writes to $0. The hazard detection unit is still required for load-use hazards, stalling one cycle and inserting a bubble.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.7",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "forwarding unit",
+      "hazard detection",
+      "stall"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "msq"
+  },
+  {
+    "id": "coa-ch4-019",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-10",
+    "sectionId": "4.7",
+    "topics": [
+      "pipeline-hazards"
+    ],
+    "difficulty": "hard",
+    "marks": 10,
+    "questionText": "Explain how data hazards are handled in a five-stage MIPS pipeline. Use the sequence below to justify the difference between forwarding and stalling, state exactly where forwarded values come from, and determine the number of stall cycles needed.\n```mips\nlw  $2, 20($1)\nand $4, $2, $5\nor  $8, $2, $6\nadd $9, $4, $2\n```",
+    "explanation": "The sequence contains a load-use hazard between lw and and that needs exactly one stall even with forwarding; and then gets $2 from MEM/WB. or reads the newly written $2 from the register file (write first half, read second half in cycle 5), and add gets $4 forwarded from MEM/WB. The answer must contrast forwarding with the load-use stall and describe the hazard detection unit.",
+    "modelAnswer": "**Data hazards and forwarding.** A data hazard occurs when an instruction needs a result that an earlier instruction has not yet written to the register file. In this in-order five-stage pipeline, hazards are read-after-write (RAW) dependences (a read-after-read dependence is not a hazard, and writes occur in order; WAR/WAW concerns appear only with out-of-order execution). Forwarding (bypassing) resolves most RAW hazards without stalling: the forwarding unit in EX compares the source register numbers in ID/EX with the destination register numbers in EX/MEM and MEM/WB, checks that the producer asserts RegWrite and that its destination is not $0, and drives multiplexors to route the result to the ALU.\n\n- If the producer is the immediately preceding ALU instruction (now in MEM), the value comes from **EX/MEM** (the ALU result).\n- If the producer is two instructions earlier (now in WB, or a load after a stall), the value comes from **MEM/WB**.\n- If both match, **EX/MEM takes priority** because it is the more recent result.\n\n**Stalling and load-use hazards.** Forwarding cannot solve a load-use hazard: a load's data is only read from memory during MEM, which is after the immediately following instruction needs the value at the start of its EX stage. The hazard detection unit operates in ID and detects `ID/EX.MemRead` together with `ID/EX.RegisterRt == IF/ID.RegisterRs` or `== IF/ID.RegisterRt`. It stalls for **one cycle** by freezing the PC and IF/ID registers and zeroing the control fields in ID/EX, which injects a nop bubble into EX; the load value can then be forwarded from MEM/WB to EX on the next cycle.\n\n**Applying this to the given sequence:**\n- `lw $2, 20($1)`: IF CC1, ID CC2, EX CC3, MEM CC4, WB CC5.\n- `and $4, $2, $5`: IF CC2, ID CC3, **stall CC4**, EX CC5, MEM CC6, WB CC7. This is the load-use hazard: **exactly one stall cycle** is inserted, and in CC5 `and` receives the loaded $2 **forwarded from MEM/WB**.\n- `or $8, $2, $6`: IF CC3, held CC4, ID CC5, EX CC6, MEM CC7, WB CC8. In CC5 the register file writes $2 in the first half of the cycle and reads it for `or` in the second half, so `or` gets the correct $2 from the register file without another stall.\n- `add $9, $4, $2`: IF CC5, ID CC6, EX CC7, MEM CC8, WB CC9. $2 is already in the register file, while $4 (produced by `and`, which is in WB in CC7) is **forwarded from MEM/WB** to the ALU, so no additional stall is needed.\n\nTotal: **one stall cycle** for the whole sequence.",
+    "markingScheme": [
+      {
+        "criterion": "Defines data hazard and explains forwarding (bypassing) as routing a result to the ALU before register write-back",
+        "marks": 2
+      },
+      {
+        "criterion": "Identifies forwarding sources correctly: EX/MEM for the immediately preceding ALU result, MEM/WB for the older/load result, with newest-producer priority",
+        "marks": 2
+      },
+      {
+        "criterion": "Explains the hazard detection unit and stall mechanism: ID stage, freeze PC and IF/ID, zero controls in ID/EX to insert a bubble",
+        "marks": 2
+      },
+      {
+        "criterion": "Identifies the load-use hazard between lw and and and states the correct penalty of exactly one stall cycle",
+        "marks": 2
+      },
+      {
+        "criterion": "Traces the remaining instructions correctly (and from MEM/WB, or reads the updated register file, add gets $4 from MEM/WB) with no extra stalls",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Claiming forwarding alone removes the load-use stall (zero stalls).",
+      "Giving two stall cycles for the sequence with forwarding, or forgetting the stall entirely.",
+      "Forwarding the load value from EX/MEM instead of MEM/WB.",
+      "Forgetting that the register file read happens in ID, which affects when or/add need forwarding.",
+      "Forgetting that a write to $0 must never be forwarded."
+    ],
+    "source": {
+      "type": "textbook",
+      "section": "§4.7",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "forwarding",
+      "load-use hazard",
+      "hazard detection unit"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "essay"
+  },
+  {
+    "id": "coa-ch4-020",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-10",
+    "sectionId": "4.8",
+    "topics": [
+      "pipeline-hazards"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "In the five-stage pipelined MIPS design of the textbook, after the branch target adder and equality test are moved to the ID stage, what is the penalty (number of instructions flushed) for a taken branch when the pipeline predicts not taken?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0 instructions"
+      },
+      {
+        "id": "b",
+        "text": "1 instruction"
+      },
+      {
+        "id": "c",
+        "text": "2 instructions"
+      },
+      {
+        "id": "d",
+        "text": "3 instructions"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "With branch resolution moved to ID, only the instruction currently being fetched in IF is wrong; IF.Flush clears the IF/ID instruction to a nop, giving a one-cycle penalty. If branch resolution stayed in MEM, up to three following instructions (in IF, ID and EX) would have to be flushed.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.8",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "control hazard",
+      "branch penalty",
+      "flush"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "mcq"
+  },
+  {
+    "id": "coa-ch4-021",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "lectureId": "lec-10",
+    "sectionId": "4.8",
+    "topics": [
+      "pipeline-hazards",
+      "performance"
+    ],
+    "difficulty": "hard",
+    "marks": 8,
+    "questionText": "Explain control (branch) hazards in a pipelined processor. Discuss (a) why they occur and how the penalty depends on the stage where the branch is resolved, (b) predict-not-taken with flushing, and (c) 1-bit versus 2-bit dynamic branch prediction, including the accuracy for a loop branch that is taken 9 times and then not taken once.",
+    "explanation": "A complete answer explains that the next PC must be known before the branch outcome is computed, contrasts the 3-instruction penalty of MEM resolution with the 1-instruction penalty of ID resolution, describes predict-not-taken with flushing, and shows 80% accuracy for a 1-bit predictor versus 90% (one misprediction) for a 2-bit predictor on the loop example.",
+    "modelAnswer": "**(a) Why control hazards occur and the role of resolution stage.** A control (branch) hazard arises because the pipeline must choose the next instruction to fetch before a branch's outcome and target are known. Instructions fetched sequentially behind a taken branch are on the wrong path and must be discarded (flushed). If the branch is resolved in the MEM stage in the basic five-stage pipeline, a taken branch flushes up to three instructions (those in IF, ID and EX), a three-cycle penalty. The textbook's optimized design moves the branch target adder and the equality test into the ID stage (requiring extra forwarding and hazard logic), so only the instruction being fetched in IF is wrong; IF.Flush turns it into a nop, reducing the taken-branch penalty to **one instruction**. Simply stalling until the branch completes avoids wrong execution but is too slow.\n\n**(b) Predict not taken with flushing.** The pipeline predicts that the branch is not taken and continues fetching sequential instructions. If the branch is indeed not taken, there is no penalty. If it is taken (mispredicted), the wrongly fetched instructions are flushed by zeroing their control fields (IF.Flush / turning them into nops) and fetching resumes at the branch target. The average cost is the flush penalty multiplied by the fraction of taken branches, so this is attractive when many branches are untaken or the penalty is small.\n\n**(c) Dynamic branch prediction.** Dynamic prediction uses runtime history stored in a branch prediction buffer (branch history table) indexed by the low-order bits of the branch address.\n- A **1-bit predictor** records whether the branch was last taken or not taken. For a loop branch taken 9 times and then not taken once, the steady-state 1-bit predictor mispredicts on the loop-exit iteration (it predicts taken) and then again on the first iteration of the next execution (the bit was flipped to not-taken). That is 2 mispredictions out of 10 executions, so accuracy is 8/10 = **80%**.\n- A **2-bit predictor** uses a 2-bit saturating counter so that a prediction must be wrong twice before it changes. On the same loop, the exit misprediction only weakens the counter, so the predictor mispredicts only once per loop execution — 1 out of 10 — giving **90%** accuracy.\n\n(Delayed branching, where the compiler fills the branch delay slot with a useful instruction, is another alternative, but it has lost favor as pipelines deepen and become multiple-issue.)",
+    "markingScheme": [
+      {
+        "criterion": "Explains the cause of control hazards and that wrong-path instructions must be flushed",
+        "marks": 1
+      },
+      {
+        "criterion": "Correctly relates branch penalty to resolution stage (MEM ~3 instructions flushed vs ID 1 instruction; stalling is slow)",
+        "marks": 2
+      },
+      {
+        "criterion": "Explains predict-not-taken and flushing when the branch is taken",
+        "marks": 1
+      },
+      {
+        "criterion": "Describes the 1-bit prediction buffer and derives 80% accuracy for the 9-taken/1-not-taken loop with justification",
+        "marks": 2
+      },
+      {
+        "criterion": "Describes the 2-bit saturating predictor and derives 90% accuracy (only one misprediction)",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Claiming branches are resolved in MEM in the textbook's optimized ID-stage design.",
+      "Saying predict-not-taken has zero penalty when the branch is actually taken.",
+      "Computing 90% for the 1-bit predictor or saying the 2-bit predictor never mispredicts.",
+      "Confusing the branch delay slot with branch prediction.",
+      "Saying flushing removes instructions instead of turning them into nops by zeroing controls."
+    ],
+    "source": {
+      "type": "textbook",
+      "section": "§4.8",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "control hazard",
+      "branch prediction",
+      "flush"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "essay"
+  },
+  {
+    "id": "coa-ch4-022",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "sectionId": "4.9",
+    "topics": [
+      "pipeline-hazards",
+      "concepts"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "In MIPS exception handling, what are the roles of the EPC and Cause registers, and where does control transfer when an exception occurs (non-vectored MIPS)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "EPC saves the address of the offending instruction (in practice the address + 4 on this pipeline), Cause records the reason for the exception, and control jumps to the exception entry point 0x80000180"
+      },
+      {
+        "id": "b",
+        "text": "EPC records the reason for the exception, Cause saves the address of the offending instruction, and control returns to PC + 4"
+      },
+      {
+        "id": "c",
+        "text": "EPC stores the ALU result of the faulting instruction, and Cause stores the branch target"
+      },
+      {
+        "id": "d",
+        "text": "EPC and Cause are used only for I/O interrupts and never for arithmetic overflow"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "EPC holds the address of the affected instruction (the textbook notes that the implementation actually saves address + 4, so handler software subtracts 4 to restart). Cause holds a field encoding the exception reason, and MIPS transfers control to the exception entry point 0x80000180hex. Arithmetic overflow and undefined instructions are internally generated exceptions handled this way.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.9",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "exceptions",
+      "epc",
+      "cause register"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "mcq"
+  },
+  {
+    "id": "coa-ch4-023",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "sectionId": "4.9",
+    "topics": [
+      "pipeline-hazards",
+      "concepts"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "When an arithmetic overflow is detected in the EX stage of the pipelined MIPS processor, how are the instructions that followed the faulting instruction handled?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They are flushed by deasserting their control signals (IF.Flush/ID.Flush/EX.Flush), the exception address is loaded into the PC (0x80000180), and the faulting instruction is prevented from writing back"
+      },
+      {
+        "id": "b",
+        "text": "They are allowed to complete normally before the exception is taken"
+      },
+      {
+        "id": "c",
+        "text": "They continue executing while the handler runs in parallel"
+      },
+      {
+        "id": "d",
+        "text": "They are all converted into branches to the exception handler"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "A pipelined processor treats an exception like a control hazard: instructions in IF, ID and EX are flushed via IF.Flush, ID.Flush and EX.Flush, the PC is forced to the exception vector 0x80000180hex, and EX.Flush stops the faulting add from writing its result in WB so the old register value is preserved for the handler.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.9",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "exception pipeline",
+      "flush"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "mcq"
+  },
+  {
+    "id": "coa-ch4-024",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "sectionId": "4.10",
+    "topics": [
+      "performance",
+      "concepts"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "After loop unrolling, a compiler replaces repeated uses of `$t0` with different registers `$t0`–`$t3`. What dependences does this register renaming eliminate, and why is it useful?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It eliminates antidependences (name dependences) caused by reusing a register, without removing true data dependences, allowing better scheduling and filling issue slots"
+      },
+      {
+        "id": "b",
+        "text": "It eliminates true data dependences between the load, add, and store of the same array element"
+      },
+      {
+        "id": "c",
+        "text": "It eliminates control dependences so branches no longer need prediction"
+      },
+      {
+        "id": "d",
+        "text": "It eliminates structural hazards by adding more register-file ports"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "Repeated reuse of $t0 across unrolled iterations creates antidependences (name dependences) that are ordering constraints forced only by reuse of the register name, not real data flow. Renaming to distinct temporaries removes those name dependences while preserving true data dependences, enabling the compiler to schedule the code better on a multiple-issue pipeline.",
+    "source": {
+      "type": "textbook",
+      "section": "§4.10",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "loop unrolling",
+      "register renaming",
+      "antidependence"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "mcq"
+  },
+  {
+    "id": "coa-ch4-025",
+    "subjectId": "coa",
+    "chapterId": "ch4",
+    "sectionId": "4.10",
+    "topics": [
+      "performance",
+      "concepts"
+    ],
+    "difficulty": "hard",
+    "marks": 8,
+    "questionText": "Describe how instruction-level parallelism (ILP) is exploited beyond a simple five-stage pipeline. Your answer should cover loop unrolling and register renaming, static versus dynamic multiple issue (VLIW and superscalar), dynamic scheduling with out-of-order execution and in-order commit, and speculation with its recovery requirement.",
+    "explanation": "A complete answer covers deeper pipelining and multiple issue (CPI below 1), static multiple issue/VLIW with loop unrolling and register renaming, dynamic superscalar scheduling with reservation stations, reorder buffer and in-order commit, and speculation with check-and-recover semantics. It should correctly attribute static decisions to the compiler and dynamic decisions to hardware.",
+    "modelAnswer": "**ILP and multiple issue.** Instruction-level parallelism (ILP) is parallelism among instructions. Beyond a simple five-stage pipeline, it can be increased by (1) deepening the pipeline (more stages, shorter clock cycle, more overlapped operations) or (2) **multiple issue** — launching several instructions per clock cycle so CPI can be less than 1 (IPC greater than 1). Multiple-issue designs are either static (compiler decides) or dynamic (hardware decides at runtime).\n\n**Static multiple issue: loop unrolling, renaming, VLIW.** In a static issue processor, the compiler packages instructions into an issue packet and handles hazards. For example, a two-issue MIPS might pair an ALU/branch instruction with a load/store instruction, requiring extra register-file ports and an extra ALU to avoid structural hazards. Because dependencies limit pairing, the compiler applies **loop unrolling** (replicating the loop body across iterations to expose more independent instructions) and **register renaming** (giving different iterations distinct temporary registers such as $t0–$t3 to eliminate antidependences/name dependences while preserving true data dependences). Very Long Instruction Word (VLIW) is the extreme static form, where a wide instruction contains several independent operations in separate fields; the compiler inserts nops or schedules code to avoid hazards.\n\n**Dynamic multiple issue: superscalar.** In a superscalar processor, hardware decides at runtime how many and which instructions issue in a cycle (e.g., in-order issue but out-of-order execution). Dynamic pipeline scheduling uses reservation stations to buffer instructions and operands, functional units to execute instructions out of order as soon as operands are ready, and a commit unit with a **reorder buffer** to write results to registers and memory in program order (**in-order commit**). This provides register renaming in hardware, preserves precise exceptions, and hides unpredictable stalls such as cache misses; instruction fetch/issue and commit remain in order, while execution can be out of order.\n\n**Speculation.** Speculation lets the compiler or hardware guess (e.g., branch direction or that a load and store do not alias) so that dependent instructions can execute earlier. Every speculation mechanism must (1) check whether the guess was correct and (2) be able to back out or recover if it was wrong. With compiler speculation, fix-up code checks and repairs; with hardware speculation, speculative results are buffered until they are non-speculative (in-order commit), and on a misprediction the buffers are flushed and the correct path is fetched. Exceptions from speculative instructions are buffered until the instruction is no longer speculative so spurious exceptions do not occur.\n\n**Limits.** Sustained ILP is limited by true data dependences, unpredictable branches, conservative dependence checking (e.g., pointer aliasing), and memory-hierarchy stalls; aggressive speculation also costs energy.",
+    "markingScheme": [
+      {
+        "criterion": "Defines ILP and the two main approaches: deeper pipeline or multiple issue (CPI < 1 / IPC > 1)",
+        "marks": 1
+      },
+      {
+        "criterion": "Explains loop unrolling and register renaming eliminating antidependences (name dependences) with rationale",
+        "marks": 2
+      },
+      {
+        "criterion": "Contrasts static multiple issue/VLIW (compiler packages issue packets and schedules) with dynamic multiple issue/superscalar",
+        "marks": 1
+      },
+      {
+        "criterion": "Explains dynamic scheduling: reservation stations, out-of-order execution, reorder buffer/commit unit, in-order commit",
+        "marks": 2
+      },
+      {
+        "criterion": "Explains speculation and the requirement to check the guess and flush/recover on misprediction (including buffering exceptions/commit)",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Calling VLIW a dynamic hardware-scheduled approach; VLIW is static/compiler-scheduled.",
+      "Saying register renaming removes true data dependences.",
+      "Claiming superscalar hardware commits results out of order, breaking precise exceptions.",
+      "Describing speculation as always correct or omitting the check-and-recover requirement.",
+      "Confusing out-of-order execution with out-of-order commit."
+    ],
+    "source": {
+      "type": "textbook",
+      "section": "§4.10",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "instruction-level parallelism",
+      "multiple issue",
+      "speculation"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
+    "type": "essay"
+  }
+]

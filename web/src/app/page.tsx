@@ -1,105 +1,80 @@
-import Link from "next/link";
-import { GraduationCap, ShieldCheck } from "lucide-react";
-import { cn } from "@/lib/utils";
-
-const SUBJECTS = [
-  {
-    id: "computer-architecture",
-    name: "Computer Architecture and Organization",
-    shortName: "CAO",
-    description:
-      "Computer organization, MIPS assembly, processor design, pipelining, and hazards.",
-    icon: <GraduationCap className="w-8 h-8" />,
-    status: "available" as const,
-    examDate: "2027-01-15T10:00:00+02:00",
-  },
-  {
-    id: "operating-systems",
-    name: "Operating Systems",
-    shortName: "OS",
-    description:
-      "Processes, threads, memory management, concurrency, and file systems.",
-    icon: <ShieldCheck className="w-8 h-8" />,
-    status: "coming-soon" as const,
-    examDate: null,
-  },
-] as const;
+import { getSubjects } from "@/lib/content";
+import { SubjectCard } from "@/features/home/subject-card";
+import { BackupDialog } from "@/features/portability/backup-dialog";
 
 export default function HomePage() {
+  const subjects = getSubjects();
+  const semester = subjects[0]?.semester ?? "";
+  const year = subjects[0]?.academicYear ?? "";
+
   return (
-    <div className="min-h-screen bg-background">
-      <nav className="border-b border-border px-4 py-4">
-        <div className="container flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-5 h-5" />
-            <span className="text-sm font-medium tracking-tight uppercase letter-spacing-tight">
-              Study Platform
-            </span>
-          </div>
-        </div>
-      </nav>
-
-      <main className="container py-12">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-serif font-bold text-foreground tracking-tight mb-4">
-            Select your subject
+    <div className="flex min-h-dvh flex-col">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <header className="border-b border-rule bg-surface">
+        <div className="mx-auto w-full max-w-5xl px-6 pb-10 pt-12 sm:pt-14">
+          <p className="eyebrow">
+            Faculty of Computers &amp; Artificial Intelligence · Year {year}
+          </p>
+          <h1 className="mt-2 font-serif text-4xl leading-none tracking-tight text-ink sm:text-5xl">
+            Q-Bank
           </h1>
-          <p className="text-muted-foreground text-lg">
-            Prepare for your professor&apos;s examinations with visual study guides
-            and realistic exam practice.
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink-soft">
+            Study from your professor&rsquo;s own material — untouched papers, original study
+            guides, and timed mocks built from the real exam structure.
+          </p>
+        </div>
+      </header>
+
+      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-3">
+          <h2 className="font-serif text-2xl text-ink">Subjects</h2>
+          <p className="text-[11px] uppercase tracking-[0.14em] text-muted">
+            {semester} · Cairo time
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          {SUBJECTS.map((subject) => {
-            const disabled = subject.status !== "available";
-            return (
-              <Link
-                key={subject.id}
-                href={disabled ? "#" : `/subjects/${subject.id}`}
-                className={cn(
-                  "group relative flex flex-col rounded-lg border border-border bg-card p-6 hover:border-primary/50 transition-colors",
-                  disabled && "opacity-60 pointer-events-none",
-                )}
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div
-                    className={cn(
-                      "flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center border border-border",
-                      disabled ? "border-muted" : "border-primary bg-primary/10",
-                    )}
-                  >
-                    {subject.icon}
-                  </div>
-                </div>
-                <h2 className="text-xl font-serif font-semibold text-foreground group-hover:text-primary transition-colors">
-                  {subject.name}
-                </h2>
-                <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
-                  {subject.description}
-                </p>
-
-                <div className="mt-auto flex items-center justify-between pt-4 border-t border-border">
-                  <span className="text-xs font-medium uppercase tracking-wider">
-                    {disabled ? "Coming soon" : "Final exam · Jan 15, 2027"}
-                  </span>
-                  {!disabled && (
-                    <span className="text-xs font-medium text-primary">
-                      Open subject &rarr;
-                    </span>
-                  )}
-                </div>
-              </Link>
-            );
-          })}
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {subjects.map((subject) => (
+            <SubjectCard key={subject.id} subject={subject} />
+          ))}
         </div>
 
-        <div className="mt-16 border-t border-border pt-8 text-center">
-          <p className="text-xs text-muted-foreground uppercase tracking-widest">
-            No accounts &bull; No tracking &bull; Local progress only
-          </p>
-        </div>
+        <section
+          aria-label="How this works"
+          className="mt-12 grid gap-6 border-t border-rule pt-6 text-[13px] leading-relaxed text-ink-soft sm:grid-cols-3"
+        >
+          <div>
+            <h3 className="font-serif text-base text-ink">Built from the source</h3>
+            <p className="mt-1">
+              Papers, lectures, labs and the textbook stay exactly as distributed — kept
+              apart from the original study guides.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-serif text-base text-ink">Exams that feel real</h3>
+            <p className="mt-1">
+              Past papers run as timed simulations with per-question timing. Mocks are
+              generated from the exam blueprint with a fixed seed.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-serif text-base text-ink">Private by design</h3>
+            <p className="mt-1">
+              No accounts, no analytics. Attempts live in this browser only and can be
+              exported as a backup file.
+            </p>
+          </div>
+        </section>
       </main>
+
+      <footer className="border-t border-rule">
+        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-4 text-xs text-muted">
+          <p>Q-Bank · FCAI Year {year} · {semester}</p>
+          <BackupDialog label="Backup & restore progress" />
+        </div>
+      </footer>
     </div>
   );
 }

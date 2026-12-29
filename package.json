@@ -1,0 +1,22 @@
+{
+  "name": "qb-fcai-3",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Professor-based exam preparation platform — content pipeline, validation and study-guide tooling",
+  "scripts": {
+    "inventory": "tsx scripts/ingestion/inventory.ts",
+    "validate:questions": "tsx scripts/question-processing/validate.ts",
+    "validate:content": "tsx scripts/validation/validate-content.ts",
+    "coverage": "tsx scripts/question-processing/validate.ts --coverage",
+    "build:guides": "tsx scripts/pdf-generation/typst-pipeline.ts",
+    "sync": "node web/scripts/sync-content.mjs",
+    "test": "npm run validate:questions && npm run validate:content"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "pdf-lib": "^1.17.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "zod": "^4.6.7"
+  }
+}

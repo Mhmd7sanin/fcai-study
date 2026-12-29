@@ -1,0 +1,1270 @@
+[
+  {
+    "id": "coa-ch2-001",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-02",
+    "sectionId": "2.1",
+    "topics": [
+      "isa-fundamentals",
+      "concepts"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "In computer architecture, what is the instruction set architecture (ISA)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The interface between hardware and software that defines the instructions, registers, addressing modes, and data types a processor must support"
+      },
+      {
+        "id": "b",
+        "text": "The complete gate-level schematic of the processor's datapath and control unit"
+      },
+      {
+        "id": "c",
+        "text": "The C standard library routines used to perform input and output"
+      },
+      {
+        "id": "d",
+        "text": "The physical layout of transistors and wires on the silicon die"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "The ISA is the contract between hardware and software: it specifies which instructions exist, how they are encoded, and what registers and data types are visible. Microarchitectural details such as the datapath, control, and transistor layout can change without changing the ISA.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.1",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "isa",
+      "abstraction"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-002",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-03",
+    "sectionId": "2.2",
+    "topics": [
+      "mips-assembly",
+      "isa-fundamentals"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "Which MIPS instruction implements the C assignment `a = b + c;` when a, b, and c are held in registers $s0, $s1, and $s2, respectively?",
+    "options": [
+      {
+        "id": "a",
+        "text": "add $s0, $s1, $s2"
+      },
+      {
+        "id": "b",
+        "text": "add $s1, $s0, $s2"
+      },
+      {
+        "id": "c",
+        "text": "sub $s0, $s1, $s2"
+      },
+      {
+        "id": "d",
+        "text": "lw $s0, 0($s1)"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "MIPS arithmetic instructions use the destination-first form `add rd, rs, rt`, so `add $s0, $s1, $s2` places b + c into a ($s0). `sub` would compute b - c, `add` in option (b) overwrites the wrong register, and `lw` reads memory rather than adding registers.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.2",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "arithmetic instructions",
+      "register operands"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-003",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-03",
+    "sectionId": "2.3",
+    "topics": [
+      "mips-assembly",
+      "isa-fundamentals"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Assume $t0 holds the byte address of the first element of a 32-bit word array A. Which instruction loads A[2] (the third word) into $t1?",
+    "options": [
+      {
+        "id": "a",
+        "text": "lw $t1, 8($t0)"
+      },
+      {
+        "id": "b",
+        "text": "lw $t1, 2($t0)"
+      },
+      {
+        "id": "c",
+        "text": "lw $t1, 4($t0)"
+      },
+      {
+        "id": "d",
+        "text": "lw $t1, 16($t0)"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "Each MIPS word is 4 bytes and memory is byte-addressed, so element A[2] lies at byte offset 2 * 4 = 8 from the base address. `lw $t1, 8($t0)` uses base-plus-displacement addressing to load that word; offset 4 would load A[1] and offset 2 would not be word-aligned.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.3",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "memory operands",
+      "byte addressing"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-004",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-05",
+    "sectionId": "2.4",
+    "topics": [
+      "isa-fundamentals"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "What is the value of the 32-bit pattern `0xFFFFFFF6` when interpreted as a signed two's complement integer?",
+    "options": [
+      {
+        "id": "a",
+        "text": "-10"
+      },
+      {
+        "id": "b",
+        "text": "-9"
+      },
+      {
+        "id": "c",
+        "text": "-246"
+      },
+      {
+        "id": "d",
+        "text": "10"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "Invert the bits of 0xFFFFFFF6 to get 0x00000009, then add 1 to obtain 0x0000000A = 10, so the signed value is -10. Equivalently, the unsigned value 2^32 - 10 maps to -10 in two's complement.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.4",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "two's complement",
+      "signed integers"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-005",
+    "type": "true_false",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-05",
+    "sectionId": "2.4",
+    "topics": [
+      "isa-fundamentals"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "The 32-bit pattern `0x80000000` represents the most negative signed two's complement number, -2,147,483,648, and also represents the unsigned value 2,147,483,648.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "With 32 bits the signed range is -2^31 = -2,147,483,648 through 2^31 - 1 = 2,147,483,647; the pattern 1000...0 is -2^31 in two's complement. The same bit pattern interpreted as an unsigned integer equals 2^31 = 2,147,483,648.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.4",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "two's complement",
+      "unsigned range"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-006",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-05",
+    "sectionId": "2.5",
+    "topics": [
+      "machine-code",
+      "mips-assembly"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "What is the 32-bit hexadecimal machine encoding of `add $t0, $t1, $t2`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0x012A4020"
+      },
+      {
+        "id": "b",
+        "text": "0x012A4820"
+      },
+      {
+        "id": "c",
+        "text": "0x012A4000"
+      },
+      {
+        "id": "d",
+        "text": "0x01494020"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "All R-format instructions have opcode 0; with rs = 9 ($t1), rt = 10 ($t2), rd = 8 ($t0), shamt = 0, and funct = 32 for add, the fields concatenate to 000000 01001 01010 01000 00000 100000 = 0x012A4020. Option (d) swaps rs and rt, (c) uses funct = 0, and (b) sets shamt = 1.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.5",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "r-format",
+      "instruction encoding"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-007",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-05",
+    "sectionId": "2.5",
+    "topics": [
+      "machine-code"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "What is the 32-bit hexadecimal machine encoding of `lw $t0, 4($t1)`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0x8D280004"
+      },
+      {
+        "id": "b",
+        "text": "0xAD280004"
+      },
+      {
+        "id": "c",
+        "text": "0x8D290004"
+      },
+      {
+        "id": "d",
+        "text": "0x8D280040"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "`lw` is I-format with opcode 35 (100011), rs = 9 for $t1, rt = 8 for $t0, and immediate 4. Concatenating these fields gives 100011 01001 01000 0000000000000100 = 0x8D280004. Opcode 43 (0xAD) is `sw`, and 0x8D280040 encodes an offset of 64.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.5",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "i-format",
+      "instruction encoding"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-008",
+    "type": "msq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-05",
+    "sectionId": "2.5",
+    "topics": [
+      "machine-code",
+      "isa-fundamentals"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Which of the following statements about MIPS instruction formats and fields are correct? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every MIPS instruction is 32 bits long, and the 6-bit opcode occupies bits 31-26."
+      },
+      {
+        "id": "b",
+        "text": "In an R-format instruction, rs is in bits 25-21, rt in bits 20-16, rd in bits 15-11, shamt in bits 10-6, and funct in bits 5-0."
+      },
+      {
+        "id": "c",
+        "text": "addi uses the I-format, with the destination register in rt (bits 20-16), a source register in rs (bits 25-21), and a 16-bit immediate in bits 15-0."
+      },
+      {
+        "id": "d",
+        "text": "In an R-format instruction, the rd field names the first source operand and rs names the destination register."
+      },
+      {
+        "id": "e",
+        "text": "beq uses the R-format because it compares two registers before branching."
+      }
+    ],
+    "correctOptionIds": [
+      "a",
+      "b",
+      "c"
+    ],
+    "optionExplanations": {
+      "a": "Correct. MIPS uses fixed-length 32-bit instructions; the opcode is always the most significant 6 bits.",
+      "b": "Correct. This is the standard R-format layout used by register-register arithmetic and logical instructions.",
+      "c": "Correct. I-format instructions such as addi, lw, sw, beq, and bne place the destination (or loaded register) in rt, a base/source register in rs, and a 16-bit immediate or offset in bits 15-0.",
+      "d": "Incorrect. rd is the destination register, while rs and rt are the two source registers of an R-format operation.",
+      "e": "Incorrect. beq is I-format: opcode, rs, rt, and a 16-bit PC-relative offset; it has no rd, shamt, or funct fields."
+    },
+    "explanation": "MIPS instructions are fixed at 32 bits. R-format encodes three registers (rs, rt, rd), a shift amount, and a function code; I-format replaces rd/shamt/funct with a single 16-bit immediate and is used by addi, loads, stores, and conditional branches.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.5",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "instruction formats",
+      "fields"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-009",
+    "type": "essay",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-05",
+    "sectionId": "2.5",
+    "topics": [
+      "machine-code",
+      "mips-assembly"
+    ],
+    "difficulty": "medium",
+    "marks": 8,
+    "questionText": "Consider the following MIPS loop, where the label `loop` is located at byte address `0x00400000`:\n\n```mips\nloop: addi $t0, $t0, -1\n      bne  $t0, $zero, loop\n```\n\n(a) Give the 32-bit hexadecimal machine encoding of each instruction.\n(b) Show how the branch offset in `bne` is calculated, and state which instruction address the offset is relative to.",
+    "modelAnswer": "(a) Encoding `addi $t0, $t0, -1`:\n- opcode = 8 (001000), rs = 8 ($t0 = 01000), rt = 8 (01000), immediate = -1 = 0xFFFF in 16 bits.\n- Binary: 001000 01000 01000 1111111111111111 = 0010 0001 0000 1000 1111 1111 1111 1111 = 0x2108FFFF.\n\nEncoding `bne $t0, $zero, loop`:\n- opcode = 5 (000101), rs = 8 ($t0 = 01000), rt = 0 ($zero = 00000).\n- `addi` occupies bytes 0x00400000-0x00400003, so the `bne` itself is at 0x00400004 and PC + 4 = 0x00400008.\n- Branch target = address of `loop` = 0x00400000.\n- Byte displacement = 0x00400000 - 0x00400008 = -8 bytes.\n- Since the field counts words, offset = -8 / 4 = -2, encoded in 16-bit two's complement as 0xFFFE.\n- Binary: 000101 01000 00000 1111111111111110 = 0001 0101 0000 0000 1111 1111 1111 1110 = 0x1500FFFE.\n\n(b) The offset is relative to the address of the following instruction, PC + 4 (0x00400008), not to the branch instruction itself (0x00400004). Relative to PC + 4 the displacement is -8 bytes = -2 words (0xFFFE); mistakenly using the branch's own address would give -4 bytes = -1 word (0xFFFF), which would make the branch target 0x00400004 (the `bne` itself) and create an infinite loop.",
+    "markingScheme": [
+      {
+        "criterion": "Correct opcode and register fields for addi ($t0, $t0, -1), with -1 encoded as 16-bit 0xFFFF",
+        "marks": 2
+      },
+      {
+        "criterion": "Correct hexadecimal encoding of addi: 0x2108FFFF",
+        "marks": 1
+      },
+      {
+        "criterion": "Correct opcode, rs=8, and rt=0 fields for bne and identification of target 0x00400000",
+        "marks": 1
+      },
+      {
+        "criterion": "Computes branch offset relative to PC+4 (0x00400008), obtaining -8 bytes = -2 words (0xFFFE)",
+        "marks": 2
+      },
+      {
+        "criterion": "Correct hexadecimal encoding of bne: 0x1500FFFE",
+        "marks": 1
+      },
+      {
+        "criterion": "Explains that the offset is relative to the following instruction (PC+4), not the branch instruction itself",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Computing the branch offset from the branch instruction's own address (0x00400004) instead of PC+4 (0x00400008), giving -1 (0xFFFF) rather than -2 (0xFFFE).",
+      "Encoding the immediate -1 in addi as 0x0001 or zero-extending it instead of using 16-bit two's complement 0xFFFF.",
+      "Counting the branch displacement in bytes and placing -8 in the immediate field instead of dividing by 4 to get words.",
+      "Swapping the rs and rt fields when assembling the I-format instructions."
+    ],
+    "explanation": "I-format instructions combine a 6-bit opcode, two 5-bit register fields, and a 16-bit immediate. For addi the immediate is -1 (0xFFFF), while for bne it is a PC-relative word offset computed from the next instruction's address.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.5",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "i-format",
+      "pc-relative addressing",
+      "two's complement"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-010",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-03",
+    "sectionId": "2.6",
+    "topics": [
+      "mips-assembly"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "In MIPS, what operation does the instruction `nor $t0, $t1, $zero` perform on $t1?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It computes the bitwise NOT of $t1 (complementing every bit), because x NOR 0 = NOT x."
+      },
+      {
+        "id": "b",
+        "text": "It clears $t0 to zero, because one operand is $zero."
+      },
+      {
+        "id": "c",
+        "text": "It copies $t1 into $t0 unchanged, because OR with zero preserves the bits."
+      },
+      {
+        "id": "d",
+        "text": "It computes the bitwise AND of $t1 and $zero, producing zero."
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "`nor rd, rs, rt` computes NOT(rs OR rt). With rt = $zero (all zeros), rs OR 0 = rs, so the result is the bitwise complement of $t1. MIPS uses `nor $t0, $t1, $zero` as its idiom for bitwise NOT; `or $t0, $t1, $zero` would copy, and AND with zero would clear.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.6",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "logical operations",
+      "nor",
+      "bitwise not"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-011",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-04",
+    "sectionId": "2.7",
+    "topics": [
+      "mips-assembly",
+      "isa-fundamentals"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Assume $t0 holds the signed integer i and $t1 holds size. Which single MIPS instruction sets $t2 to 1 if i < size (signed comparison) and to 0 otherwise?",
+    "options": [
+      {
+        "id": "a",
+        "text": "slt $t2, $t0, $t1"
+      },
+      {
+        "id": "b",
+        "text": "slt $t2, $t1, $t0"
+      },
+      {
+        "id": "c",
+        "text": "sltu $t2, $t0, $t1"
+      },
+      {
+        "id": "d",
+        "text": "sub $t2, $t0, $t1"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "`slt rd, rs, rt` sets rd to 1 when rs < rt, interpreting the operands as signed two's complement integers, so `slt $t2, $t0, $t1` computes (i < size). Reversing the operands computes size < i, `sltu` performs an unsigned comparison (wrong when i is negative), and `sub` does not produce a 1/0 condition.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.7",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "slt",
+      "conditional set"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-012",
+    "type": "true_false",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-04",
+    "sectionId": "2.7",
+    "topics": [
+      "mips-assembly"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "The MIPS instruction `beq $s0, $s1, Label` branches to `Label` when $s0 and $s1 are equal, while the pseudoinstruction `blt $s0, $s1, Label` is typically expanded by the assembler into `slt $at, $s0, $s1` followed by `bne $at, $zero, Label`.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "`beq` branches when two registers are equal. MIPS has no hardware `blt`, so the assembler expands it using `slt` (writing 1 into the reserved assembler temporary `$at` when $s0 < $s1) followed by `bne` against `$zero` to branch when the comparison result is nonzero.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.7",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "conditional branches",
+      "pseudoinstructions"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-013",
+    "type": "msq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-04",
+    "sectionId": "2.7",
+    "topics": [
+      "mips-assembly",
+      "machine-code"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Which of the following statements about MIPS decision-making instructions are correct? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "beq and bne are I-format instructions that compare two registers and are followed by a 16-bit PC-relative offset."
+      },
+      {
+        "id": "b",
+        "text": "slt $t0, $s1, $s2 sets $t0 to 1 when $s1 < $s2 and to 0 otherwise, treating the registers as signed two's complement integers."
+      },
+      {
+        "id": "c",
+        "text": "sltu performs a set-on-less-than comparison like slt, but interprets the register values as unsigned integers."
+      },
+      {
+        "id": "d",
+        "text": "beq stores the absolute 32-bit target address directly in its 16-bit immediate field."
+      },
+      {
+        "id": "e",
+        "text": "The assembler expands blt $s1, $s2, L into slt $at, $s1, $s2 followed by beq $at, $zero, L."
+      }
+    ],
+    "correctOptionIds": [
+      "a",
+      "b",
+      "c"
+    ],
+    "optionExplanations": {
+      "a": "Correct. beq/bne use the I-format with opcode, rs, rt, and a 16-bit offset that is added to PC+4 after multiplication by 4 (word offset).",
+      "b": "Correct. slt is the signed set-on-less-than instruction used for comparisons, if statements, and loops.",
+      "c": "Correct. sltu (and sltiu) compare unsigned values, which matters when operands may exceed 2^31 - 1; slt would treat them as negative.",
+      "d": "Incorrect. A 16-bit field cannot hold a 32-bit address, and MIPS conditional branches use PC-relative word offsets rather than absolute addresses.",
+      "e": "Incorrect. The expansion must branch when the comparison is true (slt result = 1), so it uses bne $at, $zero, L rather than beq."
+    },
+    "explanation": "Conditional branches in MIPS compare two registers and use a PC-relative word offset. Set-on-less-than instructions (slt/sltu) produce a 0/1 result that is then tested by beq or bne; pseudoinstructions such as blt are expanded into these real instructions by the assembler.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.7",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "conditional branches",
+      "slt",
+      "pseudoinstructions"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-014",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-05",
+    "sectionId": "2.10",
+    "topics": [
+      "mips-assembly",
+      "machine-code"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Which sequence correctly loads the 32-bit constant `0x003D8900` into register $s0?",
+    "options": [
+      {
+        "id": "a",
+        "text": "lui $s0, 61 followed by ori $s0, $s0, 0x8900"
+      },
+      {
+        "id": "b",
+        "text": "lui $s0, 61 followed by addi $s0, $s0, 0x8900"
+      },
+      {
+        "id": "c",
+        "text": "lui $s0, 0x8900 followed by ori $s0, $s0, 61"
+      },
+      {
+        "id": "d",
+        "text": "ori $s0, $zero, 0x003D followed by sll $s0, $s0, 16"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "`lui` loads the upper 16 bits (0x003D = 61) into bits 31-16 and clears the lower 16 bits. Because `ori` zero-extends its 16-bit immediate, `ori $s0, $s0, 0x8900` inserts the lower half without disturbing the upper half, yielding 0x003D8900. Using `addi` would sign-extend 0x8900 to 0xFFFF8900 and corrupt the upper half, option (c) swaps the halves, and option (d) never loads the lower 16 bits.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.10",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "lui",
+      "32-bit constants",
+      "zero extension"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-015",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-05",
+    "sectionId": "2.10",
+    "topics": [
+      "machine-code",
+      "mips-assembly"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "A `j` instruction located at byte address `0x00400000` must jump to the target address `0x00400120`. What is the 26-bit address field stored in the instruction?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0x00100048"
+      },
+      {
+        "id": "b",
+        "text": "0x00400120"
+      },
+      {
+        "id": "c",
+        "text": "0x00040012"
+      },
+      {
+        "id": "d",
+        "text": "0x00100012"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "Jump instructions use the J-format, whose 26-bit field holds the word address of the target: the byte address shifted right by 2. Here 0x00400120 / 4 = 0x00100048; at execution the processor concatenates the upper 4 bits of PC+4 with this field shifted left by 2 (pseudodirect addressing). Option (b) forgets to divide by 4, and (c) divides twice.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.10",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "j-format",
+      "pseudodirect addressing"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-016",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "sectionId": "2.11",
+    "topics": [
+      "isa-fundamentals",
+      "concepts"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "In the MIPS load linked / store conditional (`ll`/`sc`) synchronization sequence, what does `sc $t0, 0($s1)` do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It stores $t0 to memory at address $s1 and sets $t0 to 1 if the store succeeds, or to 0 if the location was modified (or an exception occurred) since the matching ll, so software must retry on 0."
+      },
+      {
+        "id": "b",
+        "text": "It loads the word at 0($s1) into $t0 and sets $t0 to 1 if no other processor has read the location."
+      },
+      {
+        "id": "c",
+        "text": "It always stores $t0 to memory and unconditionally sets $t0 to 0 after the store."
+      },
+      {
+        "id": "d",
+        "text": "It atomically swaps $t0 and memory without any possibility of failure, replacing the need for ll."
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "`ll` (load linked) reads the location and arms a link; `sc` (store conditional) writes the new value only if the linked location has not been changed in between, returning 1 in the register on success and 0 on failure. A typical atomic-exchange loop repeats the `ll`/`sc` pair until `sc` returns 1.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.11",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "synchronization",
+      "load linked store conditional"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-017",
+    "type": "true_false",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "sectionId": "2.11",
+    "topics": [
+      "isa-fundamentals"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "A `ll`/`sc` pair acts atomically only if no other processor writes the linked memory location (and no exception or context switch intervenes) between the two instructions; if that happens, `sc` fails by placing 0 in its register and the loop must retry.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "Load linked records a reservation and store conditional succeeds only while that reservation is valid; any intervening store to that address or exception clears it, so `sc` writes 0 to its register and the program retries until it reads 1. This retry loop builds atomic exchange and locks.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.11",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "atomic exchange",
+      "ll-sc"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-018",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "sectionId": "2.12",
+    "topics": [
+      "isa-fundamentals",
+      "concepts"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "Which sequence lists the four phases of the translation hierarchy for a C program in the textbook's order?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compiler, Assembler, Linker, Loader"
+      },
+      {
+        "id": "b",
+        "text": "Assembler, Compiler, Linker, Loader"
+      },
+      {
+        "id": "c",
+        "text": "Compiler, Linker, Assembler, Loader"
+      },
+      {
+        "id": "d",
+        "text": "Compiler, Assembler, Loader, Linker"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "The compiler translates C into assembly language, the assembler turns assembly into an object module, the linker combines object modules and library routines into an executable, and the loader places the executable into memory and starts it. Some systems combine or skip steps, but this is the logical four-phase order.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.12",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "translation hierarchy",
+      "toolchain"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-019",
+    "type": "msq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "sectionId": "2.12",
+    "topics": [
+      "isa-fundamentals",
+      "concepts"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Which of the following statements about the MIPS translation and startup toolchain are correct? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "The assembler expands pseudoinstructions such as move $t0, $t1 into real instructions (add $t0, $zero, $t1) and builds a symbol table for labels."
+      },
+      {
+        "id": "b",
+        "text": "The linker combines independently assembled object modules, resolves external labels, and produces an executable with no unresolved references."
+      },
+      {
+        "id": "c",
+        "text": "The loader copies the executable from disk into memory and transfers control to the starting address."
+      },
+      {
+        "id": "d",
+        "text": "The compiler produces the final executable directly; the assembler and linker are only needed for hand-written assembly programs."
+      },
+      {
+        "id": "e",
+        "text": "Pseudoinstructions such as blt and move are implemented by dedicated hardware opcodes in the MIPS instruction set."
+      }
+    ],
+    "correctOptionIds": [
+      "a",
+      "b",
+      "c"
+    ],
+    "optionExplanations": {
+      "a": "Correct. The assembler translates symbolic assembly into machine code, expands pseudoinstructions (using the reserved $at register where needed), and records label addresses in a symbol table.",
+      "b": "Correct. Using relocation information and symbol tables, the linker places modules, determines final addresses, and patches internal and external references.",
+      "c": "Correct. The loader reads the executable into memory at the proper locations and jumps to the starting routine.",
+      "d": "Incorrect. The compiler emits assembly language; the assembler creates object modules and the linker builds the executable even for high-level language programs.",
+      "e": "Incorrect. Pseudoinstructions are conveniences accepted by the assembler that expand into sequences of real MIPS instructions; the hardware does not implement them directly."
+    },
+    "explanation": "A C program passes through compiler, assembler, linker, and loader. Each tool has a distinct job: generating assembly, assembling and expanding pseudoinstructions, resolving labels across modules, and loading the executable into memory.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.12",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "assembler",
+      "linker",
+      "loader"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-020",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-04",
+    "sectionId": "2.13",
+    "topics": [
+      "mips-assembly"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "In the MIPS `swap(int v[], int k)` example, where k is in $a1, which instruction computes k * 4 in temporary register $t1 so it can be added to the array base address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "sll $t1, $a1, 2"
+      },
+      {
+        "id": "b",
+        "text": "sll $t1, $a1, 4"
+      },
+      {
+        "id": "c",
+        "text": "add $t1, $a1, 4"
+      },
+      {
+        "id": "d",
+        "text": "sll $t1, $a0, 2"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "Because each MIPS word is 4 bytes, index k must be scaled by 4 to obtain a byte offset; a left shift by 2 multiplies by 2^2 = 4, so `sll $t1, $a1, 2` computes k * 4. Shifting by 4 would multiply by 16, adding 4 does not scale, and using $a0 shifts the base address instead of k.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.13",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "word addressing",
+      "shift left"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-021",
+    "type": "mcq",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-04",
+    "sectionId": "2.14",
+    "topics": [
+      "mips-assembly",
+      "concepts"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "In the pointer version of `clear2(int *array, int size)`, where $t0 holds the pointer p to an int, which instruction advances p to the next array element?",
+    "options": [
+      {
+        "id": "a",
+        "text": "addi $t0, $t0, 4"
+      },
+      {
+        "id": "b",
+        "text": "addi $t0, $t0, 1"
+      },
+      {
+        "id": "c",
+        "text": "sll $t0, $t0, 2"
+      },
+      {
+        "id": "d",
+        "text": "lw $t0, 4($t0)"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "In C, incrementing a pointer by 1 advances it by the size of the pointed-to type. An MIPS int is a 4-byte word, so p = p + 1 is compiled as `addi $t0, $t0, 4`. Adding 1 would move only one byte, shifting would corrupt the address rather than increment it, and lw would load data instead of advancing the pointer.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.14",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "pointers",
+      "array addressing"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-022",
+    "type": "essay",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-04",
+    "sectionId": "2.14",
+    "topics": [
+      "mips-assembly",
+      "performance"
+    ],
+    "difficulty": "medium",
+    "marks": 10,
+    "questionText": "The following C procedure clears an array of 32-bit integers:\n\n```c\nvoid clear1(int array[], int size) {\n    int i;\n    for (i = 0; i < size; i += 1)\n        array[i] = 0;\n}\n```\n\nAssume `array` is in $a0, `size` is in $a1, and `i` is in $t0 (and size > 0).\n(a) Write the MIPS loop for this array-index version.\n(b) Write the corresponding pointer version, where pointer `p` is held in $t0 and the loop condition compares p with `&array[size]`.\n(c) Explain why the pointer version can execute fewer instructions per iteration than the array-index version.",
+    "modelAnswer": "(a) Array-index version:\n```mips\n      move $t0, $zero        # i = 0\nloop1: sll  $t1, $t0, 2      # $t1 = i * 4\n      add  $t2, $a0, $t1     # $t2 = address of array[i]\n      sw   $zero, 0($t2)     # array[i] = 0\n      addi $t0, $t0, 1       # i = i + 1\n      slt  $t3, $t0, $a1     # $t3 = (i < size)\n      bne  $t3, $zero, loop1 # repeat while i < size\n```\n(b) Pointer version (the end-of-array address is computed once, before the loop):\n```mips\n      move $t0, $a0          # p = &array[0]\n      sll  $t1, $a1, 2       # $t1 = size * 4\n      add  $t2, $a0, $t1     # $t2 = &array[size]\nloop2: sw   $zero, 0($t0)    # *p = 0\n      addi $t0, $t0, 4       # p = p + 1 (next word)\n      slt  $t3, $t0, $t2     # $t3 = (p < &array[size])\n      bne  $t3, $zero, loop2 # repeat while p < &array[size]\n```\n(c) In the array version, `sll` and `add` must recompute the address of `array[i]` inside the loop on every iteration because i changes each time, giving 6 instructions per iteration (sll, add, sw, addi, slt, bne). In the pointer version, the pointer itself is incremented by 4 (`addi $t0, $t0, 4`), so scaling and base addition are only needed to compute the loop bound `&array[size]`; hoisting the `sll` and `add` before the loop reduces the per-iteration body to 4 instructions (sw, addi, slt, bne). This manual transformation corresponds to the compiler optimizations of strength reduction and induction-variable elimination.",
+    "markingScheme": [
+      {
+        "criterion": "Correct array-index loop: scales i by 4 with sll, adds base $a0, stores 0 with sw, increments i, tests i < size with slt, and branches with bne",
+        "marks": 5
+      },
+      {
+        "criterion": "Correct pointer loop: initializes p = $a0, computes &array[size] = $a0 + size*4, stores 0 via sw 0($t0), increments pointer by 4, and loops while p < &array[size]",
+        "marks": 3
+      },
+      {
+        "criterion": "Explains that the pointer version hoists scaling and bound calculation out of the loop, reducing per-iteration instructions from 6 to 4 (strength reduction / induction-variable elimination)",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Incrementing the pointer by 1 byte (addi $t0, $t0, 1) instead of 4 bytes for an int pointer.",
+      "Forgetting to shift the index by 2 (or shifting by the wrong amount) before adding the base address in the array version.",
+      "Adding the element count directly to the byte address (add $t2, $a0, $a1) without multiplying size by 4.",
+      "Recomputing &array[size] inside the loop and still claiming the pointer loop executes only 4 instructions per iteration."
+    ],
+    "explanation": "Array indexing requires computing i*4 and adding the base on every iteration, while a pointer can be incremented directly by 4 bytes; hoisting the loop-bound computation out of the pointer loop cuts its per-iteration instruction count from 6 to 4.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.14",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "arrays",
+      "pointers",
+      "strength reduction"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-023",
+    "type": "essay",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-05",
+    "sectionId": "2.10",
+    "topics": [
+      "machine-code",
+      "mips-assembly"
+    ],
+    "difficulty": "hard",
+    "marks": 10,
+    "questionText": "Explain how MIPS handles operands and addresses that do not fit in a 16-bit immediate field. Your answer should cover:\n(a) loading the 32-bit constant `0x003D8900` into $s0, and why `ori` is used instead of `addi` for the lower half;\n(b) how a conditional branch `beq $s0, $s1, L`, located at byte address `0x00400010` with L at `0x0040002C`, encodes its offset (give the 16-bit field);\n(c) how a jump instruction (`j`) forms its 32-bit target address.",
+    "modelAnswer": "(a) 32-bit constants: `lui` (load upper immediate) copies a 16-bit immediate into bits 31-16 of the destination register and clears bits 15-0. For 0x003D8900 the upper half is 0x003D = 61, so `lui $s0, 61` produces 0x003D0000. The lower half 0x8900 is inserted with `ori $s0, $s0, 0x8900`; `ori` zero-extends its 16-bit immediate, so it ORs 0x00008900 into the register and yields 0x003D8900. `addi` would sign-extend 0x8900 to 0xFFFF8900 because the immediate's top bit is 1, which would corrupt the upper half when added (giving 0x003C8900 instead of 0x003D8900).\n\n(b) Conditional branches use I-format PC-relative addressing. The 16-bit immediate is a signed word offset added to PC+4, the address of the next instruction: target = (PC + 4) + (offset * 4). Here PC + 4 = 0x00400014, so the byte displacement is 0x0040002C - 0x00400014 = 0x18 = 24 bytes, and the word offset is 24 / 4 = 6, i.e., the immediate field is 0x0006 (the full encoding would be 0x12110006). This yields a signed branch range of roughly +/-2^15 words (+/-128 KB) around PC+4; for targets farther away, the assembler inverts the condition and inserts a `j`.\n\n(c) Jumps use J-format pseudodirect addressing. The 26-bit target field is treated as a word address: it is shifted left by 2 to obtain a 28-bit byte address, and the upper 4 bits are taken from PC+4, forming the 32-bit target within the current 256 MB region. For example, jumping to 0x00400120 stores field 0x00400120 / 4 = 0x00100048.",
+    "markingScheme": [
+      {
+        "criterion": "Explains that lui loads the upper 16 bits and zero-fills the lower 16 bits, producing 0x003D0000 for lui $s0, 61",
+        "marks": 2
+      },
+      {
+        "criterion": "Explains that ori zero-extends 0x8900 and completes 0x003D8900, whereas addi sign-extends 0x8900 to 0xFFFF8900 and corrupts the upper half",
+        "marks": 2
+      },
+      {
+        "criterion": "States that conditional branch offsets are PC-relative to PC+4 and counted in words rather than bytes",
+        "marks": 2
+      },
+      {
+        "criterion": "Correctly computes the offset as (0x0040002C - 0x00400014) / 4 = 6 (0x0006)",
+        "marks": 2
+      },
+      {
+        "criterion": "Describes J-format pseudodirect target formation: 26-bit field shifted left by 2 concatenated with the upper 4 bits of PC+4",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Computing the branch offset from the branch's own address (0x00400010) instead of PC+4 (0x00400014), obtaining 7 words instead of 6.",
+      "Using addi for the lower half of a 32-bit constant when the immediate's top bit is 1, forgetting that addi sign-extends its 16-bit immediate.",
+      "Storing the byte address directly in the J-format field without shifting right by 2, or forgetting that the upper 4 bits come from PC+4.",
+      "Treating the branch immediate as a byte displacement rather than a word displacement."
+    ],
+    "explanation": "MIPS combines lui and ori to build 32-bit constants, uses PC-relative word offsets for conditional branches, and uses a 26-bit word address concatenated with PC+4's upper bits for jumps.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.10",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "lui",
+      "pc-relative addressing",
+      "pseudodirect addressing"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-024",
+    "type": "essay",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "sectionId": "2.11",
+    "topics": [
+      "mips-assembly",
+      "isa-fundamentals"
+    ],
+    "difficulty": "medium",
+    "marks": 8,
+    "questionText": "Explain why multiprocessor synchronization requires an atomic read-modify-write operation, and describe how MIPS uses the `ll` (load linked) and `sc` (store conditional) instructions to implement an atomic exchange on the memory location at 0($s1). Write the MIPS code sequence assuming the new value 1 should be placed in $t0 and the old memory value should end up in $s4, and explain when `sc` fails and why the code retries.",
+    "modelAnswer": "Without an atomic read-modify-write primitive, two processors can both read a lock variable as 0, both decide the lock is free, and both write 1, violating mutual exclusion (a data race). MIPS provides a pair of instructions rather than a single indivisible instruction: `ll` (load linked) loads a word and records a link/reservation on that address, while `sc` (store conditional) stores a register to the same address only if the linked location has not been modified by any processor, exception, or context switch since the `ll`. The `sc` writes 1 into its source register on success and 0 on failure. An atomic exchange can be built as:\n```mips\nagain: addi $t0, $zero, 1     # value to swap into memory (1); reloaded on retry\n       ll   $t1, 0($s1)       # load linked: $t1 = old memory value\n       sc   $t0, 0($s1)       # store conditional: store 1, $t0 = success flag (1/0)\n       beq  $t0, $zero, again # if sc failed ($t0 == 0), retry from the top\n       add  $s4, $zero, $t1   # $s4 gets the old value loaded by ll\n```\nIf another processor writes the location between `ll` and `sc`, the reservation is broken and `sc` fails: it does not store and returns 0 in $t0, so the `beq` jumps back to `again` and the whole sequence is retried (which also reloads the constant 1 into $t0, since `sc` overwrote it with the flag). If `sc` succeeds it returns 1, the loop exits, and $s4 receives the value that was previously in memory, so the register and memory location have been atomically exchanged. Keeping only a few register instructions between `ll` and `sc` reduces the chance of repeated failure and helps avoid deadlock.",
+    "markingScheme": [
+      {
+        "criterion": "Explains the need for atomic read-modify-write to prevent two processors from both acquiring a lock (mutual exclusion / data race)",
+        "marks": 2
+      },
+      {
+        "criterion": "Explains that ll loads the word and establishes a link/reservation, and sc stores only if no intervening modification to that address occurred",
+        "marks": 2
+      },
+      {
+        "criterion": "Correct MIPS ll/sc exchange sequence: ll into a temporary, sc with success flag, branch back on failure (beq against $zero), move old value into $s4, with the constant 1 reloaded on retry",
+        "marks": 3
+      },
+      {
+        "criterion": "States that sc returns 1 on success and 0 on failure, and explains why retrying is necessary (intervening write/exception/context switch)",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Using a plain lw/sw pair without ll/sc, which is not atomic and lets two processors both observe the lock as free.",
+      "Forgetting to reload 1 into $t0 on retry: sc overwrites that register with the 0/1 success flag, so retrying from ll would try to store 0 instead of 1.",
+      "Claiming sc always stores to memory even when it returns 0, or reversing the convention (sc returns 1 on success, 0 on failure).",
+      "Placing arbitrary memory instructions between ll and sc, which increases the failure rate and can cause deadlock."
+    ],
+    "explanation": "Synchronization needs an atomic read-modify-write; MIPS implements it with ll/sc, where sc succeeds only if the linked location was unchanged and returns a success flag that controls a retry loop.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.11",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "synchronization",
+      "atomic exchange",
+      "ll-sc"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  },
+  {
+    "id": "coa-ch2-025",
+    "type": "essay",
+    "subjectId": "coa",
+    "chapterId": "ch2",
+    "lectureId": "lec-04",
+    "sectionId": "2.13",
+    "topics": [
+      "mips-assembly"
+    ],
+    "difficulty": "medium",
+    "marks": 8,
+    "questionText": "The C procedure `swap` swaps two adjacent elements of an integer array:\n\n```c\nvoid swap(int v[], int k) {\n    int temp;\n    temp = v[k];\n    v[k] = v[k+1];\n    v[k+1] = temp;\n}\n```\n\n(a) State the three general steps for translating a C procedure to MIPS and give the register allocation convention for v, k, and temp.\n(b) Write the complete MIPS code for swap (including the return), assuming v is in $a0 and k is in $a1.\n(c) Is swap a leaf procedure? Explain what this implies for preserving registers on the stack.",
+    "modelAnswer": "(a) The three steps are: (1) allocate registers to program variables; (2) produce the code for the body of the procedure; (3) preserve registers across the procedure invocation. Parameters v and k arrive in argument registers $a0 and $a1; temp is assigned to temporary register $t0.\n\n(b) The complete procedure is:\n```mips\nswap: sll  $t1, $a1, 2     # $t1 = k * 4\n      add  $t1, $a0, $t1    # $t1 = address of v[k]\n      lw   $t0, 0($t1)      # $t0 (temp) = v[k]\n      lw   $t2, 4($t1)      # $t2 = v[k+1]\n      sw   $t2, 0($t1)      # v[k] = $t2\n      sw   $t0, 4($t1)      # v[k+1] = temp\n      jr   $ra              # return to caller\n```\n(c) Yes, swap is a leaf procedure because it calls no other procedure. It uses only temporary registers ($t0, $t1, $t2) and argument registers ($a0, $a1) that the caller does not expect to be preserved, and it modifies no saved registers ($s0-$s7) or $ra. Therefore it needs no stack frame and does not have to save or restore any registers on the stack before returning with `jr $ra`.",
+    "markingScheme": [
+      {
+        "criterion": "Lists the three translation steps (allocate registers, produce body code, preserve registers) and assigns v=$a0, k=$a1, temp=$t0",
+        "marks": 2
+      },
+      {
+        "criterion": "Computes the address of v[k] by shifting k left by 2 and adding base $a0",
+        "marks": 2
+      },
+      {
+        "criterion": "Loads v[k] and v[k+1] using offsets 0 and 4, and stores them back in swapped order",
+        "marks": 2
+      },
+      {
+        "criterion": "Ends with jr $ra",
+        "marks": 1
+      },
+      {
+        "criterion": "Identifies swap as a leaf procedure and correctly explains that no saved registers or stack frame are needed",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Multiplying k by 4 by shifting left by 4 (giving k*16) or adding k directly to the base without scaling.",
+      "Using offsets 1 and 2 for v[k] and v[k+1] instead of byte offsets 0 and 4.",
+      "Overwriting temp before storing it, or losing the original v[k+1] during the stores.",
+      "Saving registers to the stack unnecessarily, or failing to recognize that swap is a leaf procedure because it makes no calls."
+    ],
+    "explanation": "Translating a procedure follows register allocation, body code, and register preservation. Because swap is a leaf procedure using only temporaries and arguments, it needs no stack frame and simply returns with jr $ra.",
+    "source": {
+      "type": "textbook",
+      "section": "§2.13",
+      "filename": "Computer Organization and Design_ The Hardware_Software Interface.pdf"
+    },
+    "concepts": [
+      "procedure call",
+      "leaf procedure",
+      "swap"
+    ],
+    "status": "verified",
+    "createdAt": "2026-12-28T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z"
+  }
+]
