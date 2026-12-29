@@ -43,7 +43,9 @@ Full rationale and trade-offs: [`docs/decisions/architecture-decisions.md`](docs
 - **Past papers** — midterm and final listings with real dates where printed, duplicate
   handling, exam setup (simulation / practice modes) and attempt history.
 - **Mocks** — predefined seeded mocks plus a builder (template, scope, seed) that generates
-  deterministic papers from the question bank at runtime.
+  deterministic papers from the question bank at runtime. Mock blueprints mirror the
+  professor's uploaded finals for the subject (differences are noted in the subject
+  syllabus) — see [`docs/content-pipeline/adding-a-subject.md`](docs/content-pipeline/adding-a-subject.md).
 - **Practice** — instant MCQ/MSQ/T-F checking and written-question reveal + self-assessment.
 - **Exam simulation** — countdown persisted by absolute deadline, pause/resume, per-question
   timing, question palette with flags, auto-submit when time expires.

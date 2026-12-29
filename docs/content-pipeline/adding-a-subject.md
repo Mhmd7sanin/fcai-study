@@ -34,6 +34,15 @@ In `data/exams/<id>/index.json`:
 - Exactly **one** mock template: `id: "final"`, 120 minutes, 6 slots whose
   `topics` come from the generator vocabulary. There is no midterm template;
   the mock builder only generates final-style papers.
+- The final-style template is **modelled on the professor's uploaded final
+  exam(s) for this subject** — derive the slot topics, question count,
+  duration and mark pattern from those papers (Original Materials + the
+  exams index), so predefined and generated mocks resemble the real finals.
+  State the source in the template `description`/`sourceNote`.
+- If this subject's finals differ from that standard pattern (different
+  question count or marks, only one final uploaded, scope exclusions, …),
+  do not guess: the differences will be written in the subject's syllabus
+  file — follow the syllabus and record the deviation in the template.
 - Exactly **5 predefined mocks** (`mock-001` … `mock-005`), each
   `group: "mock"`, `templateId: "final"`, a unique numeric `seed`, and
   `questionIds: []` (papers are generated at runtime from the seed —
