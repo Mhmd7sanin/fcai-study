@@ -1,6 +1,6 @@
 # Visual Study Guides & PDF Generation
 
-**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
 **Date:** 2026-12-29
 **Status:** Implemented — 4 guides compiled with Typst 0.15.1
 

@@ -3,7 +3,7 @@
 /*
  * Design tokens copied from subjects/_ref_web-study (shadcn neutral theme):
  * white/near-white surfaces, near-black primary, gray hairline rules,
- * Bricolage Grotesque for all text. Legacy Q-Bank color names (paper, ink,
+ * Bricolage Grotesque for all text. Legacy color names (paper, ink,
  * navy, rust, ...) are aliased to those tokens so every existing utility
  * restyles without per-file rewrites.
  */

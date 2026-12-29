@@ -204,7 +204,7 @@ describe("backup and restore", () => {
   it("rejects malformed or incompatible files", async () => {
     await expect(importBackupText("{not json")).rejects.toThrow(/valid JSON/);
     await expect(importBackupText(JSON.stringify({ hello: "world" }))).rejects.toThrow(
-      /not a Q-Bank backup/
+      /not an FCAI Study backup/
     );
     const base = await buildBackup();
     await expect(

@@ -1,10 +1,10 @@
 # Implementation Progress
 
-**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
 **Last updated:** 2026-12-29
 **Overall status:** Computer Architecture & Organization (`coa`) **implemented and verified**.
 Operating Systems (`os`) is a **coming-soon placeholder** — no OS content is processed until
-CAO is approved. Repository pushed to `https://github.com/Mhmd7sanin/QB-FCAI-3` (`main`).
+CAO is approved. Repository pushed to `https://github.com/Mhmd7sanin/fcai-study` (`main`).
 
 ---
 

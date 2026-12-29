@@ -1,10 +1,10 @@
 services:
-  qb-bank:
+  fcai-study:
     build:
       context: .
       dockerfile: Dockerfile
-    image: qb-bank:latest
-    container_name: qb-bank
+    image: fcai-study:latest
+    container_name: fcai-study
     ports:
       - "${APP_PORT:-8080}:3000"
     restart: unless-stopped

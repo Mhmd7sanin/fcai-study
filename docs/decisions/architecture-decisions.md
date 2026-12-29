@@ -1,6 +1,6 @@
 # Architecture Decision Record
 
-**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
 **Date:** 2026-12-29
 **Status:** All decisions below are **Accepted** and reflected in the implementation.
 

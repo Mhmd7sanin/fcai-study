@@ -1,4 +1,4 @@
-# QB-FCAI-3 — Professor-Based Exam Preparation & Study Platform
+# FCAI Study — Professor-Based Exam Preparation & Study Platform
 
 A browser-based, **static** educational platform for university students to prepare for
 professor-specific examinations: the professor's own documents, original visual study
@@ -7,7 +7,7 @@ and no tracking. Everything a student does stays in their browser.
 
 ## Purpose
 
-QB-FCAI-3 ("Q-Bank") exists so students can prepare for a professor's actual exam using
+FCAI Study exists so students can prepare for a professor's actual exam using
 the professor's actual material — untouched past papers, lectures, labs and textbook,
 plus original visual study guides written around them — instead of generic summaries.
 
@@ -120,9 +120,9 @@ stable, recommended way to run it:
 
 ```bash
 # On the server (needs Docker with the Compose plugin):
-git clone https://github.com/Mhmd7sanin/QB-FCAI-3.git
-cd QB-FCAI-3
-docker compose up -d --build        # builds the image and starts qb-bank
+git clone https://github.com/Mhmd7sanin/fcai-study.git
+cd fcai-study
+docker compose up -d --build        # builds the image and starts fcai-study
 docker compose ps                    # container should be (healthy)
 curl http://localhost:8080/          # host port 8080 -> container 3000 (APP_PORT to change)
 ```
@@ -135,14 +135,14 @@ How it works:
 2. **`docker/nginx.conf`**: gzip, immutable caching for hashed `/_next/static/` assets,
    correct `application/wasm` MIME for the EmbedPDF engine (`/pdfium.wasm`), PDF caching
    under `/content/`, and `absolute_redirect off` so HTTPS works behind a proxy.
-3. **`docker-compose.yml`**: one service (`qb-bank`), `restart: unless-stopped`,
+3. **`docker-compose.yml`**: one service (`fcai-study`), `restart: unless-stopped`,
    host port from `APP_PORT` (default `8080`).
 
 Day-to-day operations:
 
 ```bash
-docker compose logs -f qb-bank         # logs
-docker compose restart qb-bank          # restart
+docker compose logs -f fcai-study         # logs
+docker compose restart fcai-study          # restart
 git pull && docker compose up -d --build   # update to the latest code
 docker compose down                     # stop (static site: no data to lose)
 ```

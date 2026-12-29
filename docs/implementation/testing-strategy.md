@@ -1,6 +1,6 @@
 # Testing Strategy
 
-**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
 **Date:** 2026-12-29
 **Status:** Implemented — 39 unit/integration tests + 4 Playwright E2E specs, all passing
 
@@ -67,7 +67,7 @@ first retry, screenshot on failure, `retries: 1` in CI, HTML reporter in CI.
 
 | Spec | Flow |
 |---|---|
-| 1. Home & workspace | Home `Q-Bank` heading, OS "Coming soon", backup dialog open/close, enter CAO workspace, sidebar nav visible |
+| 1. Home & workspace | Home `FCAI Study` heading, OS "Coming soon", backup dialog open/close, enter CAO workspace, sidebar nav visible |
 | 2. Historical midterm simulation | Start `midterm-2026-p1` simulation → type essay answer → wait autosave → **reload** (answer persists, 1 of 4) → Submit dialog "1 of 4 questions answered" → results `0 of 22 marks`, pending essay banner → self-assess **Partially correct** → `3 of 22 marks`, pending cleared → Save question 1 (aria-pressed) → exam history shows `3/22 · 14%` → Open review → Saved questions → Practice this question → exit via Save & exit → workspace |
 | 3. Practice mode | Chapter 1 scope page → Start practice → "Question 1 of 27" → MCQ answer → Check answer → "Correct — 1 mark awarded", options disabled, explanation visible → leave → single essay "Practice" → type → Reveal model answer → Full marks → "Recorded: … 8 / 8" |
 | 4. Seeded mock | Mocks page → seed 1001 → "Full subject · 6 questions" → Start simulation (120 min) → generated mock title + timer → Pause → "Attempt paused" → **reload** stays paused → Resume → "Question 1 of 6" → leave (Save & exit) → "Your generated papers" lists seed 1001 and Simulation button |

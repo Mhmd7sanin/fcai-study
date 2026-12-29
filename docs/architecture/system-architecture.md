@@ -1,6 +1,6 @@
 # System Architecture
 
-**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
 **Pattern:** MVVM (rich client) + content-driven modular monolith, static export
 **Date:** 2026-12-29
 **Status:** Implemented (decisions in `docs/decisions/architecture-decisions.md`)

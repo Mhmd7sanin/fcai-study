@@ -12,3 +12,9 @@ Chapter 6 (CPU Scheduling): basic concepts,cpu scheduler,dispatcher,scheduling c
 Chapter 8 (Main Memory): Base and Limit Registers, Address Binding, logical vs physical address space, memory management unit,dynamic relocation,dynamic linking,swapping,contiguous allocation, dynamic storage-allocation problem:first-fit,best-fit,worst-fit,fragmentation,segmentation,paging, effective access time,memory protection,shared pages,hashed page tables,inverted page tables
 
 Chapter 9 (Virtual Memory) : demand paging,page fault,copy on write,page replacement,fifo algorithm,optimal algorithm,lru algorithm,second chance algorithm,lfu and mfu algorithms,page buffering algorithms,allocation of frames:fixed,priority,global vs local,thrashing,working set model,page fault frequency
+
+The exam follows the same type of questions as the midterm (2026, our midterm).
+
+Question types may include complete, MCQ, problems, and pseudocode for Chapter 5.
+
+MCQ, True/False, and complete questions are worth 15 to 20 degrees.

@@ -1,6 +1,6 @@
 # Screen Specifications (18 Screens)
 
-**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
 **Date:** 2026-12-29
 **Status:** Implemented
 **Design language:** `docs/design/design-system.md` — all screens use the paper/ink system,
@@ -44,7 +44,7 @@ Global chrome: `app/layout.tsx` (metadata, `lang="en"`), skip link in `SubjectSh
 
 - **Purpose:** pick a subject; nothing else competes for attention.
 - **Content:** masthead ("Faculty of Computers & Artificial Intelligence · Year 3"),
-  `Q-Bank` `<h1>`, one-line description; "Subjects" `<h2>` with semester + "Cairo time";
+  `FCAI Study` `<h1>`, one-line description; "Subjects" `<h2>` with semester + "Cairo time";
   subject cards; footer with **Backup & restore progress** button.
 - **Cards (`subject-card.tsx`):** icon, course code + short name, subject name (`<h3>`),
   description, footer with "Final exam · <date>" (`formatExamDate`, Cairo time) and a compact

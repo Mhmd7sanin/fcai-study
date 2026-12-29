@@ -1,6 +1,6 @@
 # Technology Evaluation
 
-**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
 **Date:** 2026-12-29 (final); started 2026-12-27
 **Status:** Implemented — this document records the evaluated options, the **final** stack as
 shipped, and where the final choices differ from the initial Phase 0 proposal.

@@ -1,6 +1,6 @@
 # Implementation Roadmap (As Built)
 
-**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
 **Pattern:** Vertical slices — each slice delivers one complete, user-visible capability
 **Date:** 2026-12-29
 **Status:** Phases 0–5 **complete** for Computer Architecture & Organization (`coa`); Phase 6

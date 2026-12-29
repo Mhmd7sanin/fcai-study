@@ -72,7 +72,7 @@ export function SubjectShell({
                 href="/"
                 className="hidden shrink-0 text-muted-foreground transition-colors hover:text-foreground sm:block"
               >
-                Q-Bank
+                FCAI Study
               </Link>
               <span aria-hidden="true" className="hidden shrink-0 text-muted-foreground/60 sm:block">
                 /

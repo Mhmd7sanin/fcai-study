@@ -1,6 +1,6 @@
 # Navigation & Information Architecture
 
-**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
 **Date:** 2026-12-29
 **Status:** Implemented
 **Details per screen:** [`screen-specifications.md`](screen-specifications.md)
@@ -38,7 +38,7 @@ read `useSearchParams()`; all subject pages are prerendered static HTML.
 
 ## 2. Home (`/`)
 
-Not a dashboard. Masthead with `Q-Bank` `<h1>` and one-line description; "Subjects" grid with
+Not a dashboard. Masthead with `FCAI Study` `<h1>` and one-line description; "Subjects" grid with
 one card per `data/subjects/*.subject.json` ordered by `order`:
 
 - **Computer Architecture and Organization (CS331)** — available; shows description, final

@@ -42,7 +42,7 @@ export async function buildBackup(): Promise<BackupFile> {
     format: BACKUP_FORMAT,
     formatVersion: BACKUP_VERSION,
     exportedAt: new Date().toISOString(),
-    app: "Q-Bank",
+    app: "FCAI Study",
     data: { sessions, results, generatedExams, savedQuestions, progress, settings },
   };
 }
@@ -140,7 +140,7 @@ export async function importBackupText(
   }
   const parsed = backupSchema.safeParse(raw);
   if (!parsed.success) {
-    throw new Error("This file is not a Q-Bank backup (format check failed).");
+    throw new Error("This file is not an FCAI Study backup (format check failed).");
   }
   if (parsed.data.formatVersion > BACKUP_VERSION) {
     throw new Error(

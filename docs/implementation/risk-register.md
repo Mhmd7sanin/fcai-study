@@ -1,6 +1,6 @@
 # Risk Register
 
-**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
 **Date:** 2026-12-29
 **Status:** Living document — reviewed at the CAO release
 

@@ -9,8 +9,8 @@ const bricolageGrotesque = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   title: {
-    default: "Q-Bank — Exam preparation built from your professor's papers",
-    template: "%s · Q-Bank",
+    default: "FCAI Study — Exam preparation built from your professor's papers",
+    template: "%s · FCAI Study",
   },
   description:
     "Static study platform: original materials, visual study guides, past papers and seeded mock exams. No accounts; all progress stays in your browser.",

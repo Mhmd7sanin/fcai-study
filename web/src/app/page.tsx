@@ -1,11 +1,14 @@
+import { GraduationCap } from "lucide-react";
 import { getSubjects } from "@/lib/content";
 import { SubjectCard } from "@/features/home/subject-card";
 import { BackupDialog } from "@/features/portability/backup-dialog";
+import { Badge } from "@/components/ui/badge";
 
 export default function HomePage() {
   const subjects = getSubjects();
   const semester = subjects[0]?.semester ?? "";
   const year = subjects[0]?.academicYear ?? "";
+  const availableCount = subjects.filter((s) => s.status === "available").length;
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -13,17 +16,32 @@ export default function HomePage() {
         Skip to content
       </a>
       <header className="border-b border-border bg-card">
-        <div className="mx-auto w-full max-w-5xl px-6 pb-10 pt-12 sm:pt-14">
-          <p className="eyebrow">
-            Faculty of Computers &amp; Artificial Intelligence · Year {year}
-          </p>
-          <h1 className="mt-2 text-5xl font-semibold leading-none tracking-tight text-foreground">
-            Q-Bank
+        <div className="mx-auto w-full max-w-5xl px-6 pb-12 pt-12 sm:pt-16">
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm ring-1 ring-foreground/10"
+            >
+              <GraduationCap className="size-6" />
+            </span>
+            <p className="eyebrow">
+              Faculty of Computers &amp; Artificial Intelligence · Year {year}
+            </p>
+          </div>
+          <h1 className="mt-5 text-5xl font-semibold leading-none tracking-tight text-foreground sm:text-6xl">
+            FCAI Study
           </h1>
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
             Study from your professor&rsquo;s own material — untouched papers, original study
             guides, and timed mocks built from the real exam structure.
           </p>
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <Badge tone="navy">
+              {availableCount} of {subjects.length} subjects available
+            </Badge>
+            <Badge tone="outline">No accounts</Badge>
+            <Badge tone="outline">Progress stays in your browser</Badge>
+          </div>
         </div>
       </header>
 
@@ -71,7 +89,7 @@ export default function HomePage() {
 
       <footer className="border-t border-rule">
         <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-4 text-xs text-muted-foreground">
-          <p>Q-Bank · FCAI Year {year} · {semester}</p>
+          <p>FCAI Study · Year {year} · {semester}</p>
           <BackupDialog label="Backup & restore progress" />
         </div>
       </footer>

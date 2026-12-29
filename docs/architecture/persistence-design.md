@@ -1,6 +1,6 @@
 # Persistence Design
 
-**Project:** Q-Bank — Professor-Based Exam Preparation & Study Platform
+**Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
 **Store:** Dexie 4 over IndexedDB, database name `qb-prep`
 **Date:** 2026-12-29
 **Status:** Implemented (`web/src/lib/db.ts`, `records.ts`, `attempts.ts`, `backup.ts`)
@@ -123,7 +123,7 @@ All writes go through helpers in `web/src/lib/` rather than raw UI calls:
   "format": "qb-student-backup",
   "formatVersion": 1,
   "exportedAt": "2026-…",
-  "app": "Q-Bank",
+  "app": "FCAI Study",
   "data": {
     "sessions": [], "results": [], "generatedExams": [],
     "savedQuestions": [], "progress": [], "settings": []

@@ -9,7 +9,7 @@ test("home lists CAO and the coming-soon OS card, and opens the CAO workspace", 
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "Q-Bank" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "FCAI Study" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 3, name: "Operating Systems" })).toBeVisible();
   await expect(page.getByText("Coming soon").first()).toBeVisible();
   await expect(
