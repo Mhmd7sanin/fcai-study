@@ -1,0 +1,10 @@
+services:
+  qb-bank:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: qb-bank:latest
+    container_name: qb-bank
+    ports:
+      - "${APP_PORT:-8080}:3000"
+    restart: unless-stopped

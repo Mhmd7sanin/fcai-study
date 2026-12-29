@@ -1,0 +1,22 @@
+# Keep the build context lean and reproducible.
+.git
+.github
+.opencode
+.agent
+
+# The cloned reference repo is design inspiration only, never part of the build.
+subjects/_ref_web-study
+
+# Dependencies and build outputs are rebuilt inside the image.
+node_modules
+web/node_modules
+web/.next
+web/out
+web/test-results
+web/playwright-report
+
+# Local scratch
+*.log
+*.tmp
+**/__extraction__/
+**/ocr-workdir/

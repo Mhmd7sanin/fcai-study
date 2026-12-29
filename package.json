@@ -2,7 +2,7 @@
   "name": "qb-fcai-3",
   "version": "1.0.0",
   "private": true,
-  "description": "Professor-based exam preparation platform — content pipeline, validation and study-guide tooling",
+  "description": "Q-Bank — a static, privacy-first exam preparation platform for FCAI students: professor's original materials, visual study guides, past-paper simulations, seeded mock exams and untimed practice. No accounts, no backend; progress stays in the browser.",
   "scripts": {
     "inventory": "tsx scripts/ingestion/inventory.ts",
     "validate:questions": "tsx scripts/question-processing/validate.ts",

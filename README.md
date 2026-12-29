@@ -5,6 +5,27 @@ professor-specific examinations: the professor's own documents, original visual 
 guides, historical papers, seeded mocks and timed practice — with no accounts, no backend
 and no tracking. Everything a student does stays in their browser.
 
+## Purpose
+
+QB-FCAI-3 ("Q-Bank") exists so students can prepare for a professor's actual exam using
+the professor's actual material — untouched past papers, lectures, labs and textbook,
+plus original visual study guides written around them — instead of generic summaries.
+
+- **Study from the source:** original files are served exactly as distributed, in an
+  embedded viewer; generated study guides are kept clearly separate.
+- **Rehearse the real exam:** past papers run as timed simulations with per-question
+  timing; seeded mock exams are generated from a blueprint modelled on the professor's
+  uploaded finals (see [`docs/content-pipeline/adding-a-subject.md`](docs/content-pipeline/adding-a-subject.md)).
+- **Practice without pressure:** untimed chapter/lecture practice with instant checking,
+  full model answers and self-assessment for written questions.
+- **Private by design:** no accounts, no analytics, no database server. Attempts,
+  saved questions and progress live in browser storage (IndexedDB) and can be exported
+  as a backup file. The site is a static export, so hosting is cheap and stable.
+
+Content is data-driven: subjects, syllabus, exam formats and questions live under
+`data/` + `subjects/` and sync into the web app. To change a subject later, follow
+[`docs/content-pipeline/updating-subject-content.md`](docs/content-pipeline/updating-subject-content.md).
+
 ## Status
 
 - **Computer Architecture and Organization** (`coa`, CS331) — **implemented**: original
@@ -90,6 +111,46 @@ content sync automatically; `pretest:e2e` builds the export first.
 
 Root scripts: `inventory`, `validate:questions`, `validate:content`, `coverage`,
 `build:guides <guide-id>`, `sync`, `test`.
+
+## Deployment (Docker, like the reference deployment)
+
+The app is a static export (`web/out/`), served in production by nginx in a container —
+the same pattern as the reference deployment this project is modelled on. This is the
+stable, recommended way to run it:
+
+```bash
+# On the server (needs Docker with the Compose plugin):
+git clone https://github.com/Mhmd7sanin/QB-FCAI-3.git
+cd QB-FCAI-3
+docker compose up -d --build        # builds the image and starts qb-bank
+docker compose ps                    # container should be (healthy)
+curl http://localhost:8080/          # host port 8080 -> container 3000 (APP_PORT to change)
+```
+
+How it works:
+
+1. **`Dockerfile`** (3 stages): install web dependencies → build the static export
+   (content sync runs as part of `prebuild`) → copy `web/out/` into an
+   `nginx:1.27-alpine` image. No Node runtime in production.
+2. **`docker/nginx.conf`**: gzip, immutable caching for hashed `/_next/static/` assets,
+   correct `application/wasm` MIME for the EmbedPDF engine (`/pdfium.wasm`), PDF caching
+   under `/content/`, and `absolute_redirect off` so HTTPS works behind a proxy.
+3. **`docker-compose.yml`**: one service (`qb-bank`), `restart: unless-stopped`,
+   host port from `APP_PORT` (default `8080`).
+
+Day-to-day operations:
+
+```bash
+docker compose logs -f qb-bank         # logs
+docker compose restart qb-bank          # restart
+git pull && docker compose up -d --build   # update to the latest code
+docker compose down                     # stop (static site: no data to lose)
+```
+
+For a public domain, put a reverse proxy (Caddy, Nginx Proxy Manager, Dokploy, …) in
+front of port 8080 terminating HTTPS and pointing at the container — the app itself
+needs no environment variables, database, or secrets. Without Docker, any static host
+works too: run `npm run build` in `web/` and serve the resulting `web/out/` directory.
 
 ## Testing
 
