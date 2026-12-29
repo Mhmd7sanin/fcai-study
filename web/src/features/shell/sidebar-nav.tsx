@@ -15,14 +15,16 @@ interface NavProps {
 
 function linkClass(active: boolean): string {
   return cn(
-    "flex items-center gap-2.5 rounded-[3px] px-2 py-1.5 text-[13.5px] leading-snug transition-colors",
-    active ? "bg-navy-wash font-medium text-navy" : "text-ink-soft hover:bg-ink/5 hover:text-ink"
+    "flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm leading-snug transition-colors [&_svg]:text-muted-foreground",
+    active
+      ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground [&_svg]:text-sidebar-accent-foreground"
+      : "text-sidebar-foreground/80 hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground"
   );
 }
 
 function SectionTitle({ children }: { children: ReactNode }) {
   return (
-    <p className="px-2 pb-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-muted">
+    <p className="px-2 pb-1.5 text-xs font-medium text-muted-foreground">
       {children}
     </p>
   );
@@ -53,17 +55,17 @@ function ExamGroup({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center gap-2 rounded-[3px] px-2 py-1.5 text-left text-[13px] font-semibold text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink"
+        className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm font-medium text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground"
       >
         <ChevronRight
-          className={cn("h-3.5 w-3.5 text-muted transition-transform", open && "rotate-90")}
+          className={cn("h-3.5 w-3.5 text-muted-foreground transition-transform", open && "rotate-90")}
           aria-hidden="true"
         />
         <span>{label}</span>
-        <span className="ml-auto text-[11px] font-normal text-muted">{items.length}</span>
+        <span className="ml-auto text-[11px] font-normal text-muted-foreground">{items.length}</span>
       </button>
       {open && (
-        <ul className="mb-1 ml-[15px] mt-0.5 space-y-0.5 border-l border-rule pl-2">
+        <ul className="mb-1 ml-[15px] mt-0.5 space-y-0.5 border-l border-sidebar-border pl-2">
           {items.map((exam) => {
             const active = path === hrefFor(exam) || path.startsWith(hrefFor(exam) + "/");
             return (
@@ -76,7 +78,7 @@ function ExamGroup({
                 >
                   <span className="truncate">{exam.title}</span>
                   {exam.duplicateOf && (
-                    <span className="ml-auto text-[10px] uppercase tracking-wide text-muted">dup</span>
+                    <span className="ml-auto text-[10px] uppercase tracking-wide text-muted-foreground">dup</span>
                   )}
                 </Link>
               </li>
@@ -95,6 +97,14 @@ export function SidebarNav({ subject, path, exams, onNavigate }: NavProps) {
   const finals = exams.filter((e) => e.group === "final");
   const mocks = exams.filter((e) => e.group === "mock");
   const isActive = (href: string) => path === href || path.startsWith(href + "/");
+  // Practice entry mirrors how the subject syllabus is organized (see
+  // docs/content-pipeline/adding-a-subject.md): chapter- or lecture-based.
+  const practiceLabel =
+    subject.organizationType === "lecture"
+      ? "By Lecture"
+      : subject.organizationType === "chapter"
+        ? "By Chapter"
+        : "By Chapter or Lecture";
 
   return (
     <nav aria-label="Subject sections" className="mt-6 space-y-5">
@@ -131,7 +141,7 @@ export function SidebarNav({ subject, path, exams, onNavigate }: NavProps) {
       <div className="space-y-0.5">
         <SectionTitle>Practice</SectionTitle>
         <Link href={`${base}/practice/`} onClick={onNavigate} aria-current={isActive(`${base}/practice`) ? "page" : undefined} className={linkClass(isActive(`${base}/practice`))}>
-          <Compass className="h-4 w-4 shrink-0" aria-hidden="true" /> By Chapter or Lecture
+          <Compass className="h-4 w-4 shrink-0" aria-hidden="true" /> {practiceLabel}
         </Link>
         <Link href={`${base}/saved/`} onClick={onNavigate} aria-current={isActive(`${base}/saved`) ? "page" : undefined} className={linkClass(isActive(`${base}/saved`))}>
           <Bookmark className="h-4 w-4 shrink-0" aria-hidden="true" /> Saved Questions

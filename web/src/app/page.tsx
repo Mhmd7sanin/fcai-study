@@ -12,15 +12,15 @@ export default function HomePage() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <header className="border-b border-rule bg-surface">
+      <header className="border-b border-border bg-card">
         <div className="mx-auto w-full max-w-5xl px-6 pb-10 pt-12 sm:pt-14">
           <p className="eyebrow">
             Faculty of Computers &amp; Artificial Intelligence · Year {year}
           </p>
-          <h1 className="mt-2 font-serif text-4xl leading-none tracking-tight text-ink sm:text-5xl">
+          <h1 className="mt-2 text-5xl font-semibold leading-none tracking-tight text-foreground">
             Q-Bank
           </h1>
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink-soft">
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
             Study from your professor&rsquo;s own material — untouched papers, original study
             guides, and timed mocks built from the real exam structure.
           </p>
@@ -28,9 +28,9 @@ export default function HomePage() {
       </header>
 
       <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-3">
-          <h2 className="font-serif text-2xl text-ink">Subjects</h2>
-          <p className="text-[11px] uppercase tracking-[0.14em] text-muted">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-3">
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">Subjects</h2>
+          <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
             {semester} · Cairo time
           </p>
         </div>
@@ -70,7 +70,7 @@ export default function HomePage() {
       </main>
 
       <footer className="border-t border-rule">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-4 text-xs text-muted">
+        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-4 text-xs text-muted-foreground">
           <p>Q-Bank · FCAI Year {year} · {semester}</p>
           <BackupDialog label="Backup & restore progress" />
         </div>

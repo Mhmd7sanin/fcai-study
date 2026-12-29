@@ -13,9 +13,9 @@ export function LoadingBlock({
       aria-live="polite"
       className={cn("animate-pulse py-10 text-center", className)}
     >
-      <div className="mx-auto h-3 w-40 rounded-[2px] bg-rule" />
-      <div className="mx-auto mt-3 h-3 w-64 rounded-[2px] bg-rule/70" />
-      <span className="mt-4 block text-xs tracking-wide text-muted">{label}</span>
+      <div className="mx-auto h-3 w-40 rounded-md bg-rule" />
+      <div className="mx-auto mt-3 h-3 w-64 rounded-md bg-rule/70" />
+      <span className="mt-4 block text-xs tracking-wide text-muted-foreground">{label}</span>
     </div>
   );
 }

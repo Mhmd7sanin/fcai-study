@@ -29,14 +29,14 @@ export function GuidesIndex({ subject }: { subject: Subject }) {
             return (
               <li
                 key={g.id}
-                className="grid gap-4 rounded-[4px] border border-rule bg-surface p-5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-start"
+                className="grid gap-4 rounded-lg border border-border bg-card shadow-sm p-5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-start"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-[4px] bg-navy-wash font-serif text-lg text-navy">
+                <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-navy-wash font-serif text-lg text-navy">
                   {String(ch?.number ?? "").padStart(2, "0")}
                 </span>
                 <div className="min-w-0">
                   <h2 className="font-serif text-xl leading-snug text-ink">{g.title}</h2>
-                  <p className="mt-1 text-xs text-muted">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     Sections {g.sectionRange ?? ch?.range} · {g.pageCount ?? "—"} pages · PDF
                   </p>
                   {g.description && (
@@ -71,7 +71,7 @@ export function GuidesIndex({ subject }: { subject: Subject }) {
         </ul>
       )}
 
-      <p className="mt-6 text-xs leading-relaxed text-muted">
+      <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
         These guides are supplementary explanations. The textbook, lectures and past papers in
         Original Materials remain the primary source and are never altered.
       </p>

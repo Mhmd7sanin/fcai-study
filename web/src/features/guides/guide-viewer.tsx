@@ -22,7 +22,7 @@ export function GuideViewer({
     <div>
       <Link
         href={`${base}/guides/`}
-        className="mb-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-muted transition-colors hover:text-ink"
+        className="mb-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-ink"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Visual Study Guides
       </Link>
@@ -42,7 +42,7 @@ export function GuideViewer({
         }
       />
       <PdfViewer src={guide.pdfUrl} title={guide.title} />
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted-foreground">
         <p>
           {guide.pageCount ?? "—"} pages · Sections {guide.sectionRange ?? ch?.range} · Original
           study guide (PDF)

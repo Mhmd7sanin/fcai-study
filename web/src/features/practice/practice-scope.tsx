@@ -75,7 +75,7 @@ export function PracticeScope({
     <div>
       <Link
         href={backHref}
-        className="mb-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-muted transition-colors hover:text-ink"
+        className="mb-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-ink"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> {backLabel}
       </Link>
@@ -99,7 +99,7 @@ export function PracticeScope({
       />
 
       {active && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-navy/25 bg-navy-wash/60 px-4 py-3">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-navy/25 bg-navy-wash/60 px-4 py-3">
           <p className="text-sm text-ink">
             <span className="font-medium">Practice in progress</span> —{" "}
             {active.questionIds.length} question{active.questionIds.length === 1 ? "" : "s"} ·{" "}
@@ -122,7 +122,7 @@ export function PracticeScope({
       <ol className="divide-y divide-rule border-y border-rule">
         {questions.map((q, i) => (
           <li key={q.id} className="flex flex-wrap items-start gap-3 py-3.5">
-            <span className="w-7 shrink-0 pt-0.5 font-mono text-xs text-muted">
+            <span className="w-7 shrink-0 pt-0.5 font-mono text-xs text-muted-foreground">
               {String(i + 1).padStart(2, "0")}
             </span>
             <div className="min-w-0 flex-1 basis-64">

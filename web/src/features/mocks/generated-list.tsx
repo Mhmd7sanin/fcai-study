@@ -90,14 +90,14 @@ export function GeneratedList({
       {saved.map((rec) => (
         <li
           key={rec.id}
-          className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-rule bg-surface px-4 py-3.5"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card shadow-sm px-4 py-3.5"
         >
           <div className="min-w-0">
             <p className="font-medium leading-snug text-ink">
               {rec.templateTitle}{" "}
-              <span className="font-mono text-xs font-normal text-muted">seed {rec.seed}</span>
+              <span className="font-mono text-xs font-normal text-muted-foreground">seed {rec.seed}</span>
             </p>
-            <p className="mt-0.5 text-xs text-muted">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {rec.scopeLabel} · {rec.questionIds.length} questions · {rec.durationMinutes} min ·{" "}
               {formatShortDate(rec.createdAt)}
             </p>

@@ -75,16 +75,20 @@ describe("exams and mock templates", () => {
     }
   });
 
-  it("defines final and midterm mock templates with seeded mocks", () => {
+  it("defines only the final mock template with five seeded mocks", () => {
     const final = index.mockTemplates.find((t) => t.id === "final")!;
-    const midterm = index.mockTemplates.find((t) => t.id === "midterm")!;
+    expect(index.mockTemplates).toEqual([final]);
     expect(final.durationMinutes).toBe(120);
-    expect(midterm.durationMinutes).toBe(60);
     expect(final.slots).toHaveLength(6);
-    expect(midterm.slots).toHaveLength(4);
 
     const mocks = index.exams.filter((e) => e.group === "mock");
-    expect(mocks.map((m) => m.id)).toEqual(["mock-001", "mock-002", "mock-003"]);
+    expect(mocks.map((m) => m.id)).toEqual([
+      "mock-001",
+      "mock-002",
+      "mock-003",
+      "mock-004",
+      "mock-005",
+    ]);
     for (const mock of mocks) {
       expect(mock.seed).toBeTypeOf("number");
       expect(mock.questionIds).toEqual([]);

@@ -19,7 +19,7 @@ function inline(text: string): ReactNode[] {
     part.length > 2 && part.startsWith("`") && part.endsWith("`") ? (
       <code
         key={i}
-        className="rounded-[2px] bg-[#ece6d8] px-1 py-0.5 font-mono text-[0.86em] text-ink"
+        className="rounded-md bg-[#ece6d8] px-1 py-0.5 font-mono text-[0.86em] text-ink"
       >
         {part.slice(1, -1)}
       </code>
@@ -81,7 +81,7 @@ export function OptionList({
               disabled={locked}
               onClick={() => onSelectOption?.(opt.id)}
               className={cn(
-                "flex w-full items-start gap-3 rounded-[4px] border px-4 py-3 text-left text-[15px] leading-relaxed transition-colors",
+                "flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-left text-[15px] leading-relaxed transition-colors",
                 locked ? "cursor-default" : "cursor-pointer",
                 showCorrect
                   ? "border-moss/60 bg-moss-wash text-ink"
@@ -97,7 +97,7 @@ export function OptionList({
                 aria-hidden="true"
                 className={cn(
                   "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border text-[11px] font-semibold",
-                  isMsq ? "rounded-[3px]" : "rounded-full",
+                  isMsq ? "rounded-lg" : "rounded-full",
                   showCorrect
                     ? "border-moss bg-moss text-paper"
                     : showWrong
@@ -141,7 +141,7 @@ export function OptionList({
       </div>
 
       {!practice && (
-        <p className="mt-3 text-xs text-muted">
+        <p className="mt-3 text-xs text-muted-foreground">
           {isMsq
             ? "Select every option that applies. Answers are saved as you go."
             : "Pick one option. Answers are saved as you go."}
@@ -153,7 +153,7 @@ export function OptionList({
           <Button onClick={onCheck} disabled={selected.length === 0}>
             Check answer
           </Button>
-          <p className="text-xs leading-relaxed text-muted">
+          <p className="text-xs leading-relaxed text-muted-foreground">
             {isMsq
               ? "Select every option that applies, then check. You can change your selection before checking."
               : "Pick one option, then check. You can change it until you check."}
@@ -165,7 +165,7 @@ export function OptionList({
         <div className="mt-4 space-y-3" role="status">
           <div
             className={cn(
-              "flex items-start gap-2.5 rounded-[4px] border px-4 py-3 text-sm",
+              "flex items-start gap-2.5 rounded-lg border px-4 py-3 text-sm",
               status === "correct"
                 ? "border-moss/40 bg-moss-wash text-moss"
                 : "border-rust/40 bg-rust-wash text-rust"
@@ -200,8 +200,8 @@ export function OptionList({
 
 export function Explanation({ text, title = "Explanation" }: { text: string; title?: string }) {
   return (
-    <div className="rounded-[4px] border border-rule bg-paper/60 px-4 py-3.5">
-      <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+    <div className="rounded-lg border border-rule bg-paper/60 px-4 py-3.5">
+      <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
         <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
         {title}
       </p>

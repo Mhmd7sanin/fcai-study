@@ -2,6 +2,11 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import type {
+  DocumentManagerPlugin,
+  ZoomMode,
+  ZoomPlugin,
+} from "@embedpdf/react-pdf-viewer";
 import { LoadingBlock } from "@/components/ui/loading";
 
 const EmbedPdf = dynamic(
@@ -52,7 +57,7 @@ export function PdfViewer({
   if (!urls) {
     return (
       <div
-        className="rounded-[4px] border border-rule bg-surface"
+        className="rounded-lg border border-border bg-card shadow-sm"
         style={{ height }}
       >
         <LoadingBlock label="Preparing document…" />
@@ -64,7 +69,7 @@ export function PdfViewer({
     <div
       role="region"
       aria-label={`${title} — PDF viewer`}
-      className="overflow-hidden rounded-[4px] border border-rule bg-surface"
+      className="overflow-hidden rounded-lg border border-border bg-card shadow-sm"
       style={{ height }}
     >
       <EmbedPdf
@@ -76,9 +81,27 @@ export function PdfViewer({
           fontFallback: null,
           tabBar: "never",
           theme: { preference: "light" },
+          // Always open fit-to-width so pages are readable without manual zooming,
+          // especially on phones/tablets.
+          zoom: { defaultZoomLevel: "fit-width" as ZoomMode },
           disabledCategories: DISABLED_CATEGORIES,
         }}
         style={{ width: "100%", height: "100%" }}
+        onReady={(registry) => {
+          // Belt and braces for fit-to-width on open: request it explicitly for
+          // the active document and whenever a document opens/becomes active.
+          const zoom = registry.getPlugin<ZoomPlugin>("zoom")?.provides();
+          const docs = registry
+            .getPlugin<DocumentManagerPlugin>("document-manager")
+            ?.provides();
+          if (!zoom) return;
+          const fit = (id: string | null) => {
+            if (id) zoom.forDocument(id).requestZoom("fit-width" as ZoomMode);
+          };
+          fit(docs?.getActiveDocumentId() ?? null);
+          docs?.onDocumentOpened((state) => fit(state.id));
+          docs?.onActiveDocumentChanged((e) => fit(e.currentDocumentId));
+        }}
       />
     </div>
   );

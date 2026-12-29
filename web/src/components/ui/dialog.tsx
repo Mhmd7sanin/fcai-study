@@ -57,7 +57,7 @@ export function Dialog({
     >
       <div
         className={cn(
-          "mx-auto flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-[4px] border border-rule-strong bg-surface shadow-xl",
+          "mx-auto flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-xl bg-card text-card-foreground shadow-lg ring-1 ring-foreground/10",
           SIZES[size]
         )}
       >
@@ -67,7 +67,7 @@ export function Dialog({
               {title}
             </h2>
             {description && (
-              <p id={descId} className="mt-1 text-[13px] leading-relaxed text-muted">
+              <p id={descId} className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
                 {description}
               </p>
             )}
@@ -76,7 +76,7 @@ export function Dialog({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="-mr-1 -mt-1 rounded-[3px] p-1.5 text-muted transition-colors hover:bg-ink/5 hover:text-ink"
+            className="-mr-1 -mt-1 rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <X className="h-4 w-4" />
           </button>
@@ -87,7 +87,7 @@ export function Dialog({
           </div>
         )}
         {footer && (
-          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-rule bg-paper/60 px-5 py-3">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border bg-muted/50 px-5 py-3">
             {footer}
           </div>
         )}

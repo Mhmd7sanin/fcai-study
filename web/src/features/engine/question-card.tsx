@@ -45,7 +45,7 @@ export function QuestionCard({
   const practice = mode === "practice";
 
   return (
-    <article className="rounded-[4px] border border-rule bg-surface">
+    <article className="rounded-lg border border-border bg-card shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule px-5 py-3 sm:px-7">
         <div className="flex flex-wrap items-center gap-1.5">
           <Badge tone="navy">{TYPE_LONG[question.type]}</Badge>
@@ -61,7 +61,7 @@ export function QuestionCard({
         <div className="flex items-center gap-2.5">
           {timeOnQuestionMs != null && timeOnQuestionMs > 0 && (
             <span
-              className="font-mono text-[11px] tabular-nums text-muted"
+              className="font-mono text-[11px] tabular-nums text-muted-foreground"
               title="Time spent on this question"
             >
               {formatClock(timeOnQuestionMs)}
@@ -74,10 +74,10 @@ export function QuestionCard({
               aria-pressed={flagged}
               aria-label={flagged ? "Remove flag from this question" : "Flag this question for review"}
               className={cn(
-                "inline-flex items-center gap-1 rounded-[3px] border px-2 py-1 text-[11px] font-medium transition-colors",
+                "inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors",
                 flagged
                   ? "border-gold/40 bg-gold-wash text-gold"
-                  : "border-rule text-muted hover:border-rule-strong hover:text-ink"
+                  : "border-rule text-muted-foreground hover:border-rule-strong hover:text-ink"
               )}
             >
               <Flag className={cn("h-3.5 w-3.5", flagged && "fill-current")} aria-hidden="true" />
@@ -96,7 +96,7 @@ export function QuestionCard({
         </div>
 
         {question.context?.code && (
-          <pre className="mt-4 overflow-x-auto rounded-[3px] bg-ink px-4 py-3 font-mono text-[12.5px] leading-relaxed text-[#f3efe4]">
+          <pre className="mt-4 overflow-x-auto rounded-lg bg-ink px-4 py-3 font-mono text-[12.5px] leading-relaxed text-[#f3efe4]">
             <code>{question.context.code}</code>
           </pre>
         )}

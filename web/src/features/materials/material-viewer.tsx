@@ -26,7 +26,7 @@ export function MaterialViewer({
     <div>
       <Link
         href={`${base}/materials/`}
-        className="mb-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-muted transition-colors hover:text-ink"
+        className="mb-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-ink"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Original Materials
       </Link>
@@ -59,7 +59,7 @@ export function MaterialViewer({
       )}
 
       {material.kind === "image" && material.url && (
-        <figure className="overflow-hidden rounded-[4px] border border-rule bg-surface p-2">
+        <figure className="overflow-hidden rounded-lg border border-border bg-card shadow-sm p-2">
           <img
             src={material.url}
             alt={`Scanned page: ${material.title}`}
@@ -69,7 +69,7 @@ export function MaterialViewer({
       )}
 
       {material.kind === "text" && (
-        <div className="rounded-[4px] border border-rule bg-surface p-6">
+        <div className="rounded-lg border border-border bg-card shadow-sm p-6">
           <p className="eyebrow !text-[10px]">Source text · {material.subtitle}</p>
           <pre className="mt-3 whitespace-pre-wrap font-mono text-sm leading-relaxed text-ink">
             {material.text}
@@ -77,7 +77,7 @@ export function MaterialViewer({
         </div>
       )}
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted-foreground">
         <p>
           {material.pageCount
             ? `${material.pageCount} ${material.pageCount === 1 ? "page" : "pages"} · `

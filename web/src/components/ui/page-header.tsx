@@ -17,11 +17,11 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    <header className={cn("mb-8 border-b border-rule pb-6", className)}>
+    <header className={cn("mb-8 border-b border-border pb-6", className)}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <div className="mt-1 flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
-          <h1 className="text-[28px] leading-tight text-ink sm:text-[32px]">
+          <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-foreground sm:text-[32px]">
             {title}
           </h1>
           {description && (

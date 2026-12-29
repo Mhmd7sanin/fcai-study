@@ -179,7 +179,7 @@ export function BackupDialog({
             <p
               role="status"
               className={cn(
-                "rounded-[3px] border px-3 py-2 text-[13px]",
+                "rounded-lg border px-3 py-2 text-[13px]",
                 status.tone === "ok"
                   ? "border-moss/30 bg-moss-wash text-moss"
                   : "border-rust/30 bg-rust-wash text-rust"

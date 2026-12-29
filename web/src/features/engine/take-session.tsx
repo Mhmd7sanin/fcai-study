@@ -208,7 +208,7 @@ export function TakeSession({ sessionId }: { sessionId: string }) {
     return (
       <div className="flex min-h-dvh flex-col bg-paper">
         <main className="flex flex-1 items-center justify-center px-5 py-16">
-          <div className="w-full max-w-md rounded-[4px] border border-rule bg-surface p-7 text-center">
+          <div className="w-full max-w-md rounded-lg border border-border bg-card shadow-sm p-7 text-center">
             <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold-wash text-gold">
               <Pause className="h-5 w-5" aria-hidden="true" />
             </span>
@@ -221,7 +221,7 @@ export function TakeSession({ sessionId }: { sessionId: string }) {
             <p className="mt-5 font-mono text-3xl font-semibold tabular-nums text-ink" role="timer">
               {remaining != null ? formatClock(remaining) : "--:--"}
             </p>
-            <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-muted">
+            <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
               remaining · {session.title}
             </p>
             <div className="mt-6 flex flex-col gap-2">
@@ -340,7 +340,7 @@ export function TakeSession({ sessionId }: { sessionId: string }) {
               e.preventDefault();
               setConfirmExit(true);
             }}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-[3px] px-2 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-ink/5 hover:text-ink"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-ink/5 hover:text-ink"
             aria-label="Leave this attempt"
           >
             <LogOut className="h-4 w-4" aria-hidden="true" />
@@ -351,7 +351,7 @@ export function TakeSession({ sessionId }: { sessionId: string }) {
             <p className="truncate text-[13px] font-medium leading-tight text-ink">
               {session.title}
             </p>
-            <p className="truncate text-[11px] leading-tight text-muted">
+            <p className="truncate text-[11px] leading-tight text-muted-foreground">
               {isSimulation ? "Exam simulation" : "Practice"} · {session.subjectName} · Question{" "}
               {currentIndex + 1} of {total}
             </p>
@@ -359,12 +359,12 @@ export function TakeSession({ sessionId }: { sessionId: string }) {
 
           <div
             className={cn(
-              "flex shrink-0 items-center gap-2 rounded-[3px] border px-2.5 py-1",
+              "flex shrink-0 items-center gap-2 rounded-lg border px-2.5 py-1",
               lowTime ? "border-rust/40 bg-rust-wash" : "border-rule bg-paper/70"
             )}
           >
             <Clock
-              className={cn("h-3.5 w-3.5", lowTime ? "text-rust" : "text-muted")}
+              className={cn("h-3.5 w-3.5", lowTime ? "text-rust" : "text-muted-foreground")}
               aria-hidden="true"
             />
             <div className="leading-none">
@@ -388,7 +388,7 @@ export function TakeSession({ sessionId }: { sessionId: string }) {
                     : "--:--"
                   : formatClock(elapsed)}
               </p>
-              <p className="mt-0.5 text-[9px] uppercase tracking-[0.12em] text-muted">
+              <p className="mt-0.5 text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
                 {isSimulation ? "remaining" : "elapsed"}
               </p>
             </div>
@@ -413,16 +413,16 @@ export function TakeSession({ sessionId }: { sessionId: string }) {
           {error && (
             <p
               role="alert"
-              className="mb-4 rounded-[4px] border border-rust/40 bg-rust-wash px-4 py-3 text-sm text-rust"
+              className="mb-4 rounded-lg border border-rust/40 bg-rust-wash px-4 py-3 text-sm text-rust"
             >
               {error}
             </p>
           )}
 
-          <details className="mb-4 rounded-[4px] border border-rule bg-surface lg:hidden">
+          <details className="mb-4 rounded-lg border border-border bg-card shadow-sm lg:hidden">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 text-sm font-medium text-ink">
               Question palette
-              <span className="text-xs font-normal text-muted">
+              <span className="text-xs font-normal text-muted-foreground">
                 {answeredCount} / {total} answered
               </span>
             </summary>
@@ -458,7 +458,7 @@ export function TakeSession({ sessionId }: { sessionId: string }) {
             >
               ← Previous
             </Button>
-            <p className="font-mono text-xs text-muted">
+            <p className="font-mono text-xs text-muted-foreground">
               {currentIndex + 1} / {total}
             </p>
             {currentIndex < total - 1 ? (
@@ -475,14 +475,14 @@ export function TakeSession({ sessionId }: { sessionId: string }) {
 
         <aside className="hidden lg:block">
           <div className="sticky top-20 space-y-4">
-            <div className="rounded-[4px] border border-rule bg-surface p-4">
-              <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+            <div className="rounded-lg border border-border bg-card shadow-sm p-4">
+              <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 Questions
               </h2>
               {palette}
             </div>
-            <div className="rounded-[4px] border border-rule bg-surface p-4 text-[13px] leading-relaxed text-ink-soft">
-              <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+            <div className="rounded-lg border border-border bg-card shadow-sm p-4 text-[13px] leading-relaxed text-ink-soft">
+              <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 {answeredCount} of {total} answered
               </h2>
               <p className="mt-2">
@@ -491,7 +491,7 @@ export function TakeSession({ sessionId }: { sessionId: string }) {
                   : "Check each answer as you go. Written answers reveal a full model answer and marking scheme."}
               </p>
               {session.instructions && (
-                <p className="mt-2 border-t border-rule pt-2 text-xs text-muted">
+                <p className="mt-2 border-t border-rule pt-2 text-xs text-muted-foreground">
                   {session.instructions}
                 </p>
               )}
@@ -537,7 +537,7 @@ export function TakeSession({ sessionId }: { sessionId: string }) {
             {unanswered > 0 ? ` · ${unanswered} blank` : ""}.
           </p>
           {unanswered > 0 && (
-            <p className="rounded-[3px] border border-gold/40 bg-gold-wash px-3 py-2 text-ink-soft">
+            <p className="rounded-lg border border-gold/40 bg-gold-wash px-3 py-2 text-ink-soft">
               You still have {unanswered} unanswered {unanswered === 1 ? "question" : "questions"}.
               Blank answers score 0.
             </p>

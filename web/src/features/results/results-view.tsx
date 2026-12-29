@@ -179,7 +179,7 @@ export function ResultsView({ resultId }: { resultId: string }) {
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-5 py-3.5 sm:px-8">
           <Link
             href={backHref}
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted transition-colors hover:text-ink"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             {subject?.shortName ?? "Subject"}
@@ -198,7 +198,7 @@ export function ResultsView({ resultId }: { resultId: string }) {
             <h1 className="mt-1 text-[28px] leading-tight text-ink sm:text-[32px]">
               {result.title}
             </h1>
-            <p className="mt-2 text-[13px] text-muted">
+            <p className="mt-2 text-[13px] text-muted-foreground">
               {formatDateTime(result.completedAt)} · {formatDuration(result.totalTimeMs)}
               {result.pausedMs > 0 ? ` · paused ${formatDuration(result.pausedMs)}` : ""}
               {subject ? ` · ${subject.courseCode ?? subject.shortName}` : ""}
@@ -216,7 +216,7 @@ export function ResultsView({ resultId }: { resultId: string }) {
         </div>
 
         {result.autoSubmitted && (
-          <p className="mt-4 flex items-start gap-2 rounded-[4px] border border-gold/50 bg-gold-wash px-4 py-3 text-[13px] leading-relaxed text-ink-soft">
+          <p className="mt-4 flex items-start gap-2 rounded-lg border border-gold/50 bg-gold-wash px-4 py-3 text-[13px] leading-relaxed text-ink-soft">
             <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
             The clock reached zero before you submitted, so this attempt was submitted
             automatically with the answers saved at that moment.
@@ -226,14 +226,14 @@ export function ResultsView({ resultId }: { resultId: string }) {
         <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           <section
             aria-label="Score summary"
-            className="rounded-[4px] border border-rule bg-surface p-5"
+            className="rounded-lg border border-border bg-card shadow-sm p-5"
           >
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="eyebrow !text-[10px]">Score</p>
                 <p className="mt-1 font-serif text-[44px] leading-none text-ink">
                   {Math.round(sum.percent)}
-                  <span className="text-2xl text-muted">%</span>
+                  <span className="text-2xl text-muted-foreground">%</span>
                 </p>
                 <p className="mt-1.5 text-sm text-ink-soft">
                   {sum.marksObtained} of {sum.totalMarks} marks
@@ -254,7 +254,7 @@ export function ResultsView({ resultId }: { resultId: string }) {
                     <p className={cn("font-mono text-xl font-semibold tabular-nums", tone)}>
                       {sum[key]}
                     </p>
-                    <p className="text-[10px] uppercase tracking-[0.1em] text-muted">{label}</p>
+                    <p className="text-[10px] uppercase tracking-[0.1em] text-muted-foreground">{label}</p>
                   </div>
                 ))}
               </div>
@@ -276,7 +276,7 @@ export function ResultsView({ resultId }: { resultId: string }) {
               />
             </div>
             {sum.pending > 0 && (
-              <p className="mt-3 rounded-[3px] border border-gold/40 bg-gold-wash px-3 py-2 text-[13px] leading-relaxed text-ink-soft">
+              <p className="mt-3 rounded-lg border border-gold/40 bg-gold-wash px-3 py-2 text-[13px] leading-relaxed text-ink-soft">
                 {sum.pending} written {sum.pending === 1 ? "answer is" : "answers are"} waiting
                 for self-assessment — they count as 0 until you mark them below.
               </p>
@@ -285,34 +285,34 @@ export function ResultsView({ resultId }: { resultId: string }) {
 
           <section
             aria-label="Timing"
-            className="rounded-[4px] border border-rule bg-surface p-5"
+            className="rounded-lg border border-border bg-card shadow-sm p-5"
           >
             <p className="flex items-center gap-1.5 eyebrow !text-[10px]">
               <Timer className="h-3.5 w-3.5" aria-hidden="true" /> Timing
             </p>
             <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
               <div>
-                <dt className="text-xs text-muted">Total time</dt>
+                <dt className="text-xs text-muted-foreground">Total time</dt>
                 <dd className="font-mono font-medium text-ink">{formatDuration(result.totalTimeMs)}</dd>
               </div>
               <div>
-                <dt className="text-xs text-muted">Average / question</dt>
+                <dt className="text-xs text-muted-foreground">Average / question</dt>
                 <dd className="font-mono font-medium text-ink">{formatDuration(timing.averageMs)}</dd>
               </div>
               <div>
-                <dt className="text-xs text-muted">Quickest</dt>
+                <dt className="text-xs text-muted-foreground">Quickest</dt>
                 <dd className="font-medium text-ink">
                   {fastest ? `Q${fastest.index + 1} · ${formatDuration(fastest.ms)}` : "—"}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-muted">Longest</dt>
+                <dt className="text-xs text-muted-foreground">Longest</dt>
                 <dd className="font-medium text-ink">
                   {slowest ? `Q${slowest.index + 1} · ${formatDuration(slowest.ms)}` : "—"}
                 </dd>
               </div>
             </dl>
-            <p className="mt-3 border-t border-rule pt-2.5 text-xs leading-relaxed text-muted">
+            <p className="mt-3 border-t border-rule pt-2.5 text-xs leading-relaxed text-muted-foreground">
               {result.timed
                 ? `Timed paper · ${result.durationMinutes} minutes${result.pausedMs > 0 ? " · pauses excluded" : ""}.`
                 : "Untimed attempt — elapsed answering time is shown, with pauses excluded."}
@@ -325,7 +325,7 @@ export function ResultsView({ resultId }: { resultId: string }) {
             <h2 id="review-heading" className="font-serif text-2xl text-ink">
               Question review
             </h2>
-            <p className="text-xs text-muted">
+            <p className="text-xs text-muted-foreground">
               Showing {sorted.length} of {items.length} · {formatShortDate(result.completedAt)}
             </p>
           </div>
@@ -341,7 +341,7 @@ export function ResultsView({ resultId }: { resultId: string }) {
                     aria-pressed={active}
                     onClick={() => setFilter(f.id)}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1.5 text-xs font-medium transition-colors",
+                      "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors",
                       active
                         ? f.tone
                         : "border-rule bg-surface text-ink-soft hover:border-rule-strong hover:text-ink",
@@ -349,7 +349,7 @@ export function ResultsView({ resultId }: { resultId: string }) {
                     )}
                   >
                     {f.label}
-                    <span className={cn("font-mono text-[10px]", active ? "opacity-80" : "text-muted")}>
+                    <span className={cn("font-mono text-[10px]", active ? "opacity-80" : "text-muted-foreground")}>
                       {counts[f.id]}
                     </span>
                   </button>
@@ -357,7 +357,7 @@ export function ResultsView({ resultId }: { resultId: string }) {
               })}
             </div>
             <div className="flex items-center gap-2">
-              <label htmlFor="review-sort" className="text-xs text-muted">
+              <label htmlFor="review-sort" className="text-xs text-muted-foreground">
                 Sort
               </label>
               <Select
@@ -376,7 +376,7 @@ export function ResultsView({ resultId }: { resultId: string }) {
           </div>
 
           {sorted.length === 0 ? (
-            <div className="mt-6 rounded-[4px] border border-dashed border-rule-strong px-6 py-10 text-center text-sm text-ink-soft">
+            <div className="mt-6 rounded-lg border border-dashed border-rule-strong px-6 py-10 text-center text-sm text-ink-soft">
               No questions match this filter.{" "}
               <Button variant="ghost" size="sm" onClick={() => setFilter("all")}>
                 Show all

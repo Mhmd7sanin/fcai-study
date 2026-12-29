@@ -25,7 +25,7 @@ export function ModeOption({
   return (
     <label
       className={cn(
-        "block cursor-pointer rounded-[4px] border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-navy",
+        "block cursor-pointer rounded-lg border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-navy",
         checked ? "border-navy bg-navy-wash/70" : "border-rule bg-surface hover:border-rule-strong"
       )}
     >
@@ -53,13 +53,13 @@ export interface BlueprintItem {
 
 export function BlueprintList({ items }: { items: BlueprintItem[] }) {
   return (
-    <ol className="mt-3 divide-y divide-rule rounded-[4px] border border-rule bg-surface">
+    <ol className="mt-3 divide-y divide-rule rounded-lg border border-border bg-card shadow-sm">
       {items.map((item, i) => (
         <li key={`${item.label}-${i}`} className="flex items-baseline gap-3 px-4 py-2.5 text-sm">
-          <span className="w-5 shrink-0 font-mono text-xs text-muted">{i + 1}</span>
+          <span className="w-5 shrink-0 font-mono text-xs text-muted-foreground">{i + 1}</span>
           <span className="min-w-0 flex-1">
             <span className="font-medium text-ink">{item.label}</span>
-            <span className="block text-xs leading-relaxed text-muted">
+            <span className="block text-xs leading-relaxed text-muted-foreground">
               {item.detail}
               {item.fallback ? " · filled from a related question" : ""}
             </span>
@@ -73,7 +73,7 @@ export function BlueprintList({ items }: { items: BlueprintItem[] }) {
 export function AttemptHistory({ history }: { history: ResultRecord[] | undefined }) {
   if (!history) return null;
   if (history.length === 0) {
-    return <p className="text-sm text-muted">No attempts yet — your completed runs will be listed here.</p>;
+    return <p className="text-sm text-muted-foreground">No attempts yet — your completed runs will be listed here.</p>;
   }
   return (
     <ul className="divide-y divide-rule border-y border-rule">
@@ -89,7 +89,7 @@ export function AttemptHistory({ history }: { history: ResultRecord[] | undefine
                 </Badge>
                 {sum.pending > 0 && <Badge tone="gold">{sum.pending} essay to self-assess</Badge>}
               </p>
-              <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted">
+              <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
                 <Clock className="h-3 w-3" aria-hidden="true" />
                 {formatDateTime(r.completedAt)} · {formatDuration(r.totalTimeMs)} ·{" "}
                 {sum.correct} correct, {sum.incorrect} wrong, {sum.unanswered} blank

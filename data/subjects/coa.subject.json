@@ -11,7 +11,7 @@
   "academicYear": "3",
   "semester": "Fall 2026/2027",
   "departmentId": "computer-science",
-  "organizationType": "lecture",
+  "organizationType": "chapter",
   "professor": "Ahmed Shawky Moussa",
   "examSchedule": {
     "examDate": "2027-01-05T09:00:00+02:00",

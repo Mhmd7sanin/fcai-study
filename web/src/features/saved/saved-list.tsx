@@ -79,7 +79,7 @@ export function SavedList({ subject }: { subject: Subject }) {
             return (
               <li
                 key={rec.questionId}
-                className="rounded-[4px] border border-rule bg-surface px-4 py-3.5 sm:px-5"
+                className="rounded-lg border border-border bg-card shadow-sm px-4 py-3.5 sm:px-5"
               >
                 <div className="flex flex-wrap items-center gap-1.5">
                   <Badge tone="navy">{TYPE_LONG[question.type]}</Badge>
@@ -88,7 +88,7 @@ export function SavedList({ subject }: { subject: Subject }) {
                   </Badge>
                   {question.sectionId && <Badge tone="neutral">§ {question.sectionId}</Badge>}
                   <Badge tone="neutral">{question.chapterId.toUpperCase()}</Badge>
-                  <span className="ml-auto text-[11px] text-muted">
+                  <span className="ml-auto text-[11px] text-muted-foreground">
                     saved {formatShortDate(rec.savedAt)}
                   </span>
                 </div>

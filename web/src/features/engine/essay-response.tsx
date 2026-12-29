@@ -53,11 +53,11 @@ export function EssayResponse({
         placeholder="Write your answer here, structured the way you would on paper…"
         rows={13}
         className={cn(
-          "w-full resize-y rounded-[4px] border border-rule-strong bg-surface px-4 py-3 font-mono text-[13.5px] leading-relaxed text-ink placeholder:text-muted/80 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20",
+          "w-full resize-y rounded-lg border border-rule-strong bg-surface px-4 py-3 font-mono text-[13.5px] leading-relaxed text-ink placeholder:text-muted-foreground/80 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20",
           locked && "bg-paper/60 text-ink-soft"
         )}
       />
-      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
         <span>
           {words} {words === 1 ? "word" : "words"} · {text.length} characters
         </span>
@@ -74,7 +74,7 @@ export function EssayResponse({
             <Eye className="h-4 w-4" aria-hidden="true" />
             Reveal model answer
           </Button>
-          <p className="text-xs leading-relaxed text-muted">
+          <p className="text-xs leading-relaxed text-muted-foreground">
             Your written answer locks once you reveal the model answer.
           </p>
         </div>
@@ -84,7 +84,7 @@ export function EssayResponse({
         <div className="mt-5 space-y-4">
           <section
             aria-label="Model answer"
-            className="rounded-[4px] border border-rule bg-surface p-4"
+            className="rounded-lg border border-border bg-card shadow-sm p-4"
           >
             <p className="eyebrow !text-[10px]">Model answer</p>
             <Markdown text={question.modelAnswer} className="mt-2" />
@@ -93,11 +93,11 @@ export function EssayResponse({
           <section aria-label="Marking scheme">
             <h3 className="flex items-baseline justify-between gap-2 text-sm font-semibold text-ink">
               Marking scheme
-              <span className="font-mono text-xs font-normal text-muted">
+              <span className="font-mono text-xs font-normal text-muted-foreground">
                 {question.marks} marks
               </span>
             </h3>
-            <ol className="mt-2 divide-y divide-rule rounded-[4px] border border-rule bg-surface">
+            <ol className="mt-2 divide-y divide-rule rounded-lg border border-border bg-card shadow-sm">
               {question.markingScheme.map((row, i) => (
                 <li
                   key={`${row.criterion}-${i}`}
@@ -125,10 +125,10 @@ export function EssayResponse({
 
           <section
             aria-label="Self-assessment"
-            className="rounded-[4px] border border-rule bg-paper/60 p-4"
+            className="rounded-lg border border-rule bg-paper/60 p-4"
           >
             <h3 className="text-sm font-semibold text-ink">How did you do?</h3>
-            <p className="mt-0.5 text-xs leading-relaxed text-muted">
+            <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
               Compare your answer with the scheme above and pick the closest match. You can change
               this later in the review.
             </p>
@@ -143,7 +143,7 @@ export function EssayResponse({
                     aria-checked={active}
                     onClick={() => onSelfAssess?.(c.value)}
                     className={cn(
-                      "rounded-[4px] border px-3 py-2.5 text-left text-[13px] transition-colors",
+                      "rounded-lg border px-3 py-2.5 text-left text-[13px] transition-colors",
                       active
                         ? c.tone
                         : "border-rule bg-surface text-ink-soft hover:border-rule-strong"

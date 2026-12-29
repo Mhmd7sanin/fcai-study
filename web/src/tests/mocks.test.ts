@@ -13,7 +13,6 @@ const subject = getSubject("coa")!;
 const index = getExamsIndex("coa")!;
 const questions = getBank("coa")!.questions;
 const finalTemplate = index.mockTemplates.find((t) => t.id === "final")!;
-const midtermTemplate = index.mockTemplates.find((t) => t.id === "midterm")!;
 
 describe("generateMockPaper", () => {
   it("is deterministic for the same seed, template and scope", () => {
@@ -37,13 +36,10 @@ describe("generateMockPaper", () => {
     const mock = index.exams.find((e) => e.id === "mock-001")!;
     const paper = generateMockPaper(finalTemplate, questions, { kind: "full" }, mock.seed!);
     expect(paper.questionIds.length).toBe(6);
-    const mid = generateMockPaper(midtermTemplate, questions, { kind: "full" }, 500);
-    expect(mid.questionIds.length).toBe(4);
-    expect(mid.missingSlots).toBe(0);
   });
 
   it("restricts chapter and lecture scopes to their pool", () => {
-    const ch1 = generateMockPaper(midtermTemplate, questions, { kind: "chapter", id: "ch1" }, 77);
+    const ch1 = generateMockPaper(finalTemplate, questions, { kind: "chapter", id: "ch1" }, 77);
     expect(ch1.questionIds.length).toBeGreaterThan(0);
     for (const id of ch1.questionIds) {
       expect(questions.find((q) => q.id === id)?.chapterId).toBe("ch1");
@@ -51,8 +47,8 @@ describe("generateMockPaper", () => {
     const lec = poolForScope(questions, { kind: "lecture", id: "lec-07" });
     expect(lec.length).toBeGreaterThan(0);
     expect(lec.every((q) => q.lectureId === "lec-07")).toBe(true);
-    const scoped = generateMockPaper(midtermTemplate, questions, { kind: "lecture", id: "lec-07" }, 9);
-    expect(scoped.questionIds.length).toBeLessThanOrEqual(4);
+    const scoped = generateMockPaper(finalTemplate, questions, { kind: "lecture", id: "lec-07" }, 9);
+    expect(scoped.questionIds.length).toBeLessThanOrEqual(6);
   });
 
   it("labels scopes from the subject config", () => {

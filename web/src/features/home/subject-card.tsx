@@ -17,48 +17,51 @@ export function SubjectCard({ subject }: { subject: Subject }) {
   const body = (
     <article
       className={cn(
-        "group flex h-full flex-col rounded-[4px] border p-6 transition-colors",
+        "group flex h-full flex-col rounded-xl p-6 ring-1 transition-all duration-200",
         available
-          ? "border-rule bg-surface group-hover:border-ink/50"
-          : "border-dashed border-rule-strong bg-surface/50"
+          ? "bg-card text-card-foreground shadow-sm ring-foreground/10 group-hover:-translate-y-0.5 group-hover:shadow-md group-hover:ring-foreground/20"
+          : "border border-dashed border-border bg-muted/40 text-muted-foreground"
       )}
     >
       <div className="flex items-start justify-between gap-4">
         <span
           className={cn(
-            "flex h-11 w-11 items-center justify-center rounded-[4px] border",
+            "flex size-11 items-center justify-center rounded-lg border ring-1 ring-foreground/5",
             accent.border,
             accent.wash,
             accent.text
           )}
         >
-          <SubjectIcon subject={subject} className="h-5 w-5" />
+          <SubjectIcon subject={subject} className="size-5" />
         </span>
         <span className="text-right leading-tight">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
             {subject.courseCode}
           </span>
-          <span className="block text-[11px] text-muted">{subject.shortName}</span>
+          <span className="block text-[11px] text-muted-foreground">{subject.shortName}</span>
         </span>
       </div>
 
-      <h3 className="mt-5 font-serif text-[22px] leading-tight text-ink">{subject.name}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-ink-soft">{subject.description}</p>
+      <h3 className="mt-5 text-[22px] font-semibold leading-tight tracking-tight text-card-foreground">
+        {subject.name}
+      </h3>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{subject.description}</p>
 
-      <div className="mt-5 flex items-end justify-between gap-3 border-t border-rule pt-4">
+      <div className="flex-1" aria-hidden="true" />
+      <div className="mt-5 flex items-end justify-between gap-3 border-t border-border pt-4">
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
             Final exam ·{" "}
             {formatExamDate(subject.examSchedule.examDate, subject.examSchedule.timezone)}
           </p>
           {available ? (
             <ExamMoment schedule={subject.examSchedule} now={now} compact />
           ) : (
-            <p className="mt-1 text-[13px] text-muted">Content in preparation</p>
+            <p className="mt-1 text-[13px] text-muted-foreground">Content in preparation</p>
           )}
         </div>
         {available ? (
-          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-navy">
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground">
             Enter
             <ArrowRight
               className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
@@ -83,7 +86,7 @@ export function SubjectCard({ subject }: { subject: Subject }) {
     <Link
       href={`/subjects/${subject.id}/`}
       aria-label={`Enter ${subject.name} (${subject.courseCode})`}
-      className="block h-full rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+      className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
     >
       {body}
     </Link>

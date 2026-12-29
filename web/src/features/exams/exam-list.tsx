@@ -38,7 +38,7 @@ export function ExamList({ subject }: { subject: Subject }) {
               <h2 id={`group-${g.key}`} className="font-serif text-xl text-ink">
                 {g.title}
               </h2>
-              <p className="text-xs text-muted">
+              <p className="text-xs text-muted-foreground">
                 {items.length} {items.length === 1 ? "paper" : "papers"}
               </p>
             </div>
@@ -55,21 +55,21 @@ export function ExamList({ subject }: { subject: Subject }) {
                 return (
                   <li
                     key={exam.id}
-                    className="flex h-full flex-col rounded-[4px] border border-rule bg-surface p-4"
+                    className="flex h-full flex-col rounded-lg border border-border bg-card shadow-sm p-4"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <h3 className="font-serif text-lg leading-snug text-ink">
                           {exam.title}
                         </h3>
-                        <p className="mt-0.5 text-xs text-muted">{exam.dateLabel}</p>
+                        <p className="mt-0.5 text-xs text-muted-foreground">{exam.dateLabel}</p>
                       </div>
                       {original && <Badge tone="gold">Same as {original.title}</Badge>}
                     </div>
                     <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">
                       {exam.sourceNote ?? exam.instructions}
                     </p>
-                    <p className="mt-2 text-xs text-muted">
+                    <p className="mt-2 text-xs text-muted-foreground">
                       {qs.length} questions · {marks} marks · {exam.durationMinutes} min simulation
                     </p>
                     <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-3.5 text-[13px]">

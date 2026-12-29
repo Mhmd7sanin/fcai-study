@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Check, Dices, Play, Save, TriangleAlert } from "lucide-react";
 import type { ExamsIndex, Question, Subject } from "@/lib/types";
 import type { GeneratedExamRecord } from "@/lib/records";
@@ -34,7 +34,12 @@ export function MockBuilder({
   const [scopeKind, setScopeKind] = useState<ScopeKind>("full");
   const [chapterId, setChapterId] = useState(subject.chapters[0]?.id ?? "");
   const [lectureId, setLectureId] = useState(subject.lectures[0]?.id ?? "");
-  const [seedText, setSeedText] = useState(() => String(randomSeed()));
+  // Random seed is picked after mount only: drawing it during render would
+  // differ between server and client and break hydration.
+  const [seedText, setSeedText] = useState("");
+  useEffect(() => {
+    setSeedText(String(randomSeed()));
+  }, []);
   const parsedSeed = Math.floor(Number(seedText));
   const seed = Number.isFinite(parsedSeed) && parsedSeed > 0 ? parsedSeed : 1;
   const start = useStartSession();
@@ -206,13 +211,13 @@ export function MockBuilder({
       </div>
 
       {paper && (
-        <div className="rounded-[4px] border border-rule bg-surface p-4">
+        <div className="rounded-lg border border-border bg-card shadow-sm p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="text-sm font-medium text-ink">
               {label} · {paper.questionIds.length} questions · {paper.totalMarks} marks ·{" "}
               {template.durationMinutes} minutes
             </p>
-            <p className="text-xs text-muted">
+            <p className="text-xs text-muted-foreground">
               {template.title} · seed {seed} · bank v{index.bankVersion}
             </p>
           </div>
@@ -253,7 +258,7 @@ export function MockBuilder({
             </>
           )}
         </Button>
-        <p className="basis-full text-xs leading-relaxed text-muted">
+        <p className="basis-full text-xs leading-relaxed text-muted-foreground">
           {template.description} Starting a mock stores its specification (template, seed, scope)
           in this browser; it never changes the question bank.
         </p>

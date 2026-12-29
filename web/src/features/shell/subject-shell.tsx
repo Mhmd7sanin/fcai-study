@@ -49,30 +49,45 @@ export function SubjectShell({
 
       <aside
         aria-label="Subject sidebar"
-        className="sticky top-0 hidden h-dvh overflow-y-auto border-r border-rule bg-surface lg:block"
+        className="sidebar-scroll sticky top-0 hidden h-dvh overflow-y-auto border-r border-sidebar-border bg-sidebar text-sidebar-foreground lg:block"
       >
         <SidebarContent subject={subject} path={path} />
       </aside>
 
-      <div className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-rule bg-paper px-4 lg:hidden">
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label="Open subject navigation"
-          aria-expanded={open}
-          aria-controls="subject-drawer"
-          className="rounded-[3px] border border-rule-strong bg-surface p-2 text-ink"
-        >
-          <Menu className="h-4 w-4" />
-        </button>
-        <Link
-          href={`/subjects/${subject.id}/`}
-          className="min-w-0 truncate font-serif text-base text-ink"
-        >
-          {subject.name}
-        </Link>
-        <CountdownChip schedule={subject.examSchedule} />
-      </div>
+      <div className="min-w-0">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-background/85 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label="Open subject navigation"
+              aria-expanded={open}
+              aria-controls="subject-drawer"
+              className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background shadow-sm transition-colors hover:bg-muted lg:hidden"
+            >
+              <Menu className="h-4 w-4" />
+            </button>
+            <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-sm">
+              <Link
+                href="/"
+                className="hidden shrink-0 text-muted-foreground transition-colors hover:text-foreground sm:block"
+              >
+                Q-Bank
+              </Link>
+              <span aria-hidden="true" className="hidden shrink-0 text-muted-foreground/60 sm:block">
+                /
+              </span>
+              <Link
+                href={`/subjects/${subject.id}/`}
+                aria-current="page"
+                className="min-w-0 truncate font-medium text-foreground"
+              >
+                {subject.name}
+              </Link>
+            </nav>
+          </div>
+          <CountdownChip schedule={subject.examSchedule} />
+        </header>
 
       {open && (
         <div
@@ -88,12 +103,12 @@ export function SubjectShell({
             className="absolute inset-0 cursor-default bg-ink/40"
             onClick={() => setOpen(false)}
           />
-          <div className="absolute inset-y-0 left-0 w-[300px] max-w-[86vw] overflow-y-auto border-r border-rule bg-surface shadow-xl">
+          <div className="sidebar-scroll absolute inset-y-0 left-0 w-[300px] max-w-[86vw] overflow-y-auto border-r border-sidebar-border bg-sidebar shadow-lg">
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close navigation"
-              className="absolute right-3 top-3 z-10 rounded-[3px] p-2 text-muted hover:bg-ink/5 hover:text-ink"
+              className="absolute right-3 top-3 z-10 rounded-lg p-2 text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
             >
               <X className="h-4 w-4" />
             </button>
@@ -102,9 +117,10 @@ export function SubjectShell({
         </div>
       )}
 
-      <main id="main" className="min-w-0 px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
-        <div className="mx-auto w-full max-w-5xl">{children}</div>
-      </main>
+        <main id="main" className="min-w-0 px-4 py-6 sm:px-8 md:p-6 lg:px-10 lg:py-8">
+          <div className="mx-auto w-full max-w-5xl">{children}</div>
+        </main>
+      </div>
     </div>
   );
 }

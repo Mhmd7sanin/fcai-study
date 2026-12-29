@@ -60,7 +60,7 @@ export function WorkspaceOverview({ subject }: { subject: Subject }) {
         className="grid gap-4 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]"
       >
         <CountdownPanel schedule={subject.examSchedule} className="p-5" />
-        <div className="rounded-[4px] border border-rule bg-surface px-5 py-4 text-[13px] leading-relaxed text-ink-soft">
+        <div className="rounded-lg border border-border bg-card shadow-sm px-5 py-4 text-[13px] leading-relaxed text-ink-soft">
           <p>
             <span className="font-medium text-ink">Exam:</span>{" "}
             {formatExamDate(subject.examSchedule.examDate, subject.examSchedule.timezone)}
@@ -96,18 +96,18 @@ export function WorkspaceOverview({ subject }: { subject: Subject }) {
             <Link
               key={t.href}
               href={t.href}
-              className="group flex items-start gap-3.5 rounded-[4px] border border-rule bg-surface p-4 transition-colors hover:border-ink/45"
+              className="group flex items-start gap-3.5 rounded-lg border border-border bg-card shadow-sm p-4 transition-colors hover:border-ink/45"
             >
               <t.icon className="mt-0.5 h-5 w-5 shrink-0 text-navy" aria-hidden="true" />
               <span className="min-w-0">
                 <span className="flex items-center gap-1.5 font-medium text-ink">
                   {t.title}
                   <ArrowRight
-                    className="h-3.5 w-3.5 text-muted transition-transform group-hover:translate-x-0.5"
+                    className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </span>
-                <span className="mt-0.5 block text-xs leading-relaxed text-muted">
+                <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
                   {t.meta}
                 </span>
               </span>

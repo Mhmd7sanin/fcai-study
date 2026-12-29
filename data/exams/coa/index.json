@@ -9,7 +9,12 @@
       "dateLabel": "14 Nov 2026",
       "durationMinutes": 60,
       "materialId": "midterm-2026-p1",
-      "questionIds": ["coa-m26a-q1", "coa-m26a-q2", "coa-m26a-q3", "coa-m26a-q4"],
+      "questionIds": [
+        "coa-m26a-q1",
+        "coa-m26a-q2",
+        "coa-m26a-q3",
+        "coa-m26a-q4"
+      ],
       "instructions": "Open book exam (books must have no hand writing). Answer all four questions.",
       "sourceNote": "Fall 2026 midterm, part 1 (CS331). Paper is an image scan."
     },
@@ -20,7 +25,11 @@
       "dateLabel": "Fall 2026",
       "durationMinutes": 60,
       "materialId": "midterm-2026-p2",
-      "questionIds": ["coa-m26b-q1", "coa-m26b-q2", "coa-m26b-q3"],
+      "questionIds": [
+        "coa-m26b-q1",
+        "coa-m26b-q2",
+        "coa-m26b-q3"
+      ],
       "instructions": "Attempt all questions. The paper is titled “Midterm Exam 2”.",
       "sourceNote": "Fall 2026 midterm, part 2 (CS331)."
     },
@@ -88,7 +97,13 @@
       "dateLabel": "30 Dec 2012",
       "durationMinutes": 120,
       "materialId": "final-2013",
-      "questionIds": ["coa-f13-q1", "coa-f13-q2", "coa-f13-q3", "coa-f13-q4", "coa-f13-q5"],
+      "questionIds": [
+        "coa-f13-q1",
+        "coa-f13-q2",
+        "coa-f13-q3",
+        "coa-f13-q4",
+        "coa-f13-q5"
+      ],
       "instructions": "Open book exam (books must have no hand writing). Answers must be clearly readable.",
       "sourceNote": "CS322 final — 2-page scan. Printed header says “out of 60”; question marks are transcribed as printed."
     },
@@ -99,7 +114,13 @@
       "dateLabel": "5 Jan 2014",
       "durationMinutes": 120,
       "materialId": "final-2014",
-      "questionIds": ["coa-f14-q1", "coa-f14-q2", "coa-f14-q3", "coa-f14-q4", "coa-f14-q5"],
+      "questionIds": [
+        "coa-f14-q1",
+        "coa-f14-q2",
+        "coa-f14-q3",
+        "coa-f14-q4",
+        "coa-f14-q5"
+      ],
       "instructions": "Open book exam (books must have no hand writing). Answers must be clearly readable.",
       "sourceNote": "CS322 final — scan of the original paper."
     },
@@ -110,7 +131,11 @@
       "dateLabel": "12 Dec 2016",
       "durationMinutes": 120,
       "materialId": "final-2016",
-      "questionIds": ["coa-f16-q1", "coa-f16-q2", "coa-f16-q3"],
+      "questionIds": [
+        "coa-f16-q1",
+        "coa-f16-q2",
+        "coa-f16-q3"
+      ],
       "instructions": "Open book exam (books must have no hand writing). Answers must be clearly readable.",
       "sourceNote": "CS322 final — scan of the original paper."
     },
@@ -121,7 +146,12 @@
       "dateLabel": "11 Jan 2017",
       "durationMinutes": 120,
       "materialId": "final-2017",
-      "questionIds": ["coa-f17-q1", "coa-f17-q2", "coa-f17-q3", "coa-f17-q4"],
+      "questionIds": [
+        "coa-f17-q1",
+        "coa-f17-q2",
+        "coa-f17-q3",
+        "coa-f17-q4"
+      ],
       "instructions": "Open book exam (books must have no hand writing). Answers must be clearly readable.",
       "sourceNote": "CS322 final — scan of the original paper."
     },
@@ -154,6 +184,26 @@
       "seed": 1003,
       "questionIds": [],
       "instructions": "Two-hour mock generated from the historical final template. Seeded and reproducible."
+    },
+    {
+      "id": "mock-004",
+      "title": "Generated Mock 004",
+      "group": "mock",
+      "durationMinutes": 120,
+      "templateId": "final",
+      "seed": 1004,
+      "questionIds": [],
+      "instructions": "Two-hour mock generated from the historical final template. Seeded and reproducible."
+    },
+    {
+      "id": "mock-005",
+      "title": "Generated Mock 005",
+      "group": "mock",
+      "durationMinutes": 120,
+      "templateId": "final",
+      "seed": 1005,
+      "questionIds": [],
+      "instructions": "Two-hour mock generated from the historical final template. Seeded and reproducible."
     }
   ],
   "mockTemplates": [
@@ -163,29 +213,51 @@
       "description": "Six long questions, one per recurring theme of the CS322/CS331 finals (2009–2017): 120 minutes.",
       "durationMinutes": 120,
       "slots": [
-        { "topics": ["performance"], "label": "Performance & parallelism" },
-        { "topics": ["mips-assembly"], "label": "MIPS assembly programming" },
-        { "topics": ["machine-code"], "label": "Machine code & encoding" },
-        { "topics": ["pipeline-hazards"], "label": "Pipelining & hazards" },
-        { "topics": ["cache-memory"], "label": "Caches & memory hierarchy" },
-        { "topics": ["datapath-control"], "label": "Datapath & control" }
-      ]
-    },
-    {
-      "id": "midterm",
-      "title": "Midterm-style paper",
-      "description": "Four shorter questions mirroring the Fall 2026 midterms: 60 minutes.",
-      "durationMinutes": 60,
-      "slots": [
-        { "topics": ["mips-assembly"], "label": "MIPS assembly programming" },
-        { "topics": ["machine-code"], "label": "Machine code & encoding" },
-        { "topics": ["datapath-control", "pipeline-hazards"], "label": "Datapath, control or hazards" },
-        { "topics": ["performance"], "label": "Performance reasoning" }
+        {
+          "topics": [
+            "performance"
+          ],
+          "label": "Performance & parallelism"
+        },
+        {
+          "topics": [
+            "mips-assembly"
+          ],
+          "label": "MIPS assembly programming"
+        },
+        {
+          "topics": [
+            "machine-code"
+          ],
+          "label": "Machine code & encoding"
+        },
+        {
+          "topics": [
+            "pipeline-hazards"
+          ],
+          "label": "Pipelining & hazards"
+        },
+        {
+          "topics": [
+            "cache-memory"
+          ],
+          "label": "Caches & memory hierarchy"
+        },
+        {
+          "topics": [
+            "datapath-control"
+          ],
+          "label": "Datapath & control"
+        }
       ]
     }
   ],
   "generation": {
-    "defaultScopes": ["full", "chapter", "lecture"],
+    "defaultScopes": [
+      "full",
+      "chapter",
+      "lecture"
+    ],
     "countMode": "template-slots",
     "notes": "Selection is a deterministic seeded shuffle over the question bank version recorded in the spec. The same seed, template and bank version always reproduce the same question set and order."
   }

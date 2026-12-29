@@ -222,6 +222,20 @@ async function validateSubject(subject: z.infer<typeof SubjectSchema>) {
     }
     unique(exams.exams.map((e) => e.id), `${id} exams`);
     unique(exams.mockTemplates.map((t) => t.id), `${id} mock templates`);
+    // Product rules for every subject (see docs/content-pipeline/adding-a-subject.md):
+    // exactly one mock template (final-style) and exactly five predefined mocks.
+    if (
+      exams.mockTemplates.length !== 1 ||
+      exams.mockTemplates[0]?.id !== "final" ||
+      exams.mockTemplates[0]?.durationMinutes !== 120 ||
+      exams.mockTemplates[0]?.slots.length !== 6
+    ) {
+      fail(`${id} mock templates: must define exactly one final-style template (120 min, 6 slots)`);
+    }
+    const predefinedMocks = exams.exams.filter((e) => e.group === "mock");
+    if (predefinedMocks.length !== 5) {
+      fail(`${id} exams: must define exactly 5 predefined mocks, found ${predefinedMocks.length}`);
+    }
     const templateIds = new Set(exams.mockTemplates.map((t) => t.id));
     for (const exam of exams.exams) {
       if (exam.group === "mock") {

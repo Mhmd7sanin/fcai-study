@@ -30,7 +30,7 @@ export function ActiveSessions({ subjectId }: { subjectId: string }) {
   return (
     <section
       aria-labelledby="continue-heading"
-      className="rounded-[4px] border border-navy/25 bg-navy-wash/60 p-5"
+      className="rounded-lg border border-navy/25 bg-navy-wash/60 p-5"
     >
       <h2 id="continue-heading" className="font-serif text-lg text-ink">
         Pick up where you left off
@@ -49,11 +49,11 @@ export function ActiveSessions({ subjectId }: { subjectId: string }) {
           return (
             <li
               key={s.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-rule bg-surface px-3.5 py-2.5"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card shadow-sm px-3.5 py-2.5"
             >
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium text-ink">{s.title}</p>
-                <p className="mt-0.5 text-xs text-muted">
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   {s.mode === "simulation" ? "Simulation" : "Practice"} ·{" "}
                   {s.status === "paused" ? "Paused" : "In progress"} · {answered} of{" "}
                   {s.questionIds.length} answered
@@ -61,7 +61,7 @@ export function ActiveSessions({ subjectId }: { subjectId: string }) {
               </div>
               <Link
                 href={`/take/?session=${encodeURIComponent(s.id)}`}
-                className="inline-flex items-center gap-1.5 rounded-[3px] bg-navy px-3 py-1.5 text-xs font-medium text-paper hover:bg-navy-soft"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-3 py-1.5 text-xs font-medium text-paper hover:bg-navy-soft"
               >
                 <Play className="h-3.5 w-3.5" aria-hidden="true" /> Resume
               </Link>
@@ -110,7 +110,7 @@ export function RecentAttempts({ subjectId }: { subjectId: string }) {
               >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-ink">{r.title}</p>
-                  <p className="mt-0.5 text-xs text-muted">
+                  <p className="mt-0.5 text-xs text-muted-foreground">
                     {formatShortDate(r.completedAt)} ·{" "}
                     {r.mode === "simulation" ? "Simulation" : "Practice"} ·{" "}
                     {formatDuration(r.totalTimeMs)}

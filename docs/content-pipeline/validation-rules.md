@@ -132,7 +132,16 @@ Output summary lists subjects, validated available content, error/warning counts
   shape) before any write.
 - `web/src/tests/db.test.ts`: rejects malformed/incompatible backup files.
 
-## 4. CI
+## 4. Subject Content Rules (enforced)
+
+Per-subject product rules live in
+[`adding-a-subject.md`](adding-a-subject.md): exactly one final-style mock
+template (120 min, 6 slots), exactly five predefined seeded mocks with empty
+`questionIds`, and practice scoping by the subject's `organizationType`
+(chapter vs lecture, following the uploaded syllabus). The content validator
+fails if any available subject breaks them.
+
+## 5. CI
 
 `.github/workflows/ci.yml`:
 - **content job:** `npm ci` (root) → `npm run validate:questions` → `npm run validate:content`.

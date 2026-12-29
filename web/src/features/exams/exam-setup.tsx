@@ -116,7 +116,7 @@ export function ExamSetup({
     <div>
       <Link
         href={backHref}
-        className="mb-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-muted transition-colors hover:text-ink"
+        className="mb-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-ink"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
         {setup.origin === "mock" ? "Mocks" : "Exams"}
@@ -160,7 +160,7 @@ export function ExamSetup({
           {active && (
             <section
               aria-label="Attempt in progress"
-              className="rounded-[4px] border border-navy/25 bg-navy-wash/60 p-4"
+              className="rounded-lg border border-navy/25 bg-navy-wash/60 p-4"
             >
               <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-ink">
                 <Pause className="h-4 w-4 text-navy" aria-hidden="true" />
@@ -191,7 +191,7 @@ export function ExamSetup({
                 <Play className="h-4 w-4" aria-hidden="true" />
                 {mode === "simulation" ? "Start simulation" : "Start practice"}
               </Button>
-              <p className="text-xs text-muted">
+              <p className="text-xs text-muted-foreground">
                 The timer starts only after you press start.
               </p>
             </div>
@@ -213,8 +213,8 @@ export function ExamSetup({
         </div>
 
         <aside className="space-y-4">
-          <div className="rounded-[4px] border border-rule bg-surface p-4 text-sm">
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+          <div className="rounded-lg border border-border bg-card shadow-sm p-4 text-sm">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               Paper facts
             </h2>
             <dl className="mt-3 space-y-2.5">
@@ -253,7 +253,7 @@ export function ExamSetup({
               )}
             </div>
             {setup.sourceNote && (
-              <p className="mt-3 text-xs leading-relaxed text-muted">{setup.sourceNote}</p>
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{setup.sourceNote}</p>
             )}
             {setup.origin === "mock" && (
               <p className="mt-2 flex flex-wrap gap-1.5">

@@ -92,7 +92,7 @@ export function QuestionReview({
   return (
     <article
       id={`q-${question.id}`}
-      className="scroll-mt-20 rounded-[4px] border border-rule bg-surface"
+      className="scroll-mt-20 rounded-lg border border-border bg-card shadow-sm"
     >
       <div className="flex flex-wrap items-center gap-2 border-b border-rule px-4 py-3 sm:px-5">
         <span className="font-mono text-xs font-semibold text-ink">Q{index + 1}</span>
@@ -102,7 +102,7 @@ export function QuestionReview({
           {question.marks} {question.marks === 1 ? "mark" : "marks"}
         </Badge>
         {flagged && <Badge tone="gold">Flagged</Badge>}
-        <span className="ml-auto flex items-center gap-1.5 font-mono text-[11px] tabular-nums text-muted">
+        <span className="ml-auto flex items-center gap-1.5 font-mono text-[11px] tabular-nums text-muted-foreground">
           <Clock className="h-3 w-3" aria-hidden="true" />
           {formatClock(time)}
         </span>
@@ -112,10 +112,10 @@ export function QuestionReview({
           aria-pressed={saved}
           aria-label={saved ? `Remove question ${index + 1} from saved questions` : `Save question ${index + 1}`}
           className={cn(
-            "rounded-[3px] border p-1.5 transition-colors",
+            "rounded-lg border p-1.5 transition-colors",
             saved
               ? "border-gold/40 bg-gold-wash text-gold"
-              : "border-rule text-muted hover:border-rule-strong hover:text-ink"
+              : "border-rule text-muted-foreground hover:border-rule-strong hover:text-ink"
           )}
         >
           <Bookmark className={cn("h-3.5 w-3.5", saved && "fill-current")} aria-hidden="true" />
@@ -125,14 +125,14 @@ export function QuestionReview({
       <div className="px-4 py-4 sm:px-5 sm:py-5">
         <Markdown text={question.questionText} className="text-[15.5px] !text-ink" />
         {question.context?.code && (
-          <pre className="mt-3 overflow-x-auto rounded-[3px] bg-ink px-4 py-3 font-mono text-[12px] leading-relaxed text-[#f3efe4]">
+          <pre className="mt-3 overflow-x-auto rounded-lg bg-ink px-4 py-3 font-mono text-[12px] leading-relaxed text-[#f3efe4]">
             <code>{question.context.code}</code>
           </pre>
         )}
 
         {question.type !== "essay" ? (
           <div className="mt-4">
-            <p className="text-xs text-muted">
+            <p className="text-xs text-muted-foreground">
               <span className="font-semibold uppercase tracking-[0.08em]">Your answer:</span>{" "}
               {selected.length === 0
                 ? "Not answered"
@@ -155,7 +155,7 @@ export function QuestionReview({
                   <li
                     key={opt.id}
                     className={cn(
-                      "flex items-start gap-2.5 rounded-[3px] border px-3 py-2 text-[14px] leading-relaxed",
+                      "flex items-start gap-2.5 rounded-lg border px-3 py-2 text-[14px] leading-relaxed",
                       isCorrect
                         ? "border-moss/50 bg-moss-wash text-ink"
                         : wrongPick
@@ -172,7 +172,7 @@ export function QuestionReview({
                     )}
                     <span className="min-w-0 flex-1">
                       {question.type !== "true_false" && (
-                        <span className="mr-1.5 font-mono text-xs text-muted">
+                        <span className="mr-1.5 font-mono text-xs text-muted-foreground">
                           {LETTERS[i] ?? i + 1}
                         </span>
                       )}
@@ -206,30 +206,30 @@ export function QuestionReview({
         ) : (
           <div className="mt-4 space-y-4">
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
                 Your answer
               </h3>
               {(answer?.essayText ?? "").trim() ? (
-                <pre className="mt-1.5 whitespace-pre-wrap rounded-[4px] border border-rule bg-paper/60 px-4 py-3 font-mono text-[13px] leading-relaxed text-ink">
+                <pre className="mt-1.5 whitespace-pre-wrap rounded-lg border border-rule bg-paper/60 px-4 py-3 font-mono text-[13px] leading-relaxed text-ink">
                   {answer?.essayText}
                 </pre>
               ) : (
-                <p className="mt-1.5 rounded-[4px] border border-dashed border-rule px-4 py-3 text-sm text-muted">
+                <p className="mt-1.5 rounded-lg border border-dashed border-rule px-4 py-3 text-sm text-muted-foreground">
                   You left this answer blank.
                 </p>
               )}
             </div>
 
-            <section aria-label="Model answer" className="rounded-[4px] border border-rule bg-paper/40 p-4">
+            <section aria-label="Model answer" className="rounded-lg border border-rule bg-paper/40 p-4">
               <p className="eyebrow !text-[10px]">Model answer</p>
               <Markdown text={question.modelAnswer} className="mt-2" />
             </section>
 
             <section aria-label="Marking scheme">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
                 Marking scheme · {question.marks} marks
               </h3>
-              <ol className="mt-2 divide-y divide-rule rounded-[4px] border border-rule">
+              <ol className="mt-2 divide-y divide-rule rounded-lg border border-rule">
                 {question.markingScheme.map((row, i) => (
                   <li key={i} className="flex items-start justify-between gap-3 px-3.5 py-2 text-[13px] leading-relaxed">
                     <span className="text-ink-soft">{row.criterion}</span>
@@ -240,7 +240,7 @@ export function QuestionReview({
             </section>
 
             {question.commonMistakes.length > 0 && (
-              <details className="rounded-[4px] border border-rule px-4 py-2.5">
+              <details className="rounded-lg border border-rule px-4 py-2.5">
                 <summary className="cursor-pointer text-[13px] font-medium text-ink">
                   Common mistakes ({question.commonMistakes.length})
                 </summary>
@@ -255,14 +255,14 @@ export function QuestionReview({
             <section
               aria-label="Self-assessment"
               className={cn(
-                "rounded-[4px] border p-4",
+                "rounded-lg border p-4",
                 status === "pending" ? "border-gold/50 bg-gold-wash/50" : "border-rule bg-paper/40"
               )}
             >
               <h3 className="text-sm font-semibold text-ink">
                 {status === "pending" ? "Self-assess this answer" : "Your self-assessment"}
               </h3>
-              <p className="mt-0.5 text-xs leading-relaxed text-muted">
+              <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                 {status === "pending"
                   ? "This written answer counts as 0 until you compare it with the scheme and mark yourself."
                   : "Change this if you re-read your answer and want to adjust the score."}
@@ -282,7 +282,7 @@ export function QuestionReview({
                       aria-checked={active}
                       onClick={() => onAssess(c.value)}
                       className={cn(
-                        "rounded-[3px] border px-3 py-1.5 text-[13px] font-medium transition-colors",
+                        "rounded-lg border px-3 py-1.5 text-[13px] font-medium transition-colors",
                         active
                           ? c.value === "correct"
                             ? "border-moss bg-moss text-paper"
@@ -301,7 +301,7 @@ export function QuestionReview({
           </div>
         )}
 
-        <p className="mt-4 border-t border-rule pt-3 text-[11px] leading-relaxed text-muted">
+        <p className="mt-4 border-t border-rule pt-3 text-[11px] leading-relaxed text-muted-foreground">
           {source || "Source not recorded"}
           {question.concepts.length > 0 && <> · Concepts: {question.concepts.join(", ")}</>}
         </p>

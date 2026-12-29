@@ -33,7 +33,7 @@ export function MocksPage({ subject }: { subject: Subject }) {
       <PageHeader
         eyebrow="Exams"
         title="Mocks"
-        description="Seeded, generated papers modelled on the real blueprint — six long questions for the final style, four shorter ones for the midterm style. Every mock supports a timed simulation and an untimed practice run."
+        description="Seeded, generated papers modelled on the real final blueprint — six long questions, 120 minutes. Every mock supports a timed simulation and an untimed practice run."
       />
 
       <section aria-labelledby="ready-heading" className="mb-12">
@@ -49,13 +49,13 @@ export function MocksPage({ subject }: { subject: Subject }) {
             return (
               <li
                 key={mock.id}
-                className="flex h-full flex-col rounded-[4px] border border-rule bg-surface p-4"
+                className="flex h-full flex-col rounded-lg border border-border bg-card shadow-sm p-4"
               >
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="font-serif text-lg leading-snug text-ink">{mock.title}</h3>
                   <Badge tone="gold">Seed {mock.seed}</Badge>
                 </div>
-                <p className="mt-1 text-xs text-muted">
+                <p className="mt-1 text-xs text-muted-foreground">
                   {template?.title ?? mock.templateId} · {mock.durationMinutes} min
                 </p>
                 {template && (

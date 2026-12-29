@@ -32,7 +32,7 @@ export function ChapterIndex({
               </span>
               <div className="min-w-0">
                 <p className="font-medium leading-snug text-ink">{ch.title}</p>
-                <p className="mt-0.5 text-xs text-muted">
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   § {ch.range} · {qs.length} question{qs.length === 1 ? "" : "s"}
                 </p>
               </div>
