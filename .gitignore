@@ -65,3 +65,7 @@ web/playwright-report/
 web/blob-report/
 subjects/math3
 
+
+# Cloudflare Wrangler local state
+.wrangler/
+web/.wrangler/

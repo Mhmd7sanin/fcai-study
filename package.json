@@ -9,6 +9,7 @@
     "validate:content": "tsx scripts/validation/validate-content.ts",
     "coverage": "tsx scripts/question-processing/validate.ts --coverage",
     "build:guides": "tsx scripts/pdf-generation/typst-pipeline.ts",
+    "cf:build": "cd web && npm ci --no-audit --no-fund && npm run build",
     "sync": "node web/scripts/sync-content.mjs",
     "test": "npm run validate:questions && npm run validate:content"
   },

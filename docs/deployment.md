@@ -16,6 +16,59 @@ domain). This guide reproduces that for FCAI Study.
 No database, no environment variables, no secrets — the app is a static export and
 all student progress lives in each visitor's own browser (IndexedDB).
 
+## Path C — Cloudflare Workers Builds (static hosting, no server)
+
+The site is a Next.js **static export** (`web/out/`). Cloudflare serves it with
+**Workers Static Assets**; `wrangler.json` points Wrangler at the export. Two
+equivalent dashboard configurations — pick whichever matches the Cloudflare
+project's current **Root directory** setting.
+
+### Option 1 — Root directory = repository root (matches the existing project)
+
+In the Cloudflare dashboard → Workers & Pages → your project → **Settings → Builds**:
+
+| Setting | Value |
+|---|---|
+| Root directory | `/` (repo root) |
+| Build command | `npm run cf:build` |
+| Deploy command | `npx wrangler deploy` |
+
+`cf:build` installs the `web/` dependencies and runs `npm run build` there; the
+build's `prebuild` hook syncs `data/` + `subjects/` into `web/public/content`
+and generates `web/out`. The root `wrangler.json` uploads `./web/out`.
+
+### Option 2 — Root directory = `web` (cleaner monorepo setup)
+
+| Setting | Value |
+|---|---|
+| Root directory | `web` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+
+Cloudflare installs `web/package-lock.json` automatically; `web/wrangler.json`
+uploads `./out`.
+
+### Notes
+
+- **Node version:** 22+ required; the build is verified on Node 24 (Cloudflare
+  auto-detected `nodejs@24`). If needed set `NODE_VERSION=24` in build env vars.
+- **No environment variables or secrets** are required.
+- The Worker name is `fcai-study` (the `name` field in `wrangler.json`). If the
+  Cloudflare Worker connected to the Git project has a different name, change
+  `name` in the `wrangler.json` Cloudflare uses (root or `web/`) to match.
+- `web/public/_headers` is published as `_headers` (security headers + asset
+  caching). Current export: ~1,385 files / 155 MB, largest asset 22.5 MB — under
+  the 25 MiB per-file limit.
+- After the first deploy, add a custom domain under **Workers & Pages → your
+  Worker → Settings → Domains & Routes**.
+- **Local verification:** `cd web && npm run build` then
+  `npx wrangler deploy --dry-run` (from repo root or `web/`) — it prints
+  `Read N files from the assets directory …/out`.
+- **Troubleshooting** `Could not detect a directory containing static files`:
+  the Build command was empty, so `web/out` was never generated and root
+  `wrangler deploy` had no assets directory. Set the Build command as above;
+  the committed `wrangler.json` fixes the assets path.
+
 ## Path A — Like the reference: Dokploy on a VPS + Cloudflare (recommended)
 
 1. **Prepare a VPS** (any provider; Ubuntu 22.04/24.04, ports 22/80/443 open).
