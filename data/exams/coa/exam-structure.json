@@ -1,0 +1,41 @@
+{
+  "subjectId": "coa",
+  "derivedFromExams": ["final-2009", "final-2011", "final-2013", "final-2014", "final-2016", "final-2017", "midterm-2026-p1", "midterm-2026-p2"],
+  "finalPaper": {
+    "durationMinutes": 120,
+    "totalMarksRange": [64, 70],
+    "style": "All written long-form problems. The banked finals have no True/False, MCQ or bubble-sheet section, so generated mocks for this subject are essay-only by design (unlike OS).",
+    "sections": [
+      {
+        "id": "written-problems",
+        "kind": "essay",
+        "questionsPerPaper": "3-7",
+        "marksTotal": "64-70 across the paper",
+        "observedPapers": [
+          { "examId": "final-2009", "questions": 6, "marks": 65 },
+          { "examId": "final-2011", "questions": 7, "marks": 70 },
+          { "examId": "final-2013", "questions": 5, "marks": 64 },
+          { "examId": "final-2014", "questions": 5, "marks": 65 },
+          { "examId": "final-2016", "questions": 3, "marks": 70 },
+          { "examId": "final-2017", "questions": 4, "marks": 64 }
+        ]
+      }
+    ]
+  },
+  "midtermPaper": {
+    "durationMinutes": 60,
+    "totalMarks": 22,
+    "style": "Short written paper: 3-4 essay questions (Midterm 2026 parts 1-2, 22 marks each).",
+    "sections": [
+      { "id": "written-problems", "kind": "essay", "questionsPerPaper": "3-4", "marksTotal": 22 }
+    ]
+  },
+  "mockBlueprint": {
+    "templateId": "final",
+    "durationMinutes": 120,
+    "rationale": "The professor's finals are all-essay theme papers, so each generated mock draws one long-form question (at least 5 marks) per recurring theme instead of objective items.",
+    "sections": [
+      { "kind": "essay", "count": 6, "minMarksEach": 5, "topics": "one theme slot per pattern: performance, MIPS assembly, machine code & encoding, pipelining & hazards, caches & memory hierarchy, datapath & control" }
+    ]
+  }
+}

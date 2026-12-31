@@ -7,7 +7,7 @@
   "icon": "cpu",
   "accent": "navy",
   "courseCode": "CS331",
-  "description": "MIPS instructions, processor datapaths, pipelining and hazards, caches and the memory hierarchy — built from Dr. Ahmed Shawky Moussa's lectures, labs and past papers.",
+  "description": "MIPS instructions, processor datapaths, pipelining and hazards, caches and the memory hierarchy — lecture slides by Dr. Laila Al-Safoury, course leadership and exams by Dr. Ahmed Shawky Moussa, with labs and past papers.",
   "academicYear": "3",
   "semester": "Fall 2026/2027",
   "departmentId": "computer-science",

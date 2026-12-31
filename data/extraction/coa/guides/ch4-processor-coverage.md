@@ -1,6 +1,6 @@
 # Chapter 4 — The Processor: coverage notes
 
-Companion to `data/study-guides/coa/pdfs/ch4-processor.pdf` (24 A4 pages; source `scripts/study-guide-generation/typst/ch4-processor.typ`).
+Companion to `data/study-guides/coa/pdfs/ch4-processor.pdf` (24 A4 pages; source `scripts/study-guide-generation/typst/coa/ch4-processor.typ`).
 Heading order: `== 4.1` … `== 4.10`, ending `== Exam focus`. All content is grounded in the extracted 5th-edition Chapter 4 (`C:/Users/LOQ/AppData/Local/Temp/coa-txt/ch4a.txt`, `ch4b.txt`) plus the past-exam transcriptions (`data/extraction/coa/exam-transcriptions.md`).
 
 ## Section-by-section coverage

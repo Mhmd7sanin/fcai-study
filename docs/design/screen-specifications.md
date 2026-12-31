@@ -50,7 +50,7 @@ Global chrome: `app/layout.tsx` (metadata, `lang="en"`), skip link in `SubjectSh
   description, footer with "Final exam · <date>" (`formatExamDate`, Cairo time) and a compact
   `ExamMoment` countdown, plus an "Enter →" cue. Available subjects wrap the card in a link
   to `/subjects/<id>/` (`aria-label="Enter <name> (<courseCode>)"`); `coming-soon` subjects
-  (OS) render a non-interactive card (`aria-disabled`) with a **Coming soon** badge and
+  (future subjects; OS launched 2026-12-31) render a non-interactive card (`aria-disabled`) with a **Coming soon** badge and
   "Content in preparation".
 - **States:** no loading (static); subjects come from `src/content/subjects.json`.
 - **A11y:** single `<h1>`, cards are real links, card heading level 3.
@@ -71,8 +71,9 @@ Global chrome: `app/layout.tsx` (metadata, `lang="en"`), skip link in `SubjectSh
     count), Practice (questions count), Generate a mock (ready mocks count).
   - **Chapters** index (`chapter-index.tsx`): per chapter, section list and question counts.
   - **Recent attempts** list (empty state before the first attempt).
-- **Coming soon (`coming-soon-workspace.tsx`):** for `os` — back link, subject name `<h1>`,
-  short notice and a "Status: Coming soon" card. No other OS content exists.
+- **Coming soon (`coming-soon-workspace.tsx`):** retained for future not-yet-launched subjects —
+  back link, subject name `<h1>`, short notice and a "Status: Coming soon" card. (OS used this
+  view until 2026-12-31; it now renders the full workspace.)
 - **States:** empty states on activity lists when no attempts yet.
 
 ## 3. Expanded Subject Sidebar / Mobile Drawer

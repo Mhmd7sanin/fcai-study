@@ -84,15 +84,25 @@ Validated in `scripts/validation/validate-content.ts` with local Zod schemas:
 
 - **Materials index:** `{ subjectId, categories[{id, title, description?}], materials[] }`;
   each material has `id`, `title`, `category`, `kind` (`pdf` | `image` | `text`), optional
-  `url`, `sourceFile`, `text`, `pageCount`, `chapterIds`.
-- **Exams index:** `{ subjectId, bankVersion, exams[], mockTemplates[] }`; each exam has
+  `url`, `sourceFile`, `text`, `pageCount`, `chapterIds`, `lectureId`, `chapterId`,
+  `examRef`, and `instructor` (lecture-slide author when it differs from the subject professor).
+- **Exams index:** `{ subjectId, bankVersion, exams[], mockTemplates[], generation? }`; each exam has
   `id`, `title`, `group`, `durationMinutes`, `questionIds`, optional `materialId`,
   `templateId`, `seed`; each template has `id`, `title`, `description`,
-  `durationMinutes`, `slots[{topics[], label}]` (≥ 1).
+  `durationMinutes`, `slots[{topics[], label, kind?: "essay"|"mcq"|"true_false", count?}]` (≥ 1).
+  Essay slots draw one essay ≥ 5 marks; objective slots draw `count` questions of their `kind`.
+- **Exam structure spec:** `data/exams/<subject>/exam-structure.json` — the real paper
+  sections, item counts, marks and durations (plus the mock-blueprint mapping);
+  `derivedFromExams[]` must reference exams in the index. This is the per-subject answer to
+  "what does the real exam look like" and intentionally differs between subjects
+  (CAO finals are all-essay; OS finals mix T/F, MCQ, problem-MCQ and written questions).
 - **Study guides index:** `{ subjectId, guides[] }`; each guide has `id`, `title`,
   `chapterId`, `sectionRange`, `description`, `pdfUrl`, `pageCount`.
 - **Coverage matrix:** `{ totalQuestions, chapters[].sections[].questionIds }` checked for
   consistency with the bank.
+- **Explanation markdown:** explanations/model answers are GFM; fenced blocks
+  `visual` (named diagram preset), `gantt`, `memmap`, `bits` are rendered as native diagrams
+  by `web/src/components/ui/diagram/` instead of code blocks.
 
 Full rule list (uniqueness, references, coverage, templates): `docs/content-pipeline/validation-rules.md`.
 

@@ -1,0 +1,873 @@
+[
+  {
+    "id": "os-ch6-001",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.1",
+    "type": "true_false",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "cpu-io-burst-cycle",
+      "io-bound-process",
+      "cpu-bound-process"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "A process that spends most of its time waiting for I/O (an I/O-bound process) typically consists of many short CPU bursts, whereas a CPU-bound process typically has a few long CPU bursts.",
+    "explanation": "Section 6.1.1 and Figure 6.2 show that process execution alternates between CPU bursts and I/O bursts. The histogram of CPU-burst durations has a large number of short bursts and a small number of long bursts: I/O-bound programs typically have many short CPU bursts, while CPU-bound programs have a few long CPU bursts. This distribution matters when choosing a CPU-scheduling algorithm, because giving I/O-bound processes the CPU quickly keeps both the CPU and the I/O devices busy.",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§6.1"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ]
+  },
+  {
+    "id": "os-ch6-002",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.1",
+    "type": "msq",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "short-term-scheduler",
+      "dispatcher",
+      "dispatch-latency",
+      "preemptive-scheduling"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Which of the following statements about the CPU scheduler, the dispatcher, and preemptive scheduling are correct? Select all that apply.",
+    "explanation": "The short-term scheduler selects a process from the ready queue; the dispatcher gives the selected process control of the CPU by switching context, switching to user mode, and jumping to the proper location (a, b). Scheduling that happens only on running → waiting or termination is nonpreemptive, so (c) is false; preemptive scheduling adds the running → ready and waiting → ready decision points. Dispatch latency is the time the dispatcher takes to stop one process and start another (d). A process keeping the CPU until it terminates or requests I/O describes nonpreemptive scheduling, so (e) is false.",
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 6 - CPU Scheduling (1).pdf",
+      "page": 7,
+      "lectureRef": "Lecture 05",
+      "section": "§6.1"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "a",
+        "text": "The short-term scheduler selects a process from the ready queue and allocates the CPU to it."
+      },
+      {
+        "id": "b",
+        "text": "The dispatcher switches context, switches to user mode, and jumps to the proper location in the user program to restart it."
+      },
+      {
+        "id": "c",
+        "text": "Scheduling decisions made when a process switches from the running state to the waiting state, or when it terminates, are classified as preemptive."
+      },
+      {
+        "id": "d",
+        "text": "Dispatch latency is the time it takes for the dispatcher to stop one process and start another one running."
+      },
+      {
+        "id": "e",
+        "text": "In preemptive scheduling, once the CPU has been allocated to a process, the process keeps the CPU until it terminates or requests I/O."
+      }
+    ],
+    "correctOptionIds": [
+      "a",
+      "b",
+      "d"
+    ],
+    "optionExplanations": {
+      "a": "Correct. The short-term scheduler (CPU scheduler) selects a process from the ready queue and allocates the CPU to it; the ready queue need not be a FIFO queue and may be a priority queue, tree, or unordered list (§6.1.2).",
+      "b": "Correct. These are exactly the three functions of the dispatcher listed in §6.1.4: switching context, switching to user mode, and jumping to the proper location in the user program to restart that program.",
+      "c": "Incorrect. Scheduling under circumstances 1 (running → waiting) and 4 (termination) is nonpreemptive; there is no choice because a new process must be selected. Preemptive scheduling occurs when decisions are also made under circumstances 2 (running → ready) and 3 (waiting → ready).",
+      "d": "Correct. Dispatch latency is defined in §6.1.4 as the time it takes for the dispatcher to stop one process and start another running; the dispatcher should be as fast as possible because it is invoked on every process switch.",
+      "e": "Incorrect. That is the definition of nonpreemptive (cooperative) scheduling. In preemptive scheduling the running process can be interrupted and moved back to the ready queue before it terminates or blocks, for example when its time quantum expires or a higher-priority process arrives."
+    }
+  },
+  {
+    "id": "os-ch6-003",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.1",
+    "type": "essay",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "cpu-io-burst-cycle",
+      "scheduler-vs-dispatcher",
+      "dispatch-latency",
+      "preemption",
+      "kernel-race-conditions"
+    ],
+    "difficulty": "medium",
+    "marks": 6,
+    "questionText": "A student is studying how a single-processor operating system decides which process runs next.\n\n(a) Explain the CPU–I/O burst cycle, and distinguish between I/O-bound and CPU-bound processes.\n(b) Explain the four circumstances under which CPU-scheduling decisions may take place. State which of them are nonpreemptive and which make a scheduling scheme preemptive.\n(c) Distinguish between the short-term scheduler and the dispatcher. What is dispatch latency, and what three steps does the dispatcher perform?\n(d) Explain one difficulty that preemptive scheduling creates for the operating-system kernel.",
+    "explanation": "The short-term scheduler selects a ready process; the dispatcher gives it the CPU by switching context, switching to user mode, and jumping to the proper location, and the time this takes is dispatch latency. Scheduling decisions arise in four circumstances: running → waiting and termination are nonpreemptive; running → ready and waiting → ready involve a choice and make the scheme preemptive, which can create shared-data race conditions and inconsistent kernel structures.",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§6.1"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "modelAnswer": "**(a) CPU–I/O burst cycle; I/O-bound vs CPU-bound**\n\nProcess execution consists of a cycle of CPU execution and I/O wait. A process begins with a CPU burst, followed by an I/O burst, then another CPU burst, and so on; eventually the final CPU burst ends with a system request to terminate execution. The durations of CPU bursts have a frequency curve that is generally exponential or hyperexponential, with a large number of short CPU bursts and a small number of long CPU bursts.\n- **I/O-bound process:** typically has many short CPU bursts; it spends most of its time waiting for I/O.\n- **CPU-bound process:** typically has a few long CPU bursts; it spends most of its time using the CPU.\n\nThe goal of multiprogramming is to keep some process running at all times so that CPU utilization is maximized: when one process waits for I/O, the operating system gives the CPU to another process.\n\n**(b) Four circumstances in which CPU-scheduling decisions may take place**\n\n1. A process switches from the **running** state to the **waiting** state (for example, as the result of an I/O request or an invocation of `wait()` for the termination of a child process).\n2. A process switches from the **running** state to the **ready** state (for example, when an interrupt occurs or the time quantum expires).\n3. A process switches from the **waiting** state to the **ready** state (for example, at completion of I/O).\n4. A process **terminates**.\n\nFor situations **1 and 4** there is no choice: a new process (if one exists in the ready queue) must be selected. Scheduling that takes place only under circumstances 1 and 4 is **nonpreemptive** (cooperative). For situations **2 and 3** there is a choice, and scheduling that also takes place under these circumstances is **preemptive**.\n\n**(c) Short-term scheduler vs dispatcher; dispatch latency**\n\n- The **short-term scheduler (CPU scheduler)** selects, from among the processes in memory that are ready to execute, a process from the ready queue and allocates the CPU to that process. It is invoked whenever the CPU becomes idle.\n- The **dispatcher** is the module that gives control of the CPU to the process selected by the short-term scheduler. It performs three steps:\n  1. Switching context;\n  2. Switching to user mode;\n  3. Jumping to the proper location in the user program to restart that program.\n- **Dispatch latency** is the time it takes for the dispatcher to stop one process and start another one running. The dispatcher should be as fast as possible because it is invoked during every process switch.\n\n**(d) Difficulty created by preemptive scheduling for the kernel**\n\nPreemptive scheduling can cause **race conditions** when data are shared among several processes: a process that is updating shared data may be preempted, and the second process may then read the data in an inconsistent state. Preemption also affects kernel design: if a process is preempted while the kernel is changing important kernel data structures (for example, I/O queues), and the kernel or a device driver needs to read or modify the same structure, the kernel structures can be left in an inconsistent state. Some operating systems (including most versions of UNIX) avoid this by waiting either for a system call to complete or for an I/O block to take place before doing a context switch, and sections of code affected by interrupts are guarded by disabling interrupts at entry and re-enabling them at exit.",
+    "markingScheme": [
+      {
+        "criterion": "Part (a): describes the CPU–I/O burst cycle correctly and distinguishes I/O-bound (many short CPU bursts) from CPU-bound (few long CPU bursts) processes.",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (b): lists all four scheduling circumstances correctly and classifies 1 and 4 as nonpreemptive and 2 and 3 as the preemptive choice points.",
+        "marks": 2
+      },
+      {
+        "criterion": "Part (c): distinguishes short-term scheduler from dispatcher, lists all three dispatcher steps, and defines dispatch latency correctly.",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (d): explains one valid difficulty of preemption for the kernel (race conditions on shared data and/or inconsistent kernel data structures, with a mention of a mitigation).",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Calling the dispatcher the module that selects the next process; selection is done by the short-term scheduler, while the dispatcher only hands the CPU to the selected process.",
+      "Saying that scheduling is preemptive because a running process moves to the waiting state; circumstances 1 (running → waiting) and 4 (terminate) are nonpreemptive, while 2 and 3 are the preemptive ones.",
+      "Defining dispatch latency as the total turnaround time or waiting time instead of the time to stop one process and start another running.",
+      "Describing the CPU–I/O burst cycle as starting with an I/O burst, or claiming that CPU-bound processes have many short CPU bursts.",
+      "Omitting the 'switching to user mode' step when listing the dispatcher's functions."
+    ],
+    "timeLimitMinutes": 8
+  },
+  {
+    "id": "os-ch6-004",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.2",
+    "type": "true_false",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "response-time",
+      "turnaround-time",
+      "scheduling-criteria"
+    ],
+    "difficulty": "medium",
+    "marks": 1,
+    "questionText": "Response time is the interval from the time a process is submitted until it has produced its complete final output.",
+    "explanation": "Response time is the time from the submission of a request until the first response is produced, not the time it takes to output the response (§6.2). It is the time it takes to start responding. Turnaround time is the interval from the submission of a process to the time of its completion, and turnaround time is generally limited by the speed of the output device. In an interactive system a process can produce some output early and continue computing while previous results are output, so response time is usually shorter than turnaround time; equating response time with complete final output confuses the two criteria.",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§6.2"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ]
+  },
+  {
+    "id": "os-ch6-005",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.2",
+    "type": "essay",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "scheduling-criteria",
+      "cpu-utilization",
+      "turnaround-time",
+      "waiting-time",
+      "response-time"
+    ],
+    "difficulty": "medium",
+    "marks": 6,
+    "questionText": "A scheduler designer wants to compare candidate CPU-scheduling algorithms.\n\n(a) Define each of the five scheduling criteria: CPU utilization, throughput, turnaround time, waiting time, and response time. For each criterion, state whether it should be maximized or minimized.\n(b) Explain why turnaround time is not simply equal to waiting time, and why response time can differ from turnaround time in an interactive system.\n(c) A system is observed for 20 time units with three processes:\n- P1 arrives at time 0, starts at time 0, finishes at time 8 (CPU burst 8).\n- P2 arrives at time 1, starts at time 8, finishes at time 14 (CPU burst 6).\n- P3 arrives at time 3, starts at time 14, finishes at time 18 (CPU burst 4).\nThe CPU is idle from time 18 to time 20.\nCompute: (i) CPU utilization, (ii) throughput, (iii) the average turnaround time, (iv) the average waiting time, and (v) the average response time. Show your working.\n(d) Section 6.2 notes that in most cases we optimize the average value of a criterion. Describe one situation in which optimizing a different measure (not the average) is preferred, and state what Section 6.2 says about the variance of response time in interactive systems.",
+    "explanation": "The criteria to maximize are CPU utilization and throughput; turnaround, waiting, and response time are minimized. In the example, CPU utilization = 18/20 = 90%, throughput = 3/20 = 0.15 processes per time unit, average turnaround = (8 + 13 + 15)/3 = 12, average waiting = (0 + 7 + 11)/3 = 6, and average response = (0 + 7 + 11)/3 = 6. For interactive systems, minimizing the maximum or the variance of response time may be preferable to minimizing only the average.",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§6.2"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "modelAnswer": "**(a) The five scheduling criteria**\n\n| Criterion | Definition | Goal |\n|---|---|---|\n| **CPU utilization** | The percentage of time the CPU is busy doing useful work; conceptually it ranges from 0 to 100%, and in real systems it should range from about 40% (lightly loaded) to 90% (heavily loaded). | **Maximize** — keep the CPU as busy as possible. |\n| **Throughput** | The number of processes that complete their execution per time unit (e.g., one process per hour for long processes, or ten processes per second for short transactions). | **Maximize**. |\n| **Turnaround time** | The interval from the time of submission of a process to the time of its completion. It is the sum of the periods spent waiting to get into memory, waiting in the ready queue, executing on the CPU, and doing I/O. | **Minimize**. |\n| **Waiting time** | The sum of the periods a process spends waiting in the ready queue. The scheduling algorithm affects only waiting time; it does not affect execution time or I/O time. | **Minimize**. |\n| **Response time** | In an interactive system, the time from the submission of a request until the first response is produced — the time it takes to start responding, not the time it takes to output the response. | **Minimize**. |\n\n**(b) Turnaround vs waiting vs response**\n\nTurnaround time = waiting time + CPU execution time + I/O time (+ time waiting to get into memory), so it is never just the waiting time; it includes all the time from submission to completion. Waiting time counts only the time spent in the ready queue. Response time measures the time until the *first* response, which in an interactive process can be much shorter than turnaround time: a process may produce some output fairly early and continue computing new results while previous results are being output to the user. Turnaround time is generally limited by the speed of the output device, whereas response time is about how quickly the system starts responding.\n\n**(c) Computations for the observed system**\n\n- **Busy time** = 8 + 6 + 4 = 18 time units out of the 20-unit observation window.\n- **(i) CPU utilization** = busy time / total time = 18 / 20 = 0.90 = **90%**.\n- **(ii) Throughput** = processes completed / time = 3 / 20 = **0.15 processes per time unit** (15 processes per 100 time units).\n- **(iii) Turnaround time** = finish − arrival:\n  - P1: 8 − 0 = 8; P2: 14 − 1 = 13; P3: 18 − 3 = 15.\n  - Total = 8 + 13 + 15 = 36; **average turnaround time = 36 / 3 = 12 time units**.\n- **(iv) Waiting time** = turnaround − CPU burst (equivalently start − arrival, since each process runs once):\n  - P1: 8 − 8 = 0 (or 0 − 0 = 0); P2: 13 − 6 = 7 (or 8 − 1 = 7); P3: 15 − 4 = 11 (or 14 − 3 = 11).\n  - Total = 0 + 7 + 11 = 18; **average waiting time = 18 / 3 = 6 time units**.\n- **(v) Response time** = first start of execution − arrival:\n  - P1: 0 − 0 = 0; P2: 8 − 1 = 7; P3: 14 − 3 = 11.\n  - Total = 0 + 7 + 11 = 18; **average response time = 18 / 3 = 6 time units**.\n  (Here there is no preemption and no I/O, so response time equals waiting time; with preemption or multiple CPU bursts they would differ.)\n\n**(d) Beyond the average**\n\nIn most cases we optimize the **average** value of a criterion, but sometimes we prefer to optimize the minimum or maximum value instead. For example, to guarantee that all users get good service, we may want to **minimize the maximum response time** rather than the average response time. Section 6.2 also notes that for interactive systems (such as desktop systems), some investigators argue it is more important to **minimize the variance in response time** than to minimize the average response time: a system with reasonable and predictable response time may be considered more desirable than a system that is faster on the average but highly variable. However, little work has been done on CPU-scheduling algorithms that minimize variance.",
+    "markingScheme": [
+      {
+        "criterion": "Part (a): all five criteria defined correctly (0.5 each) and each paired with the correct maximize/minimize goal (0.5 each point included in the 2.5).",
+        "marks": 2.5
+      },
+      {
+        "criterion": "Part (b): explains that turnaround = waiting + execution + I/O (+ memory wait), and that response time is only the time until the first response, not final output.",
+        "marks": 1
+      },
+      {
+        "criterion": "Part (c): CPU utilization 90%, throughput 0.15 processes per time unit, average turnaround 12, average waiting 6, average response 6, with working shown.",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (d): mentions minimizing the maximum response time and/or minimizing the variance of response time for interactive systems, with the predictable-response justification.",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Saying response time is the time until the final output is produced; it is only the time until the first response.",
+      "Forgetting that turnaround time includes CPU execution and I/O time, not only waiting in the ready queue.",
+      "Reporting waiting time as finish − arrival (that is turnaround time) instead of turnaround − CPU burst, or start − arrival for a process that is never preempted.",
+      "Computing CPU utilization as 20/18, or including the idle interval in the numerator; utilization = busy time / total observed interval = 18/20 = 90%.",
+      "Giving throughput as the total number of processes (3) or as the busy time (18); throughput = 3 / 20 = 0.15 processes per time unit.",
+      "Stating that the average is the only measure ever optimized; Section 6.2 gives minimizing the maximum response time and minimizing response-time variance as alternatives."
+    ],
+    "timeLimitMinutes": 10
+  },
+  {
+    "id": "os-ch6-006",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "essay",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "fcfs",
+      "sjf",
+      "convoy-effect",
+      "average-waiting-time"
+    ],
+    "difficulty": "medium",
+    "marks": 8,
+    "questionText": "Consider the following set of four processes. All times are in milliseconds; a smaller priority number means a higher priority.\n\n| Process | Arrival time | Burst time | Priority |\n|---|---|---|---|\n| P1 | 0 | 6 | 3 |\n| P2 | 1 | 4 | 1 |\n| P3 | 2 | 8 | 4 |\n| P4 | 4 | 3 | 2 |\n\n(a) Draw the Gantt chart and compute the average waiting time and the average turnaround time using **First-Come, First-Served (FCFS)** scheduling.\n(b) Draw the Gantt chart and compute the average waiting time and the average turnaround time using **nonpreemptive Shortest-Job-First (SJF)** scheduling. Break ties in FCFS order.\n(c) Using your results, explain briefly why FCFS performed worse than SJF here, and name the effect that occurs when short processes are stuck behind a long CPU-bound process under FCFS.\n\nPresent the waiting time and turnaround time of each process in a table.",
+    "explanation": "FCFS runs P1 0–6, P2 6–10, P3 10–18, P4 18–21, giving average waiting time 6.75 ms and average turnaround time 12 ms. Nonpreemptive SJF runs P1 0–6, P4 6–9, P2 9–13, P3 13–21, giving average waiting time 5.25 ms and average turnaround time 10.5 ms. FCFS makes the short P4 wait 14 ms behind long processes — the convoy effect — whereas SJF moves short jobs forward.\n\n```gantt\ntitle: FCFS — average waiting 6.75 ms\nP1:0-6\nP2:6-10\nP3:10-18\nP4:18-21\n```\n\n```gantt\ntitle: Non-preemptive SJF — average waiting 5.25 ms\nP1:0-6\nP4:6-9\nP2:9-13\nP3:13-21\n```\n",
+    "source": {
+      "type": "reframed",
+      "section": "§6.3",
+      "note": "Original numeric problem in the Final 2023 Q3 and Midterm 2026 Q4 style (average waiting/turnaround from a process table), with a new process set and timing; method from §6.3.1–6.3.2."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "modelAnswer": "**(a) FCFS scheduling**\n\nFCFS serves processes in arrival order: P1 (arrives 0), P2 (arrives 1), P3 (arrives 2), P4 (arrives 4).\n\nGantt chart:\n```\nP1        | P2   | P3           | P4\n0         6      10             18    21\n```\n- P1: 0–6 (burst 6)\n- P2: 6–10 (burst 4)\n- P3: 10–18 (burst 8)\n- P4: 18–21 (burst 3)\n\n| Process | Arrival | Burst | Finish | Turnaround = Finish − Arrival | Waiting = Turnaround − Burst |\n|---|---|---|---|---|---|\n| P1 | 0 | 6 | 6 | 6 | 0 |\n| P2 | 1 | 4 | 10 | 9 | 5 |\n| P3 | 2 | 8 | 18 | 16 | 8 |\n| P4 | 4 | 3 | 21 | 17 | 14 |\n\n- **Average waiting time** = (0 + 5 + 8 + 14) / 4 = 27 / 4 = **6.75 ms**\n- **Average turnaround time** = (6 + 9 + 16 + 17) / 4 = 48 / 4 = **12 ms**\n\n**(b) Nonpreemptive SJF scheduling**\n\n- At t = 0 only P1 has arrived, so P1 must run; being nonpreemptive, it keeps the CPU until it finishes at t = 6.\n- At t = 6 the ready processes are P2 (burst 4), P3 (burst 8), and P4 (burst 3). The shortest is **P4**, so P4 runs 6–9.\n- At t = 9 the ready processes are P2 (burst 4) and P3 (burst 8). The shortest is **P2**, so P2 runs 9–13.\n- P3 runs last, 13–21.\n\nGantt chart:\n```\nP1        | P4   | P2   | P3\n0         6      9      13             21\n```\n- P1: 0–6; P4: 6–9; P2: 9–13; P3: 13–21.\n\n| Process | Arrival | Burst | Finish | Turnaround = Finish − Arrival | Waiting = Turnaround − Burst |\n|---|---|---|---|---|---|\n| P1 | 0 | 6 | 6 | 6 | 0 |\n| P2 | 1 | 4 | 13 | 12 | 8 |\n| P3 | 2 | 8 | 21 | 19 | 11 |\n| P4 | 4 | 3 | 9 | 5 | 2 |\n\n- **Average waiting time** = (0 + 8 + 11 + 2) / 4 = 21 / 4 = **5.25 ms**\n- **Average turnaround time** = (6 + 12 + 19 + 5) / 4 = 42 / 4 = **10.5 ms**\n\n**(c) Comparison**\n\nSJF reduces the average waiting time from 6.75 ms to 5.25 ms and the average turnaround time from 12 ms to 10.5 ms. Under FCFS, P4 (only 3 ms of work) arrives at t = 4 but cannot start until t = 18, waiting 14 ms behind the much longer P1 and P3. SJF lets the short job P4 go first at t = 6 and P2 before P3, so the short processes wait much less. The average waiting time of SJF is provably minimal for a given set of processes (when all are available), because moving a short process before a long one decreases the short process's waiting time more than it increases the long process's waiting time. FCFS suffers from the **convoy effect**: short processes wait behind one long CPU-bound process (for example, many I/O-bound processes wait while one CPU-bound process holds the CPU), which lowers both CPU and device utilization.",
+    "markingScheme": [
+      {
+        "criterion": "Part (a): correct FCFS Gantt chart P1 0–6, P2 6–10, P3 10–18, P4 18–21 (arrival order).",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (a): correct FCFS waiting/turnaround table and averages: average waiting 6.75 ms, average turnaround 12 ms.",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (b): correct nonpreemptive SJF Gantt chart P1 0–6, P4 6–9, P2 9–13, P3 13–21, with justification that P1 must run first and P4 is chosen at t = 6.",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (b): correct SJF waiting/turnaround table and averages: average waiting 5.25 ms, average turnaround 10.5 ms.",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (c): explains why SJF gives lower waiting here (short jobs P4 and P2 move ahead; P4's 14 ms wait disappears) and names the convoy effect of FCFS.",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Starting P4 or P2 at time 0 in the SJF part; P1 must run first because it is the only process that has arrived at t = 0.",
+      "Preempting P1 in part (b); the question asks for nonpreemptive SJF, so P1 keeps the CPU until t = 6.",
+      "Choosing P2 ahead of P4 at t = 6 because P2 arrived earlier; SJF selects the shortest burst (P4, 3 ms), not the earliest arrival.",
+      "Using finish − burst instead of finish − arrival for turnaround time, or reporting turnaround time as waiting time.",
+      "Reporting an average as the total (27 or 21) without dividing by the four processes."
+    ],
+    "timeLimitMinutes": 12
+  },
+  {
+    "id": "os-ch6-007",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "essay",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "srtf",
+      "preemptive-sjf",
+      "average-waiting-time",
+      "turnaround-time"
+    ],
+    "difficulty": "hard",
+    "marks": 8,
+    "questionText": "Consider again the following set of four processes (all times in milliseconds):\n\n| Process | Arrival time | Burst time | Priority |\n|---|---|---|---|\n| P1 | 0 | 6 | 3 |\n| P2 | 1 | 4 | 1 |\n| P3 | 2 | 8 | 4 |\n| P4 | 4 | 3 | 2 |\n\n(a) Draw the Gantt chart for this process set using **preemptive Shortest-Remaining-Time-First (SRTF)** scheduling. State every time instant at which a preemption occurs and explain why.\n(b) Give the finish time, turnaround time, and waiting time of each process in a table, then compute the average waiting time and the average turnaround time.\n(c) A classmate claims: \"Preemptive SJF and nonpreemptive SJF always produce the same average waiting time when all processes arrive within the first few milliseconds.\" Is this claim correct for this process set? Justify your answer with the numbers (nonpreemptive SJF gives an average waiting time of 5.25 ms).",
+    "explanation": "SRTF schedule: P1 0–1, P2 1–5, P4 5–8, P1 8–13, P3 13–21 (the only preemption is at t = 1). Waiting times are 7, 0, 11, 1 ms → average 4.75 ms; turnaround times are 13, 4, 19, 4 ms → average 10 ms. This is better than nonpreemptive SJF (5.25 ms and 10.5 ms), so the classmate's claim is false for this set.\n\n```gantt\ntitle: SRTF — average waiting 4.75 ms\nP1:0-1\nP2:1-5\nP4:5-8\nP1:8-13\nP3:13-21\n```\n",
+    "source": {
+      "type": "reframed",
+      "section": "§6.3",
+      "note": "Original SRTF numeric problem modeled on the Midterm 2026 Q4 and Final 2023 Q3(62) problem style, with a newly chosen process set; method from §6.3.2."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "modelAnswer": "**(a) SRTF schedule**\n\nSRTF always runs the ready process with the smallest remaining CPU burst and preempts when a newly arriving process has a shorter remaining time.\n\n- **t = 0:** only P1 is ready → P1 runs. P1 still needs 6 ms.\n- **t = 1:** P2 arrives with a burst of 4 ms. P1 has 5 ms remaining. Since 4 < 5, **P1 is preempted** and P2 runs.\n- P2 runs from 1 to 5 (P3 arrives at t = 2 with burst 8, which is not less than P2's remaining 3 ms; P4 arrives at t = 4 with burst 3, which is not less than P2's remaining 1 ms, so neither preempts P2). P2 finishes at t = 5.\n- **t = 5:** ready processes are P1 (5 ms left), P3 (8 ms), P4 (3 ms) → P4 is shortest and runs 5–8.\n- **t = 8:** P4 finishes; P1 (5 ms left) vs P3 (8 ms) → P1 runs 8–13.\n- **t = 13:** P1 finishes; P3 runs 13–21 and finishes.\n\n**The only preemption occurs at t = 1**, because the newly arrived P2 needs 4 ms, which is less than P1's remaining 5 ms.\n\nGantt chart:\n```\nP1 | P2   | P4   | P1        | P3\n0  1      5      8           13             21\n```\n- P1: 0–1 and 8–13\n- P2: 1–5\n- P4: 5–8\n- P3: 13–21\n\n**(b) Table and averages**\n\n| Process | Arrival | Burst | Finish | Turnaround = Finish − Arrival | Waiting = Turnaround − Burst |\n|---|---|---|---|---|---|\n| P1 | 0 | 6 | 13 | 13 | 7 |\n| P2 | 1 | 4 | 5 | 4 | 0 |\n| P3 | 2 | 8 | 21 | 19 | 11 |\n| P4 | 4 | 3 | 8 | 4 | 1 |\n\n- **Average waiting time** = (7 + 0 + 11 + 1) / 4 = 19 / 4 = **4.75 ms**\n- **Average turnaround time** = (13 + 4 + 19 + 4) / 4 = 40 / 4 = **10 ms**\n\n**(c) Is the claim correct?**\n\n**No.** Nonpreemptive SJF gives an average waiting time of **5.25 ms** (P1 0–6, P4 6–9, P2 9–13, P3 13–21), whereas SRTF gives **4.75 ms** — a reduction of 0.5 ms. The difference comes from the preemption at t = 1: P2, which arrives at t = 1 and needs only 4 ms, starts immediately and finishes at t = 5 instead of waiting behind P1 until t = 6. P4 then also starts earlier (t = 5 instead of t = 6). Preemptive and nonpreemptive SJF agree only when no newly arriving process is shorter than the remaining time of the running one; here P2 (4 ms) is shorter than P1's remaining 5 ms, so the schedules and averages differ. SRTF is generally better for short arriving jobs but costs extra context switches and requires knowing remaining burst times.",
+    "markingScheme": [
+      {
+        "criterion": "Part (a): correct SRTF Gantt chart with segment boundaries 0, 1, 5, 8, 13, 21 (P1 0–1, P2 1–5, P4 5–8, P1 8–13, P3 13–21).",
+        "marks": 3
+      },
+      {
+        "criterion": "Part (b): correct per-process finish, turnaround, and waiting times for all four processes.",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (b): correct averages: average waiting time 4.75 ms, average turnaround time 10 ms.",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (c): states the claim is false, compares 4.75 ms with 5.25 ms, and explains that P2 preempts P1 at t = 1 because 4 ms < 5 ms remaining.",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Letting P1 run to completion at time 6 before scheduling P2; SRTF is preemptive and P2 (burst 4) preempts P1 at t = 1 when P1 still has 5 ms left.",
+      "Preempting P2 at t = 4 when P4 arrives; P2 has only 1 ms remaining, which is shorter than P4's 3 ms burst, so P4 must wait until P2 finishes at t = 5.",
+      "Thinking P3's arrival at t = 2 preempts P2; P2 still has 3 ms left at t = 2, which is less than P3's 8 ms burst.",
+      "Computing turnaround as finish − burst instead of finish − arrival, or using the first-run time as the only waiting period (P1 also waits from t = 1 to t = 8 after being preempted).",
+      "Concluding that SRTF and nonpreemptive SJF are always identical because P1 is the only process at t = 0."
+    ],
+    "timeLimitMinutes": 12
+  },
+  {
+    "id": "os-ch6-008",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "essay",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "priority-scheduling",
+      "round-robin",
+      "time-quantum",
+      "starvation"
+    ],
+    "difficulty": "hard",
+    "marks": 8,
+    "questionText": "Consider again the following set of four processes (all times in milliseconds):\n\n| Process | Arrival time | Burst time | Priority |\n|---|---|---|---|\n| P1 | 0 | 6 | 3 |\n| P2 | 1 | 4 | 1 |\n| P3 | 2 | 8 | 4 |\n| P4 | 4 | 3 | 2 |\n\n(a) Using **nonpreemptive priority scheduling** (a smaller priority number means a higher priority), draw the Gantt chart and compute the average waiting time and the average turnaround time.\n(b) Using **Round-Robin scheduling** with a time quantum q = 3 ms, draw the Gantt chart and compute the average waiting time and the average turnaround time. New processes join the ready queue at their arrival times.\n(c) Compare the two schedules: which one gives the smaller average waiting time here, and which one would you prefer for a time-sharing system? Justify briefly.",
+    "explanation": "Nonpreemptive priority: P1 0–6, P2 6–10, P4 10–13, P3 13–21 → average waiting 5.5 ms, average turnaround 10.75 ms. RR with q = 3: P1 0–3, P2 3–6, P3 6–9, P1 9–12, P4 12–15, P2 15–16, P3 16–21 → average waiting 9 ms, average turnaround 14.25 ms. Priority has the smaller average waiting time here, but RR is preferable for time-sharing because it bounds waiting time, gives better response time, and avoids starvation.\n\n```gantt\ntitle: Non-preemptive priority — average waiting 5.5 ms\nP1:0-6\nP2:6-10\nP4:10-13\nP3:13-21\n```\n\n```gantt\ntitle: Round Robin q = 3 — average waiting 9 ms\nP1:0-3\nP2:3-6\nP3:6-9\nP1:9-12\nP4:12-15\nP2:15-16\nP3:16-21\n```\n",
+    "source": {
+      "type": "reframed",
+      "section": "§6.3",
+      "note": "Original numeric problem in the Final 2023 Q3(63–64) and Final 2024 Q2(3) style (priority and Round-Robin average waiting/turnaround), with a new process set and quantum; method from §6.3.3–6.3.4."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "modelAnswer": "**(a) Nonpreemptive priority scheduling (smaller number = higher priority)**\n\n- At t = 0 only P1 has arrived → P1 runs 0–6 (nonpreemptive, so it is not interrupted even though P2 with higher priority arrives at t = 1).\n- At t = 6 the ready processes and priorities are P2 (1), P3 (4), P4 (2). The highest priority is **P2** → P2 runs 6–10.\n- At t = 10 the ready processes are P3 (4) and P4 (2) → **P4** runs 10–13.\n- P3 runs 13–21.\n\nGantt chart:\n```\nP1        | P2   | P4   | P3\n0         6      10     13             21\n```\n\n| Process | Arrival | Burst | Priority | Finish | Turnaround | Waiting |\n|---|---|---|---|---|---|---|\n| P1 | 0 | 6 | 3 | 6 | 6 | 0 |\n| P2 | 1 | 4 | 1 | 10 | 9 | 5 |\n| P3 | 2 | 8 | 4 | 21 | 19 | 11 |\n| P4 | 4 | 3 | 2 | 13 | 9 | 6 |\n\n- **Average waiting time** = (0 + 5 + 11 + 6) / 4 = 22 / 4 = **5.5 ms**\n- **Average turnaround time** = (6 + 9 + 19 + 9) / 4 = 43 / 4 = **10.75 ms**\n\n**(b) Round Robin with q = 3 ms**\n\nReady-queue trace:\n- **0–3:** P1 runs for its first quantum (3 of 6 ms used, 3 left). During this interval P2 arrives at t = 1 and P3 arrives at t = 2. After P1 is preempted the queue is **[P2, P3, P1]**.\n- **3–6:** P2 runs for its first quantum (3 of 4 ms used, 1 left). P4 arrives at t = 4. After P2 is re-queued the queue is **[P3, P1, P4, P2]**.\n- **6–9:** P3 runs for its first quantum (3 of 8 ms used, 5 left). Queue becomes **[P1, P4, P2, P3]**.\n- **9–12:** P1 runs its remaining 3 ms and **finishes at t = 12**. Queue: **[P4, P2, P3]**.\n- **12–15:** P4 runs its entire 3 ms burst and **finishes at t = 15**. Queue: **[P2, P3]**.\n- **15–16:** P2 runs its remaining 1 ms and **finishes at t = 16**. Queue: **[P3]**.\n- **16–21:** P3 runs its remaining 5 ms and **finishes at t = 21**.\n\nGantt chart:\n```\nP1   | P2   | P3   | P1   | P4   | P2 | P3\n0    3      6      9      12     15   16       21\n```\n\n| Process | Arrival | Burst | Finish | Turnaround | Waiting |\n|---|---|---|---|---|---|\n| P1 | 0 | 6 | 12 | 12 | 6 |\n| P2 | 1 | 4 | 16 | 15 | 11 |\n| P3 | 2 | 8 | 21 | 19 | 11 |\n| P4 | 4 | 3 | 15 | 11 | 8 |\n\n- **Average waiting time** = (6 + 11 + 11 + 8) / 4 = 36 / 4 = **9 ms**\n- **Average turnaround time** = (12 + 15 + 19 + 11) / 4 = 57 / 4 = **14.25 ms**\n\n**(c) Comparison**\n\nNonpreemptive priority gives the smaller average waiting time here (5.5 ms vs. 9 ms) and the smaller average turnaround time (10.75 ms vs. 14.25 ms), because it runs P2 and P4 ahead of the long P3 without slicing every process. However, priority scheduling can starve low-priority processes: P3 waits 11 ms here, and under a steady stream of higher-priority arrivals it could wait indefinitely; the standard remedy is **aging** (gradually increasing the priority of processes that wait for a long time). For a **time-sharing system, Round Robin is preferable**: every process receives the CPU periodically (with n = 4 ready processes, no process waits more than (n − 1)q = 9 ms for its next turn), which gives much better response time and cannot starve a process. The first response times here are P1 0, P2 3 − 1 = 2, P3 6 − 2 = 4, P4 12 − 4 = 8 (average 3.5 ms), compared with P1 0, P2 5, P3 11, P4 6 under priority scheduling (average 5.5 ms). The price of RR is more context switches and higher average waiting/turnaround.",
+    "markingScheme": [
+      {
+        "criterion": "Part (a): correct priority order P1 → P2 → P4 → P3 and Gantt chart (P1 0–6, P2 6–10, P4 10–13, P3 13–21), noting P1 is not preempted.",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (a): correct table and averages: average waiting 5.5 ms, average turnaround 10.75 ms.",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (b): correct RR(q = 3) queue trace/Gantt chart: P1 0–3, P2 3–6, P3 6–9, P1 9–12, P4 12–15, P2 15–16, P3 16–21.",
+        "marks": 2.5
+      },
+      {
+        "criterion": "Part (b): correct table and averages: average waiting 9 ms, average turnaround 14.25 ms.",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (c): identifies priority as giving the lower average waiting here, prefers RR for time-sharing (fairness, bounded wait, better response, no starvation), and mentions starvation/aging in priority scheduling.",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Serving P4 before P2 in priority scheduling; priority 1 is higher than priority 2 (a smaller number means higher priority), so P2 runs first.",
+      "Preempting P1 at t = 1 because P2 has higher priority; part (a) specifies nonpreemptive priority scheduling, so P1 runs until t = 6.",
+      "Re-queuing P1 at the head of the ready queue after its quantum, or forgetting that P2 and P3 arrive while P1 is running and must be queued before the preempted P1.",
+      "Scheduling P3 at t = 9 instead of P1; each process gets one quantum in queue order, and P1 is at the head of the queue after the first round.",
+      "Stopping P3 at t = 19 after a 3 ms slice and leaving it unfinished: once all other processes have finished, P3 runs its remaining 5 ms continuously until t = 21.",
+      "Forgetting that waiting = turnaround − burst (e.g., using finish − arrival as waiting time)."
+    ],
+    "timeLimitMinutes": 12
+  },
+  {
+    "id": "os-ch6-009",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "mcq",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "exponential-averaging",
+      "cpu-burst-prediction",
+      "sjf"
+    ],
+    "difficulty": "medium",
+    "marks": 1,
+    "questionText": "A CPU-scheduling algorithm predicts the length of the next CPU burst by exponential averaging. The current estimate is τ(0) = 8 ms and the parameter is α = 1/2. After each observed CPU burst t, the estimate is updated by τ_new = α·t + (1 − α)·τ_old.\n\nThe next three CPU bursts have actual lengths 4 ms, 12 ms, and 8 ms, in that order. What is the estimate after the third burst (that is, the predicted length of the next CPU burst)?",
+    "explanation": "Apply τ_new = α·t + (1 − α)·τ_old with α = 1/2, starting from τ(0) = 8 ms:\n1. After the 4 ms burst: τ(1) = 0.5 × 4 + 0.5 × 8 = 2 + 4 = 6 ms.\n2. After the 12 ms burst: τ(2) = 0.5 × 12 + 0.5 × 6 = 6 + 3 = 9 ms.\n3. After the 8 ms burst: τ(3) = 0.5 × 8 + 0.5 × 9 = 4 + 4.5 = 8.5 ms.\nSo the next burst is predicted to be 8.5 ms (a). Option b (9.0 ms) is the estimate after the second burst — it stops one update too early. Option c (8.0 ms) is simply the most recent burst (equivalently, what α = 1 would give), and option d (6.0 ms) is the plain average of the first and last bursts, ignoring the 12 ms burst. With α = 1/2, recent history and past history are weighted equally, and each older term gets less weight (Section 6.3.2).",
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 6 - CPU Scheduling (1).pdf",
+      "page": 15,
+      "lectureRef": "Lecture 05",
+      "section": "§6.3"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "a",
+        "text": "8.5 ms"
+      },
+      {
+        "id": "b",
+        "text": "9.0 ms"
+      },
+      {
+        "id": "c",
+        "text": "8.0 ms"
+      },
+      {
+        "id": "d",
+        "text": "6.0 ms"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ]
+  },
+  {
+    "id": "os-ch6-010",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "true_false",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "round-robin",
+      "time-quantum",
+      "fcfs"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "If the time quantum in Round-Robin scheduling is made extremely large, Round-Robin scheduling behaves like FCFS scheduling.",
+    "explanation": "Section 6.3.4 notes that if the time quantum is extremely large, the RR policy is the same as the FCFS policy: when the quantum is larger than every CPU burst, each process runs to completion in arrival order and no preemption occurs. (Equivalently, FCFS behaves like RR with an infinite quantum.) At the other extreme, a very small quantum causes a large number of context switches and high overhead; the quantum should be large with respect to the context-switch time, and a rule of thumb is that 80% of CPU bursts should be shorter than the quantum. A large quantum gives FCFS behavior, and RR is characterized by having a quantum large enough for good throughput but small enough for good response time.",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§6.3"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ]
+  },
+  {
+    "id": "os-ch6-011",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "mcq",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "round-robin",
+      "context-switch-overhead",
+      "waiting-time"
+    ],
+    "difficulty": "medium",
+    "marks": 1,
+    "questionText": "In the context-switching example of Lab 4, five jobs arrive as follows (arrival time, service time): J1(0, 4), J2(1, 8), J3(3, 2), J4(10, 6), J5(12, 5).\n\nRules: each change from one job to a different job costs one context switch of 1 time unit (the first job at time 0 needs no switch); a job's finish time is the moment its last instruction runs; turnaround = finish − arrival; waiting = turnaround − service (time spent on context switches is included in waiting).\n\nUnder Round-Robin with time quantum q = 3, what is the **average waiting time**?",
+    "explanation": "The RR (q = 3) schedule with 1-unit context switches is:\nJ1 0–3, CS 3–4, J2 4–7, CS 7–8, J3 8–10 (finishes), CS 10–11, J1 11–12 (finishes), CS 12–13, J2 13–16, CS 16–17, J4 17–20, CS 20–21, J5 21–24, CS 24–25, J2 25–27 (finishes), CS 27–28, J4 28–31 (finishes), CS 31–32, J5 32–34 (finishes).\nFinish times: J1 12, J2 27, J3 10, J4 31, J5 34. Turnaround (finish − arrival): 12, 26, 7, 21, 22 → average 88/5 = 17.6. Waiting (turnaround − service): 8, 18, 5, 15, 17 → average 63/5 = 12.6 time units (c).\nDistractors: 6.8 is the average waiting time of FCFS with context switches (and also of RR if context switches are ignored); 11.8 is the FCFS average turnaround time; 17.6 is the RR average turnaround time. The lab's comparison shows RR needed 9 context switches and 34 total time units (CPU utilization 25/34 ≈ 73.5%), versus 4 switches, 29 time units, and 25/29 ≈ 86.2% for FCFS — with a small quantum and costly switches, RR performs worse here.",
+    "source": {
+      "type": "lab",
+      "filename": "Lab 4 - CPU Scheduling (1).pdf",
+      "page": 7
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "a",
+        "text": "6.8 time units"
+      },
+      {
+        "id": "b",
+        "text": "11.8 time units"
+      },
+      {
+        "id": "c",
+        "text": "12.6 time units"
+      },
+      {
+        "id": "d",
+        "text": "17.6 time units"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ]
+  },
+  {
+    "id": "os-ch6-012",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "essay",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "multilevel-queue",
+      "multilevel-feedback-queue",
+      "aging",
+      "starvation"
+    ],
+    "difficulty": "hard",
+    "marks": 8,
+    "questionText": "Multilevel scheduling extends the basic algorithms by grouping processes into several queues.\n\n(a) Explain **multilevel queue scheduling**. Describe how processes are assigned to queues, how each queue is scheduled (foreground queue: RR; background queue: FCFS), and how scheduling among the queues can be done (mention both fixed-priority and time-slicing between queues). A classmate claims: \"In multilevel queue scheduling, a background process can be promoted to the foreground queue if it waits too long.\" Is this claim correct? Explain.\n\n(b) Consider a foreground/background system where the foreground queue is served by RR (q = 3), the background queue is served by FCFS, and the foreground queue has absolute priority over the background queue. The processes are:\n\n| Process | Queue | Arrival time | Burst time |\n|---|---|---|---|\n| F1 | foreground | 0 | 5 |\n| F2 | foreground | 1 | 4 |\n| B1 | background | 0 | 6 |\n| B2 | background | 2 | 3 |\n\nDraw the Gantt chart, give the finish time and waiting time of every process, and compute the average waiting time and average turnaround time.\n\n(c) Explain **multilevel feedback queue scheduling**. List the five parameters that define a multilevel feedback queue scheduler. Then trace this example: three queues Q0 (RR, q = 2), Q1 (RR, q = 4), and Q2 (FCFS); a new process enters Q0; if a process does not finish within its quantum it is moved to the tail of the next lower queue; queues are served in strict priority Q0 > Q1 > Q2. Two processes arrive: P at time 0 with burst 6, and Q at time 1 with burst 9. Draw the Gantt chart, give each process's finish time and waiting time, and compute the average waiting time.",
+    "explanation": "Multilevel queue scheduling partitions the ready queue into separate queues with permanent process assignment (foreground RR q = 3, background FCFS, foreground absolute priority). Schedule: F1 0–3, F2 3–6, F1 6–8, F2 8–9, B1 9–15, B2 15–18 → average waiting 7.25 ms, average turnaround 11.75 ms. Multilevel feedback queues let processes move between queues (demotion for CPU-heavy processes, promotion/aging to prevent starvation) and are defined by five parameters; the Q0(q = 2)/Q1(q = 4)/Q2(FCFS) trace is P 0–2, Q 2–4, P 4–8, Q 8–12, Q 12–15 → P finishes at 8 (wait 2), Q at 15 (wait 5), average waiting 3.5 ms.",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§6.3"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "modelAnswer": "**(a) Multilevel queue scheduling**\n\nThe ready queue is partitioned into several separate queues — for example, **foreground (interactive)** processes and **background (batch)** processes. Processes are **permanently assigned** to one queue, generally based on some property of the process such as memory size, process priority, or process type. Each queue has its own scheduling algorithm: the foreground queue might use RR, while the background queue uses FCFS. Because the queues are separate, scheduling must also be done **among the queues**:\n- **Fixed-priority preemptive scheduling:** for example, the foreground queue has absolute priority over the background queue; a background process is preempted if a foreground process arrives. This can **starve** lower-priority queues.\n- **Time slicing:** each queue gets a certain portion of the CPU time that it schedules among its processes — for example, 80% of the CPU to the foreground queue in RR and 20% to the background queue in FCFS.\n\nThe classmate's claim is **incorrect**: in multilevel queue scheduling a process stays in its queue for its lifetime (low scheduling overhead, but inflexible). Moving a process between queues — promotion of a waiting process and demotion of a CPU-heavy process — is the defining feature of **multilevel feedback queue** scheduling, not multilevel queue scheduling. Aging via promotion is used there to prevent starvation.\n\n**(b) Worked foreground/background schedule**\n\nTotal time is 18 ms and the CPU is never idle. Because the foreground queue has absolute priority, background processes B1 (arrived at 0) and B2 (arrived at 2) wait until the foreground queue is empty.\n\n- **t = 0:** F1 (foreground) starts and runs 0–3 (3 of its 5 ms; 2 left). F2 arrives at t = 1 and waits.\n- **t = 3:** F1 is preempted; the foreground queue (RR) now has F2 and F1 in order [F2, F1]. F2 runs 3–6 (one quantum; 1 ms left). Queue becomes [F1, F2].\n- **t = 6:** F1 runs its remaining 2 ms, 6–8, and **finishes at 8**. Queue is [F2].\n- **t = 8:** F2 runs its remaining 1 ms, 8–9, and **finishes at 9**. The foreground queue is now empty.\n- **t = 9:** background queue (FCFS): B1 runs 9–15 and **finishes at 15**.\n- **t = 15:** B2 runs 15–18 and **finishes at 18**.\n\nGantt chart:\n```\nF1   | F2   | F1 | F2| B1       | B2\n0    3      6    8   9          15   18\n```\n\n| Process | Arrival | Burst | Finish | Turnaround | Waiting |\n|---|---|---|---|---|---|\n| F1 | 0 | 5 | 8 | 8 | 3 |\n| F2 | 1 | 4 | 9 | 8 | 4 |\n| B1 | 0 | 6 | 15 | 15 | 9 |\n| B2 | 2 | 3 | 18 | 16 | 13 |\n\n- **Average waiting time** = (3 + 4 + 9 + 13) / 4 = 29 / 4 = **7.25 ms**\n- **Average turnaround time** = (8 + 8 + 15 + 16) / 4 = 47 / 4 = **11.75 ms**\n\n(Note that the background processes wait 9 and 13 ms; if the foreground queue were continuously busy, background processes could starve, which is why time slicing between queues is sometimes used.)\n\n**(c) Multilevel feedback queue scheduling**\n\nA **multilevel feedback queue** allows a process to **move between queues**. It separates processes according to the characteristics of their CPU bursts: a process that uses too much CPU time is moved to a lower-priority queue (so I/O-bound and interactive processes stay in higher-priority queues), and a process that waits too long in a lower-priority queue may be moved to a higher-priority queue (aging, which prevents starvation). It is the most general CPU-scheduling algorithm (it can be configured to match a specific system) and also the most complex. It is defined by five parameters:\n1. The number of queues;\n2. The scheduling algorithm for each queue;\n3. The method used to determine when to **upgrade** a process to a higher-priority queue;\n4. The method used to determine when to **demote** a process to a lower-priority queue;\n5. The method used to determine **which queue a process will enter** when that process needs service.\n\n**Trace for P (arrival 0, burst 6) and Q (arrival 1, burst 9), with Q0 RR q = 2, Q1 RR q = 4, Q2 FCFS:**\n- **t = 0:** P enters Q0 and runs 0–2 (2 of 6 ms; 4 left). Q arrives at t = 1 and joins Q0.\n- **t = 2:** P's quantum expires → P is demoted to the tail of Q1. Q0 is not empty (Q is there), so Q runs 2–4 (2 of 9 ms; 7 left).\n- **t = 4:** Q's quantum expires → Q is demoted to the tail of Q1, behind P (Q1 = [P, Q]). Q0 is empty, so P runs in Q1 from 4 to 8 for its full 4 ms quantum and **finishes at 8**.\n- **t = 8:** Q runs in Q1 from 8 to 12 for 4 ms (3 ms left), its quantum expires, and Q is demoted to Q2.\n- **t = 12:** Q0 and Q1 are empty, so Q runs in Q2 (FCFS) from 12 to 15 and **finishes at 15**.\n\nGantt chart:\n```\nP   | Q   | P        | Q        | Q\n0   2     4          8         12       15\n```\n\n| Process | Arrival | Burst | Finish | Turnaround | Waiting |\n|---|---|---|---|---|---|\n| P | 0 | 6 | 8 | 8 | 2 |\n| Q | 1 | 9 | 15 | 14 | 5 |\n\n- **Average waiting time** = (2 + 5) / 2 = 7 / 2 = **3.5 ms** (average turnaround = 22 / 2 = 11 ms).",
+    "markingScheme": [
+      {
+        "criterion": "Part (a): defines multilevel queue scheduling (partitioned queues, permanent assignment, per-queue algorithms), describes fixed-priority and time-slicing between queues, and correctly rejects the claim (promotion/demotion belongs to multilevel feedback queues).",
+        "marks": 2
+      },
+      {
+        "criterion": "Part (b): correct Gantt chart showing foreground RR slices F1 0–3, F2 3–6, F1 6–8, F2 8–9 and background only afterwards: B1 9–15, B2 15–18.",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (b): correct table and averages: average waiting 7.25 ms, average turnaround 11.75 ms.",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (c): explains multilevel feedback queues (processes move between queues, demotion of CPU-heavy processes, promotion/aging prevents starvation), and lists all five parameters.",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (c): correct MLFQ trace P 0–2, Q 2–4, P 4–8, Q 8–12, Q 12–15, finish times 8 and 15, waiting times 2 and 5, average waiting 3.5 ms.",
+        "marks": 1.5
+      }
+    ],
+    "commonMistakes": [
+      "Saying that multilevel queue scheduling moves processes between queues; assignment is permanent there. Promotion and demotion between queues are features of multilevel feedback queue scheduling.",
+      "Letting a background process (B1) run while a foreground process is ready; with fixed-priority preemption the foreground queue has absolute priority, so background processes run only when all foreground queues are empty.",
+      "Giving F1 its second slice before F2 has received its first slice; RR cycles through the queue, so F2 runs from 3 to 6 before F1 resumes.",
+      "In the MLFQ trace, keeping P in Q0 after its 2 ms quantum expires, or letting P continue in Q1 for more than 4 ms; each queue's quantum applies, and an incomplete process moves one queue down.",
+      "Forgetting one of the five MLFQ parameters, or confusing the multilevel queue's fixed priority between queues with the RR/FCFS choice within each queue."
+    ],
+    "timeLimitMinutes": 14
+  },
+  {
+    "id": "os-ch6-013",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.5",
+    "type": "essay",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "multiprocessor-scheduling",
+      "processor-affinity",
+      "load-balancing",
+      "multicore-multithreading"
+    ],
+    "difficulty": "medium",
+    "marks": 8,
+    "questionText": "Scheduling becomes more complex when a system has multiple CPUs.\n\n(a) Distinguish between **asymmetric multiprocessing** and **symmetric multiprocessing (SMP)**. Which approach is used by virtually all modern operating systems, and why does a common ready queue in SMP require careful programming?\n(b) Explain **processor affinity**, including the difference between soft affinity and hard affinity, and explain how a NUMA memory architecture relates to affinity.\n(c) Explain **load balancing** on SMP systems: when is it needed, and what are push migration and pull migration? Why can load balancing conflict with processor affinity?\n(d) Modern multicore processors introduce **multicore multithreading**. Explain what a memory stall is, the difference between coarse-grained and fine-grained multithreading, and why a multithreaded multicore processor requires two levels of scheduling.",
+    "explanation": "Asymmetric multiprocessing uses one master processor for all scheduling and OS work while the others run only user code; SMP lets each processor self-schedule (common or private ready queues) and is used by virtually all modern OSs, but a common queue needs synchronization so two processors never schedule the same process. Processor affinity (soft = attempt, hard = system call restricting a process to a subset of CPUs) preserves cache contents across time slices and interacts with NUMA memory placement. Load balancing (push migration by a periodic task, pull migration by idle processors) fights affinity when it migrates processes. Multicore multithreading hides memory stalls with coarse-grained or fine-grained hardware threads, requiring OS-level scheduling of software threads on logical processors plus core-level scheduling of hardware threads.",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§6.5"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "modelAnswer": "**(a) Asymmetric vs symmetric multiprocessing**\n\nThe discussion assumes **homogeneous** processors: in terms of functionality the processors are identical, so any available processor can run any process in the queue.\n\n- **Asymmetric multiprocessing:** all scheduling decisions, I/O processing, and other system activities are handled by a single processor — the **master server**. The other processors execute only user code. It is simple because only one processor accesses the system data structures, reducing the need for data sharing.\n- **Symmetric multiprocessing (SMP):** each processor is **self-scheduling**. All processes may be in a common ready queue, or each processor may have its own private queue of ready processes. Regardless, each processor's scheduler examines the ready queue and selects a process to execute.\n\nVirtually all modern operating systems support **SMP**, including Windows, Linux, and Mac OS X. When multiple processors share a common ready queue, they may try to access and update the same data structure concurrently, so the scheduler must be programmed carefully: it must ensure that two separate processors do not choose to schedule the same process and that processes are not lost from the queue (synchronization and locking are required).\n\n**(b) Processor affinity**\n\nA process **has affinity for the processor on which it is currently running**. The reason is cache memory: the data most recently accessed by a process populate that processor's cache, so successive memory accesses are often satisfied in cache. If the process migrates to another processor, the contents of the first processor's cache must be invalidated and the second processor's cache must be repopulated. Because invalidating and repopulating caches is expensive, most SMP systems try to avoid migrating processes and instead keep a process on the same processor.\n\n- **Soft affinity:** the operating system has a policy of attempting to keep a process running on the same processor, **but does not guarantee it** — migration between processors is still possible.\n- **Hard affinity:** the system provides system calls that allow a process to specify a **subset of processors** on which it may run (for example, Linux's `sched_setaffinity()`; Linux implements soft affinity as well).\n\n**NUMA (non-uniform memory access):** a CPU has faster access to some parts of main memory than to others — typically the memory on its own board — and slower access to memory on other boards. If the CPU scheduler and the memory-placement algorithms work together, a process that is assigned affinity to a particular CPU can be allocated memory on the board where that CPU resides, so the process gets both cache affinity and faster local memory access.\n\n**(c) Load balancing**\n\nOn SMP systems, **load balancing** attempts to keep the workload evenly distributed across all processors so that the benefits of having more than one processor are fully utilized; otherwise one or more processors may sit idle while other processors have high workloads and lists of processes awaiting the CPU. Load balancing is typically necessary only on systems where **each processor has its own private queue** of eligible processes. On systems with a common run queue it is often unnecessary, because an idle processor immediately extracts a runnable process from the common queue (though most contemporary SMP operating systems do give each processor a private queue).\n\n- **Push migration:** a specific task periodically checks the load on each processor and, if it finds an imbalance, evenly distributes the load by moving (**pushing**) processes from overloaded processors to idle or less-busy processors.\n- **Pull migration:** an idle processor **pulls** a waiting task from a busy processor.\n\nPush and pull migration need not be mutually exclusive and are often implemented in parallel (for example, in the Linux and FreeBSD ULE schedulers).\n\n**Conflict with processor affinity:** load balancing often counteracts the benefits of processor affinity. Keeping a process on the same processor lets it use its data that is already in that processor's cache; pushing or pulling the process to another processor removes this benefit. There is no absolute rule for which policy is best: some systems always let an idle processor pull a process, while others move processes only if the imbalance exceeds a certain threshold.\n\n**(d) Multicore multithreading**\n\nA **multicore processor** places multiple processor cores on the same physical chip; each core maintains its own architectural state and appears to the operating system as a separate physical processor. Multicore SMP systems are faster and consume less power than systems where each processor has its own chip.\n\nA **memory stall** occurs when a processor accesses memory and spends a significant amount of time waiting for the data to become available (for example, because of a cache miss). A processor may spend up to 50% of its time waiting for data from memory. To remedy this, hardware designs implement **multithreaded processor cores**, in which two or more hardware threads are assigned to each core; if one thread stalls waiting for memory, the core switches to another thread. From the OS perspective, each hardware thread appears as a logical processor (a dual-threaded, dual-core system presents four logical processors; an UltraSPARC T3 with 16 cores × 8 hardware threads per core presents 128 logical processors).\n\n- **Coarse-grained multithreading:** a thread executes until a long-latency event such as a memory stall occurs; the processor must then switch to another thread. The cost of switching is high because the instruction pipeline must be flushed before the other thread begins, and the new thread then fills the pipeline.\n- **Fine-grained (interleaved) multithreading:** switches between threads at a much finer level of granularity — typically at the boundary of an instruction cycle. The architecture includes logic for thread switching, so the cost of switching is small.\n\nA multithreaded multicore processor requires **two levels of scheduling**:\n1. The **operating system** chooses which software thread to run on each hardware thread (logical processor); for this level the OS may use any scheduling algorithm such as those in Section 6.3.\n2. Each **processor core** decides which hardware thread to run. For example, the UltraSPARC T3 uses a simple round-robin algorithm among its eight hardware threads per core, and the Intel Itanium assigns each hardware thread a dynamic urgency value from 0 to 7 and selects the thread with the higher urgency when a thread-switch event occurs.",
+    "markingScheme": [
+      {
+        "criterion": "Part (a): correct asymmetric (master server handles scheduling/OS activities, others run only user code) and SMP (each processor self-scheduling; common or private ready queues) definitions, notes SMP is used by modern OSs, and explains the common-queue race (no duplicate scheduling, no lost processes).",
+        "marks": 2
+      },
+      {
+        "criterion": "Part (b): defines processor affinity with the cache-invalidation/repopulation reason, distinguishes soft affinity (attempt only) from hard affinity (process specifies a subset of processors via a system call), and links NUMA to memory placement.",
+        "marks": 2
+      },
+      {
+        "criterion": "Part (c): explains the purpose of load balancing, states it is needed mainly with private per-processor queues, correctly distinguishes push migration (periodic rebalancing task) from pull migration (idle processor pulls work), and explains the conflict with cache affinity.",
+        "marks": 2
+      },
+      {
+        "criterion": "Part (d): defines memory stall, correctly contrasts coarse-grained (switches on long-latency events, pipeline flush) with fine-grained multithreading (switches at instruction-cycle boundaries, low cost), and states both levels of scheduling (OS → logical processors; core → hardware threads).",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Swapping asymmetric and symmetric multiprocessing: asymmetric = one master processor makes scheduling and OS decisions while the others execute only user code; SMP = every processor is self-scheduling.",
+      "Defining hard affinity as 'the OS tries to keep a process on one CPU but may migrate it'; that is soft affinity. Hard affinity means a process can specify the subset of processors on which it may run.",
+      "Describing push migration as the idle processor taking work; that is pull migration. Push migration is a periodic task that moves work away from overloaded processors.",
+      "Claiming load balancing never hurts performance, without mentioning that migration discards the cache warmth that processor affinity tries to preserve.",
+      "Saying coarse-grained multithreading switches at instruction-cycle boundaries; that is fine-grained (interleaved) multithreading, while coarse-grained switches only on long-latency events such as memory stalls.",
+      "Listing only one level of scheduling for a multithreaded multicore processor, or saying the OS schedules hardware threads directly."
+    ],
+    "timeLimitMinutes": 12
+  },
+  {
+    "id": "os-ch6-014",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.5",
+    "type": "mcq",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "processor-affinity",
+      "hard-affinity",
+      "soft-affinity"
+    ],
+    "difficulty": "medium",
+    "marks": 1,
+    "questionText": "A Linux process wants to guarantee that it runs only on processors 0 and 1 of a four-processor system. Which mechanism described in Section 6.5 provides this, and what is it called?",
+    "explanation": "Hard affinity allows a process to specify a subset of processors on which it may run, and Linux provides this through system calls such as `sched_setaffinity()` (§6.5.2). Soft affinity is only a policy of attempting to keep a process on the same processor without guaranteeing it; it cannot restrict a process to two specific CPUs (b). Push migration is a load-balancing technique that moves processes away from overloaded processors (a), and asymmetric multiprocessing is an arrangement in which one master processor handles scheduling and I/O while other processors execute only user code (d). Linux implements soft affinity as its default policy and also provides hard affinity through `sched_setaffinity()`; processor sets are a related variation of hard affinity.",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§6.5"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "a",
+        "text": "Push migration, which periodically moves the process from overloaded processors to idle ones."
+      },
+      {
+        "id": "b",
+        "text": "Soft affinity, in which the operating system tries to keep the process on one processor but may still migrate it."
+      },
+      {
+        "id": "c",
+        "text": "Hard affinity, provided by system calls such as `sched_setaffinity()`, which let a process specify a subset of processors on which it may run."
+      },
+      {
+        "id": "d",
+        "text": "Asymmetric multiprocessing, in which a master processor assigns the process to worker processors 1 and 2."
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ]
+  },
+  {
+    "id": "os-ch6-015",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.8",
+    "type": "essay",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "algorithm-evaluation",
+      "deterministic-modeling",
+      "queueing-models",
+      "simulation",
+      "littles-formula"
+    ],
+    "difficulty": "medium",
+    "marks": 10,
+    "questionText": "A team must choose a CPU-scheduling algorithm for a new general-purpose operating system. Section 6.8 explains that the first step is to decide the relative importance of criteria (for example, maximizing CPU utilization subject to a maximum response-time constraint of 1 second, or maximizing throughput such that average turnaround time is linearly proportional to total execution time), and then to evaluate candidate algorithms.\n\n(a) Describe the four evaluation methods: **deterministic modeling**, **queueing models**, **simulations**, and **implementation**. For each method, explain how it works, state one advantage, and state one disadvantage or limitation.\n(b) Apply **deterministic modeling** to the following workload: five processes arrive at time 0 in the order P1, P2, P3, P4, P5 with CPU bursts 10, 29, 3, 7, and 12 ms. Compute the average waiting time produced by (i) FCFS, (ii) nonpreemptive SJF, and (iii) RR with a time quantum of 10 ms. Which algorithm gives the minimum average waiting time? Justify why.\n(c) Using Little's formula, compute the average waiting time in the queue if, on average, 7 processes arrive per second and there are normally 14 processes in the queue. State the formula and explain why it is valid for any scheduling algorithm and arrival distribution.",
+    "explanation": "The four evaluation methods are deterministic modeling (exact analysis of a fixed workload; simple and fast but applies only to that workload), queueing models (probabilistic server/queue network analysis, e.g., Little's formula n = λW; flexible but limited to tractable assumptions), simulations (clock-driven programmed model with generated or trace-tape input; more accurate but expensive and limited), and implementation (the only completely accurate way, but costly and affected by user reaction and a changing environment). On the five-process workload, FCFS gives 28 ms, SJF 13 ms, and RR (q = 10) 23 ms, so SJF is best. Little's formula gives W = 14/7 = 2 s and holds for any scheduling algorithm and arrival distribution because it expresses steady-state flow conservation.",
+    "source": {
+      "type": "reframed",
+      "section": "§6.8",
+      "note": "New wording and structure for the Final 2024 Q2(1) algorithm-evaluation essay theme (10 marks); definitions from §6.8 and slides 37–44, and the deterministic-modeling workload is the five-process set worked in §6.8.1 and Lab 4."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "modelAnswer": "**(a) Four evaluation methods with advantages and limitations**\n\nAnalytic evaluation uses the given algorithm and the system workload to produce a formula or number that evaluates the algorithm's performance for that workload.\n\n**1. Deterministic modeling**\n- **How it works:** takes a particular predetermined workload and defines the performance of each algorithm for that workload (for example, compute the average waiting time of FCFS, SJF, and RR on a fixed set of processes). It is a type of analytic evaluation.\n- **Advantage:** simple and fast; it gives exact numbers that allow algorithms to be compared. It is the main way of describing scheduling algorithms and providing examples, and over a set of examples it may indicate trends that can then be analyzed and proved separately (e.g., SJF minimizes waiting time when all processes are available).\n- **Disadvantage:** requires exact numbers for input, and its answers apply only to the specific cases examined. It cannot represent workloads that vary from day to day.\n\n**2. Queueing models**\n- **How it works:** CPU and I/O burst times and arrival times are described probabilistically by distributions (commonly exponential, described by their mean). The computer system is described as a network of servers, each with a queue of waiting processes: the CPU is a server with the ready queue, and each I/O device is a server with its device queue. Knowing arrival rates and service rates, we compute average throughput, utilization, queue length, and waiting time. Little's formula `n = λ × W` relates average queue length, arrival rate, and average waiting time.\n- **Advantage:** provides analytical expected-performance estimates (throughput, utilization, waiting time, average queue length, etc.) for a broad, continuously running system rather than for one fixed process set.\n- **Disadvantage:** only limited classes of algorithms and distributions can be handled. The mathematics of complicated algorithms and distributions is difficult, so distributions are often defined in mathematically tractable but unrealistic ways; several independent assumptions may not be accurate. As a result, queueing models are often only approximations and the accuracy of computed results may be questionable.\n\n**3. Simulations**\n- **How it works:** program a model of the computer system. Software data structures represent components, and a variable represents the clock; as the clock value increases, the simulator modifies the system state to reflect the activities of devices, processes, and the scheduler, gathering statistics on algorithm performance. The driving data can come from a random-number generator following probability distributions (mathematical such as uniform, exponential, or Poisson, or empirical from measurements of the real system) or from **trace tapes** that record the actual sequence of real events.\n- **Advantage:** more accurate than queueing analysis; the simulator is a programmed model that can be modified and run for many workloads, and trace tapes give an excellent way to compare two algorithms on exactly the same real input sequence.\n- **Disadvantage:** simulations can be expensive, often requiring hours of computer time; a more detailed simulation is more accurate but takes more computer time; trace tapes can require large amounts of storage; designing, coding, and debugging the simulator can be a major task. Distribution-driven simulation can also be inaccurate because of relationships between successive events (the frequency distribution gives counts, not order), and even simulations are of limited accuracy.\n\n**4. Implementation**\n- **How it works:** code the actual algorithm, put it in the operating system, and evaluate it under real operating conditions in the real system.\n- **Advantage:** the **only completely accurate way** to evaluate a scheduling algorithm.\n- **Disadvantage:** high cost — coding the algorithm and modifying the OS (and its required data structures), plus the reaction of users to a constantly changing operating system. The environment also changes: users may adapt to the scheduler (e.g., splitting large processes into smaller ones if short processes get priority, or writing characters to the terminal periodically to be classified as interactive), and performance tuning for one environment generally does not carry over to other environments. APIs that modify priority (Java, POSIX, Windows) and tuning by system managers are options, but environments vary.\n\n**(b) Deterministic modeling of the five-process workload**\n\nAll five processes arrive at time 0 in the order P1, P2, P3, P4, P5 with bursts 10, 29, 3, 7, 12 ms.\n\n**(i) FCFS** — order P1, P2, P3, P4, P5:\n```\nP1   | P2                  | P3 | P4  | P5\n0    10                    39   42    49   61\n```\nWaiting: P1 = 0; P2 = 10; P3 = 39; P4 = 42; P5 = 49.\nAverage waiting time = (0 + 10 + 39 + 42 + 49) / 5 = 140 / 5 = **28 ms**.\n\n**(ii) Nonpreemptive SJF** — shortest burst first: P3 (3), P4 (7), P1 (10), P5 (12), P2 (29):\n```\nP3 | P4    | P1        | P5         | P2\n0  3       10          20           32                  61\n```\nWaiting: P3 = 0; P4 = 3; P1 = 10; P5 = 20; P2 = 32.\nAverage waiting time = (10 + 32 + 0 + 3 + 20) / 5 = 65 / 5 = **13 ms**.\n\n**(iii) RR with q = 10 ms** — P1 0–10 (finishes); P2 10–20; P3 20–23 (finishes); P4 23–30 (finishes); P5 30–40; P2 40–50; P5 50–52 (finishes); P2 52–61 (finishes):\n```\nP1   | P2   | P3 | P4    | P5   | P2   | P5 | P2\n0    10     20   23      30     40     50   52    61\n```\nWaiting: P1 = 0; P2 = 61 − 29 = 32 (waited 10 ms before its second slice and 10 ms before its third slice); P3 = 20; P4 = 23; P5 = 40.\nAverage waiting time = (0 + 32 + 20 + 23 + 40) / 5 = 115 / 5 = **23 ms**.\n\n**Minimum:** nonpreemptive **SJF gives the minimum average waiting time (13 ms)**, less than half of FCFS (28 ms), with RR in between (23 ms). For a set of processes that are all available at time 0, SJF is provably optimal: moving a short process ahead of a long one decreases the short process's waiting time by more than it increases the long process's waiting time. (Deterministic modeling here describes only this particular workload and does not prove the result for all workloads, although it illustrates the trend.)\n\n**(c) Little's formula**\n\nLittle's formula is **n = λ × W**, where:\n- `n` = average queue length (excluding the process currently being serviced),\n- `W` = average waiting time in the queue,\n- `λ` = average arrival rate into the queue.\n\nWith λ = 7 processes per second and n = 14 processes:\n**W = n / λ = 14 / 7 = 2 seconds.**\n\nThe formula is valid for **any scheduling algorithm and any arrival distribution** because it follows from steady-state flow conservation: during the time W that an averaged process waits, λ × W new processes arrive in the queue on average. In steady state, the number of processes leaving the queue must equal the number arriving, so n = λ × W. It relates averages only and does not depend on the detailed scheduling policy.",
+    "markingScheme": [
+      {
+        "criterion": "Part (a) deterministic modeling: describes evaluating each algorithm on a fixed predetermined workload, gives an advantage (simple, fast, exact comparison numbers) and a disadvantage (needs exact input; applies only to that workload).",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (a) queueing models: describes probabilistic burst/arrival distributions and a network of servers/queues, gives an advantage (analytical average performance) and a limitation (limited tractable distributions, unrealistic assumptions, approximations).",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (a) simulations: describes a programmed clock-driven model with random-number distributions or trace tapes, gives an advantage (more accurate; fair comparison via trace tapes) and a disadvantage (expensive/computer time, storage, coding effort, limited accuracy).",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (a) implementation: describes coding the algorithm into the real OS and testing under real conditions, gives the advantage (only completely accurate way) and disadvantages (high cost, user reaction, changing environment).",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Part (b) FCFS: correct Gantt order and average waiting time 28 ms (0, 10, 39, 42, 49).",
+        "marks": 1
+      },
+      {
+        "criterion": "Part (b) SJF: correct order P3, P4, P1, P5, P2 and average waiting time 13 ms (10, 32, 0, 3, 20).",
+        "marks": 1
+      },
+      {
+        "criterion": "Part (b) RR q = 10: correct Gantt order and average waiting time 23 ms (0, 32, 20, 23, 40), with conclusion that SJF is minimum and why.",
+        "marks": 1
+      },
+      {
+        "criterion": "Part (c) states Little's formula n = λW, computes W = 14/7 = 2 seconds, and explains validity from steady-state conservation for any algorithm and arrival distribution.",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Treating deterministic modeling as generally valid: it gives exact numbers only for the one predetermined workload and requires exact input numbers; it does not predict performance for other workloads.",
+      "Claiming queueing models are always accurate; the mathematics limits them to tractable but unrealistic distributions and independent assumptions, so results are approximations.",
+      "Saying simulations are cheap or fully accurate; detailed simulations take hours of computer time, trace tapes need large storage, and even simulation is of limited accuracy compared with implementation.",
+      "Mixing up the methods: e.g., placing Little's formula under deterministic modeling instead of queueing models, or saying implementation is an analytic method.",
+      "In RR, subtracting each process's burst from the start of its last slice, or forgetting P2's waits before its second and third slices (P2 finishes at 61 with waiting time 61 − 29 = 32 ms).",
+      "Writing Little's formula as n = λ / W or W = λ / n; it is n = λW, so W = n / λ = 14 / 7 = 2 seconds."
+    ],
+    "timeLimitMinutes": 15
+  },
+  {
+    "id": "os-ch6-016",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.8",
+    "type": "mcq",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "littles-formula",
+      "queueing-models",
+      "waiting-time"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "In a steady-state queueing model, an average of 5 processes arrive per second (λ = 5), and the average queue length, excluding the process currently being serviced, is 20 processes (n = 20). Using Little's formula, what is the average waiting time in the queue?",
+    "explanation": "Little's formula is n = λ × W, where n is the average queue length (excluding the process being serviced), W is the average waiting time in the queue, and λ is the average arrival rate (§6.8.2). Solving for W gives W = n / λ = 20 / 5 = 4 seconds (b). Option a (0.25 s) comes from dividing λ by n; option d (100 s) comes from multiplying n by λ; option c (15 s) comes from subtracting λ from n. In the textbook's example, 7 processes arriving per second with 14 processes normally in the queue give W = 14 / 7 = 2 seconds. The formula is valid for any scheduling algorithm and arrival distribution because it expresses steady-state flow conservation.",
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 6 - CPU Scheduling (1).pdf",
+      "page": 41,
+      "lectureRef": "Lecture 05",
+      "section": "§6.8"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "a",
+        "text": "0.25 seconds"
+      },
+      {
+        "id": "b",
+        "text": "4 seconds"
+      },
+      {
+        "id": "c",
+        "text": "15 seconds"
+      },
+      {
+        "id": "d",
+        "text": "100 seconds"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ]
+  }
+]

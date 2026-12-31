@@ -1,10 +1,9 @@
 # Implementation Progress
 
 **Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
-**Last updated:** 2026-12-29
-**Overall status:** Computer Architecture & Organization (`coa`) **implemented and verified**.
-Operating Systems (`os`) is a **coming-soon placeholder** — no OS content is processed until
-CAO is approved. Repository pushed to `https://github.com/Mhmd7sanin/fcai-study` (`main`).
+**Last updated:** 2026-12-31
+**Overall status:** Computer Architecture & Organization (`coa`) and Operating Systems (`os`)
+**implemented and verified**. Repository pushed to `https://github.com/Mhmd7sanin/fcai-study` (`main`).
 
 ---
 
@@ -16,13 +15,14 @@ CAO is approved. Repository pushed to `https://github.com/Mhmd7sanin/fcai-study`
 - [x] `data/subjects/coa.subject.json` — 4 chapters with sections/exclusions, 11 lectures,
       5 labs, real exam schedule (Tue 5 Jan 2027, 09:00–11:00 Africa/Cairo, from the schedule
       PDF), question bank version 2.
-- [x] `data/subjects/os.subject.json` — `coming-soon`, real schedule (Sat 2 Jan 2027) shown on
-      the home card only. No OS materials/exams/guides/questions.
+- [x] `data/subjects/os.subject.json` — `available`, 7 chapters, 7 lectures, 6 labs, real
+      schedule (Sat 2 Jan 2027, 09:00–11:00, from the schedule PDF), question bank version 1.
 - [x] `data/materials/coa/index.json` — 28 materials in 6 categories (textbook 1, lectures
       11, labs 5, past exams 9, schedule 1, syllabus text 1), page counts verified.
-- [x] `data/exams/coa/index.json` — 10 historical exams (2 midterms, 8 finals incl. the
-      2012 duplicate of 2011), 3 predefined mocks (seeds 1001–1003), templates `final`
-      (6 slots, 120 min) and `midterm` (4 slots, 60 min).
+- [x] `data/exams/coa/index.json` — 9 historical entries (2 midterm parts + 7 finals, with
+      final-2012 a duplicate of final-2011), 5 predefined mocks (seeds 1001–1005), one
+      `final` template (6 essay theme slots, 120 min); `exam-structure.json` records the
+      all-essay paper format.
 - [x] `data/questions/coa/` — 126 questions (50 mcq, 11 msq, 11 true_false, 54 essay;
       ch1 27 / ch2 38 / ch4 37 / ch5 24; textbook 85, historical_exam 37, reframed 4),
       authored in 7 part files, assembled to `bank.json` (v2), `coverage-matrix.json`
@@ -31,6 +31,24 @@ CAO is approved. Repository pushed to `https://github.com/Mhmd7sanin/fcai-study`
       per-chapter coverage notes and shared template.
 - [x] Extraction notes: `data/extraction/coa/exam-transcriptions.md` (276 lines, verbatim),
       `data/extraction/coa/guides/*-coverage.md`.
+
+### Content (OS)
+- [x] Real sources inventoried: 27 files under `subjects/os/` (textbook 944 pp, 7 lectures,
+      6 labs, 5 midterms + 3 answer keys, 2 finals, schedule, syllabus).
+- [x] `data/materials/os/index.json` — 27 materials in 6 categories (textbook 1, lectures 7,
+      labs 6, past exams 11, schedule 1, syllabus text 1), page counts verified.
+- [x] `data/exams/os/index.json` — 7 historical exams (5 midterms, 2 finals; Final 2025
+      excluded by the owner), 5 predefined mocks (seeds 2001–2005), template `final`
+      (20 T/F + 20 MCQ/complete + 6 written slots, 120 min).
+- [x] `data/questions/os/` — 326 questions (161 mcq, 83 true_false, 71 essay, 11 msq;
+      ch1 42 / ch2 35 / ch3 66 / ch5 40 / ch6 42 / ch8 48 / ch9 53; historical_exam 210,
+      textbook 51, lecture 42, lab 13, reframed 10), authored in 10 part files, assembled
+      to `bank.json` (v1), `coverage-matrix.json` generated (every non-exempt section
+      covered, no gaps).
+- [x] 7 Typst study guides (20 / 22 / 22 / 22 / 21 / 22 / 20 pages = 149 pages) in
+      `data/study-guides/os/` with per-chapter coverage notes and shared `lib/os.typ`.
+- [x] Extraction notes: `data/extraction/os/exam-transcriptions.md` (352 lines, verbatim),
+      `data/extraction/os/guides/*-coverage.md`.
 
 ### Tooling
 - [x] `scripts/shared/schema.ts` (Zod 4), `scripts/ingestion/inventory.ts`,
@@ -60,10 +78,15 @@ CAO is approved. Repository pushed to `https://github.com/Mhmd7sanin/fcai-study`
 - [x] PDF viewer: EmbedPDF + self-hosted `pdfium.wasm`; text material for syllabus.
 
 ### Quality
-- [x] `npm run validate:questions` → 126 validated, 0 errors, 0 warnings.
-- [x] `npm run validate:content` → 0 errors, 0 warnings.
-- [x] `web`: ESLint 0 warnings, `tsc --noEmit` clean, **39 Vitest tests pass** (6 files),
-      `next build` exports **73 HTML files** to `web/out/`, **4 Playwright E2E tests pass**
+- [x] Explanation diagrams: shared Markdown renderer supports ```visual presets
+      (10 OS + 7 COA themed vector/HTML diagrams), ```gantt schedules,
+      ```memmap bars and ```bits field layouts (`web/src/components/ui/diagram/`).
+      30 OS + 21 COA explanation blocks inserted; covered by
+      `markdown-diagrams.test.tsx` and visually QA'd via temporary gallery routes.
+- [x] `npm run validate:questions` → 126 (coa) + 326 (os) validated, 0 errors, 0 warnings.
+- [x] `npm run validate:content` → 0 errors, 0 warnings (both subjects available).
+- [x] `web`: ESLint 0 warnings, `tsc --noEmit` clean, **44 Vitest tests pass** (6 files),
+      `next build` exports the static site to `web/out/`, **4 Playwright E2E tests pass**
       against the static export.
 - [x] `npm audit` (web): 0 vulnerabilities after upgrading Next.js to 16.5.3.
 - [x] CI workflow: content validation job + web job (lint, typecheck, test, build, E2E,
@@ -77,17 +100,16 @@ CAO is approved. Repository pushed to `https://github.com/Mhmd7sanin/fcai-study`
 
 ## 2. Numbers Snapshot
 
-| Metric | Value |
-|---|---|
-| Questions | 126 (50 mcq / 11 msq / 11 true_false / 54 essay) |
-| Historical exams | 10 (8 distinct papers + duplicate) |
-| Predefined mocks / templates | 3 (seeds 1001–1003) / 2 |
-| Study guides | 4 PDFs (89 pages total) |
-| Original materials | 28 entries (27 source files) |
-| Screens | 18 |
-| Static export | 73 HTML files (~87 MB incl. PDFs and WASM) |
-| Unit/integration tests | 39 |
-| E2E tests | 4 |
+| Metric | CAO | OS |
+|---|---|---|
+| Questions | 126 (50 mcq / 11 msq / 11 true_false / 54 essay) | 326 (161 mcq / 11 msq / 83 true_false / 71 essay) |
+| Historical exams | 9 entries (2 midterm parts + 7 finals; 2012 duplicates 2011) | 7 (5 midterms, 2 finals) |
+| Predefined mocks / templates | 5 (seeds 1001–1005) / 1 (`final`, 6 essay slots) | 5 (seeds 2001–2005) / 1 (`final`, 20 T/F + 20 MCQ + 6 essays) |
+| Study guides | 4 PDFs (89 pages total) | 7 PDFs (149 pages total) |
+| Original materials | 28 entries (27 source files) | 27 entries (27 source files) |
+| Screens | 18 (shared by both subjects) | — |
+| Unit/integration tests | 44 (6 files) | — |
+| E2E tests | 4 | — |
 
 ---
 
@@ -108,7 +130,9 @@ CAO is approved. Repository pushed to `https://github.com/Mhmd7sanin/fcai-study`
 7. **Automated test gaps:** PDF viewer canvas rendering is verified manually (E2E asserts
    viewer routes/links, not canvas); timer expiry is unit-tested rather than E2E; mobile
    drawer is checked manually.
-8. **OS is intentionally absent:** only the coming-soon card and workspace notice exist.
+8. **OS content (Phase 6):** 7 chapters, 7 study guides and a 326-question bank. §1.10 is
+   coverage-exempt; §2.8/2.9 and §6.4/6.6/6.7 are outside the syllabus. Final 2025 is not
+   published (the paper is Final 2023 with annotations) and is not cited as a source.
 9. **`subjects/` replaced `content/`** as the raw-materials folder to match subject IDs and
    avoid confusion with `web/src/content` (generated).
 10. **Local agent folders** (`.agent/`, `.opencode/`) are gitignored and optional; the repo
@@ -132,16 +156,18 @@ npm test
 npm run test:e2e      # builds the static export, then runs Playwright
 ```
 
-Latest local run (2026-12-29): all of the above passed (39 unit tests, 4 E2E tests,
+Latest local run (2026-12-31): all of the above passed (50 unit/component tests, 4 E2E tests,
 0 lint warnings, 0 audit findings).
 
 ---
 
-## 5. Remaining Before Phase 6 (OS)
+## 5. Remaining After Phase 6 (OS)
 
-- [ ] Stakeholder review/sign-off of CAO content (question accuracy, guide quality,
+- [ ] Stakeholder review/sign-off of CAO and OS content (question accuracy, guide quality,
       historical transcriptions).
 - [ ] Optional: split the largest components; automated PDF-viewer smoke test; visual
       regression / axe checks.
-- [ ] After approval: ingest `subjects/os/` using the same pipeline, author `data/**/os`
-      datasets, flip `os.subject.json.status` to `available` — no page code changes needed.
+
+Phase 6 (OS) is complete: `subjects/os/` ingested, `data/**/os` datasets authored, 7 study
+guides compiled, `os.subject.json.status` flipped to `available` — no page code changes
+were needed.

@@ -1,0 +1,3364 @@
+[
+  {
+    "id": "os-f24-q1-01",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch6",
+    "sectionId": "6.2",
+    "lectureId": "lec-05",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "cpu-scheduling",
+      "cpu-utilization",
+      "scheduling-criteria",
+      "optimization-goals"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the main objective of CPU scheduling?\n\n*(Same stem as Final 2023 Q2(42); the option set differs.)*",
+    "options": [
+      {
+        "id": "a",
+        "text": "Minimize throughput"
+      },
+      {
+        "id": "b",
+        "text": "Minimize waiting time"
+      },
+      {
+        "id": "c",
+        "text": "Maximize CPU utilization"
+      },
+      {
+        "id": "d",
+        "text": "Maximize turnaround time"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "CPU scheduling exists to keep the CPU as busy as possible while multiplexing it among processes: the primary optimization criterion is to maximize CPU utilization (with throughput maximized and turnaround, waiting and response times minimized). Minimizing waiting time (b) is one important scheduling criterion (SJF is optimal for it), but it is not the overall objective — a scheduler could reduce waiting time for some processes while leaving the CPU idle. Options (a) and (d) invert the actual goals: throughput should be maximized and turnaround time minimized.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 2,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(1)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-02",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch6",
+    "sectionId": "6.3",
+    "lectureId": "lec-05",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "fcfs",
+      "convoy-effect",
+      "cpu-bound",
+      "scheduling-algorithms"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Which CPU scheduling algorithm can result in a \"convoy effect\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "SJF"
+      },
+      {
+        "id": "b",
+        "text": "Round Robin"
+      },
+      {
+        "id": "c",
+        "text": "FCFS"
+      },
+      {
+        "id": "d",
+        "text": "Priority Scheduling"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "Under FCFS a single CPU-bound process at the head of the ready queue runs until it finishes, so many short (often I/O-bound) processes pile up behind it — the convoy effect. SJF schedules the shortest job first, Round Robin preempts every time quantum, and priority scheduling selects by priority, so none of them produces the classic FCFS convoy.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 2,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(2)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-03",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch6",
+    "sectionId": "6.3",
+    "lectureId": "lec-05",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "sjf",
+      "average-waiting-time",
+      "optimality",
+      "starvation"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the key advantage of the Shortest Job First (SJF) algorithm?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Simplifies process execution"
+      },
+      {
+        "id": "b",
+        "text": "Minimizes average waiting time"
+      },
+      {
+        "id": "c",
+        "text": "Ensures equal priority for all processes"
+      },
+      {
+        "id": "d",
+        "text": "Improves throughput for longer processes"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "SJF is provably optimal: for a given set of processes it gives the minimum average waiting time (the short jobs move ahead of long ones). (a) is not an advantage of SJF (its weakness is needing the next burst length); (c) is false because SJF favors short jobs; (d) is the opposite — long processes may be starved, so their throughput is not improved.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 2,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(3)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-04",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch6",
+    "sectionId": "6.3",
+    "lectureId": "lec-05",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "round-robin",
+      "time-sharing",
+      "time-quantum",
+      "preemption"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What scheduling algorithm is used in a time-sharing system?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Priority scheduling"
+      },
+      {
+        "id": "b",
+        "text": "Round Robin"
+      },
+      {
+        "id": "c",
+        "text": "FCFS"
+      },
+      {
+        "id": "d",
+        "text": "SJF"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Round Robin is designed especially for time-sharing systems: each process receives a small time quantum and is preempted when the quantum expires, so every process gets a share of the CPU quickly. FCFS lets one process run to completion (poor interactivity), SJF optimizes waiting time but can starve long jobs, and priority scheduling does not by itself provide fair time slices.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 2,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(4)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-05",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch6",
+    "sectionId": "6.1",
+    "lectureId": "lec-05",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "dispatcher",
+      "dispatch-latency",
+      "context-switch",
+      "scheduling-criteria"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the term for the time it takes for the dispatcher to stop one process and start another?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Dispatch latency"
+      },
+      {
+        "id": "b",
+        "text": "Turnaround time"
+      },
+      {
+        "id": "c",
+        "text": "Waiting time"
+      },
+      {
+        "id": "d",
+        "text": "Response time"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "Dispatch latency is the time for the dispatcher to stop one process and start another running (the overhead of a context switch). Turnaround time is total time from submission to completion (b), waiting time is time spent in the ready queue (c), and response time is the time from submitting a request to the first response (d) — none of these measures the dispatcher's own switch time.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 2,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(5)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-06",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch6",
+    "sectionId": "6.3",
+    "lectureId": "lec-05",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "priority-scheduling",
+      "starvation",
+      "aging",
+      "priority"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "In Priority Scheduling, what solution is used to prevent starvation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Round Robin scheduling"
+      },
+      {
+        "id": "b",
+        "text": "Aging"
+      },
+      {
+        "id": "c",
+        "text": "Increasing time quantum"
+      },
+      {
+        "id": "d",
+        "text": "None of the above"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Aging gradually increases the priority of a waiting process as time passes, so a low-priority process eventually reaches the highest priority and cannot starve. Round Robin (a) is a different algorithm, not a fix applied to priority scheduling; increasing the time quantum (c) does not change priorities; hence (d) is wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 2,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(6)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-07",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch6",
+    "sectionId": "6.3",
+    "lectureId": "lec-05",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "round-robin",
+      "time-quantum",
+      "fcfs",
+      "preemption"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "In the Round Robin algorithm, what happens if the time quantum is too large?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It behaves like SJF"
+      },
+      {
+        "id": "b",
+        "text": "It behaves like FCFS"
+      },
+      {
+        "id": "c",
+        "text": "Processes experience starvation"
+      },
+      {
+        "id": "d",
+        "text": "CPU utilization decreases"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "If the time quantum q is large enough that every process finishes within its quantum, no preemption ever occurs and RR degenerates into FCFS (lecture: q large -> FIFO). It never turns into SJF (a), which requires burst-length knowledge; RR does not starve processes (c); and a large quantum does not reduce CPU utilization (d).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 2,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(7)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-08",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch6",
+    "sectionId": "6.3",
+    "lectureId": "lec-05",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "round-robin",
+      "response-time",
+      "interactive-systems",
+      "time-sharing"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Which scheduling algorithm minimizes the response time for interactive users?",
+    "options": [
+      {
+        "id": "a",
+        "text": "SJF"
+      },
+      {
+        "id": "b",
+        "text": "Round Robin"
+      },
+      {
+        "id": "c",
+        "text": "FCFS"
+      },
+      {
+        "id": "d",
+        "text": "Priority Scheduling"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Round Robin gives each process a small time slice, so an interactive request gets its first CPU response quickly (the lecture notes RR has better response than SJF). SJF minimizes average waiting time but can delay a new interactive job behind shorter jobs, FCFS can make an interactive user wait behind a long CPU-bound job, and priority scheduling can starve low-priority interactive tasks rather than guarantee response time.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 2,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(8)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-09",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch8",
+    "sectionId": "8.3",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "base-register",
+      "limit-register",
+      "memory-protection",
+      "relocation"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the purpose of the base and limit registers in memory management?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To protect user processes from each other"
+      },
+      {
+        "id": "b",
+        "text": "To allocate memory dynamically"
+      },
+      {
+        "id": "c",
+        "text": "To track external fragmentation"
+      },
+      {
+        "id": "d",
+        "text": "To divide memory into frames"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "The base (relocation) and limit registers define the physical memory range and logical-address range of the running process; the hardware traps any logical address beyond the limit and relocates valid ones with the base, protecting user processes from each other and from the OS. Dynamic allocation (b) is handled by the storage-allocation strategy, (c) is a fragmentation issue, and dividing memory into frames (d) is paging, not the base/limit mechanism.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 2,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(9)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-10",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch8",
+    "sectionId": "8.1",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "dynamic-linking",
+      "shared-libraries",
+      "stub",
+      "linking"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Dynamic linking is particularly useful for:",
+    "options": [
+      {
+        "id": "a",
+        "text": "System calls"
+      },
+      {
+        "id": "b",
+        "text": "Shared libraries"
+      },
+      {
+        "id": "c",
+        "text": "Static allocation"
+      },
+      {
+        "id": "d",
+        "text": "Contiguous memory allocation"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Dynamic linking postpones linking of system libraries until execution time and uses stubs to locate the memory-resident library routine, which is particularly useful for shared libraries. System calls (a) are a different mechanism, and static allocation (c) and contiguous allocation (d) are unrelated to linking.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 2,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(10)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-11",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch8",
+    "sectionId": "8.5",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "paging",
+      "external-fragmentation",
+      "internal-fragmentation",
+      "frames"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Paging avoids which type of memory fragmentation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Internal fragmentation"
+      },
+      {
+        "id": "b",
+        "text": "External fragmentation"
+      },
+      {
+        "id": "c",
+        "text": "Both internal and external"
+      },
+      {
+        "id": "d",
+        "text": "Logical fragmentation"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Paging allocates memory in fixed-size frames, and any free frame can satisfy a page request, so it eliminates external fragmentation. It does not eliminate internal fragmentation: the last page of a process is usually only partly used, so (a) and (c) are wrong; 'logical fragmentation' (d) is not a standard fragmentation type.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 2,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(11)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-12",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch8",
+    "sectionId": "8.3",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "best-fit",
+      "first-fit",
+      "worst-fit",
+      "dynamic-storage-allocation"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "In the dynamic storage-allocation problem, which strategy produces the smallest leftover holes?",
+    "options": [
+      {
+        "id": "a",
+        "text": "First-fit"
+      },
+      {
+        "id": "b",
+        "text": "Best-fit"
+      },
+      {
+        "id": "c",
+        "text": "Worst-fit"
+      },
+      {
+        "id": "d",
+        "text": "both a and b"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Best-fit searches the whole free list and allocates the smallest hole that is big enough, so the leftover hole is the smallest. First-fit takes the first adequate hole (which may leave a large remainder), worst-fit deliberately takes the largest hole and leaves the largest remainder, so (a), (c) and (d) are wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 3,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(12)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-13",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch8",
+    "sectionId": "8.5",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "paging",
+      "frames",
+      "fixed-size-blocks",
+      "segmentation"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Which memory management scheme divides memory into fixed-sized blocks?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Segmentation"
+      },
+      {
+        "id": "b",
+        "text": "Paging"
+      },
+      {
+        "id": "c",
+        "text": "Contiguous allocation"
+      },
+      {
+        "id": "d",
+        "text": "Dynamic partitioning"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Paging divides physical memory into fixed-size frames and logical memory into pages of the same fixed size. Segmentation uses variable-size segments (a), contiguous allocation gives a process one variable-size partition (c), and dynamic partitioning creates variable-size partitions (d).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 3,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(13)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-14",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch8",
+    "sectionId": "8.3",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "hole",
+      "contiguous-allocation",
+      "free-memory",
+      "dynamic-storage-allocation"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is a \"hole\" in contiguous memory allocation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A section of memory allocated to a process"
+      },
+      {
+        "id": "b",
+        "text": "A section of unused memory"
+      },
+      {
+        "id": "c",
+        "text": "A fragmented memory block"
+      },
+      {
+        "id": "d",
+        "text": "Memory reserved for the operating system"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "A hole is a contiguous block of free (unused) memory available for allocation. (a) is the opposite (allocated memory), (d) is memory in use by the OS and not free, and (c) is a vague description rather than the definition of a hole.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 3,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(14)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-15",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch8",
+    "sectionId": "8.5",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "internal-fragmentation",
+      "paging",
+      "frame-waste",
+      "unused-space"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "How is internal fragmentation calculated in paging systems?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Difference between total memory and allocated memory"
+      },
+      {
+        "id": "b",
+        "text": "Sum of unused space within allocated frames"
+      },
+      {
+        "id": "c",
+        "text": "Memory lost due to external fragmentation"
+      },
+      {
+        "id": "d",
+        "text": "None of the above"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "With paging, internal fragmentation is the unused space inside allocated frames: each process's last page may be only partly filled, so it is the sum of unused bytes within the frames allocated to the process (e.g., 2,048-byte page with 1,086 bytes used leaves 962 bytes). (a) compares total vs. allocated memory, (c) describes external fragmentation (which paging avoids), and (d) is therefore wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 3,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(15)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-16",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch8",
+    "sectionId": "8.1",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "relocation-register",
+      "mmu",
+      "dynamic-relocation",
+      "base-register"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "What is the purpose of the relocation register in dynamic memory allocation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To adjust program code at runtime for relocation"
+      },
+      {
+        "id": "b",
+        "text": "To store page numbers for paging"
+      },
+      {
+        "id": "c",
+        "text": "To prevent external fragmentation"
+      },
+      {
+        "id": "d",
+        "text": "To limit the size of logical addresses"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "The relocation (base) register holds the starting physical address of the process, and the MMU adds it to every logical address at run time, so the process can be placed anywhere in memory and is relocated dynamically without changing its code. Storing page numbers (b) is the page table's job, preventing external fragmentation (c) is done by paging/compaction, and limiting logical address size (d) is the limit register's role.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 3,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(16)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-17",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch8",
+    "sectionId": "8.5",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "tlb",
+      "address-translation",
+      "caching",
+      "paging-performance"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "How does a translation lookaside buffer (TLB) improve paging performance?",
+    "options": [
+      {
+        "id": "a",
+        "text": "By storing frequently used pages in disk"
+      },
+      {
+        "id": "b",
+        "text": "By caching recently translated page table entries"
+      },
+      {
+        "id": "c",
+        "text": "By reducing internal fragmentation"
+      },
+      {
+        "id": "d",
+        "text": "By increasing the size of the page"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "The TLB is a small fast associative cache that holds recent page-number -> frame-number translations; most references hit in the TLB and avoid the extra memory access to the page table. It does not store pages on disk (a — pages live in frames/swap), does not change fragmentation (c), and does not change page size (d).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 3,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(17)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-18",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch8",
+    "sectionId": "8.1",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "logical-address",
+      "physical-address",
+      "mmu",
+      "address-space"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the primary difference between logical and physical address space?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Logical addresses refer to main memory; physical addresses refer to virtual memory"
+      },
+      {
+        "id": "b",
+        "text": "Logical addresses are generated by the CPU; physical addresses are used by memory hardware"
+      },
+      {
+        "id": "c",
+        "text": "Logical addresses include I/O devices; physical addresses exclude them"
+      },
+      {
+        "id": "d",
+        "text": "Logical addresses are fixed; physical addresses are dynamic"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "The CPU generates logical (virtual) addresses as seen by the running program; the MMU translates them into physical addresses that are actually sent to the memory unit. (a) reverses the two spaces, and (c) and (d) are not true distinctions.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 3,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(18)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-19",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch8",
+    "sectionId": "8.1",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "dynamic-loading",
+      "memory-utilization",
+      "relocatable-load",
+      "routines"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is a key advantage of dynamic loading?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Faster memory access"
+      },
+      {
+        "id": "b",
+        "text": "Reduced memory usage for unused routines"
+      },
+      {
+        "id": "c",
+        "text": "Eliminates external fragmentation"
+      },
+      {
+        "id": "d",
+        "text": "Simplifies memory allocation"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "With dynamic loading a routine is loaded only when it is called, so routines that are never used are never loaded — better memory-space utilization. It does not make memory access faster (a), does not address fragmentation (c), and is a program-design technique rather than a simplification of the allocator (d).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 3,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(19)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-20",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch8",
+    "sectionId": "8.1",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "dynamic-linking",
+      "execution-time",
+      "stub",
+      "shared-libraries"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Dynamic linking defers the binding of addresses until:",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compilation"
+      },
+      {
+        "id": "b",
+        "text": "Loading"
+      },
+      {
+        "id": "c",
+        "text": "Execution"
+      },
+      {
+        "id": "d",
+        "text": "Swapping"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "In dynamic linking the linking of libraries is postponed until execution time: a stub locates the appropriate memory-resident library routine when it is first called. Static linking happens at compile/link time (a) and load-time relocation at loading (b), neither of which is dynamic linking; swapping (d) is moving processes between memory and disk.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 3,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(20)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-21",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch8",
+    "sectionId": "8.3",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "50-percent-rule",
+      "external-fragmentation",
+      "first-fit",
+      "fragmentation-overhead"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "What is the \"50-percent rule\" in memory allocation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "50% of memory is always reserved for the OS"
+      },
+      {
+        "id": "b",
+        "text": "External fragmentation leads to 50% memory loss"
+      },
+      {
+        "id": "c",
+        "text": "50% of allocated blocks result in fragmentation"
+      },
+      {
+        "id": "d",
+        "text": "None of the above"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "The 50-percent rule describes the effect of external fragmentation in first-fit allocation: given N allocated blocks, about another 0.5N blocks are lost to fragmentation (making up to one-third of memory unusable) — i.e., roughly 50% extra memory is lost to external fragmentation. (a) is false (no such fixed OS reservation); (c) misstates the rule because the loss is half as many additional blocks as those allocated, not 'allocated blocks resulting in fragmentation'; hence (d) is wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 3,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(21)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-22",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch8",
+    "sectionId": "8.4",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "segmentation",
+      "segment-table-length-register",
+      "stbr",
+      "stlr"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "______ indicates number of segments used by a process.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Segment-table base register"
+      },
+      {
+        "id": "b",
+        "text": "Table lookaside buffer"
+      },
+      {
+        "id": "c",
+        "text": "Page table length register"
+      },
+      {
+        "id": "d",
+        "text": "None of the answers"
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "The number of segments in a process is given by the segment-table length register (STLR); the segment-table base register (STBR) only points to the base of the segment table in memory. The TLB caches translations and the page-table length register (PTLR) gives the size of the page table, so none of the listed registers is correct — (d).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 3,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(22)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-23",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch8",
+    "sectionId": "8.6",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "inverted-page-table",
+      "page-table-structure",
+      "memory-overhead",
+      "lookup-time"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "______ decreases memory needed to store each page table, but increases time needed to search the table when a page reference occurs.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hierarchical paging"
+      },
+      {
+        "id": "b",
+        "text": "Hashed page table"
+      },
+      {
+        "id": "c",
+        "text": "Inverted page table"
+      },
+      {
+        "id": "d",
+        "text": "All of the answers"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "An inverted page table has only one entry per physical frame (indexed by process id and page number), so it decreases the memory needed to store page tables but requires a linear search of the table on each page reference, increasing lookup time. Hierarchical paging (a) reduces the size of each individual table piece but increases the number of memory accesses (and overall table memory), and hashed page tables (b) are for large address spaces rather than reducing memory, so (d) is wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 3,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(23)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-24",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch9",
+    "sectionId": "9.2",
+    "lectureId": "lec-07",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "demand-paging",
+      "page-fault",
+      "valid-invalid-bit",
+      "trap"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "In demand paging, what happens if a page is not in memory?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An exception is thrown"
+      },
+      {
+        "id": "b",
+        "text": "The program terminates"
+      },
+      {
+        "id": "c",
+        "text": "A page fault occurs"
+      },
+      {
+        "id": "d",
+        "text": "The page is swapped in without interruption"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "When the valid-invalid bit of the referenced page is 'i' (not in memory), the MMU raises a trap to the OS — a page fault — and the OS brings the page in from disk and restarts the instruction. (a) describes a generic exception rather than the specific page-fault mechanism, (b) is wrong (only an invalid reference aborts the process), and (d) is wrong because paging in requires an OS trap/interrupt rather than happening silently.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 4,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(24)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-25",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch9",
+    "sectionId": "9.3",
+    "lectureId": "lec-07",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "copy-on-write",
+      "fork",
+      "memory-efficiency",
+      "process-creation"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the main benefit of Copy-On-Write (COW)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Improved security"
+      },
+      {
+        "id": "b",
+        "text": "Efficient memory usage during process creation"
+      },
+      {
+        "id": "c",
+        "text": "Faster swapping"
+      },
+      {
+        "id": "d",
+        "text": "Reduced process priority"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Copy-on-Write lets the parent and child share the same pages after fork() and copies a page only when either process writes to it, so only modified pages are copied — efficient memory usage (and faster process creation). It is not primarily a security feature (a), has nothing to do with swapping speed (c), and does not change priority (d).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 4,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(25)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-26",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch9",
+    "sectionId": "9.4",
+    "lectureId": "lec-07",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "beladys-anomaly",
+      "fifo",
+      "lru",
+      "optimal"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Which page replacement algorithm suffers from Belady's Anomaly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "FIFO"
+      },
+      {
+        "id": "b",
+        "text": "LRU"
+      },
+      {
+        "id": "c",
+        "text": "Optimal"
+      },
+      {
+        "id": "d",
+        "text": "Clock"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "FIFO can exhibit Belady's anomaly: adding more frames can increase the number of page faults (classic example: reference string 1,2,3,4,1,2,5,1,2,3,4,5 gives 9 faults with 3 frames and 10 with 4 frames). LRU and Optimal are stack algorithms and cannot suffer from it; Clock is an LRU approximation, not the classic Belady example.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 4,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(26)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-27",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch9",
+    "sectionId": "9.6",
+    "lectureId": "lec-07",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "working-set",
+      "locality",
+      "working-set-window",
+      "thrashing"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "What is the \"working set\" model in memory management?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A model for optimal frame allocation"
+      },
+      {
+        "id": "b",
+        "text": "A set of pages that a process uses frequently"
+      },
+      {
+        "id": "c",
+        "text": "A scheduling technique for real-time systems"
+      },
+      {
+        "id": "d",
+        "text": "A method to reduce internal fragmentation"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "The working set is the set of pages referenced in the most recent delta page references (the working-set window) — an approximation of the process's locality, i.e., the pages it is actively/frequently using. (a) is tempting because the working-set model is used to decide frame allocation (D = sum of working-set sizes), but the 'working set' itself is the set of pages, not an optimal allocation model; (c) and (d) are unrelated.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 4,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(27)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-28",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch9",
+    "sectionId": "9.4",
+    "lectureId": "lec-07",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "second-chance",
+      "reference-bit",
+      "lru-approximation",
+      "page-replacement"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "How does the \"second chance\" page replacement algorithm work?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It removes the oldest page in memory"
+      },
+      {
+        "id": "b",
+        "text": "It gives priority to modified pages"
+      },
+      {
+        "id": "c",
+        "text": "It uses a reference bit to decide if a page gets a second chance"
+      },
+      {
+        "id": "d",
+        "text": "It always replaces the least recently used page"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "Second chance is FIFO plus a reference bit: when a page is selected, if its reference bit is 1 it is cleared and the page gets a second chance (is kept), otherwise it is replaced. (a) is plain FIFO, (b) is the enhanced second-chance idea of preferring clean pages, and (d) describes exact LRU, not the approximation.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 4,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(28)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-29",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch9",
+    "sectionId": "9.2",
+    "lectureId": "lec-07",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "swap-space",
+      "demand-paging",
+      "backing-store",
+      "virtual-memory"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the purpose of the \"swap space\" in a virtual memory system?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To store temporary files"
+      },
+      {
+        "id": "b",
+        "text": "To back up main memory in case of power failure"
+      },
+      {
+        "id": "c",
+        "text": "To hold pages that are not in main memory"
+      },
+      {
+        "id": "d",
+        "text": "None of the answers"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "Swap space is the disk area reserved for pages that are not currently in main memory (pages swapped out, or anonymous pages with no file backing), so they can be paged back in on demand. It is not a general temporary-file area (a) and is not a power-failure backup of memory (b); hence (d) is wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 4,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(29)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-30",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch9",
+    "sectionId": "9.2",
+    "lectureId": "lec-07",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "lazy-swapper",
+      "demand-paging",
+      "pager",
+      "page-fault"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "In demand paging, what is a \"lazy swapper\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A swapper that preloads all pages before execution"
+      },
+      {
+        "id": "b",
+        "text": "A swapper that only swaps when memory is full"
+      },
+      {
+        "id": "c",
+        "text": "A swapper that brings pages into memory only when needed"
+      },
+      {
+        "id": "d",
+        "text": "A swapper that prioritizes large processes"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "A lazy swapper (pager) never swaps a page into memory unless that page will be needed — pages are brought in on demand when referenced. (a) is the opposite (preloading the whole process), (b) confuses the swap-space-full condition with demand paging, and (d) is not a definition of lazy swapping.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 4,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(30)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-31",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch9",
+    "sectionId": "9.6",
+    "lectureId": "lec-07",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "thrashing",
+      "page-fault-rate",
+      "cpu-utilization",
+      "locality"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "What is thrashing in a virtual memory system?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Frequent swapping of processes in and out of memory"
+      },
+      {
+        "id": "b",
+        "text": "Allocation of too many frames to a single process"
+      },
+      {
+        "id": "c",
+        "text": "High CPU utilization with low memory usage"
+      },
+      {
+        "id": "d",
+        "text": "Low CPU utilization due to excessive page fault"
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "Thrashing occurs when processes do not have enough frames for their current locality, so they page-fault excessively and spend more time paging than executing; the CPU sits idle waiting for page I/O, giving low CPU utilization due to excessive page faults. (a) describes whole-process swapping rather than page thrashing, (b) is the opposite cause (too few frames per process), and (c) contradicts the defining low CPU utilization.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 4,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(31)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-32",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch9",
+    "sectionId": "9.2",
+    "lectureId": "lec-07",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "effective-access-time",
+      "demand-paging",
+      "page-fault-rate",
+      "eat"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the \"effective access time\" in demand paging?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The time to retrieve a page from disk"
+      },
+      {
+        "id": "b",
+        "text": "The average time to access memory considering page faults"
+      },
+      {
+        "id": "c",
+        "text": "The time to swap a page into memory"
+      },
+      {
+        "id": "d",
+        "text": "The time to execute a process from start to finish"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Effective access time (EAT) is the expected/average time to access memory in demand paging: EAT = (1 - p) x memory access time + p x (page fault overhead + swap out + swap in), where p is the page-fault rate. (a) and (c) are only components of the page-fault service time, and (d) is the process's total execution time, not an access time.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 4,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(32)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-33",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch9",
+    "sectionId": "9.5",
+    "lectureId": "lec-07",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "global-replacement",
+      "local-replacement",
+      "frame-allocation",
+      "page-replacement"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the primary difference between global and local page replacement algorithms?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Global replacement selects from all frames; local replacement selects from a process's own frames"
+      },
+      {
+        "id": "b",
+        "text": "Global replacement is faster; local replacement is more secure"
+      },
+      {
+        "id": "c",
+        "text": "Global replacement works with segmentation; local replacement works with paging"
+      },
+      {
+        "id": "d",
+        "text": "Global replacement uses the working set model; local replacement does not"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "With global replacement any process may select a victim frame from the set of all frames (so one process can take a frame from another, giving greater throughput but variable per-process performance); with local replacement each process selects only from its own allocated frames. (b) is not the defining difference, (c) is false (both apply to paging), and (d) is false (the working-set model is a frame-allocation scheme, not what defines global vs. local).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 4,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(33)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-34",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch9",
+    "sectionId": "9.4",
+    "lectureId": "lec-07",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "enhanced-second-chance",
+      "reference-bit",
+      "modify-bit",
+      "page-replacement"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "______ is an improved algorithm that uses reference bit and modify bit in concert.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Clock algorithm"
+      },
+      {
+        "id": "b",
+        "text": "Second chance"
+      },
+      {
+        "id": "c",
+        "text": "Enhanced second chance"
+      },
+      {
+        "id": "d",
+        "text": "Enhanced clock algorithm"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "The enhanced second-chance algorithm improves second chance by considering the reference bit and modify bit together as an ordered pair (reference, modify), giving four classes and replacing a page in the lowest non-empty class. The plain clock algorithm (a) and second chance (b) use only the reference bit; 'enhanced clock algorithm' (d) is not the name used in the course/textbook.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 5,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(34)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-35",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch9",
+    "sectionId": "9.4",
+    "lectureId": "lec-07",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "clock-algorithm",
+      "circular-buffer",
+      "lru-approximation",
+      "reference-bit"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "Which of the following algorithms uses a circular buffer to approximate LRU?",
+    "options": [
+      {
+        "id": "a",
+        "text": "FIFO"
+      },
+      {
+        "id": "b",
+        "text": "Clock"
+      },
+      {
+        "id": "c",
+        "text": "Optimal"
+      },
+      {
+        "id": "d",
+        "text": "Second chance"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "The clock algorithm implements LRU approximation as a circular queue (circular buffer) of frames with a pointer ('hand') that advances around the ring, clearing reference bits until it finds a page with bit 0 to replace. FIFO (a) ignores reference bits; Optimal (c) requires future knowledge and does not approximate LRU; second chance (d) is the conceptual policy name, while the circular-buffer mechanism with the clock hand is the clock algorithm.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 5,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(35)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-36",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch9",
+    "sectionId": "9.3",
+    "lectureId": "lec-07",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "copy-on-write",
+      "fork",
+      "process-creation",
+      "page-sharing"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "How does Copy-On-Write (COW) improve process creation performance?",
+    "options": [
+      {
+        "id": "a",
+        "text": "By copying all memory pages at the time of process creation"
+      },
+      {
+        "id": "b",
+        "text": "By sharing pages between parent and child processes until a write occurs"
+      },
+      {
+        "id": "c",
+        "text": "By sharing pages between parent and child processes"
+      },
+      {
+        "id": "d",
+        "text": "By reducing the size of the page table"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "COW lets the parent and child initially share the same pages; a page is copied only when either process writes to it, so only modified pages are copied and process creation becomes fast and memory-efficient. (a) is the naive fork that copies everything (slow, wasteful); (c) is incomplete because sharing must stop on a write to preserve isolation; (d) is unrelated to COW.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 5,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(36)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-37",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch9",
+    "sectionId": "9.5",
+    "lectureId": "lec-07",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "proportional-allocation",
+      "frame-allocation",
+      "process-size",
+      "frames"
+    ],
+    "difficulty": "hard",
+    "marks": 0.5,
+    "questionText": "In proportional allocation the system allocates frames to a process according to its size. Assume that you have m = 128, s1 = 30, s2 = 215; the allocated frames for process 1 and process 2 are?",
+    "options": [
+      {
+        "id": "a",
+        "text": "a1 = 16, a2 = 112"
+      },
+      {
+        "id": "b",
+        "text": "a1 = 17, a2 = 114"
+      },
+      {
+        "id": "c",
+        "text": "a1 = 18, a2 = 112"
+      },
+      {
+        "id": "d",
+        "text": "a1 = 16, a2 = 114"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "Proportional allocation gives a_i = (s_i / S) x m with S = s1 + s2 = 30 + 215 = 245. So a1 = (30/245) x 128 = 3840/245 = 15.67 -> 16 frames, and a2 = (215/245) x 128 = 27520/245 = 112.33 -> 112 frames (16 + 112 = 128). Only option (a) matches both values; (b), (c) and (d) give wrong splits that either do not sum to 128 or use an incorrect ratio.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 5,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(37)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-38",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch5",
+    "sectionId": "5.1",
+    "lectureId": "lec-04",
+    "topics": [
+      "synchronization"
+    ],
+    "concepts": [
+      "race-condition",
+      "shared-data",
+      "concurrency",
+      "critical-section"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "When several processes access the same data concurrently and the outcome of execution depends on a particular order in which the access takes place, it is called?",
+    "options": [
+      {
+        "id": "a",
+        "text": "dynamic condition"
+      },
+      {
+        "id": "b",
+        "text": "race condition"
+      },
+      {
+        "id": "c",
+        "text": "essential condition"
+      },
+      {
+        "id": "d",
+        "text": "critical condition"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "This is the textbook definition of a race condition: several processes access and manipulate shared data concurrently and the result depends on the particular order of execution. 'Dynamic condition', 'essential condition' and 'critical condition' are not the standard terms for this situation (the critical section is only the code region that must not be interleaved).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 5,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(38)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-39",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "lectureId": "lec-03",
+    "topics": [
+      "processes"
+    ],
+    "concepts": [
+      "fork",
+      "process-creation",
+      "unix-system-calls",
+      "child-process"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "In Unix, which system call creates the new process?",
+    "options": [
+      {
+        "id": "a",
+        "text": "new"
+      },
+      {
+        "id": "b",
+        "text": "fork"
+      },
+      {
+        "id": "c",
+        "text": "create"
+      },
+      {
+        "id": "d",
+        "text": "none of the mentioned"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "In Unix/Linux the fork() system call creates a new process by duplicating the calling process (the child is a copy of the parent, often followed by exec()). There are no Unix system calls named new() or create() for process creation, so (a), (c) and (d) are wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 5,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(39)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-40",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "lectureId": "lec-02",
+    "topics": [
+      "os-structures"
+    ],
+    "concepts": [
+      "command-interpreter",
+      "shell",
+      "user-interface",
+      "commands"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the main function of the command interpreter?",
+    "options": [
+      {
+        "id": "a",
+        "text": "to provide the interface between the API and application program"
+      },
+      {
+        "id": "b",
+        "text": "to get and execute the next user-specified command"
+      },
+      {
+        "id": "c",
+        "text": "to handle the files in the operating system"
+      },
+      {
+        "id": "d",
+        "text": "none of the mentioned"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "A command interpreter (shell) reads commands from the user and executes the next user-specified command, either directly (if built in) or by invoking a system program. (a) describes an API/System-call interface for applications, not the shell, and (c) is file management, a kernel service; so (d) is wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 5,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(40)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-41",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "lectureId": "lec-03",
+    "topics": [
+      "processes"
+    ],
+    "concepts": [
+      "process-states",
+      "waiting-state",
+      "ready-state",
+      "io"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the waiting state of a process?",
+    "options": [
+      {
+        "id": "a",
+        "text": "when the process is scheduled to run after some execution"
+      },
+      {
+        "id": "b",
+        "text": "when the process is unable to run until some tasks have been completed"
+      },
+      {
+        "id": "c",
+        "text": "when the process is performing an I/O operation"
+      },
+      {
+        "id": "d",
+        "text": "none of the mentioned"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "In the process state model, a process is in the waiting state when it is unable to run until some event occurs (for example, I/O completion or a signal) — 'until some tasks have been completed'. (a) describes the ready state (waiting for the CPU, not for an event); (c) is incorrect because the process itself is not performing I/O while waiting — it has requested I/O (or another event) and is blocked; therefore (d) is wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 5,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(41)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-42",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "lectureId": "lec-03",
+    "topics": [
+      "processes"
+    ],
+    "concepts": [
+      "process-stack",
+      "stack-frame",
+      "local-variables",
+      "data-segment"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "A process stack does not contain ______",
+    "options": [
+      {
+        "id": "a",
+        "text": "Function parameters"
+      },
+      {
+        "id": "b",
+        "text": "Local variables"
+      },
+      {
+        "id": "c",
+        "text": "Return addresses"
+      },
+      {
+        "id": "d",
+        "text": "Global variables"
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "The process stack stores function parameters, local variables, return addresses and saved registers/frame state during calls. Global (static) variables are stored in the data segment, not on the stack, so (d) is the exception; (a), (b) and (c) are all stack contents.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 5,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(42)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-43",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "lectureId": "lec-03",
+    "topics": [
+      "processes"
+    ],
+    "concepts": [
+      "short-term-scheduler",
+      "long-term-scheduler",
+      "frequency",
+      "process-scheduling"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "The primary distinction between the short-term scheduler and the long-term scheduler is the ______",
+    "options": [
+      {
+        "id": "a",
+        "text": "Length of their queues"
+      },
+      {
+        "id": "b",
+        "text": "Type of processes they schedule"
+      },
+      {
+        "id": "c",
+        "text": "Frequency of their execution"
+      },
+      {
+        "id": "d",
+        "text": "None of the mentioned"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "The short-term scheduler (CPU scheduler) executes very frequently — every few milliseconds — to pick the next process for the CPU; the long-term scheduler (job scheduler) executes much less often, only when a process leaves the system and a new one can be admitted. That frequency of execution is the primary distinction; queue length (a) and process type (b) are not the defining difference, so (d) is wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 5,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(43)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-44",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "lectureId": "lec-03",
+    "topics": [
+      "processes"
+    ],
+    "concepts": [
+      "multiprogramming",
+      "cpu-utilization",
+      "objective",
+      "ready-queue"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the objective of multiprogramming?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To have multiple programs waiting in a queue ready to run"
+      },
+      {
+        "id": "b",
+        "text": "To minimize CPU utilization"
+      },
+      {
+        "id": "c",
+        "text": "To maximize CPU utilization"
+      },
+      {
+        "id": "d",
+        "text": "None of the mentioned"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "The textbook states: the objective of multiprogramming is to have some process running at all times, in order to maximize CPU utilization. (a) describes merely having a ready queue, which is a means rather than the objective; (b) is the opposite; (d) is therefore wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 5,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(44)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-45",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "lectureId": "lec-03",
+    "topics": [
+      "processes"
+    ],
+    "concepts": [
+      "io-bound",
+      "ready-queue",
+      "short-term-scheduler",
+      "process-behavior"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "If all processes are I/O bound, the ready queue will almost always be ______ and the short-term scheduler will have a ______ to do.",
+    "options": [
+      {
+        "id": "a",
+        "text": "full, little"
+      },
+      {
+        "id": "b",
+        "text": "full, lot"
+      },
+      {
+        "id": "c",
+        "text": "empty, little"
+      },
+      {
+        "id": "d",
+        "text": "empty, lot"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "If all processes are I/O bound, most of them are blocked waiting for I/O at any moment, so the ready queue is almost always empty and the short-term scheduler has little work to do. That rules out (a) and (b) (queue is not full); (d) has the right queue state but the wrong amount of scheduler work.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 6,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(45)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-46",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "lectureId": "lec-03",
+    "topics": [
+      "processes"
+    ],
+    "concepts": [
+      "context-switch",
+      "pcb",
+      "program-counter",
+      "cpu-registers"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Which of the following must be saved on a context switch between processes?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Contents of registers"
+      },
+      {
+        "id": "b",
+        "text": "Program counter"
+      },
+      {
+        "id": "c",
+        "text": "Both (a) and (b)"
+      },
+      {
+        "id": "d",
+        "text": "None of the mentioned"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "A context switch must save the current process's context — including the program counter and the contents of CPU registers (and other CPU state) — in its PCB, and restore the new process's saved context. Options (a) and (b) are each only part of what must be saved, so (c) is the complete answer and (d) is wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 6,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(46)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-47",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "lectureId": "lec-03",
+    "topics": [
+      "processes"
+    ],
+    "concepts": [
+      "degree-of-multiprogramming",
+      "processes-in-memory",
+      "long-term-scheduler",
+      "process-scheduling"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the degree of multiprogramming?",
+    "options": [
+      {
+        "id": "a",
+        "text": "the number of processes executed per unit of time"
+      },
+      {
+        "id": "b",
+        "text": "the number of processes in the ready queue"
+      },
+      {
+        "id": "c",
+        "text": "the number of processes in the I/O queue"
+      },
+      {
+        "id": "d",
+        "text": "the number of processes in memory"
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "The degree of multiprogramming is the number of processes currently resident in (main) memory; the long-term scheduler controls it by admitting or delaying processes. (a) is throughput, (b) counts only ready processes, and (c) counts only processes waiting on I/O.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 6,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(47)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-48",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch5",
+    "sectionId": "5.2",
+    "lectureId": "lec-04",
+    "topics": [
+      "synchronization"
+    ],
+    "concepts": [
+      "critical-section",
+      "mutual-exclusion",
+      "progress",
+      "bounded-waiting",
+      "priority-inversion"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Which of the following is NOT a requirement for solving the Critical-Section Problem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mutual Exclusion — Only one process can be executed in its critical section at a time."
+      },
+      {
+        "id": "b",
+        "text": "Progress — If no process is in the critical section, any process requesting entry should be allowed to proceed."
+      },
+      {
+        "id": "c",
+        "text": "Bounded Waiting — A process should not wait indefinitely to enter its critical section."
+      },
+      {
+        "id": "d",
+        "text": "Priority Inversion — Lower-priority processes should always yield to higher-priority processes."
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "The three requirements any critical-section solution must satisfy are mutual exclusion, progress and bounded waiting (options a, b and c). Priority inversion is a scheduling problem (a low-priority process holding a resource needed by a high-priority one), not a requirement for solving the critical-section problem, and the statement in (d) is not one of the three conditions, so it is the one that is NOT required.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 6,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(48)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-49",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch3",
+    "sectionId": "3.4",
+    "lectureId": "lec-03",
+    "topics": [
+      "ipc"
+    ],
+    "concepts": [
+      "ipc",
+      "message-passing",
+      "send",
+      "receive"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Which of the following two operations are provided by the IPC facility?",
+    "options": [
+      {
+        "id": "a",
+        "text": "write & send a message"
+      },
+      {
+        "id": "b",
+        "text": "send & receive a message"
+      },
+      {
+        "id": "c",
+        "text": "send & read a message"
+      },
+      {
+        "id": "d",
+        "text": "receive & read a message"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Interprocess communication via message passing provides exactly two basic operations: send(message) and receive(message). The alternatives mix in write/read, which are file/stream I/O operations rather than the message-passing primitives, so (a), (c) and (d) are wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 6,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(49)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-50",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch3",
+    "sectionId": "3.4",
+    "lectureId": "lec-03",
+    "topics": [
+      "ipc"
+    ],
+    "concepts": [
+      "ipc",
+      "indirect-communication",
+      "mailbox",
+      "message-passing"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "In indirect communication between processes P and Q, ______",
+    "options": [
+      {
+        "id": "a",
+        "text": "there is another process R to pass the messages between P and Q"
+      },
+      {
+        "id": "b",
+        "text": "there is another machine between the two processes to help communication"
+      },
+      {
+        "id": "c",
+        "text": "there is a mailbox to help communication between P and Q"
+      },
+      {
+        "id": "d",
+        "text": "none of the mentioned"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "In indirect communication messages are sent to and received from mailboxes (or ports) rather than directly from process to process; the mailbox decouples sender and receiver. No intermediary process R (a) or extra machine (b) is required, so (d) is wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 6,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(50)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-51",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch3",
+    "sectionId": "3.4",
+    "lectureId": "lec-03",
+    "topics": [
+      "ipc"
+    ],
+    "concepts": [
+      "ipc",
+      "zero-capacity-queue",
+      "blocking-send",
+      "rendezvous"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "In the Zero capacity queue ______\n\n*(Also printed in Final 2023 Q2(59).)*",
+    "options": [
+      {
+        "id": "a",
+        "text": "the queue can store at least one message"
+      },
+      {
+        "id": "b",
+        "text": "the sender blocks until the receiver receives the message"
+      },
+      {
+        "id": "c",
+        "text": "the sender keeps sending and the messages don't wait in the queue"
+      },
+      {
+        "id": "d",
+        "text": "none of the mentioned"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "A zero-capacity queue has no buffering space (buffer size 0), so the sender must block until the receiver receives the message directly — a rendezvous. (a) is false because zero capacity stores no messages; (c) is false because the sender cannot keep sending without blocking; (d) is therefore wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 6,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(51)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-52",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch3",
+    "sectionId": "3.6",
+    "lectureId": "lec-03",
+    "topics": [
+      "ipc"
+    ],
+    "concepts": [
+      "rpc",
+      "client-stub",
+      "marshalling",
+      "remote-procedure-call"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "What is a client-side stub?",
+    "options": [
+      {
+        "id": "a",
+        "text": "transmits the message to the server-side stub to invoke a remote procedure"
+      },
+      {
+        "id": "b",
+        "text": "packs the parameters into a form transmittable over the network"
+      },
+      {
+        "id": "c",
+        "text": "locates the port on the server"
+      },
+      {
+        "id": "d",
+        "text": "all the mentioned"
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "In RPC the client-side stub is the local proxy for the remote procedure: it locates the server/port (c), marshals (packs) the parameters into a transmittable form (b), and sends the message to the server-side stub to invoke the remote procedure (a). Since all three describe its duties, (d) is correct.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 6,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(52)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-53",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch3",
+    "sectionId": "3.6",
+    "lectureId": "lec-03",
+    "topics": [
+      "ipc"
+    ],
+    "concepts": [
+      "rmi",
+      "remote-method-invocation",
+      "distributed-systems",
+      "java"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the full form of RMI?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Remote Memory Installation"
+      },
+      {
+        "id": "b",
+        "text": "Remote Memory Invocation"
+      },
+      {
+        "id": "c",
+        "text": "Remote Method Invocation"
+      },
+      {
+        "id": "d",
+        "text": "Remote Method Installation"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "RMI stands for Remote Method Invocation — a Java mechanism that lets a program on one machine invoke a method on a remote object. The other expansions are fabricated distractors.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 6,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(53)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-54",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch2",
+    "sectionId": "2.7",
+    "lectureId": "lec-02",
+    "topics": [
+      "os-structures"
+    ],
+    "concepts": [
+      "layered-approach",
+      "os-structure",
+      "layer-0",
+      "user-interface"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "In the layered approach of Operating Systems ______",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bottom Layer (0) is the User interface"
+      },
+      {
+        "id": "b",
+        "text": "Topmost Layer (N) is the User interface"
+      },
+      {
+        "id": "c",
+        "text": "Bottom Layer (N) is the hardware"
+      },
+      {
+        "id": "d",
+        "text": "Topmost Layer (N) is the hardware"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "In the layered OS design, layer 0 is the hardware at the bottom and the highest layer, layer N, is the user interface. (a) wrongly puts the user interface at the bottom, and (c) and (d) confuse the ordering of hardware and user interface.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 6,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(54)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-55",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch2",
+    "sectionId": "2.7",
+    "lectureId": "lec-02",
+    "topics": [
+      "os-structures"
+    ],
+    "concepts": [
+      "policy-mechanism-separation",
+      "os-design",
+      "flexibility",
+      "mechanism"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "In the context of operating system design, what is the primary benefit of separating policy from mechanism?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It simplifies the implementation of the operating system."
+      },
+      {
+        "id": "b",
+        "text": "It allows for maximum flexibility if policy decisions need to be changed later."
+      },
+      {
+        "id": "c",
+        "text": "It reduces the need for system calls."
+      },
+      {
+        "id": "d",
+        "text": "It improves the performance of the operating system."
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Separating policy (what should be done) from mechanism (how to do it) means the mechanism stays fixed while policy decisions can be changed later without redesigning the mechanism — maximum flexibility. It does not by itself simplify implementation (a) (it often adds flexibility at the cost of structure), does not reduce system calls (c), and is not a performance optimization (d).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 6,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(55)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-56",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch2",
+    "sectionId": "2.7",
+    "lectureId": "lec-02",
+    "topics": [
+      "os-structures"
+    ],
+    "concepts": [
+      "hybrid-systems",
+      "os-structure",
+      "macos",
+      "linux",
+      "windows"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Which of the following operating systems is an example of a hybrid system that combines multiple approaches to address performance, security, and usability needs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "MAC OS"
+      },
+      {
+        "id": "b",
+        "text": "Linux"
+      },
+      {
+        "id": "c",
+        "text": "Windows"
+      },
+      {
+        "id": "d",
+        "text": "All of the above"
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "The lecture's Hybrid Systems slide notes that most modern OSes are not pure models: Linux and Solaris kernels are monolithic plus modular, Windows is mostly monolithic plus microkernel subsystem personalities, and Mac OS X is a hybrid (Mach microkernel + BSD + I/O Kit). Hence all of the listed systems are hybrid examples — (d).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 7,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(56)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-57",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch5",
+    "sectionId": "5.6",
+    "lectureId": "lec-04",
+    "topics": [
+      "synchronization"
+    ],
+    "concepts": [
+      "semaphore",
+      "mutex",
+      "critical-section",
+      "mutual-exclusion"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "All processes share a semaphore variable mutex, initialized to 1. Each process must execute wait(mutex) before entering the critical section and signal(mutex) afterward. Suppose a process executes in the following manner (it calls signal first and wait last, as shown in the code): In this situation:",
+    "context": {
+      "code": "signal(mutex);\n...\ncritical section\n...\nwait(mutex);",
+      "codeLanguage": "c"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "a deadlock will occur"
+      },
+      {
+        "id": "b",
+        "text": "processes will starve to enter the critical section"
+      },
+      {
+        "id": "c",
+        "text": "several processes may be executing in their critical section"
+      },
+      {
+        "id": "d",
+        "text": "all of the mentioned"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "Because signal() is called before the critical section and wait() after it, each process increments the semaphore before entering and decrements it after leaving. With mutex initially 1, the first signal makes it 2 (or higher), so many processes can pass through the critical section at the same time — mutual exclusion is violated and several processes may execute in their critical sections. There is no deadlock (a) since no process waits while holding the semaphore, and processes do not starve (b) since wait() succeeds immediately.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 7,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(57)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-58",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch5",
+    "sectionId": "5.6",
+    "lectureId": "lec-04",
+    "topics": [
+      "synchronization"
+    ],
+    "concepts": [
+      "semaphore",
+      "deadlock",
+      "critical-section",
+      "wait"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "All processes share a semaphore variable mutex, initialized to 1. Each process must execute wait(mutex) before entering the critical section and signal(mutex) afterward. Suppose a process executes in the following manner (it calls wait again after the critical section instead of signal, as shown in the code): In this situation:",
+    "context": {
+      "code": "wait(mutex);\n...\ncritical section\n...\nwait(mutex);",
+      "codeLanguage": "c"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "a deadlock will occur"
+      },
+      {
+        "id": "b",
+        "text": "processes will starve to enter the critical section"
+      },
+      {
+        "id": "c",
+        "text": "several processes may be executing in their critical section"
+      },
+      {
+        "id": "d",
+        "text": "all of the mentioned"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "The process executes wait(mutex), decrementing the semaphore to 0 and entering the critical section, and then executes wait(mutex) again with no matching signal(). The second wait blocks the process forever while it still holds the semaphore, and every other process is blocked at its first wait(mutex) because the count is 0 and no one can signal — the system is deadlocked. Several processes cannot be in the critical section (c) since the semaphore stays 0, so (d) is wrong; the direct outcome is deadlock (a), not just starvation.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 7,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(58)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-59",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch5",
+    "sectionId": "5.7",
+    "lectureId": "lec-04",
+    "topics": [
+      "synchronization"
+    ],
+    "concepts": [
+      "readers-writers",
+      "reader-priority",
+      "starvation",
+      "synchronization"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "In the Readers-Writers Problem, which of the following statements is true regarding the first variation of the problem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Writers are given priority over readers, and no reader is allowed to read while a writer is waiting."
+      },
+      {
+        "id": "b",
+        "text": "Readers are given priority over writers, and no writer is allowed to write while a reader is reading."
+      },
+      {
+        "id": "c",
+        "text": "Both readers and writers are given equal priority, and they can access the shared data simultaneously."
+      },
+      {
+        "id": "d",
+        "text": "Writers are given priority, but readers can still read if no writer is waiting."
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "The first readers-writers variation gives priority to readers: no reader is kept waiting unless a writer has already obtained permission to use the data, so once readers are reading no writer is allowed to write (writers may starve). (a) and (d) describe the second variation (writer priority), where a writer waits only while an active reader is reading; (c) is false because readers and writers cannot access the shared data simultaneously (mutual exclusion for writers).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 7,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(59)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q1-60",
+    "subjectId": "os",
+    "type": "mcq",
+    "chapterId": "ch5",
+    "sectionId": "5.6",
+    "lectureId": "lec-04",
+    "topics": [
+      "synchronization"
+    ],
+    "concepts": [
+      "semaphore",
+      "busy-waiting",
+      "spinlock",
+      "cpu-waste"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "In the context of semaphore implementation, what is the primary disadvantage of using busy waiting?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It increases the complexity of the code."
+      },
+      {
+        "id": "b",
+        "text": "It wastes CPU cycles while waiting for a resource to become available."
+      },
+      {
+        "id": "c",
+        "text": "It can lead to deadlock if not implemented correctly."
+      },
+      {
+        "id": "d",
+        "text": "It violates the bounded waiting requirement"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "A busy-waiting implementation (spinlock) has the waiting process loop continuously checking the semaphore, which wastes CPU cycles that could be used by other processes (and is only acceptable when the wait is expected to be short). It does not mainly increase code complexity (a), deadlock (c) is caused by incorrect ordering/usage of semaphore operations rather than by busy waiting itself, and busy waiting does not inherently violate bounded waiting (d).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 7,
+      "examRef": "final-2024",
+      "examQuestion": "Q1(60)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q2-1",
+    "subjectId": "os",
+    "type": "essay",
+    "chapterId": "ch6",
+    "sectionId": "6.8",
+    "lectureId": "lec-05",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "deterministic-modeling",
+      "queueing-models",
+      "simulation",
+      "implementation",
+      "littles-law"
+    ],
+    "difficulty": "medium",
+    "marks": 10,
+    "questionText": "Selecting a CPU scheduling algorithm for a particular OS can be difficult. Briefly describe the different evaluation methods used to select the suitable algorithm and show the advantages and disadvantages of using each method.",
+    "modelAnswer": "### 1. Deterministic modeling\n- **What it is:** An analytic evaluation method that takes a particular predetermined workload and computes the performance of each algorithm for that workload (e.g., average waiting time for FCFS, SJF, RR).\n- **Example (textbook):** 5 processes arriving at time 0 — FCFS gives 28 ms, non-preemptive SJF gives 13 ms, RR with q = 10 gives 23 ms average waiting time.\n- **Advantages:** Simple and fast; gives an exact comparison of candidate algorithms on the chosen workload.\n- **Disadvantages:** Requires exact numbers for the input; the answers apply only to that particular workload/case, so they do not generalize to real (varying) workloads.\n\n### 2. Queueing models\n- **What it is:** A probabilistic/analytic method. The distribution of CPU and I/O bursts and process arrivals is measured/estimated (commonly exponential, described by its mean). The computer system is modeled as a network of servers, each with a queue of waiting processes.\n- Using arrival rates and service rates, it computes average throughput, utilization, waiting time and average queue length; **Little's law** relates them: n = λ × W (average queue length = arrival rate × average waiting time).\n- **Advantages:** Handles a distribution of workloads rather than one fixed workload; useful when there is no static set of processes; gives average system-level performance measures.\n- **Disadvantages:** The mathematics of complex algorithms and distributions is difficult to work with; distributions must be defined in mathematically tractable ways, which limits the accuracy/realism of the model.\n\n### 3. Simulations\n- **What it is:** A programmed model of the computer system: data structures represent the system components, a clock is a variable, and statistics indicating algorithm performance are gathered. The workload is driven by a random-number generator according to probability distributions (mathematical or empirical) or by **trace tapes** recording real sequences of events from a real system.\n- **Advantages:** More accurate than analytic queueing models; can model complex algorithms and real workloads (trace tapes) without implementing the scheduler in a real OS; allows comparing several algorithms under the same conditions.\n- **Disadvantages:** Simulations can be expensive; accuracy is limited by the quality of the distributions/trace used; a more detailed simulation gives more accurate results but takes even more computer time.\n\n### 4. Implementation\n- **What it is:** Implement the scheduling algorithm in the real operating system and test it on real users/workloads.\n- **Advantages:** The only completely accurate way to evaluate a scheduler, because it measures real behavior in the real environment; most flexible, since the scheduler can be tuned by system managers (APIs can modify process/thread priorities).\n- **Disadvantages:** High cost of coding and testing the algorithm, and risk of unfavorable user reaction; the environment in which the algorithm is used changes; each modification requires re-implementation and re-evaluation.\n\n### Conclusion\nEvaluation begins by fixing the criteria (maximize CPU utilization and throughput, minimize turnaround, waiting and response times). Deterministic modeling gives quick insight on a sample workload, queueing models and simulations give broader/realistic evaluation at increasing cost, and implementation gives the final, accurate but most expensive validation.",
+    "markingScheme": [
+      {
+        "criterion": "Deterministic modeling: description (predetermined workload, analytic) + advantage (simple/fast) + disadvantage (exact input needed; applies only to that case)",
+        "marks": 2
+      },
+      {
+        "criterion": "Queueing models: description (probabilistic arrival/service distributions, network of servers, Little's law) + advantage (distribution of workloads, average metrics) + disadvantage (complex math, tractable assumptions limit accuracy)",
+        "marks": 2
+      },
+      {
+        "criterion": "Simulations: description (programmed model, clock, random generator/trace tapes) + advantage (more accurate, realistic traces) + disadvantage (expensive, accuracy limited by input model, longer run time for detail)",
+        "marks": 2
+      },
+      {
+        "criterion": "Implementation: description (code and test in real system) + advantage (only completely accurate way, flexible/tunable) + disadvantage (cost of coding, risk of user reaction, changing environment)",
+        "marks": 2
+      },
+      {
+        "criterion": "States the evaluation criteria and/or compares the methods and concludes how to choose among them",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Mentioning only the scheduling algorithms (FCFS, SJF, RR...) instead of the evaluation methods (deterministic modeling, queueing models, simulations, implementation).",
+      "Listing the methods without giving both an advantage and a disadvantage for each, as the question requires.",
+      "Claiming deterministic modeling applies to all workloads — it only applies to the exact input workload used.",
+      "Forgetting Little's law / the probabilistic nature of queueing models, or claiming simulations are always exact.",
+      "Saying implementation is cheap or always preferred; it is the most accurate but most costly method."
+    ],
+    "explanation": "Evaluation methods for selecting a CPU scheduling algorithm: deterministic modeling, queueing models, simulations, and implementation; each method must be described with its advantages and disadvantages.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 7,
+      "examRef": "final-2024",
+      "examQuestion": "Q2(1)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q2-2",
+    "subjectId": "os",
+    "type": "essay",
+    "chapterId": "ch8",
+    "sectionId": "8.5",
+    "lectureId": "lec-06",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "address-translation",
+      "relocation-register",
+      "page-table",
+      "segment-table",
+      "limit-register"
+    ],
+    "difficulty": "medium",
+    "marks": 10,
+    "questionText": "Illustrate by drawing only the process of logical to physical address translation in the case of:\na. Contiguous Allocation\nb. Paging\nc. Segmentation\n\n*(Also printed as Final 2023 Q5, worth 10 marks here and 9 marks there.)*",
+    "modelAnswer": "## a. Contiguous Allocation (relocation + limit registers)\nThe CPU generates a **logical address**; the MMU adds the value of the **relocation (base) register** to it, after checking that the logical address is less than the **limit register** (otherwise a trap/illegal-address fault occurs):\n\n```\n                 logical address\n                        |\n                        v\n            +-----------------------+\n            |  compare with limit   |--- logical >= limit ---> TRAP\n            |      register         |          (protection fault)\n            +-----------------------+\n                        | logical < limit\n                        v\n     +-----------------------------------+\n     |  relocation (base) register:  B   |\n     +-----------------------------------+\n                        |  physical = B + logical\n                        v\n                physical address -----> Main Memory\n```\n- The limit register holds the size of the logical address space (range of legal offsets).\n- The relocation (base) register holds the smallest physical address of the process; the MMU adds it to every logical address at run time.\n- Because the process occupies one contiguous partition, physical address = logical address + base.\n\n## b. Paging\nLogical address is split into **page number p** and **offset d** (page size = 2^n, so d uses n bits). The page number indexes the process's **page table** to obtain the **frame number f**; physical address = frame number f concatenated with the same offset d (i.e., f × page size + d).\n\n```\n  CPU ----> logical address\n            +---------+-----------+\n            |    p    |     d     |\n            +---------+-----------+\n                |           |\n                v           |\n      +------------------+  |\n PTBR |  page table      |  |\n ---->|  p | f           |  |\n      +------------------+  |\n                | f         |\n                v           v\n          +---------+-----------+\n          |    f    |     d     |\n          +---------+-----------+\n                |\n                v\n        physical address ----> Main Memory (frame f, offset d)\n```\n- **PTBR** (page-table base register) points to the page table in memory; **PTLR** gives its length.\n- The **TLB** may cache recent p -> f translations so that the page table need not be accessed on every reference.\n- Offset d is copied unchanged; paging has no external fragmentation (only possible internal fragmentation in the last page).\n\n## c. Segmentation\nLogical address is a pair **(segment number s, offset d)**. **STBR** (segment-table base register) points to the segment table, and **STLR** (segment-table length register) gives the number of segments (check s < STLR, else trap). The segment-table entry indexed by s contains the segment's **base** and **limit**; check d < limit (else trap), then physical address = base + d.\n\n```\n  CPU ----> logical address\n            +---------+-----------+\n            |    s    |     d     |\n            +---------+-----------+\n                |           |\n                v           |\n   STBR -> +----------------+|\n           | segment table  ||  s < STLR check\n           |  limit | base  ||\n           +----------------+|\n                |    |       |\n                |    |       v\n                |    |   compare d < limit --- fails ---> TRAP\n                |    |       | ok\n                |    v       v\n                |   + base --+\n                v\n        physical address ----> Main Memory\n```\n- The segment table entry holds the **base** (starting physical address) and **limit** (length) of the segment.\n- Physical address = segment base + offset d after verifying s < STLR and d < limit.\n- Segments are variable-sized and visible to the programmer (logical units such as code, stack, data).",
+    "markingScheme": [
+      {
+        "criterion": "Contiguous allocation: limit-register check + relocation/base register addition to logical address giving physical address (diagram)",
+        "marks": 3
+      },
+      {
+        "criterion": "Paging: logical address split into page number p and offset d, page table lookup (PTBR) giving frame f, physical address = frame f + offset d (diagram)",
+        "marks": 4
+      },
+      {
+        "criterion": "Segmentation: logical address split into segment s and offset d, STBR/STLR and segment table entry (base, limit), limit check, physical = base + d (diagram)",
+        "marks": 3
+      }
+    ],
+    "commonMistakes": [
+      "Paging: adding the offset to the frame number instead of concatenating frame number with the unchanged offset (or adding frame number to page number).",
+      "Forgetting the limit check (logical address vs limit register in contiguous allocation; offset vs segment limit in segmentation).",
+      "Segmentation: using the segment number as an offset or forgetting that STLR holds the number of segments while the per-segment limit is stored in the segment-table entry.",
+      "Drawing the page table entry as the physical address itself instead of the frame number.",
+      "Mixing up base/relocation register (contiguous), page table (paging) and segment table (segmentation)."
+    ],
+    "explanation": "Draw-only logical-to-physical address translation for contiguous allocation (limit check + relocation/base register), paging (page number + offset, page table to frame number, concatenate frame with offset), and segmentation (segment number + offset, segment table base/limit check, base + offset).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 8,
+      "examRef": "final-2024",
+      "examQuestion": "Q2(2)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q2-3",
+    "subjectId": "os",
+    "type": "essay",
+    "chapterId": "ch6",
+    "sectionId": "6.3",
+    "lectureId": "lec-05",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "round-robin",
+      "time-quantum",
+      "gantt-chart",
+      "waiting-time",
+      "turnaround-time"
+    ],
+    "difficulty": "medium",
+    "marks": 5,
+    "questionText": "Consider the following set of processes with their arrival times and burst times:\n\n| Process | Arrival Time | Burst Time |\n|---|---:|---:|\n| P1 | 0 | 6 |\n| P2 | 1 | 3 |\n| P3 | 2 | 8 |\n| P4 | 3 | 4 |\n\nAssume the time quantum for Round Robin scheduling is 3 units. Calculate the average waiting time and average turnaround time for each process.",
+    "modelAnswer": "### Round Robin, quantum = 3\nConvention (Lab 4): if a new process arrives at the same instant a quantum expires, the new process joins the ready queue before the preempted process. No context-switch overhead is assumed (none is given).\n\n**Gantt chart**\n\n```\n| P1  | P2  | P3  | P4  | P1  | P3  | P4 | P3 |\n0     3     6     9     12    15    18   19   21\n```\n\n**Ready-queue trace**\n- t = 0: only P1 is ready -> P1 runs 0-3 (remaining 3).\n- t = 1, 2, 3: P2, P3, P4 arrive; at t = 3 P1's quantum expires (P4 joins before preempted P1) -> queue: P2, P3, P4, P1.\n- 3-6: P2 runs its whole burst of 3 -> **P2 completes at 6**. Queue: P3, P4, P1.\n- 6-9: P3 runs 3 of 8 (remaining 5). Queue: P4, P1, P3.\n- 9-12: P4 runs 3 of 4 (remaining 1). Queue: P1, P3, P4.\n- 12-15: P1 runs remaining 3 -> **P1 completes at 15**. Queue: P3, P4.\n- 15-18: P3 runs 3 (remaining 2). Queue: P4, P3.\n- 18-19: P4 runs its remaining 1 -> **P4 completes at 19**. Queue: P3.\n- 19-21: P3 runs its remaining 2 -> **P3 completes at 21**.\n\n**Per-process waiting and turnaround times**\n(Turnaround = Completion time - Arrival time; Waiting = Turnaround - Burst time)\n\n| Process | Arrival | Burst | Completion | Turnaround | Waiting |\n|---|---:|---:|---:|---:|---:|\n| P1 | 0 | 6 | 15 | 15 - 0 = **15** | 15 - 6 = **9** |\n| P2 | 1 | 3 | 6 | 6 - 1 = **5** | 5 - 3 = **2** |\n| P3 | 2 | 8 | 21 | 21 - 2 = **19** | 19 - 8 = **11** |\n| P4 | 3 | 4 | 19 | 19 - 3 = **16** | 16 - 4 = **12** |\n| **Total** | | | | **55** | **34** |\n\n**Averages**\n- Average waiting time = (9 + 2 + 11 + 12) / 4 = 34 / 4 = **8.5 time units**.\n- Average turnaround time = (15 + 5 + 19 + 16) / 4 = 55 / 4 = **13.75 time units**.\n\nCheck of waiting times from the queue intervals: P1 waits 3-12 (9); P2 waits 1-3 (2); P3 waits 2-6 (4) + 9-15 (6) + 18-19 (1) = 11; P4 waits 3-9 (6) + 12-18 (6) = 12.",
+    "markingScheme": [
+      {
+        "criterion": "Correct Round Robin Gantt chart with the right time slices and queue ordering (P1 0-3, P2 3-6, P3 6-9, P4 9-12, P1 12-15, P3 15-18, P4 18-19, P3 19-21)",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Correct completion time for each process (P1 15, P2 6, P3 21, P4 19)",
+        "marks": 1
+      },
+      {
+        "criterion": "Correct waiting times (P1 9, P2 2, P3 11, P4 12) and average waiting time = 8.5",
+        "marks": 1.25
+      },
+      {
+        "criterion": "Correct turnaround times (P1 15, P2 5, P3 19, P4 16) and average turnaround time = 13.75",
+        "marks": 1.25
+      }
+    ],
+    "commonMistakes": [
+      "Starting all processes at time 0 and ignoring the arrival times (P2, P3, P4 arrive at 1, 2, 3).",
+      "Letting P1 finish its 6-unit burst in one go instead of limiting it to a quantum of 3.",
+      "Queue-order mistake at t = 3: under the Lab 4 convention the new arrival P4 goes before the preempted P1; queueing P1 before P4 changes the results (avg waiting 7.75, avg turnaround 13).",
+      "Computing waiting time as start time - arrival time instead of turnaround - burst (this misses waiting spent between preemptions).",
+      "Forgetting that P4 has only 1 unit left at t = 18 and P3 has 2 units left at t = 19, which shortens the last two slices."
+    ],
+    "explanation": "Round Robin with quantum 3 on P1(0,6), P2(1,3), P3(2,8), P4(3,4): Gantt chart P1 0-3, P2 3-6, P3 6-9, P4 9-12, P1 12-15, P3 15-18, P4 18-19, P3 19-21; average waiting time = 8.5 and average turnaround time = 13.75.\n\n```gantt\ntitle: Final 2024 Q2.3 — Round Robin q = 3 (avg waiting 8.5, turnaround 13.75)\nP1:0-3\nP2:3-6\nP3:6-9\nP4:9-12\nP1:12-15\nP3:15-18\nP4:18-19\nP3:19-21\n```\n",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 9,
+      "examRef": "final-2024",
+      "examQuestion": "Q2(3)(a)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f24-q2-4",
+    "subjectId": "os",
+    "type": "essay",
+    "chapterId": "ch9",
+    "sectionId": "9.4",
+    "lectureId": "lec-07",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "page-replacement",
+      "lru",
+      "fifo",
+      "optimal",
+      "page-faults"
+    ],
+    "difficulty": "medium",
+    "marks": 5,
+    "questionText": "Giving the reference string 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1 with 3 frames: calculate the number of page faults in the case of i) LRU, ii) FIFO, iii) Optimal page replacement algorithms.",
+    "modelAnswer": "Reference string (22 references): 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1. There are 3 frames (initially empty).\n\n## i) LRU (Least Recently Used)\nFrames column is ordered least-recently-used -> most-recently-used; a fault replaces the leftmost page.\n\n| Step | Page ref | Frames (LRU order: oldest -> newest) | Result |\n|---:|---:|---|---|\n| 1 | 7 | 7 | fault |\n| 2 | 0 | 7, 0 | fault |\n| 3 | 1 | 7, 0, 1 | fault |\n| 4 | 2 | 0, 1, 2 | fault (evict 7) |\n| 5 | 0 | 1, 2, 0 | hit |\n| 6 | 3 | 2, 0, 3 | fault (evict 1) |\n| 7 | 0 | 2, 3, 0 | hit |\n| 8 | 4 | 3, 0, 4 | fault (evict 2) |\n| 9 | 2 | 0, 4, 2 | fault (evict 3) |\n| 10 | 3 | 4, 2, 3 | fault (evict 0) |\n| 11 | 0 | 2, 3, 0 | fault (evict 4) |\n| 12 | 3 | 2, 0, 3 | hit |\n| 13 | 0 | 2, 3, 0 | hit |\n| 14 | 3 | 2, 0, 3 | hit |\n| 15 | 2 | 0, 3, 2 | hit |\n| 16 | 1 | 3, 2, 1 | fault (evict 0) |\n| 17 | 2 | 3, 1, 2 | hit |\n| 18 | 0 | 1, 2, 0 | fault (evict 3) |\n| 19 | 1 | 2, 0, 1 | hit |\n| 20 | 7 | 0, 1, 7 | fault (evict 2) |\n| 21 | 0 | 1, 7, 0 | hit |\n| 22 | 1 | 7, 0, 1 | hit |\n\n**LRU page faults = 12** (references 1,2,3,4,6,8,9,10,11,16,18,20).\n\n## ii) FIFO (First-In, First-Out)\nFrames column is ordered oldest -> newest (queue order); a fault replaces the oldest loaded page.\n\n| Step | Page ref | Frames (FIFO queue: oldest -> newest) | Result |\n|---:|---:|---|---|\n| 1 | 7 | 7 | fault |\n| 2 | 0 | 7, 0 | fault |\n| 3 | 1 | 7, 0, 1 | fault |\n| 4 | 2 | 0, 1, 2 | fault (evict 7) |\n| 5 | 0 | 0, 1, 2 | hit |\n| 6 | 3 | 1, 2, 3 | fault (evict 0) |\n| 7 | 0 | 2, 3, 0 | fault (evict 1) |\n| 8 | 4 | 3, 0, 4 | fault (evict 2) |\n| 9 | 2 | 0, 4, 2 | fault (evict 3) |\n| 10 | 3 | 4, 2, 3 | fault (evict 0) |\n| 11 | 0 | 2, 3, 0 | fault (evict 4) |\n| 12 | 3 | 2, 3, 0 | hit |\n| 13 | 0 | 2, 3, 0 | hit |\n| 14 | 3 | 2, 3, 0 | hit |\n| 15 | 2 | 2, 3, 0 | hit |\n| 16 | 1 | 3, 0, 1 | fault (evict 2) |\n| 17 | 2 | 0, 1, 2 | fault (evict 3) |\n| 18 | 0 | 0, 1, 2 | hit |\n| 19 | 1 | 0, 1, 2 | hit |\n| 20 | 7 | 1, 2, 7 | fault (evict 0) |\n| 21 | 0 | 2, 7, 0 | fault (evict 1) |\n| 22 | 1 | 7, 0, 1 | fault (evict 2) |\n\n**FIFO page faults = 15** (references 1,2,3,4,6,7,8,9,10,11,16,17,20,21,22).\n\n## iii) Optimal (OPT)\nOn a fault, replace the page that will not be used for the longest period of time (or never again).\n\n| Step | Page ref | Frames (frames) | Result |\n|---:|---:|---|---|\n| 1 | 7 | 7 | fault |\n| 2 | 0 | 0, 7 | fault |\n| 3 | 1 | 0, 1, 7 | fault |\n| 4 | 2 | 0, 1, 2 | fault (evict 7) |\n| 5 | 0 | 0, 1, 2 | hit |\n| 6 | 3 | 0, 2, 3 | fault (evict 1) |\n| 7 | 0 | 0, 2, 3 | hit |\n| 8 | 4 | 2, 3, 4 | fault (evict 0) |\n| 9 | 2 | 2, 3, 4 | hit |\n| 10 | 3 | 2, 3, 4 | hit |\n| 11 | 0 | 0, 2, 3 | fault (evict 4) |\n| 12 | 3 | 0, 2, 3 | hit |\n| 13 | 0 | 0, 2, 3 | hit |\n| 14 | 3 | 0, 2, 3 | hit |\n| 15 | 2 | 0, 2, 3 | hit |\n| 16 | 1 | 0, 1, 2 | fault (evict 3) |\n| 17 | 2 | 0, 1, 2 | hit |\n| 18 | 0 | 0, 1, 2 | hit |\n| 19 | 1 | 0, 1, 2 | hit |\n| 20 | 7 | 0, 1, 7 | fault (evict 2) |\n| 21 | 0 | 0, 1, 7 | hit |\n| 22 | 1 | 0, 1, 7 | hit |\n\n**Optimal page faults = 9** (references 1,2,3,4,6,8,11,16,20).\n\n## Final answer\n| Algorithm | Page faults |\n|---|---:|\n| LRU | 12 |\n| FIFO | 15 |\n| Optimal | 9 |\n\nOptimal is the best (least faults) as expected since it knows the future; LRU is better than FIFO here (12 vs 15 faults). Key replacements for OPT: at ref 4 (page 2) evict 7 (next used at ref 20); ref 6 (page 3) evict 1 (next at ref 16); ref 8 (page 4) evict 0 (next at ref 11); ref 11 (page 0) evict 4 (never used again); ref 16 (page 1) evict 3 (never again); ref 20 (page 7) evict 2 (never again).",
+    "markingScheme": [
+      {
+        "criterion": "LRU: correct frame trace and count = 12 page faults",
+        "marks": 1.5
+      },
+      {
+        "criterion": "FIFO: correct frame trace and count = 15 page faults",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Optimal: correct frame trace and count = 9 page faults",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Final summary/comparison of the three counts (OPT 9 < LRU 12 < FIFO 15)",
+        "marks": 0.5
+      }
+    ],
+    "commonMistakes": [
+      "Using the wrong reference string or dropping the final references (the string has 22 references, ending ..., 1, 7, 0, 1).",
+      "LRU: updating recency on a fault only for the new page but failing to update it on hits (hits also make a page most-recently-used).",
+      "FIFO: resetting the FIFO queue order when a page is hit — FIFO only cares about load order, hits do not change it.",
+      "OPT: replacing the page used next soonest instead of the one whose next use is farthest in the future (or never).",
+      "Belady's anomaly misconception: adding frames would not always reduce FIFO faults, but the anomaly is not relevant with the fixed 3 frames here."
+    ],
+    "explanation": "Page replacement on reference string 7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1 with 3 frames: LRU = 12 page faults, FIFO = 15 page faults, Optimal = 9 page faults.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "10- Final 2024 (1).pdf",
+      "page": 10,
+      "examRef": "final-2024",
+      "examQuestion": "Q2(3)(b)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  }
+]

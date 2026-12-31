@@ -50,8 +50,9 @@ function overlaps(a: string[], b: string[]): boolean {
 }
 
 /**
- * Pick one question per template slot.
- * Tiers: (1) essay ≥5 marks on a matching topic, (2) essay on a matching topic,
+ * Pick questions per template slot: one long-form essay per essay slot, or
+ * `count` True/False / MCQ questions per objective slot. Essay tiers:
+ * (1) essay ≥5 marks on a matching topic, (2) essay on a matching topic,
  * (3) any question on a matching topic, (4) any essay ≥5 marks, (5) anything left.
  * Fully deterministic for a given seed + template + scope + question bank version.
  */
@@ -68,6 +69,29 @@ export function generateMockPaper(
 
   for (const slot of template.slots) {
     const free = pool.filter((q) => !used.has(q.id));
+    // Objective sections (True/False, MCQ/complete): draw `count` questions of
+    // the slot's kind, shuffled deterministically by seeded random keys. In a
+    // narrow scope (chapter/lecture) the section may come back short; it only
+    // counts as missing when nothing of that kind is available at all.
+    if (slot.kind === "mcq" || slot.kind === "true_false") {
+      const want = slot.count ?? 1;
+      const shuffled = free
+        .filter((q) => q.type === slot.kind && overlaps(q.topics, slot.topics))
+        .sort((a, b) => a.id.localeCompare(b.id))
+        .map((q) => ({ q, k: rnd() }))
+        .sort((a, b) => a.k - b.k || a.q.id.localeCompare(b.q.id))
+        .map((x) => x.q)
+        .slice(0, want);
+      if (shuffled.length === 0) {
+        slots.push({ label: slot.label, topics: slot.topics, questionId: null, fallback: true });
+      } else {
+        for (const q of shuffled) {
+          used.add(q.id);
+          slots.push({ label: slot.label, topics: slot.topics, questionId: q.id, fallback: false });
+        }
+      }
+      continue;
+    }
     const tiers: Question[][] = [
       free.filter((q) => q.type === "essay" && q.marks >= 5 && overlaps(q.topics, slot.topics)),
       free.filter((q) => q.type === "essay" && overlaps(q.topics, slot.topics)),

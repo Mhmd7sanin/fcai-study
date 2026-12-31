@@ -1,0 +1,43 @@
+{
+  "subjectId": "os",
+  "derivedFromExams": ["final-2023", "final-2024", "midterm-2026"],
+  "syllabusFormat": "The final follows the Midterm 2026 type: complete, MCQ, problems and Chapter 5 pseudocode; True/False, complete and MCQ are worth 15-20 marks. (subjects/os/Exam syllabus.txt)",
+  "finalPaper": {
+    "durationMinutes": 120,
+    "totalMarks": 60,
+    "sections": [
+      { "id": "true-false", "kind": "true_false", "items": 30, "marksEach": 0.5, "marks": 15, "source": "Final 2023 Q1" },
+      { "id": "mcq", "kind": "mcq", "items": 30, "marksEach": 0.5, "marks": 15, "source": "Final 2023 Q2" },
+      { "id": "problem-mcq", "kind": "mcq", "items": 10, "marksEach": 1.5, "marks": 15, "note": "Scheduling averages and page-size/page-replacement calculations", "source": "Final 2023 Q3" },
+      { "id": "written", "kind": "essay", "items": 2, "marksEach": [6, 9], "marks": 15, "note": "Drawing translation (contiguous/paging/segmentation) and explanations", "source": "Final 2023 Q4-Q5" }
+    ],
+    "variant2024": {
+      "sections": [
+        { "id": "mcq", "kind": "mcq", "items": 60, "marksEach": 0.5, "marks": 30, "source": "Final 2024 Q1" },
+        { "id": "written", "kind": "essay", "items": 4, "marksEach": [10, 10, 5, 5], "marks": 30, "note": "System calls, memory translation drawing, RR calculation, page replacement", "source": "Final 2024 Q2" }
+      ]
+    }
+  },
+  "midtermPaper": {
+    "durationMinutes": 60,
+    "totalMarks": 20,
+    "sections": [
+      { "id": "true-false", "kind": "true_false", "items": 10, "marksEach": 0.5, "marks": 5 },
+      { "id": "complete", "kind": "mcq", "marks": 5, "note": "Fill-in-the-blank items are banked as MCQ" },
+      { "id": "pseudocode", "kind": "essay", "marks": 6, "note": "Chapter 5 synchronization pseudocode" },
+      { "id": "problem", "kind": "essay", "marks": 4, "note": "Scheduling calculation" }
+    ],
+    "source": "Midterm 2026"
+  },
+  "mockBlueprint": {
+    "templateId": "final",
+    "durationMinutes": 120,
+    "rationale": "Both finals mix objective items with long-form problems. Generated papers keep the syllabus objective weight (20 marks: 20 True/False + 20 MCQ/complete at 0.5) and carry the problems/pseudocode in six written theme slots (OS structures, processes/IPC, synchronization, scheduling, memory, virtual memory), one essay of at least 5 marks each.",
+    "objectiveMarks": 20,
+    "sections": [
+      { "kind": "true_false", "count": 20, "marksEach": 0.5, "topics": "all" },
+      { "kind": "mcq", "count": 20, "marksEach": 0.5, "topics": "all", "note": "Includes banked 'complete' fill-in items" },
+      { "kind": "essay", "count": 6, "minMarksEach": 5, "topics": "one theme slot per written section" }
+    ]
+  }
+}

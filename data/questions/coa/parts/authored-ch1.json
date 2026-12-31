@@ -6,18 +6,37 @@
     "lectureId": "lec-01",
     "sectionId": "1.1",
     "type": "mcq",
-    "topics": ["concepts"],
-    "concepts": ["embedded-computers", "classes-of-computers"],
+    "topics": [
+      "concepts"
+    ],
+    "concepts": [
+      "embedded-computers",
+      "classes-of-computers"
+    ],
     "difficulty": "easy",
     "marks": 1,
     "questionText": "Which class of computers does §1.1 describe as the largest class, designed to run one predetermined application (or a set of related applications) normally integrated with the hardware?",
     "options": [
-      { "id": "a", "text": "Personal computers" },
-      { "id": "b", "text": "Servers" },
-      { "id": "c", "text": "Embedded computers" },
-      { "id": "d", "text": "Supercomputers" }
+      {
+        "id": "a",
+        "text": "Personal computers"
+      },
+      {
+        "id": "b",
+        "text": "Servers"
+      },
+      {
+        "id": "c",
+        "text": "Embedded computers"
+      },
+      {
+        "id": "d",
+        "text": "Supercomputers"
+      }
     ],
-    "correctOptionIds": ["c"],
+    "correctOptionIds": [
+      "c"
+    ],
     "explanation": "Section 1.1 states that embedded computers are the largest class of computers and include microprocessors in cars, televisions, and airplanes. They are designed to run one application or a related set of applications integrated with the hardware, and most users never realize they are using a computer.",
     "source": {
       "type": "textbook",
@@ -35,19 +54,43 @@
     "lectureId": "lec-01",
     "sectionId": "1.2",
     "type": "msq",
-    "topics": ["concepts"],
-    "concepts": ["eight-great-ideas", "abstraction"],
+    "topics": [
+      "concepts"
+    ],
+    "concepts": [
+      "eight-great-ideas",
+      "abstraction"
+    ],
     "difficulty": "medium",
     "marks": 2,
     "questionText": "Which of the following are among the eight great ideas in computer architecture described in §1.2? Select all that apply.",
     "options": [
-      { "id": "a", "text": "Use abstraction to simplify design" },
-      { "id": "b", "text": "Make the common case fast" },
-      { "id": "c", "text": "Performance via prediction" },
-      { "id": "d", "text": "Eliminate redundancy to minimize cost" },
-      { "id": "e", "text": "Design only for the technology available when the project starts" }
+      {
+        "id": "a",
+        "text": "Use abstraction to simplify design"
+      },
+      {
+        "id": "b",
+        "text": "Make the common case fast"
+      },
+      {
+        "id": "c",
+        "text": "Performance via prediction"
+      },
+      {
+        "id": "d",
+        "text": "Eliminate redundancy to minimize cost"
+      },
+      {
+        "id": "e",
+        "text": "Design only for the technology available when the project starts"
+      }
     ],
-    "correctOptionIds": ["a", "b", "c"],
+    "correctOptionIds": [
+      "a",
+      "b",
+      "c"
+    ],
     "optionExplanations": {
       "a": "Correct. 'Use abstraction to simplify design' is one of the eight great ideas; abstractions hide lower-level details and provide simpler models at higher levels.",
       "b": "Correct. 'Make the common case fast' is one of the eight great ideas because optimizing the common case improves performance more than optimizing rare cases.",
@@ -72,18 +115,38 @@
     "lectureId": "lec-01",
     "sectionId": "1.2",
     "type": "mcq",
-    "topics": ["concepts", "performance"],
-    "concepts": ["prediction", "eight-great-ideas"],
+    "topics": [
+      "concepts",
+      "performance"
+    ],
+    "concepts": [
+      "prediction",
+      "eight-great-ideas"
+    ],
     "difficulty": "easy",
     "marks": 1,
     "questionText": "A processor does not wait to learn the outcome of a conditional branch; it guesses the likely direction, begins executing along that path, and recovers if the guess is wrong. Which of the eight great ideas does this best illustrate?",
     "options": [
-      { "id": "a", "text": "Design for Moore's Law" },
-      { "id": "b", "text": "Performance via prediction" },
-      { "id": "c", "text": "Hierarchy of memories" },
-      { "id": "d", "text": "Dependability via redundancy" }
+      {
+        "id": "a",
+        "text": "Design for Moore's Law"
+      },
+      {
+        "id": "b",
+        "text": "Performance via prediction"
+      },
+      {
+        "id": "c",
+        "text": "Hierarchy of memories"
+      },
+      {
+        "id": "d",
+        "text": "Dependability via redundancy"
+      }
     ],
-    "correctOptionIds": ["b"],
+    "correctOptionIds": [
+      "b"
+    ],
     "explanation": "Section 1.2 describes performance via prediction as guessing and starting work before knowing for sure, provided that recovery from a misprediction is not too expensive and predictions are relatively accurate. Guessing a branch direction and recovering on a wrong guess is the classic example of this idea.",
     "source": {
       "type": "textbook",
@@ -101,16 +164,29 @@
     "lectureId": "lec-01",
     "sectionId": "1.3",
     "type": "true_false",
-    "topics": ["concepts"],
-    "concepts": ["compiler", "assembler"],
+    "topics": [
+      "concepts"
+    ],
+    "concepts": [
+      "compiler",
+      "assembler"
+    ],
     "difficulty": "easy",
     "marks": 1,
     "questionText": "A compiler translates high-level language statements into assembly language, while an assembler translates a symbolic version of instructions into binary machine language.",
     "options": [
-      { "id": "true", "text": "True" },
-      { "id": "false", "text": "False" }
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
     ],
-    "correctOptionIds": ["true"],
+    "correctOptionIds": [
+      "true"
+    ],
     "explanation": "Section 1.3 and Figure 1.4 show a C program translated by a compiler into MIPS assembly language, which an assembler then translates into binary machine language. The text notes that some compilers can skip the assembly step and produce binary directly.",
     "source": {
       "type": "textbook",
@@ -128,18 +204,38 @@
     "lectureId": "lec-01",
     "sectionId": "1.4",
     "type": "mcq",
-    "topics": ["concepts"],
-    "concepts": ["datapath", "control", "five-classic-components"],
+    "topics": [
+      "concepts"
+    ],
+    "concepts": [
+      "datapath",
+      "control",
+      "five-classic-components"
+    ],
     "difficulty": "easy",
     "marks": 1,
     "questionText": "In the five classic components of a computer, which statement best describes the roles of the datapath and control?",
     "options": [
-      { "id": "a", "text": "The datapath stores programs and data, while control performs all arithmetic operations." },
-      { "id": "b", "text": "The datapath performs arithmetic operations, while control commands the datapath, memory, and I/O devices according to the program's instructions." },
-      { "id": "c", "text": "The datapath translates high-level programs, while control executes the resulting binary." },
-      { "id": "d", "text": "The datapath and control are input/output devices that connect a processor to memory." }
+      {
+        "id": "a",
+        "text": "The datapath stores programs and data, while control performs all arithmetic operations."
+      },
+      {
+        "id": "b",
+        "text": "The datapath performs arithmetic operations, while control commands the datapath, memory, and I/O devices according to the program's instructions."
+      },
+      {
+        "id": "c",
+        "text": "The datapath translates high-level programs, while control executes the resulting binary."
+      },
+      {
+        "id": "d",
+        "text": "The datapath and control are input/output devices that connect a processor to memory."
+      }
     ],
-    "correctOptionIds": ["b"],
+    "correctOptionIds": [
+      "b"
+    ],
     "explanation": "Section 1.4 defines the five classic components as input, output, memory, datapath, and control, with datapath and control together forming the processor. The datapath performs the arithmetic operations, and control tells the datapath, memory, and I/O devices what to do according to the instructions of the program.",
     "source": {
       "type": "textbook",
@@ -157,18 +253,38 @@
     "lectureId": "lec-01",
     "sectionId": "1.5",
     "type": "mcq",
-    "topics": ["concepts"],
-    "concepts": ["yield", "die-size", "fabrication"],
+    "topics": [
+      "concepts"
+    ],
+    "concepts": [
+      "yield",
+      "die-size",
+      "fabrication"
+    ],
     "difficulty": "medium",
     "marks": 2,
     "questionText": "Suppose a microprocessor die is redesigned in a next-generation fabrication process so that the same function occupies a smaller die area. According to §1.5, what is the expected effect on the yield and on the number of dies per wafer?",
     "options": [
-      { "id": "a", "text": "Yield decreases, but more dies fit on the wafer." },
-      { "id": "b", "text": "Yield increases, but fewer dies fit on the wafer." },
-      { "id": "c", "text": "Both yield and the number of dies per wafer increase." },
-      { "id": "d", "text": "Neither changes, because yield depends only on the wafer diameter." }
+      {
+        "id": "a",
+        "text": "Yield decreases, but more dies fit on the wafer."
+      },
+      {
+        "id": "b",
+        "text": "Yield increases, but fewer dies fit on the wafer."
+      },
+      {
+        "id": "c",
+        "text": "Both yield and the number of dies per wafer increase."
+      },
+      {
+        "id": "d",
+        "text": "Neither changes, because yield depends only on the wafer diameter."
+      }
     ],
-    "correctOptionIds": ["c"],
+    "correctOptionIds": [
+      "c"
+    ],
     "explanation": "Section 1.5 states that shrinking a die with a next-generation process improves both yield and the die count per wafer. Smaller dies contain fewer defects and more of them fit on each wafer, which lowers the cost per die.",
     "source": {
       "type": "textbook",
@@ -186,19 +302,38 @@
     "lectureId": "lec-02",
     "sectionId": "1.6",
     "type": "mcq",
-    "topics": ["performance"],
-    "concepts": ["cpu-time", "cpi"],
+    "topics": [
+      "performance"
+    ],
+    "concepts": [
+      "cpu-time",
+      "cpi"
+    ],
     "difficulty": "easy",
     "marks": 2,
     "questionText": "A program executes 5 x 10^8 instructions on a 2 GHz processor. If the average CPI is 1.6, what is the CPU execution time?",
     "options": [
-      { "id": "a", "text": "0.2 seconds" },
-      { "id": "b", "text": "0.4 seconds" },
-      { "id": "c", "text": "0.8 seconds" },
-      { "id": "d", "text": "1.6 seconds" }
+      {
+        "id": "a",
+        "text": "0.2 seconds"
+      },
+      {
+        "id": "b",
+        "text": "0.4 seconds"
+      },
+      {
+        "id": "c",
+        "text": "0.8 seconds"
+      },
+      {
+        "id": "d",
+        "text": "1.6 seconds"
+      }
     ],
-    "correctOptionIds": ["b"],
-    "explanation": "CPU time = instruction count x CPI / clock rate. The program executes 5 x 10^8 x 1.6 = 8 x 10^8 clock cycles, and dividing by 2 x 10^9 cycles per second gives 0.4 seconds.",
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "CPU time = instruction count x CPI / clock rate. The program executes 5 x 10^8 x 1.6 = 8 x 10^8 clock cycles, and dividing by 2 x 10^9 cycles per second gives 0.4 seconds.\n\n```visual\ncoa-cpu-time\n```\n",
     "source": {
       "type": "textbook",
       "section": "§1.6",
@@ -215,19 +350,38 @@
     "lectureId": "lec-02",
     "sectionId": "1.6",
     "type": "mcq",
-    "topics": ["performance"],
-    "concepts": ["cpi", "relative-performance"],
+    "topics": [
+      "performance"
+    ],
+    "concepts": [
+      "cpi",
+      "relative-performance"
+    ],
     "difficulty": "medium",
     "marks": 2,
     "questionText": "Two processors execute the same program with the same instruction count. Processor A has a clock rate of 1.2 GHz and an average CPI of 1.5; processor B has a clock rate of 1.6 GHz and an average CPI of 2.5. Which processor is faster for this program, and by what factor?",
     "options": [
-      { "id": "a", "text": "Processor A, about 1.25 times as fast" },
-      { "id": "b", "text": "Processor B, about 1.25 times as fast" },
-      { "id": "c", "text": "Processor A, about 2.0 times as fast" },
-      { "id": "d", "text": "Processor B, about 1.33 times as fast" }
+      {
+        "id": "a",
+        "text": "Processor A, about 1.25 times as fast"
+      },
+      {
+        "id": "b",
+        "text": "Processor B, about 1.25 times as fast"
+      },
+      {
+        "id": "c",
+        "text": "Processor A, about 2.0 times as fast"
+      },
+      {
+        "id": "d",
+        "text": "Processor B, about 1.33 times as fast"
+      }
     ],
-    "correctOptionIds": ["a"],
-    "explanation": "CPU time = instruction count x CPI / clock rate. Per instruction, A needs 1.5 / (1.2 x 10^9) = 1.25 ns while B needs 2.5 / (1.6 x 10^9) = 1.5625 ns. The ratio is 1.5625 / 1.25 = 1.25, so A is about 1.25 times as fast as B.",
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "CPU time = instruction count x CPI / clock rate. Per instruction, A needs 1.5 / (1.2 x 10^9) = 1.25 ns while B needs 2.5 / (1.6 x 10^9) = 1.5625 ns. The ratio is 1.5625 / 1.25 = 1.25, so A is about 1.25 times as fast as B.\n\n```visual\ncoa-cpu-time\n```\n",
     "source": {
       "type": "textbook",
       "section": "§1.6",
@@ -244,18 +398,38 @@
     "lectureId": "lec-02",
     "sectionId": "1.6",
     "type": "mcq",
-    "topics": ["performance"],
-    "concepts": ["cpi", "instruction-count", "compiler"],
+    "topics": [
+      "performance"
+    ],
+    "concepts": [
+      "cpi",
+      "instruction-count",
+      "compiler"
+    ],
     "difficulty": "medium",
     "marks": 2,
     "questionText": "A compiler optimization reduces a program's instruction count by 20% but increases its average CPI by 25%, while the clock rate is unchanged. What happens to the CPU execution time?",
     "options": [
-      { "id": "a", "text": "It decreases by 20%." },
-      { "id": "b", "text": "It remains unchanged." },
-      { "id": "c", "text": "It increases by 5%." },
-      { "id": "d", "text": "It increases by 25%." }
+      {
+        "id": "a",
+        "text": "It decreases by 20%."
+      },
+      {
+        "id": "b",
+        "text": "It remains unchanged."
+      },
+      {
+        "id": "c",
+        "text": "It increases by 5%."
+      },
+      {
+        "id": "d",
+        "text": "It increases by 25%."
+      }
     ],
-    "correctOptionIds": ["b"],
+    "correctOptionIds": [
+      "b"
+    ],
     "explanation": "CPU time is proportional to instruction count x CPI when the clock rate is fixed. The new execution time factor is 0.8 x 1.25 = 1.0, so the 20% reduction in instructions is exactly cancelled by the 25% increase in CPI.",
     "source": {
       "type": "textbook",
@@ -273,19 +447,44 @@
     "lectureId": "lec-02",
     "sectionId": "1.6",
     "type": "msq",
-    "topics": ["performance"],
-    "concepts": ["performance-equation", "cpi", "instruction-count"],
+    "topics": [
+      "performance"
+    ],
+    "concepts": [
+      "performance-equation",
+      "cpi",
+      "instruction-count"
+    ],
     "difficulty": "medium",
     "marks": 3,
     "questionText": "Which of the following statements about CPU performance and its factors are correct? Select all that apply.",
     "options": [
-      { "id": "a", "text": "CPU time = instruction count x CPI x clock cycle time." },
-      { "id": "b", "text": "The clock rate is the inverse of the clock cycle time." },
-      { "id": "c", "text": "CPI is the average number of clock cycles per instruction for a program." },
-      { "id": "d", "text": "The number of instructions executed by a program is fixed solely by the instruction set architecture and cannot be affected by the compiler." },
-      { "id": "e", "text": "Executing fewer instructions always guarantees lower CPU time, even if CPI increases." }
+      {
+        "id": "a",
+        "text": "CPU time = instruction count x CPI x clock cycle time."
+      },
+      {
+        "id": "b",
+        "text": "The clock rate is the inverse of the clock cycle time."
+      },
+      {
+        "id": "c",
+        "text": "CPI is the average number of clock cycles per instruction for a program."
+      },
+      {
+        "id": "d",
+        "text": "The number of instructions executed by a program is fixed solely by the instruction set architecture and cannot be affected by the compiler."
+      },
+      {
+        "id": "e",
+        "text": "Executing fewer instructions always guarantees lower CPU time, even if CPI increases."
+      }
     ],
-    "correctOptionIds": ["a", "b", "c"],
+    "correctOptionIds": [
+      "a",
+      "b",
+      "c"
+    ],
     "optionExplanations": {
       "a": "Correct. This is the classic CPU performance equation from §1.6, relating CPU time to instruction count, CPI, and clock cycle time.",
       "b": "Correct. Clock rate and clock cycle time are reciprocals: clock rate = 1 / clock cycle time.",
@@ -310,19 +509,37 @@
     "lectureId": "lec-02",
     "sectionId": "1.6",
     "type": "essay",
-    "topics": ["performance"],
-    "concepts": ["cpu-time", "cpi", "performance-equation"],
+    "topics": [
+      "performance"
+    ],
+    "concepts": [
+      "cpu-time",
+      "cpi",
+      "performance-equation"
+    ],
     "difficulty": "hard",
     "marks": 8,
     "timeLimitMinutes": 12,
     "questionText": "A compiler team is comparing two code sequences for the same high-level statement on a processor with a 2 GHz clock. The processor has three instruction classes with these CPIs: class A = 1, class B = 2, class C = 3.\nSequence 1 uses 1 class-A, 2 class-B, and 2 class-C instructions.\nSequence 2 uses 3 class-A, 2 class-B, and 1 class-C instructions.\n(a) Find the instruction count and average CPI of each sequence.\n(b) Find the number of clock cycles and the CPU time of each sequence.\n(c) Which sequence is faster, and by what factor? Explain briefly why the sequence with more instructions can be faster.",
     "modelAnswer": "The instruction classes have CPIs 1, 2, and 3, and the clock rate is 2 GHz (clock cycle time = 0.5 ns).\n(a) Sequence 1: 1 + 2 + 2 = 5 instructions. Its clock cycles are (1 x 1) + (2 x 2) + (2 x 3) = 1 + 4 + 6 = 11 cycles, so average CPI = 11 / 5 = 2.2. Sequence 2: 3 + 2 + 1 = 6 instructions. Its clock cycles are (3 x 1) + (2 x 2) + (1 x 3) = 3 + 4 + 3 = 10 cycles, so average CPI = 10 / 6 = 5/3 = 1.67 (approximately).\n(b) CPU time = clock cycles / clock rate. Sequence 1: 11 / (2 x 10^9) = 5.5 x 10^-9 s = 5.5 ns. Sequence 2: 10 / (2 x 10^9) = 5.0 x 10^-9 s = 5.0 ns.\n(c) Sequence 2 is faster by 11 / 10 = 1.1 times (5.5 ns / 5.0 ns = 1.1). Although Sequence 2 executes 6 instructions instead of 5, it uses more of the low-CPI class-A instructions and needs only 10 clock cycles versus 11. Its lower CPI more than offsets the extra instruction, because CPU time depends on instruction count x CPI x clock cycle time, not on instruction count alone.",
-    "explanation": "Sequence 1 has 5 instructions, 11 cycles, CPI 2.2, and 5.5 ns; Sequence 2 has 6 instructions, 10 cycles, CPI 1.67, and 5.0 ns. Sequence 2 is faster by 1.1 times because its lower average CPI outweighs its extra instruction.",
+    "explanation": "Sequence 1 has 5 instructions, 11 cycles, CPI 2.2, and 5.5 ns; Sequence 2 has 6 instructions, 10 cycles, CPI 1.67, and 5.0 ns. Sequence 2 is faster by 1.1 times because its lower average CPI outweighs its extra instruction.\n\n```visual\ncoa-cpu-time\n```\n",
     "markingScheme": [
-      { "criterion": "Sequence 1: instruction count 5 and average CPI 2.2 (11 clock cycles)", "marks": 2 },
-      { "criterion": "Sequence 2: instruction count 6 and average CPI 5/3 (about 1.67; 10 clock cycles)", "marks": 2 },
-      { "criterion": "Correct CPU times using the 2 GHz clock: 5.5 ns for Sequence 1 and 5.0 ns for Sequence 2", "marks": 2 },
-      { "criterion": "Concludes Sequence 2 is faster by 1.1 times and explains that a lower CPI / different instruction mix can outweigh one extra instruction", "marks": 2 }
+      {
+        "criterion": "Sequence 1: instruction count 5 and average CPI 2.2 (11 clock cycles)",
+        "marks": 2
+      },
+      {
+        "criterion": "Sequence 2: instruction count 6 and average CPI 5/3 (about 1.67; 10 clock cycles)",
+        "marks": 2
+      },
+      {
+        "criterion": "Correct CPU times using the 2 GHz clock: 5.5 ns for Sequence 1 and 5.0 ns for Sequence 2",
+        "marks": 2
+      },
+      {
+        "criterion": "Concludes Sequence 2 is faster by 1.1 times and explains that a lower CPI / different instruction mix can outweigh one extra instruction",
+        "marks": 2
+      }
     ],
     "commonMistakes": [
       "Assuming Sequence 1 is faster because it has fewer instructions (5 instead of 6) without comparing clock cycles.",
@@ -345,18 +562,39 @@
     "lectureId": "lec-02",
     "sectionId": "1.7",
     "type": "mcq",
-    "topics": ["performance", "concepts"],
-    "concepts": ["power-wall", "dynamic-power", "cmos"],
+    "topics": [
+      "performance",
+      "concepts"
+    ],
+    "concepts": [
+      "power-wall",
+      "dynamic-power",
+      "cmos"
+    ],
     "difficulty": "medium",
     "marks": 2,
     "questionText": "A processor design is modified so that its capacitive load becomes 85% of the original, its supply voltage becomes 80% of the original, and its switching frequency becomes 90% of the original. Using the CMOS dynamic-power relation Power = (1/2) x Capacitive load x Voltage^2 x Frequency switched, what is the new dynamic power as a percentage of the original?",
     "options": [
-      { "id": "a", "text": "About 55%" },
-      { "id": "b", "text": "About 49%" },
-      { "id": "c", "text": "About 61%" },
-      { "id": "d", "text": "About 65%" }
+      {
+        "id": "a",
+        "text": "About 55%"
+      },
+      {
+        "id": "b",
+        "text": "About 49%"
+      },
+      {
+        "id": "c",
+        "text": "About 61%"
+      },
+      {
+        "id": "d",
+        "text": "About 65%"
+      }
     ],
-    "correctOptionIds": ["b"],
+    "correctOptionIds": [
+      "b"
+    ],
     "explanation": "Dynamic power is proportional to capacitive load x voltage^2 x frequency. The ratio is 0.85 x 0.80^2 x 0.90 = 0.85 x 0.64 x 0.90 = 0.4896, so the new power is about 49% of the original. Note that 61% would result from forgetting to square the voltage ratio.",
     "source": {
       "type": "textbook",
@@ -374,16 +612,30 @@
     "lectureId": "lec-02",
     "sectionId": "1.7",
     "type": "true_false",
-    "topics": ["performance", "concepts"],
-    "concepts": ["dynamic-power", "voltage-scaling"],
+    "topics": [
+      "performance",
+      "concepts"
+    ],
+    "concepts": [
+      "dynamic-power",
+      "voltage-scaling"
+    ],
     "difficulty": "medium",
     "marks": 1,
     "questionText": "CMOS dynamic power is proportional to the square of the supply voltage, so halving the supply voltage reduces dynamic power to about one quarter, all else equal.",
     "options": [
-      { "id": "true", "text": "True" },
-      { "id": "false", "text": "False" }
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
     ],
-    "correctOptionIds": ["true"],
+    "correctOptionIds": [
+      "true"
+    ],
     "explanation": "Section 1.7 gives Power = (1/2) x Capacitive load x Voltage^2 x Frequency switched. Replacing V by V/2 multiplies power by (1/2)^2 = 1/4, all else equal. The text also notes that further voltage reduction is limited because transistors become too leaky, and leakage can be about 40% of server chip power.",
     "source": {
       "type": "textbook",
@@ -401,18 +653,38 @@
     "lectureId": "lec-02",
     "sectionId": "1.8",
     "type": "mcq",
-    "topics": ["performance", "concepts"],
-    "concepts": ["multicore", "power-wall"],
+    "topics": [
+      "performance",
+      "concepts"
+    ],
+    "concepts": [
+      "multicore",
+      "power-wall"
+    ],
     "difficulty": "easy",
     "marks": 2,
     "questionText": "According to §1.8, what primarily drove the computer industry to switch from uniprocessors to multicore microprocessors?",
     "options": [
-      { "id": "a", "text": "The power wall limited further clock-rate increases and cooling, so architects placed multiple processors (cores) on one chip." },
-      { "id": "b", "text": "Compilers could no longer translate sequential programs into machine instructions." },
-      { "id": "c", "text": "Silicon wafers became too small to hold a single processor die." },
-      { "id": "d", "text": "DRAM became faster than SRAM, making caches unnecessary." }
+      {
+        "id": "a",
+        "text": "The power wall limited further clock-rate increases and cooling, so architects placed multiple processors (cores) on one chip."
+      },
+      {
+        "id": "b",
+        "text": "Compilers could no longer translate sequential programs into machine instructions."
+      },
+      {
+        "id": "c",
+        "text": "Silicon wafers became too small to hold a single processor die."
+      },
+      {
+        "id": "d",
+        "text": "DRAM became faster than SRAM, making caches unnecessary."
+      }
     ],
-    "correctOptionIds": ["a"],
+    "correctOptionIds": [
+      "a"
+    ],
     "explanation": "Section 1.8 explains that after designers hit the power wall, the industry changed course: since 2006 desktop and server companies have shipped microprocessors with multiple processors per chip, called cores. The benefit is often more on throughput than on single-program response time.",
     "source": {
       "type": "textbook",
@@ -430,19 +702,39 @@
     "lectureId": "lec-02",
     "sectionId": "1.8",
     "type": "mcq",
-    "topics": ["performance", "concepts"],
-    "concepts": ["amdahl", "parallel-speedup"],
+    "topics": [
+      "performance",
+      "concepts"
+    ],
+    "concepts": [
+      "amdahl",
+      "parallel-speedup"
+    ],
     "difficulty": "medium",
     "marks": 2,
     "questionText": "A program spends 60% of its execution time in a portion that can be parallelized perfectly, while the remaining 40% is strictly serial. What is the maximum theoretical speedup of the program over single-core execution, even if an unlimited number of processors are available?",
     "options": [
-      { "id": "a", "text": "About 1.67 times" },
-      { "id": "b", "text": "2.5 times" },
-      { "id": "c", "text": "4 times" },
-      { "id": "d", "text": "6 times" }
+      {
+        "id": "a",
+        "text": "About 1.67 times"
+      },
+      {
+        "id": "b",
+        "text": "2.5 times"
+      },
+      {
+        "id": "c",
+        "text": "4 times"
+      },
+      {
+        "id": "d",
+        "text": "6 times"
+      }
     ],
-    "correctOptionIds": ["b"],
-    "explanation": "Amdahl's law gives speedup S(N) = 1 / ((1 - f) + f/N), where f = 0.6 is the parallelizable fraction. As N approaches infinity, f/N approaches 0, so the maximum speedup is 1 / (1 - 0.6) = 1 / 0.4 = 2.5. The serial 40% sets an absolute limit of 2.5 times.",
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Amdahl's law gives speedup S(N) = 1 / ((1 - f) + f/N), where f = 0.6 is the parallelizable fraction. As N approaches infinity, f/N approaches 0, so the maximum speedup is 1 / (1 - 0.6) = 1 / 0.4 = 2.5. The serial 40% sets an absolute limit of 2.5 times.\n\n```visual\ncoa-amdahl\n```\n",
     "source": {
       "type": "reframed",
       "section": "§1.10",
@@ -459,20 +751,42 @@
     "lectureId": "lec-02",
     "sectionId": "1.8",
     "type": "essay",
-    "topics": ["performance", "concepts"],
-    "concepts": ["amdahl", "parallel-speedup", "scaling"],
+    "topics": [
+      "performance",
+      "concepts"
+    ],
+    "concepts": [
+      "amdahl",
+      "parallel-speedup",
+      "scaling"
+    ],
     "difficulty": "hard",
     "marks": 8,
     "timeLimitMinutes": 12,
     "questionText": "A program runs in 200 seconds on a single processor. Of that time, 160 seconds are spent in a section that can be parallelized perfectly across any number of cores, while the remaining 40 seconds are strictly serial.\n(a) What is the parallelizable fraction f of the original execution time?\n(b) Using Amdahl's law, S(N) = 1 / ((1 - f) + f/N), find the speedup and execution time when the parallelizable section is run on 4 cores.\n(c) Find the maximum speedup achievable as the number of cores approaches infinity.\n(d) A colleague claims the program can be made 6 times faster on this machine. Is that possible? Justify your answer using the serial portion.",
     "modelAnswer": "(a) The parallelizable fraction is f = 160 / 200 = 0.8 (80%), and the serial fraction is 1 - f = 40 / 200 = 0.2 (20%).\n(b) With N = 4 cores: S(4) = 1 / ((1 - 0.8) + 0.8/4) = 1 / (0.2 + 0.2) = 1 / 0.4 = 2.5. The execution time is 200 s / 2.5 = 80 s (equivalently, 40 s serial + 160/4 = 40 s parallel = 80 s).\n(c) As N approaches infinity, f/N approaches 0, so S_max = 1 / (1 - f) = 1 / 0.2 = 5. Even with infinitely many cores, the program cannot finish faster than the 40 s serial portion.\n(d) A 6-times speedup is impossible. The 40 s serial portion cannot be parallelized and alone requires 40 s, so the minimum possible execution time is 40 s and the maximum speedup is 200 / 40 = 5. Achieving 6 times would require 200 / 6 = 33.3 s, which is below the 40 s serial lower bound.",
-    "explanation": "Here f = 0.8, so Amdahl's law gives S(4) = 1 / (0.2 + 0.8/4) = 2.5 and a 4-core time of 80 s. As cores become unlimited, speedup is bounded by 1 / 0.2 = 5 (40 s minimum), so a 6-times speedup is impossible.",
+    "explanation": "Here f = 0.8, so Amdahl's law gives S(4) = 1 / (0.2 + 0.8/4) = 2.5 and a 4-core time of 80 s. As cores become unlimited, speedup is bounded by 1 / 0.2 = 5 (40 s minimum), so a 6-times speedup is impossible.\n\n```visual\ncoa-amdahl\n```\n",
     "markingScheme": [
-      { "criterion": "(a) Identifies f = 160 / 200 = 0.8 (and serial fraction 0.2)", "marks": 1 },
-      { "criterion": "(b) Substitutes correctly into Amdahl's law and obtains S(4) = 1 / 0.4 = 2.5", "marks": 2 },
-      { "criterion": "(b) Computes the 4-core execution time as 200 / 2.5 = 80 s (or 40 + 160/4 = 80 s)", "marks": 1 },
-      { "criterion": "(c) Takes the N -> infinity limit and obtains the maximum speedup 1 / (1 - f) = 5 (40 s minimum)", "marks": 2 },
-      { "criterion": "(d) States that a 6-times speedup is impossible and justifies it with the 40 s serial lower bound / 5-times upper bound", "marks": 2 }
+      {
+        "criterion": "(a) Identifies f = 160 / 200 = 0.8 (and serial fraction 0.2)",
+        "marks": 1
+      },
+      {
+        "criterion": "(b) Substitutes correctly into Amdahl's law and obtains S(4) = 1 / 0.4 = 2.5",
+        "marks": 2
+      },
+      {
+        "criterion": "(b) Computes the 4-core execution time as 200 / 2.5 = 80 s (or 40 + 160/4 = 80 s)",
+        "marks": 1
+      },
+      {
+        "criterion": "(c) Takes the N -> infinity limit and obtains the maximum speedup 1 / (1 - f) = 5 (40 s minimum)",
+        "marks": 2
+      },
+      {
+        "criterion": "(d) States that a 6-times speedup is impossible and justifies it with the 40 s serial lower bound / 5-times upper bound",
+        "marks": 2
+      }
     ],
     "commonMistakes": [
       "Substituting the 160 s directly as f instead of normalizing it to the 200 s total (f = 0.8).",
@@ -494,18 +808,39 @@
     "chapterId": "ch1",
     "sectionId": "1.9",
     "type": "mcq",
-    "topics": ["performance", "concepts"],
-    "concepts": ["spec", "benchmark", "geometric-mean"],
+    "topics": [
+      "performance",
+      "concepts"
+    ],
+    "concepts": [
+      "spec",
+      "benchmark",
+      "geometric-mean"
+    ],
     "difficulty": "medium",
     "marks": 2,
     "questionText": "In the SPEC CPU2006 benchmark suite discussed in §1.9, what is the SPECratio for an individual benchmark, and how is the single CINT2006 or CFP2006 summary value computed?",
     "options": [
-      { "id": "a", "text": "The measured computer's execution time divided by a reference computer's execution time; the summary is the arithmetic mean of the SPECratios." },
-      { "id": "b", "text": "The reference computer's execution time divided by the measured computer's execution time; the summary is the geometric mean of the SPECratios." },
-      { "id": "c", "text": "The measured clock rate divided by the reference clock rate; the summary is the harmonic mean of the clock-rate ratios." },
-      { "id": "d", "text": "The measured CPI divided by the reference CPI; the summary is the maximum SPECratio among all benchmarks." }
+      {
+        "id": "a",
+        "text": "The measured computer's execution time divided by a reference computer's execution time; the summary is the arithmetic mean of the SPECratios."
+      },
+      {
+        "id": "b",
+        "text": "The reference computer's execution time divided by the measured computer's execution time; the summary is the geometric mean of the SPECratios."
+      },
+      {
+        "id": "c",
+        "text": "The measured clock rate divided by the reference clock rate; the summary is the harmonic mean of the clock-rate ratios."
+      },
+      {
+        "id": "d",
+        "text": "The measured CPI divided by the reference CPI; the summary is the maximum SPECratio among all benchmarks."
+      }
     ],
-    "correctOptionIds": ["b"],
+    "correctOptionIds": [
+      "b"
+    ],
     "explanation": "Section 1.9 defines SPECratio as the reference execution time divided by the measured execution time, so larger values mean faster performance. The CINT2006 or CFP2006 summary is the geometric mean of the SPECratios, which gives the same relative answer regardless of the reference computer.",
     "source": {
       "type": "textbook",
@@ -522,18 +857,39 @@
     "chapterId": "ch1",
     "sectionId": "1.10",
     "type": "mcq",
-    "topics": ["performance", "concepts"],
-    "concepts": ["mips", "execution-time", "fallacies"],
+    "topics": [
+      "performance",
+      "concepts"
+    ],
+    "concepts": [
+      "mips",
+      "execution-time",
+      "fallacies"
+    ],
     "difficulty": "medium",
     "marks": 2,
     "questionText": "Computer A executes 12 billion instructions at 3 GHz with an average CPI of 1.2. Computer B executes 9 billion instructions at 3 GHz with an average CPI of 1.5. Which statement is correct?",
     "options": [
-      { "id": "a", "text": "Computer A has the higher MIPS rating and is faster." },
-      { "id": "b", "text": "Computer B has the higher MIPS rating and is faster." },
-      { "id": "c", "text": "Computer A has the higher MIPS rating, but Computer B is faster." },
-      { "id": "d", "text": "Both computers have the same MIPS rating because they use the same 3 GHz clock." }
+      {
+        "id": "a",
+        "text": "Computer A has the higher MIPS rating and is faster."
+      },
+      {
+        "id": "b",
+        "text": "Computer B has the higher MIPS rating and is faster."
+      },
+      {
+        "id": "c",
+        "text": "Computer A has the higher MIPS rating, but Computer B is faster."
+      },
+      {
+        "id": "d",
+        "text": "Both computers have the same MIPS rating because they use the same 3 GHz clock."
+      }
     ],
-    "correctOptionIds": ["c"],
+    "correctOptionIds": [
+      "c"
+    ],
     "explanation": "MIPS = clock rate / (CPI x 10^6), so A has 3000 / 1.2 = 2500 MIPS and B has 3000 / 1.5 = 2000 MIPS. However, CPU time = instruction count x CPI / clock rate gives A = 4.8 s and B = 4.5 s, so B is faster despite its lower MIPS rating. This is the pitfall of using MIPS, a subset of the performance equation, instead of execution time.",
     "source": {
       "type": "textbook",
@@ -550,16 +906,30 @@
     "chapterId": "ch1",
     "sectionId": "1.10",
     "type": "true_false",
-    "topics": ["concepts"],
-    "concepts": ["power", "utilization", "fallacies"],
+    "topics": [
+      "concepts"
+    ],
+    "concepts": [
+      "power",
+      "utilization",
+      "fallacies"
+    ],
     "difficulty": "medium",
     "marks": 1,
     "questionText": "According to §1.10, a server running at 10% utilization typically consumes about 10% of its peak power.",
     "options": [
-      { "id": "true", "text": "True" },
-      { "id": "false", "text": "False" }
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
     ],
-    "correctOptionIds": ["false"],
+    "correctOptionIds": [
+      "false"
+    ],
     "explanation": "Section 1.10 lists 'Computers at low utilization use little power' as a fallacy. Server workloads vary, but even the specially configured system with the best SPECpower result in 2012 still used 33% of peak power at 10% load, and field systems are worse; this motivates energy-proportional computing.",
     "source": {
       "type": "textbook",
@@ -576,8 +946,15 @@
     "chapterId": "ch1",
     "sectionId": "1.11",
     "type": "essay",
-    "topics": ["concepts", "performance"],
-    "concepts": ["isa", "execution-time", "parallelism"],
+    "topics": [
+      "concepts",
+      "performance"
+    ],
+    "concepts": [
+      "isa",
+      "execution-time",
+      "parallelism"
+    ],
     "difficulty": "medium",
     "marks": 7,
     "timeLimitMinutes": 10,
@@ -585,10 +962,22 @@
     "modelAnswer": "(a) The instruction set architecture (ISA) is the interface between the hardware and the lowest-level software. It specifies what programmers need to know to write correct machine-language programs, including instructions, registers, memory access, and I/O, while hiding the underlying implementation. Keeping the ISA constant lets many different implementations, with varying cost and performance, run identical software. The downside is that a fixed interface can make it harder to introduce innovations that require changing the ISA.\n(b) The only complete and reliable measure of performance is execution time (seconds per program), given by the product of instruction count, CPI, and clock cycle time. A rate such as MIPS counts millions of instructions per second, so it ignores what the instructions actually do, varies between programs on the same machine because CPI depends on instruction mix, and can even rank a slower computer higher if that computer executes more, simpler instructions. Only the product of instruction count, CPI, and clock cycle time reliably captures performance.\n(c) For decades clock rate and power rose together, but cooling limits created a power wall: power density and energy consumption made further rapid clock-rate increases impractical. Since about 2006, desktop and server companies have instead shipped multicore microprocessors with multiple processors (cores) per chip. This shift mainly improves throughput rather than single-program response time, so software developers must explicitly write parallel programs to benefit. Parallel programming is difficult because it requires finding parallel work, balancing load across cores, and managing synchronization and communication overhead, and Amdahl's law limits the speedup obtainable from any serial portion.",
     "explanation": "A strong answer explains the ISA as the hardware/software interface that hides implementation details while enabling many implementations to run the same software, uses CPU time = instruction count x CPI x clock cycle time to explain why MIPS can mislead, and links the power wall to the multicore shift and the need for explicitly parallel, load-balanced software.",
     "markingScheme": [
-      { "criterion": "(a) Identifies the ISA as the hardware/software interface, explains that it hides implementation details, and notes that a constant ISA lets many implementations run identical software (with the possible downside of constraining interface-changing innovation)", "marks": 2 },
-      { "criterion": "(b) Uses CPU time = instruction count x CPI x clock cycle time and explains at least two reasons MIPS can mislead (ignores instruction capabilities, varies by program/CPI, can rank a slower machine higher)", "marks": 2 },
-      { "criterion": "(c) Explains that power/cooling limits ended rapid clock-rate growth and drove the move to multiple cores per chip", "marks": 1 },
-      { "criterion": "(c) Explains the software implication: performance gains now require explicitly parallel programs, with challenges such as load balancing, synchronization, and communication overhead (or Amdahl's-law serial limits)", "marks": 2 }
+      {
+        "criterion": "(a) Identifies the ISA as the hardware/software interface, explains that it hides implementation details, and notes that a constant ISA lets many implementations run identical software (with the possible downside of constraining interface-changing innovation)",
+        "marks": 2
+      },
+      {
+        "criterion": "(b) Uses CPU time = instruction count x CPI x clock cycle time and explains at least two reasons MIPS can mislead (ignores instruction capabilities, varies by program/CPI, can rank a slower machine higher)",
+        "marks": 2
+      },
+      {
+        "criterion": "(c) Explains that power/cooling limits ended rapid clock-rate growth and drove the move to multiple cores per chip",
+        "marks": 1
+      },
+      {
+        "criterion": "(c) Explains the software implication: performance gains now require explicitly parallel programs, with challenges such as load balancing, synchronization, and communication overhead (or Amdahl's-law serial limits)",
+        "marks": 2
+      }
     ],
     "commonMistakes": [
       "Treating the ISA as a physical hardware component or claiming all implementations of one ISA have identical performance.",

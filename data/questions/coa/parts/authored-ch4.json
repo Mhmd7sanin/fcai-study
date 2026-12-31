@@ -123,7 +123,7 @@
     "correctOptionIds": [
       "a"
     ],
-    "explanation": "A MIPS branch offset is a word offset relative to the instruction following the branch (PC + 4). The datapath therefore sign-extends the 16-bit offset, shifts it left by 2, and adds it to PC + 4 in a dedicated branch adder. Option (c) describes jump addressing, not a branch target.",
+    "explanation": "A MIPS branch offset is a word offset relative to the instruction following the branch (PC + 4). The datapath therefore sign-extends the 16-bit offset, shifts it left by 2, and adds it to PC + 4 in a dedicated branch adder. Option (c) describes jump addressing, not a branch target.\n\n```visual\ncoa-datapath\n```\n",
     "source": {
       "type": "textbook",
       "section": "§4.3",
@@ -525,7 +525,7 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "Under ideal conditions with balanced stages and many instructions, pipelining speedup is approximately the number of pipe stages. Real speedups fall short because stages may be unbalanced, pipeline registers add overhead, and hazards introduce stalls.",
+    "explanation": "Under ideal conditions with balanced stages and many instructions, pipelining speedup is approximately the number of pipe stages. Real speedups fall short because stages may be unbalanced, pipeline registers add overhead, and hazards introduce stalls.\n\n```visual\ncoa-pipeline\n```\n",
     "source": {
       "type": "textbook",
       "section": "§4.5",
@@ -588,7 +588,7 @@
       "d": "Correct: uniform, regular instruction encoding simplifies IF and ID in the pipeline.",
       "e": "Correct: ideal speedup is approximately the number of pipe stages; real speedup is less due to imbalance, overhead and hazards."
     },
-    "explanation": "Pipelining improves throughput, not single-instruction latency, and relies on pipeline registers to carry data and control between stages. Fixed-length MIPS instructions and balanced stages favor pipelining, with ideal speedup approximately equal to the number of stages.",
+    "explanation": "Pipelining improves throughput, not single-instruction latency, and relies on pipeline registers to carry data and control between stages. Fixed-length MIPS instructions and balanced stages favor pipelining, with ideal speedup approximately equal to the number of stages.\n\n```visual\ncoa-pipeline\n```\n",
     "source": {
       "type": "textbook",
       "section": "§4.5",
@@ -738,7 +738,7 @@
     "correctOptionIds": [
       "a"
     ],
-    "explanation": "When `and` is in EX, `sub` is in MEM, so `sub`'s ALU result is in EX/MEM. The forwarding unit detects EX/MEM.RegisterRd = ID/EX.RegisterRs (=$2) with RegWrite asserted and forwards the EX/MEM ALU result to the ALU input, avoiding a stall.",
+    "explanation": "When `and` is in EX, `sub` is in MEM, so `sub`'s ALU result is in EX/MEM. The forwarding unit detects EX/MEM.RegisterRd = ID/EX.RegisterRs (=$2) with RegWrite asserted and forwards the EX/MEM ALU result to the ALU input, avoiding a stall.\n\n```visual\ncoa-hazard\n```\n",
     "source": {
       "type": "textbook",
       "section": "§4.7",
@@ -786,7 +786,7 @@
     "correctOptionIds": [
       "a"
     ],
-    "explanation": "This is a load-use data hazard: `lw` reads memory in MEM while the next instruction needs the value at the start of EX. With forwarding, the hazard detection unit stalls one cycle and then the load value is forwarded from MEM/WB to EX. Without forwarding, an additional stall cycle would be needed.",
+    "explanation": "This is a load-use data hazard: `lw` reads memory in MEM while the next instruction needs the value at the start of EX. With forwarding, the hazard detection unit stalls one cycle and then the load value is forwarded from MEM/WB to EX. Without forwarding, an additional stall cycle would be needed.\n\n```visual\ncoa-hazard\n```\n",
     "source": {
       "type": "textbook",
       "section": "§4.7",
@@ -827,7 +827,7 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "The hazard detection unit operates in ID. It freezes the PC and IF/ID registers so the IF and ID instructions are held, and zeroes all control signals in ID/EX; that instruction then moves down the pipeline as a nop (bubble) that writes no register or memory.",
+    "explanation": "The hazard detection unit operates in ID. It freezes the PC and IF/ID registers so the IF and ID instructions are held, and zeroes all control signals in ID/EX; that instruction then moves down the pipeline as a nop (bubble) that writes no register or memory.\n\n```visual\ncoa-hazard\n```\n",
     "source": {
       "type": "textbook",
       "section": "§4.7",

@@ -63,3 +63,5 @@ web/tsconfig.tsbuildinfo
 web/test-results/
 web/playwright-report/
 web/blob-report/
+subjects/math3
+

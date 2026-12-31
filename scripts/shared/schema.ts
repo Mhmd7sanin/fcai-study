@@ -14,7 +14,9 @@ export const SOURCE_TYPES = [
   "reframed",
   "new",
 ] as const;
-export const CHAPTER_IDS = ["ch1", "ch2", "ch4", "ch5"] as const;
+// Chapter ids are per subject and declared in data/subjects/<id>.subject.json
+// (CAO: ch1, ch2, ch4, ch5 · OS: ch1, ch2, ch3, ch5, ch6, ch8, ch9).
+export const CHAPTER_ID_PATTERN = /^ch[0-9]+$/;
 
 const isoDate = z.string().min(10);
 
@@ -41,7 +43,7 @@ export const SourceRefSchema = z
 const baseFields = {
   id: z.string().regex(/^[a-z0-9][a-z0-9-]+$/),
   subjectId: z.string().min(1),
-  chapterId: z.enum(CHAPTER_IDS),
+  chapterId: z.string().regex(CHAPTER_ID_PATTERN, "chapterId must look like ch<number>"),
   lectureId: z.string().min(1).optional(),
   sectionId: z.string().min(1).optional(),
   topics: z.array(z.string().min(1)).min(1),

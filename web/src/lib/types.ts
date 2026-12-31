@@ -75,6 +75,8 @@ export interface Material {
   url?: string;
   pageCount?: number;
   description?: string;
+  /** Lecturer/presenter of this material (e.g. the lecture-slide author). */
+  instructor?: string;
   chapterIds?: string[];
   lectureId?: string;
   chapterId?: string;
@@ -106,6 +108,10 @@ export interface ExamDef {
 export interface MockSlot {
   topics: string[];
   label: string;
+  /** Question kind this slot draws from; defaults to long-form essay. */
+  kind?: "essay" | "mcq" | "true_false";
+  /** How many questions to draw (objective sections); defaults to 1. */
+  count?: number;
 }
 
 export interface MockTemplate {

@@ -1,0 +1,75 @@
+{
+  "subjectId": "os",
+  "guides": [
+    {
+      "id": "os-ch1-introduction",
+      "title": "Chapter 1 — Introduction",
+      "chapterId": "ch1",
+      "sectionRange": "1.1–1.12",
+      "description": "What an operating system is and what it does: the layered computer system, interrupts and I/O, the storage hierarchy and caching, multiprocessor and clustered architectures, multiprogramming and time sharing, dual-mode operation and the timer, resource management, protection and security, computing environments, and open-source operating systems.",
+      "generatedAt": "2026-12-31T00:00:00Z",
+      "pdfUrl": "/content/os/study-guides/os-ch1-introduction.pdf",
+      "pageCount": 20
+    },
+    {
+      "id": "os-ch2-os-structures",
+      "title": "Chapter 2 — Operating-System Structures",
+      "chapterId": "ch2",
+      "sectionRange": "2.1–2.7, 2.10",
+      "description": "How an operating system presents itself to programs and users: the services it provides, the command-line and graphical interfaces, the system-call gateway and its three parameter-passing methods, system programs, design goals, the classic kernel structures, and the boot sequence.",
+      "generatedAt": "2026-12-31T00:00:00Z",
+      "pdfUrl": "/content/os/study-guides/os-ch2-os-structures.pdf",
+      "pageCount": 22
+    },
+    {
+      "id": "os-ch3-processes",
+      "title": "Chapter 3 — Processes",
+      "chapterId": "ch3",
+      "sectionRange": "3.1–3.6",
+      "description": "From the program-in-execution model and its five-state life cycle to scheduling queues, fork/exec/wait, and the IPC mechanisms that let processes cooperate.",
+      "generatedAt": "2026-12-31T00:00:00Z",
+      "pdfUrl": "/content/os/study-guides/os-ch3-processes.pdf",
+      "pageCount": 22
+    },
+    {
+      "id": "os-ch5-synchronization",
+      "title": "Chapter 5 — Process Synchronization",
+      "chapterId": "ch5",
+      "sectionRange": "5.1–5.7",
+      "description": "Why concurrent access to shared data goes wrong, how Peterson's solution, hardware atomics, mutex locks and semaphores put it right, and how the three classic synchronization problems are solved — with exam-ready pseudocode throughout.",
+      "generatedAt": "2026-12-31T00:00:00Z",
+      "pdfUrl": "/content/os/study-guides/os-ch5-synchronization.pdf",
+      "pageCount": 22
+    },
+    {
+      "id": "os-ch6-cpu-scheduling",
+      "title": "Chapter 6 — CPU Scheduling",
+      "chapterId": "ch6",
+      "sectionRange": "6.1–6.3, 6.5, 6.8",
+      "description": "How the operating system keeps the CPU busy: the CPU–I/O burst cycle, the scheduler and dispatcher path, FCFS, SJF/SRTF, priority and round-robin worked on one process set, multilevel queues, multiprocessor scheduling, and how to evaluate scheduling algorithms.",
+      "generatedAt": "2026-12-31T00:00:00Z",
+      "pdfUrl": "/content/os/study-guides/os-ch6-cpu-scheduling.pdf",
+      "pageCount": 21
+    },
+    {
+      "id": "os-ch8-main-memory",
+      "title": "Chapter 8 — Main Memory",
+      "chapterId": "ch8",
+      "sectionRange": "8.1–8.6",
+      "description": "How the operating system gives each process its own address space: address binding and the MMU, swapping, contiguous allocation with first-fit, best-fit and worst-fit, segmentation, paging with the TLB and effective access time, and the page-table structures that keep large address spaces manageable.",
+      "generatedAt": "2026-12-31T00:00:00Z",
+      "pdfUrl": "/content/os/study-guides/os-ch8-main-memory.pdf",
+      "pageCount": 22
+    },
+    {
+      "id": "os-ch9-virtual-memory",
+      "title": "Chapter 9 — Virtual Memory",
+      "chapterId": "ch9",
+      "sectionRange": "9.1–9.6",
+      "description": "How demand paging, copy-on-write, page replacement, frame allocation and the working-set model let a program run without ever being fully in memory — with every frame trace counted fault by fault.",
+      "generatedAt": "2026-12-31T00:00:00Z",
+      "pdfUrl": "/content/os/study-guides/os-ch9-virtual-memory.pdf",
+      "pageCount": 20
+    }
+  ]
+}

@@ -56,6 +56,7 @@ const MaterialsIndexSchema = z.object({
       text: z.string().optional(),
       pageCount: z.number().int().positive().optional(),
       chapterIds: z.array(z.string()).optional(),
+      instructor: z.string().min(1).optional(),
     })
   ),
 });
@@ -82,7 +83,14 @@ const ExamsIndexSchema = z.object({
       description: z.string().min(1),
       durationMinutes: z.number().int().positive(),
       slots: z
-        .array(z.object({ topics: z.array(z.string()).min(1), label: z.string().min(1) }))
+        .array(
+          z.object({
+            topics: z.array(z.string()).min(1),
+            label: z.string().min(1),
+            kind: z.enum(["essay", "mcq", "true_false"]).optional(),
+            count: z.number().int().positive().optional(),
+          })
+        )
         .min(1),
     })
   ),
@@ -252,6 +260,23 @@ async function validateSubject(subject: z.infer<typeof SubjectSchema>) {
         fail(
           `${id} generation: template duration ${exams.mockTemplates[0]?.durationMinutes} min != ${sourceId} duration ${source.durationMinutes} min — update the template to match the professor's final`
         );
+      }
+    }
+    // Per-subject exam-structure spec: the real paper format the mock blueprint
+    // mirrors (data/exams/<id>/exam-structure.json). derivedFromExams must point
+    // at exams in this index.
+    const structurePath = path.join(DATA, "exams", id, "exam-structure.json");
+    if (!fs.existsSync(structurePath)) {
+      warn(`${id}: exam-structure.json missing — record the paper format the mock blueprint mirrors`);
+    } else {
+      try {
+        const structure = readJson(structurePath) as { subjectId?: string; derivedFromExams?: string[] };
+        if (structure.subjectId !== id) fail(`${id} exam-structure: subjectId mismatch`);
+        for (const ref of structure.derivedFromExams ?? []) {
+          if (!examById.has(ref)) fail(`${id} exam-structure: derivedFromExams unknown exam ${ref}`);
+        }
+      } catch {
+        fail(`${id} exam-structure: unreadable JSON`);
       }
     }
     const predefinedMocks = exams.exams.filter((e) => e.group === "mock");

@@ -10,7 +10,10 @@
 > UI kit (no shadcn/ui, Motion, Recharts or date-fns), persistence is Dexie only (no
 > localStorage), raw materials live in `subjects/coa/` (subject code `coa`, not
 > `computer-architecture`), the CAO exam date is 5 Jan 2027 09:00–11:00 Cairo time, and the
-> roadmap was executed as 13 vertical slices. For the as-built state see
+> roadmap was executed as 13 vertical slices. **Update (2026-12-31):** the second subject,
+> Operating Systems (`os`, CS341), was completed on the same pipeline — 326 questions,
+> 7 visual guides, 7 historical papers and mixed-format mocks — plus a native markdown
+> diagram system (`visual`/`gantt`/`memmap`/`bits` fences). For the as-built state see
 > [`docs/implementation/progress.md`](docs/implementation/progress.md),
 > [`docs/decisions/architecture-decisions.md`](docs/decisions/architecture-decisions.md) and
 > [`docs/research/technology-evaluation.md`](docs/research/technology-evaluation.md).

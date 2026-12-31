@@ -1,17 +1,18 @@
 {
   "id": "os",
-  "status": "coming-soon",
+  "status": "available",
   "order": 2,
   "name": "Operating Systems",
   "shortName": "OS",
   "icon": "layers",
   "accent": "rust",
   "courseCode": "CS341",
-  "description": "Processes, threads, scheduling, synchronization, memory management and file systems. Content will be added after the Computer Architecture subject is validated.",
+  "description": "Processes, IPC, synchronization, CPU scheduling, main memory and virtual memory — built from Prof. Khaled Wassif's lectures, labs and past papers.",
   "academicYear": "3",
   "semester": "Fall 2026/2027",
   "departmentId": "computer-science",
-  "organizationType": "mixed",
+  "organizationType": "chapter",
+  "professor": "Khaled Wassif",
   "examSchedule": {
     "examDate": "2027-01-02T09:00:00+02:00",
     "examEnd": "2027-01-02T11:00:00+02:00",
@@ -20,8 +21,146 @@
     "slot": "9:00 – 11:00",
     "source": "Final Exams Schedule General Programs - Fall 2026-2027 - V1.pdf"
   },
-  "chapters": [],
-  "lectures": [],
-  "labs": [],
+  "syllabus": {
+    "source": "Exam syllabus.txt",
+    "summary": "Ch 1, 2, 3, 5, 6, 8, 9 as listed · exam follows the Midterm 2026 style: T/F, complete, MCQ, problems and Ch 5 pseudocode · MCQ/T-F/complete worth 15–20 marks"
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "number": 1,
+      "title": "Introduction",
+      "range": "1.1–1.12",
+      "coverageExemptSections": [
+        "1.10"
+      ],
+      "sections": [
+        { "id": "1.1", "title": "What Operating Systems Do" },
+        { "id": "1.2", "title": "Computer-System Organization" },
+        { "id": "1.3", "title": "Computer-System Architecture" },
+        { "id": "1.4", "title": "Operating-System Structure" },
+        { "id": "1.5", "title": "Operating-System Operations" },
+        { "id": "1.6", "title": "Process Management" },
+        { "id": "1.7", "title": "Memory Management" },
+        { "id": "1.8", "title": "Storage Management" },
+        { "id": "1.9", "title": "Protection and Security" },
+        { "id": "1.10", "title": "Kernel Data Structures" },
+        { "id": "1.11", "title": "Computing Environments" },
+        { "id": "1.12", "title": "Open-Source Operating Systems" }
+      ]
+    },
+    {
+      "id": "ch2",
+      "number": 2,
+      "title": "Operating-System Structures",
+      "range": "2.1–2.7, 2.10",
+      "excludedSections": [
+        "2.8",
+        "2.9"
+      ],
+      "sections": [
+        { "id": "2.1", "title": "Operating-System Services" },
+        { "id": "2.2", "title": "User and Operating-System Interface" },
+        { "id": "2.3", "title": "System Calls" },
+        { "id": "2.4", "title": "Types of System Calls" },
+        { "id": "2.5", "title": "System Programs" },
+        { "id": "2.6", "title": "Operating-System Design and Implementation" },
+        { "id": "2.7", "title": "Operating-System Structure" },
+        { "id": "2.10", "title": "System Boot" }
+      ]
+    },
+    {
+      "id": "ch3",
+      "number": 3,
+      "title": "Processes",
+      "range": "3.1–3.6",
+      "sections": [
+        { "id": "3.1", "title": "Process Concept" },
+        { "id": "3.2", "title": "Process Scheduling" },
+        { "id": "3.3", "title": "Operations on Processes" },
+        { "id": "3.4", "title": "Interprocess Communication" },
+        { "id": "3.5", "title": "Examples of IPC Systems" },
+        { "id": "3.6", "title": "Communication in Client–Server Systems" }
+      ]
+    },
+    {
+      "id": "ch5",
+      "number": 5,
+      "title": "Process Synchronization",
+      "range": "5.1–5.7",
+      "sections": [
+        { "id": "5.1", "title": "Background" },
+        { "id": "5.2", "title": "The Critical-Section Problem" },
+        { "id": "5.3", "title": "Peterson's Solution" },
+        { "id": "5.4", "title": "Synchronization Hardware" },
+        { "id": "5.5", "title": "Mutex Locks" },
+        { "id": "5.6", "title": "Semaphores" },
+        { "id": "5.7", "title": "Classic Problems of Synchronization" }
+      ]
+    },
+    {
+      "id": "ch6",
+      "number": 6,
+      "title": "CPU Scheduling",
+      "range": "6.1–6.3, 6.5, 6.8",
+      "excludedSections": [
+        "6.4",
+        "6.6",
+        "6.7"
+      ],
+      "sections": [
+        { "id": "6.1", "title": "Basic Concepts" },
+        { "id": "6.2", "title": "Scheduling Criteria" },
+        { "id": "6.3", "title": "Scheduling Algorithms" },
+        { "id": "6.5", "title": "Multiple-Processor Scheduling" },
+        { "id": "6.8", "title": "Algorithm Evaluation" }
+      ]
+    },
+    {
+      "id": "ch8",
+      "number": 8,
+      "title": "Main Memory",
+      "range": "8.1–8.6",
+      "sections": [
+        { "id": "8.1", "title": "Background" },
+        { "id": "8.2", "title": "Swapping" },
+        { "id": "8.3", "title": "Contiguous Memory Allocation" },
+        { "id": "8.4", "title": "Segmentation" },
+        { "id": "8.5", "title": "Paging" },
+        { "id": "8.6", "title": "Structure of the Page Table" }
+      ]
+    },
+    {
+      "id": "ch9",
+      "number": 9,
+      "title": "Virtual Memory",
+      "range": "9.1–9.6",
+      "sections": [
+        { "id": "9.1", "title": "Background" },
+        { "id": "9.2", "title": "Demand Paging" },
+        { "id": "9.3", "title": "Copy-on-Write" },
+        { "id": "9.4", "title": "Page Replacement" },
+        { "id": "9.5", "title": "Allocation of Frames" },
+        { "id": "9.6", "title": "Thrashing" }
+      ]
+    }
+  ],
+  "lectures": [
+    { "id": "lec-01", "title": "Chapter 1 — Introduction", "chapterId": "ch1" },
+    { "id": "lec-02", "title": "Chapter 2 — Operating-System Structures", "chapterId": "ch2" },
+    { "id": "lec-03", "title": "Chapter 3 — Processes", "chapterId": "ch3" },
+    { "id": "lec-04", "title": "Chapter 5 — Process Synchronization", "chapterId": "ch5" },
+    { "id": "lec-05", "title": "Chapter 6 — CPU Scheduling", "chapterId": "ch6" },
+    { "id": "lec-06", "title": "Chapter 8 — Main Memory", "chapterId": "ch8" },
+    { "id": "lec-07", "title": "Chapter 9 — Virtual Memory", "chapterId": "ch9" }
+  ],
+  "labs": [
+    { "id": "lab-1", "title": "Lab 1 — Intro to OS & Linux Commands" },
+    { "id": "lab-2", "title": "Lab 2 — Threads" },
+    { "id": "lab-3", "title": "Lab 3 — Synchronization" },
+    { "id": "lab-4", "title": "Lab 4 — CPU Scheduling" },
+    { "id": "lab-5", "title": "Lab 5 — Memory Management" },
+    { "id": "lab-6", "title": "Lab 6 — Memory Management (Paging)" }
+  ],
   "questionBankVersion": 1
 }

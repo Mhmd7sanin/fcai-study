@@ -1,4 +1,4 @@
-#import "lib/guide.typ": *
+#import "../lib/guide.typ": *
 
 #show: guide-doc.with(
   chapter-label: "Chapter 2",

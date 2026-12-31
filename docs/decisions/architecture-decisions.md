@@ -74,9 +74,15 @@ Motion in the Phase 0 plan to a project-owned UI kit) are recorded with their fi
 
 ## ADR-07 — Subjects as configuration + datasets; subject code IDs
 
-- **Decision:** Subject key `coa` (computer architecture) and `os` (coming soon) is used
-  everywhere: `data/**/coa`, `subjects/coa`, `/subjects/coa/…`, question ids `coa-…`.
+- **Decision:** Subject key `coa` (computer architecture) and `os` (operating systems) is used
+  everywhere: `data/**/coa`, `data/**/os`, `subjects/coa`, `subjects/os`, `/subjects/<id>/…`,
+  question ids `<id>-…`.
   Adding a subject means adding `data/subjects/<id>.subject.json` plus datasets — no code.
+  **Update (2026-12-31):** `os` graduated from the coming-soon placeholder to a fully shipped
+  second subject (7 chapters, 7 Typst guides, 326 questions, 7 historical papers, mixed
+  objective+written mock template); the same config-driven flow required no page-code changes,
+  confirming the decision. Per-subject `exam-structure.json` files were added to record each
+  subject's real paper format.
   `web/scripts/sync-content.mjs` copies `data/` + `subjects/` into `web/src/content` and
   `web/public/content` and writes a typed registry (`src/content/index.ts`).
 - **Consequences:** Generated content is gitignored and rebuilt by pre-hooks; raw uploads

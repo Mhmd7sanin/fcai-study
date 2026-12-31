@@ -1,7 +1,7 @@
 {
   "subjectId": "coa",
   "version": 2,
-  "generatedAt": "2026-12-28T15:26:47.236Z",
+  "generatedAt": "2026-12-31T03:35:05.160Z",
   "questions": [
     {
       "id": "coa-ch1-001",
@@ -337,7 +337,7 @@
       "correctOptionIds": [
         "b"
       ],
-      "explanation": "CPU time = instruction count x CPI / clock rate. The program executes 5 x 10^8 x 1.6 = 8 x 10^8 clock cycles, and dividing by 2 x 10^9 cycles per second gives 0.4 seconds.",
+      "explanation": "CPU time = instruction count x CPI / clock rate. The program executes 5 x 10^8 x 1.6 = 8 x 10^8 clock cycles, and dividing by 2 x 10^9 cycles per second gives 0.4 seconds.\n\n```visual\ncoa-cpu-time\n```\n",
       "source": {
         "type": "textbook",
         "section": "§1.6",
@@ -385,7 +385,7 @@
       "correctOptionIds": [
         "a"
       ],
-      "explanation": "CPU time = instruction count x CPI / clock rate. Per instruction, A needs 1.5 / (1.2 x 10^9) = 1.25 ns while B needs 2.5 / (1.6 x 10^9) = 1.5625 ns. The ratio is 1.5625 / 1.25 = 1.25, so A is about 1.25 times as fast as B.",
+      "explanation": "CPU time = instruction count x CPI / clock rate. Per instruction, A needs 1.5 / (1.2 x 10^9) = 1.25 ns while B needs 2.5 / (1.6 x 10^9) = 1.5625 ns. The ratio is 1.5625 / 1.25 = 1.25, so A is about 1.25 times as fast as B.\n\n```visual\ncoa-cpu-time\n```\n",
       "source": {
         "type": "textbook",
         "section": "§1.6",
@@ -526,7 +526,7 @@
       "timeLimitMinutes": 12,
       "questionText": "A compiler team is comparing two code sequences for the same high-level statement on a processor with a 2 GHz clock. The processor has three instruction classes with these CPIs: class A = 1, class B = 2, class C = 3.\nSequence 1 uses 1 class-A, 2 class-B, and 2 class-C instructions.\nSequence 2 uses 3 class-A, 2 class-B, and 1 class-C instructions.\n(a) Find the instruction count and average CPI of each sequence.\n(b) Find the number of clock cycles and the CPU time of each sequence.\n(c) Which sequence is faster, and by what factor? Explain briefly why the sequence with more instructions can be faster.",
       "modelAnswer": "The instruction classes have CPIs 1, 2, and 3, and the clock rate is 2 GHz (clock cycle time = 0.5 ns).\n(a) Sequence 1: 1 + 2 + 2 = 5 instructions. Its clock cycles are (1 x 1) + (2 x 2) + (2 x 3) = 1 + 4 + 6 = 11 cycles, so average CPI = 11 / 5 = 2.2. Sequence 2: 3 + 2 + 1 = 6 instructions. Its clock cycles are (3 x 1) + (2 x 2) + (1 x 3) = 3 + 4 + 3 = 10 cycles, so average CPI = 10 / 6 = 5/3 = 1.67 (approximately).\n(b) CPU time = clock cycles / clock rate. Sequence 1: 11 / (2 x 10^9) = 5.5 x 10^-9 s = 5.5 ns. Sequence 2: 10 / (2 x 10^9) = 5.0 x 10^-9 s = 5.0 ns.\n(c) Sequence 2 is faster by 11 / 10 = 1.1 times (5.5 ns / 5.0 ns = 1.1). Although Sequence 2 executes 6 instructions instead of 5, it uses more of the low-CPI class-A instructions and needs only 10 clock cycles versus 11. Its lower CPI more than offsets the extra instruction, because CPU time depends on instruction count x CPI x clock cycle time, not on instruction count alone.",
-      "explanation": "Sequence 1 has 5 instructions, 11 cycles, CPI 2.2, and 5.5 ns; Sequence 2 has 6 instructions, 10 cycles, CPI 1.67, and 5.0 ns. Sequence 2 is faster by 1.1 times because its lower average CPI outweighs its extra instruction.",
+      "explanation": "Sequence 1 has 5 instructions, 11 cycles, CPI 2.2, and 5.5 ns; Sequence 2 has 6 instructions, 10 cycles, CPI 1.67, and 5.0 ns. Sequence 2 is faster by 1.1 times because its lower average CPI outweighs its extra instruction.\n\n```visual\ncoa-cpu-time\n```\n",
       "markingScheme": [
         {
           "criterion": "Sequence 1: instruction count 5 and average CPI 2.2 (11 clock cycles)",
@@ -738,7 +738,7 @@
       "correctOptionIds": [
         "b"
       ],
-      "explanation": "Amdahl's law gives speedup S(N) = 1 / ((1 - f) + f/N), where f = 0.6 is the parallelizable fraction. As N approaches infinity, f/N approaches 0, so the maximum speedup is 1 / (1 - 0.6) = 1 / 0.4 = 2.5. The serial 40% sets an absolute limit of 2.5 times.",
+      "explanation": "Amdahl's law gives speedup S(N) = 1 / ((1 - f) + f/N), where f = 0.6 is the parallelizable fraction. As N approaches infinity, f/N approaches 0, so the maximum speedup is 1 / (1 - 0.6) = 1 / 0.4 = 2.5. The serial 40% sets an absolute limit of 2.5 times.\n\n```visual\ncoa-amdahl\n```\n",
       "source": {
         "type": "reframed",
         "section": "§1.10",
@@ -769,7 +769,7 @@
       "timeLimitMinutes": 12,
       "questionText": "A program runs in 200 seconds on a single processor. Of that time, 160 seconds are spent in a section that can be parallelized perfectly across any number of cores, while the remaining 40 seconds are strictly serial.\n(a) What is the parallelizable fraction f of the original execution time?\n(b) Using Amdahl's law, S(N) = 1 / ((1 - f) + f/N), find the speedup and execution time when the parallelizable section is run on 4 cores.\n(c) Find the maximum speedup achievable as the number of cores approaches infinity.\n(d) A colleague claims the program can be made 6 times faster on this machine. Is that possible? Justify your answer using the serial portion.",
       "modelAnswer": "(a) The parallelizable fraction is f = 160 / 200 = 0.8 (80%), and the serial fraction is 1 - f = 40 / 200 = 0.2 (20%).\n(b) With N = 4 cores: S(4) = 1 / ((1 - 0.8) + 0.8/4) = 1 / (0.2 + 0.2) = 1 / 0.4 = 2.5. The execution time is 200 s / 2.5 = 80 s (equivalently, 40 s serial + 160/4 = 40 s parallel = 80 s).\n(c) As N approaches infinity, f/N approaches 0, so S_max = 1 / (1 - f) = 1 / 0.2 = 5. Even with infinitely many cores, the program cannot finish faster than the 40 s serial portion.\n(d) A 6-times speedup is impossible. The 40 s serial portion cannot be parallelized and alone requires 40 s, so the minimum possible execution time is 40 s and the maximum speedup is 200 / 40 = 5. Achieving 6 times would require 200 / 6 = 33.3 s, which is below the 40 s serial lower bound.",
-      "explanation": "Here f = 0.8, so Amdahl's law gives S(4) = 1 / (0.2 + 0.8/4) = 2.5 and a 4-core time of 80 s. As cores become unlimited, speedup is bounded by 1 / 0.2 = 5 (40 s minimum), so a 6-times speedup is impossible.",
+      "explanation": "Here f = 0.8, so Amdahl's law gives S(4) = 1 / (0.2 + 0.8/4) = 2.5 and a 4-core time of 80 s. As cores become unlimited, speedup is bounded by 1 / 0.2 = 5 (40 s minimum), so a 6-times speedup is impossible.\n\n```visual\ncoa-amdahl\n```\n",
       "markingScheme": [
         {
           "criterion": "(a) Identifies f = 160 / 200 = 0.8 (and serial fraction 0.2)",
@@ -1267,7 +1267,7 @@
       "correctOptionIds": [
         "a"
       ],
-      "explanation": "All R-format instructions have opcode 0; with rs = 9 ($t1), rt = 10 ($t2), rd = 8 ($t0), shamt = 0, and funct = 32 for add, the fields concatenate to 000000 01001 01010 01000 00000 100000 = 0x012A4020. Option (d) swaps rs and rt, (c) uses funct = 0, and (b) sets shamt = 1.",
+      "explanation": "All R-format instructions have opcode 0; with rs = 9 ($t1), rt = 10 ($t2), rd = 8 ($t0), shamt = 0, and funct = 32 for add, the fields concatenate to 000000 01001 01010 01000 00000 100000 = 0x012A4020. Option (d) swaps rs and rt, (c) uses funct = 0, and (b) sets shamt = 1.\n\n```bits\ntitle: add $t0,$t1,$t2 = 0x012A4020\nop:6:000000|rs:5:01001|rt:5:01010|rd:5:01000|shamt:5:00000|funct:6:100000\n```\n",
       "source": {
         "type": "textbook",
         "section": "§2.5",
@@ -1315,7 +1315,7 @@
       "correctOptionIds": [
         "a"
       ],
-      "explanation": "`lw` is I-format with opcode 35 (100011), rs = 9 for $t1, rt = 8 for $t0, and immediate 4. Concatenating these fields gives 100011 01001 01000 0000000000000100 = 0x8D280004. Opcode 43 (0xAD) is `sw`, and 0x8D280040 encodes an offset of 64.",
+      "explanation": "`lw` is I-format with opcode 35 (100011), rs = 9 for $t1, rt = 8 for $t0, and immediate 4. Concatenating these fields gives 100011 01001 01000 0000000000000100 = 0x8D280004. Opcode 43 (0xAD) is `sw`, and 0x8D280040 encodes an offset of 64.\n\n```bits\ntitle: lw $t0, 4($t1) = 0x8D280004\nop:6:100011|rs:5:01001|rt:5:01000|immediate:16:0000000000000100\n```\n",
       "source": {
         "type": "textbook",
         "section": "§2.5",
@@ -1377,7 +1377,7 @@
         "d": "Incorrect. rd is the destination register, while rs and rt are the two source registers of an R-format operation.",
         "e": "Incorrect. beq is I-format: opcode, rs, rt, and a 16-bit PC-relative offset; it has no rd, shamt, or funct fields."
       },
-      "explanation": "MIPS instructions are fixed at 32 bits. R-format encodes three registers (rs, rt, rd), a shift amount, and a function code; I-format replaces rd/shamt/funct with a single 16-bit immediate and is used by addi, loads, stores, and conditional branches.",
+      "explanation": "MIPS instructions are fixed at 32 bits. R-format encodes three registers (rs, rt, rd), a shift amount, and a function code; I-format replaces rd/shamt/funct with a single 16-bit immediate and is used by addi, loads, stores, and conditional branches.\n\n```visual\ncoa-mips-formats\n```\n",
       "source": {
         "type": "textbook",
         "section": "§2.5",
@@ -1438,7 +1438,7 @@
         "Counting the branch displacement in bytes and placing -8 in the immediate field instead of dividing by 4 to get words.",
         "Swapping the rs and rt fields when assembling the I-format instructions."
       ],
-      "explanation": "I-format instructions combine a 6-bit opcode, two 5-bit register fields, and a 16-bit immediate. For addi the immediate is -1 (0xFFFF), while for bne it is a PC-relative word offset computed from the next instruction's address.",
+      "explanation": "I-format instructions combine a 6-bit opcode, two 5-bit register fields, and a 16-bit immediate. For addi the immediate is -1 (0xFFFF), while for bne it is a PC-relative word offset computed from the next instruction's address.\n\n```visual\ncoa-mips-formats\n```\n",
       "source": {
         "type": "textbook",
         "section": "§2.5",
@@ -2389,7 +2389,7 @@
       "correctOptionIds": [
         "a"
       ],
-      "explanation": "A MIPS branch offset is a word offset relative to the instruction following the branch (PC + 4). The datapath therefore sign-extends the 16-bit offset, shifts it left by 2, and adds it to PC + 4 in a dedicated branch adder. Option (c) describes jump addressing, not a branch target.",
+      "explanation": "A MIPS branch offset is a word offset relative to the instruction following the branch (PC + 4). The datapath therefore sign-extends the 16-bit offset, shifts it left by 2, and adds it to PC + 4 in a dedicated branch adder. Option (c) describes jump addressing, not a branch target.\n\n```visual\ncoa-datapath\n```\n",
       "source": {
         "type": "textbook",
         "section": "§4.3",
@@ -2791,7 +2791,7 @@
       "correctOptionIds": [
         "true"
       ],
-      "explanation": "Under ideal conditions with balanced stages and many instructions, pipelining speedup is approximately the number of pipe stages. Real speedups fall short because stages may be unbalanced, pipeline registers add overhead, and hazards introduce stalls.",
+      "explanation": "Under ideal conditions with balanced stages and many instructions, pipelining speedup is approximately the number of pipe stages. Real speedups fall short because stages may be unbalanced, pipeline registers add overhead, and hazards introduce stalls.\n\n```visual\ncoa-pipeline\n```\n",
       "source": {
         "type": "textbook",
         "section": "§4.5",
@@ -2854,7 +2854,7 @@
         "d": "Correct: uniform, regular instruction encoding simplifies IF and ID in the pipeline.",
         "e": "Correct: ideal speedup is approximately the number of pipe stages; real speedup is less due to imbalance, overhead and hazards."
       },
-      "explanation": "Pipelining improves throughput, not single-instruction latency, and relies on pipeline registers to carry data and control between stages. Fixed-length MIPS instructions and balanced stages favor pipelining, with ideal speedup approximately equal to the number of stages.",
+      "explanation": "Pipelining improves throughput, not single-instruction latency, and relies on pipeline registers to carry data and control between stages. Fixed-length MIPS instructions and balanced stages favor pipelining, with ideal speedup approximately equal to the number of stages.\n\n```visual\ncoa-pipeline\n```\n",
       "source": {
         "type": "textbook",
         "section": "§4.5",
@@ -3004,7 +3004,7 @@
       "correctOptionIds": [
         "a"
       ],
-      "explanation": "When `and` is in EX, `sub` is in MEM, so `sub`'s ALU result is in EX/MEM. The forwarding unit detects EX/MEM.RegisterRd = ID/EX.RegisterRs (=$2) with RegWrite asserted and forwards the EX/MEM ALU result to the ALU input, avoiding a stall.",
+      "explanation": "When `and` is in EX, `sub` is in MEM, so `sub`'s ALU result is in EX/MEM. The forwarding unit detects EX/MEM.RegisterRd = ID/EX.RegisterRs (=$2) with RegWrite asserted and forwards the EX/MEM ALU result to the ALU input, avoiding a stall.\n\n```visual\ncoa-hazard\n```\n",
       "source": {
         "type": "textbook",
         "section": "§4.7",
@@ -3052,7 +3052,7 @@
       "correctOptionIds": [
         "a"
       ],
-      "explanation": "This is a load-use data hazard: `lw` reads memory in MEM while the next instruction needs the value at the start of EX. With forwarding, the hazard detection unit stalls one cycle and then the load value is forwarded from MEM/WB to EX. Without forwarding, an additional stall cycle would be needed.",
+      "explanation": "This is a load-use data hazard: `lw` reads memory in MEM while the next instruction needs the value at the start of EX. With forwarding, the hazard detection unit stalls one cycle and then the load value is forwarded from MEM/WB to EX. Without forwarding, an additional stall cycle would be needed.\n\n```visual\ncoa-hazard\n```\n",
       "source": {
         "type": "textbook",
         "section": "§4.7",
@@ -3093,7 +3093,7 @@
       "correctOptionIds": [
         "true"
       ],
-      "explanation": "The hazard detection unit operates in ID. It freezes the PC and IF/ID registers so the IF and ID instructions are held, and zeroes all control signals in ID/EX; that instruction then moves down the pipeline as a nop (bubble) that writes no register or memory.",
+      "explanation": "The hazard detection unit operates in ID. It freezes the PC and IF/ID registers so the IF and ID instructions are held, and zeroes all control signals in ID/EX; that instruction then moves down the pipeline as a nop (bubble) that writes no register or memory.\n\n```visual\ncoa-hazard\n```\n",
       "source": {
         "type": "textbook",
         "section": "§4.7",
@@ -3827,7 +3827,7 @@
       "correctOptionIds": [
         "d"
       ],
-      "explanation": "The block address is the byte address divided by the block size: 1200 / 16 = 75. The cache block is block address modulo the number of blocks: 75 mod 64 = 11, and this block holds byte addresses 1200 through 1215.",
+      "explanation": "The block address is the byte address divided by the block size: 1200 / 16 = 75. The cache block is block address modulo the number of blocks: 75 mod 64 = 11, and this block holds byte addresses 1200 through 1215.\n\n```bits\ntitle: 64-block direct-mapped cache · 16-byte blocks\ntag:22|index:6|offset:4\n```\n",
       "source": {
         "type": "textbook",
         "section": "§5.3",
@@ -3874,7 +3874,7 @@
       "correctOptionIds": [
         "c"
       ],
-      "explanation": "A 4-word block of 32-bit words is 16 bytes, so the byte offset is log2(16) = 4 bits. The cache has 16 KiB / 16 B = 1024 = 2^10 blocks, so the index is 10 bits. The tag is therefore 32 − 10 − 4 = 18 bits.",
+      "explanation": "A 4-word block of 32-bit words is 16 bytes, so the byte offset is log2(16) = 4 bits. The cache has 16 KiB / 16 B = 1024 = 2^10 blocks, so the index is 10 bits. The tag is therefore 32 − 10 − 4 = 18 bits.\n\n```bits\ntitle: 16 KiB direct-mapped · 4-word blocks\ntag:18|index:10|offset:4\n```\n",
       "source": {
         "type": "textbook",
         "section": "§5.3",
@@ -3996,7 +3996,7 @@
       "difficulty": "hard",
       "marks": 8,
       "questionText": "A direct-mapped cache has 1 MiB of data capacity, uses 4-word blocks with 32-bit words, and the processor uses 64-bit byte addresses. The cache is write-through (so no dirty bits are needed). Determine the offset, index, and tag field widths, the number of bits required per block, and the total size of the cache in bits, bytes, and MiB. Show your steps.",
-      "explanation": "The 1 MiB capacity is 2^20 bytes, so 16-byte blocks give 2^16 blocks with a 16-bit index and a 4-bit offset; the 64-bit address leaves a 44-bit tag. Each block stores 128 data bits plus 44 tag bits and 1 valid bit, so the cache needs about 1.35 MiB of storage including overhead.",
+      "explanation": "The 1 MiB capacity is 2^20 bytes, so 16-byte blocks give 2^16 blocks with a 16-bit index and a 4-bit offset; the 64-bit address leaves a 44-bit tag. Each block stores 128 data bits plus 44 tag bits and 1 valid bit, so the cache needs about 1.35 MiB of storage including overhead.\n\n```bits\ntitle: 1 MiB direct-mapped · 64-bit address · 16-byte blocks\ntag:44|index:16|offset:4\n```\n",
       "modelAnswer": "Given: data capacity C = 1 MiB = 2^20 bytes; block size B = 4 words × 4 bytes = 16 bytes = 2^4 bytes; address width A = 64 bits; word size = 32 bits.\n\n1. **Offset bits:** log2(B) = log2(16) = 4 bits.\n2. **Number of blocks:** C / B = 2^20 / 2^4 = 2^16 = 65,536 blocks. In a direct-mapped cache each block is one cache entry (one line), so there are 65,536 lines.\n3. **Index bits:** log2(65,536) = 16 bits.\n4. **Tag bits:** A − index − offset = 64 − 16 − 4 = 44 bits.\n5. **Bits per block:** data = 4 words × 32 bits = 128 bits; tag = 44 bits; valid = 1 bit; total = 128 + 44 + 1 = 173 bits. (A write-back design would also need 1 dirty bit, giving 174 bits, but this cache is write-through.)\n6. **Total cache size in bits:** 65,536 × 173 = 11,337,728 bits.\n7. **Total cache size in bytes:** 11,337,728 / 8 = 1,417,216 bytes = 1,417,216 / 2^20 ≈ 1.35 MiB. This is about 1.35 times the 1 MiB data capacity, so tag and valid-bit overhead adds roughly 35%.",
       "markingScheme": [
         {
@@ -4083,7 +4083,7 @@
       "correctOptionIds": [
         "b"
       ],
-      "explanation": "AMAT = hit time + miss rate × miss penalty = 1 + 0.04 × 50 = 1 + 2 = 3.0 clock cycles. The miss-rate term contributes 2 cycles per access on average.",
+      "explanation": "AMAT = hit time + miss rate × miss penalty = 1 + 0.04 × 50 = 1 + 2 = 3.0 clock cycles. The miss-rate term contributes 2 cycles per access on average.\n\n```visual\ncoa-cache\n```\n",
       "source": {
         "type": "textbook",
         "section": "§5.4",
@@ -4130,7 +4130,7 @@
       "correctOptionIds": [
         "c"
       ],
-      "explanation": "With two sets, blocks 0, 8, 0, 6, and 8 all map to set 0. References 0 and 8 miss and fill the set; the second 0 hits; 6 misses and replaces 8 (LRU); the final 8 misses and replaces 0, for 4 misses total. For comparison, the direct-mapped cache has 5 misses and the fully associative cache has 3.",
+      "explanation": "With two sets, blocks 0, 8, 0, 6, and 8 all map to set 0. References 0 and 8 miss and fill the set; the second 0 hits; 6 misses and replaces 8 (LRU); the final 8 misses and replaces 0, for 4 misses total. For comparison, the direct-mapped cache has 5 misses and the fully associative cache has 3.\n\n```visual\ncoa-cache\n```\n",
       "source": {
         "type": "textbook",
         "section": "§5.4",
@@ -5341,7 +5341,7 @@
       "marks": 15,
       "type": "essay",
       "questionText": "**Question 1 [15 points]** — A programmer was able to write 40% of his program code in parallel. If the program runs on a Blue Gene with 2048 processors.\n\na. What is the limit of the speedup gained by the parallelization?\nb. What if we add one rack to the Blue Gene to have 4096 processors?\nc. What if the processors return to 2048 but the programmer parallelizes 60% of the code.",
-      "explanation": "Apply Amdahl's law: if a fraction p of the execution time can be parallelized over n processors, the speedup is S = 1 / ((1 − p) + p/n). The serial fraction (1 − p) puts a hard ceiling S_max = 1/(1 − p) no matter how many processors are added. Compute each case numerically and compare with the ceiling.",
+      "explanation": "Apply Amdahl's law: if a fraction p of the execution time can be parallelized over n processors, the speedup is S = 1 / ((1 − p) + p/n). The serial fraction (1 − p) puts a hard ceiling S_max = 1/(1 − p) no matter how many processors are added. Compute each case numerically and compare with the ceiling.\n\n```visual\ncoa-amdahl\n```\n",
       "modelAnswer": "**Amdahl's law.** If a fraction `p` of the program is parallelizable and runs on `n` processors, while the remaining fraction `(1 − p)` is strictly serial:\n\n$$S(n) = \\frac{1}{(1-p) + \\frac{p}{n}}, \\qquad S_{\\max} = \\lim_{n\\to\\infty} S(n) = \\frac{1}{1-p}$$\n\n**(a) 40% parallel, n = 2048**\n\n- `p = 0.4`, `1 − p = 0.6`\n- `S = 1 / (0.6 + 0.4/2048) = 1 / (0.6 + 0.0001953125) = 1 / 0.6001953125 ≈ 1.6661`\n\nThe limit (maximum possible speedup) is `1/0.6 = 1.667` (5/3). Because 60% of the work is serial, even infinitely many processors cannot exceed **1.667×**; with 2048 processors we are already at essentially that limit (~1.666×).\n\n**(b) Same 40% parallel, n = 4096**\n\n- `S = 1 / (0.6 + 0.4/4096) = 1 / (0.6 + 0.00009765625) = 1 / 0.60009765625 ≈ 1.6664`\n\nDoubling the processor count from 2048 to 4096 buys only about **0.0002× extra speedup** (1.6664 vs 1.6661). The result is still bounded by the same limit `1/0.6 ≈ 1.667`; adding processors is not worthwhile because the serial 60% dominates.\n\n**(c) 60% parallel, n = 2048**\n\n- `p = 0.6`, `1 − p = 0.4`\n- `S = 1 / (0.4 + 0.6/2048) = 1 / (0.4 + 0.00029296875) = 1 / 0.40029296875 ≈ 2.4982`\n\nThe limit is now `1/0.4 = 2.5×`. With 2048 processors the speedup is **≈ 2.5×**, compared with ≈ 1.667× in (a). Halving the serial portion from 60% to 40% raises the speedup ceiling by 50% (from 5/3 to 5/2) — improving the parallel fraction matters far more than adding processors.",
       "markingScheme": [
         {

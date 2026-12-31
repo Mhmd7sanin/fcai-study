@@ -5,13 +5,16 @@ async function waitForAutosave(page: Page) {
   await page.waitForTimeout(700);
 }
 
-test("home lists CAO and the coming-soon OS card, and opens the CAO workspace", async ({
+test("home lists CAO and OS as available, and opens the CAO workspace", async ({
   page,
 }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "FCAI Study" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 3, name: "Operating Systems" })).toBeVisible();
-  await expect(page.getByText("Coming soon").first()).toBeVisible();
+  await expect(page.getByText("Coming soon")).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: /Enter Operating Systems \(CS341\)/ })
+  ).toBeVisible();
   await expect(
     page.getByRole("heading", { level: 3, name: "Computer Architecture and Organization" })
   ).toBeVisible();

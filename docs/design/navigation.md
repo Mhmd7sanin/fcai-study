@@ -15,7 +15,7 @@ segments are enumerated with `generateStaticParams()` from the synced content re
 | Route | Screen | Notes |
 |---|---|---|
 | `/` | Home subject selection | Subject grid, backup dialog |
-| `/subjects/[id]/` | Subject workspace | `coa` available; `os` coming-soon view |
+| `/subjects/[id]/` | Subject workspace | `coa` and `os` both available (full workspace) |
 | `/subjects/[id]/materials/` | Original Materials index | Categories from `materials/index.json` |
 | `/subjects/[id]/materials/[materialId]/` | Material viewer | EmbedPDF viewer or text view |
 | `/subjects/[id]/guides/` | Visual Study Guides index | 4 guides for `coa` |
@@ -43,7 +43,7 @@ one card per `data/subjects/*.subject.json` ordered by `order`:
 
 - **Computer Architecture and Organization (CS331)** — available; shows description, final
   exam date in Cairo time, live compact countdown, "Enter →".
-- **Operating Systems (CS341)** — coming soon; non-interactive card (no OS content exists).
+- **Operating Systems (CS341)** — available since 2026-12-31; interactive card entering the same workspace as CAO (7 chapters, 7 guides, 326-question bank). The non-interactive coming-soon card remains the pattern for future subjects.
 
 Footer: "Backup & restore progress" (dialog). No analytics, no login.
 

@@ -10,7 +10,7 @@ import {
 import { generateMockPaper, idsResolvable } from "@/lib/mocks";
 
 describe("content registry", () => {
-  it("exposes coa as available and os as coming soon", () => {
+  it("exposes coa and os as available", () => {
     const subjects = getSubjects();
     expect(subjects.map((s) => s.id)).toEqual(["coa", "os"]);
     const coa = getSubject("coa")!;
@@ -19,7 +19,13 @@ describe("content registry", () => {
     expect(coa.chapters.map((c) => c.id)).toEqual(["ch1", "ch2", "ch4", "ch5"]);
     expect(coa.lectures.length).toBeGreaterThan(0);
     expect(coa.examSchedule.examDate).toBeTruthy();
-    expect(getSubject("os")?.status).toBe("coming-soon");
+    const os = getSubject("os")!;
+    expect(os.status).toBe("available");
+    expect(os.courseCode).toBe("CS341");
+    expect(os.chapters.map((c) => c.id)).toEqual(["ch1", "ch2", "ch3", "ch5", "ch6", "ch8", "ch9"]);
+    expect(os.lectures).toHaveLength(7);
+    expect(os.labs).toHaveLength(6);
+    expect(os.examSchedule.examDate).toBe("2027-01-02T09:00:00+02:00");
     expect(getSubject("unknown")).toBeNull();
   });
 });
@@ -128,6 +134,107 @@ describe("materials and study guides", () => {
     for (const g of guides) {
       expect(chapterIds.has(g.chapterId)).toBe(true);
       expect(g.pdfUrl).toMatch(/^\/content\/coa\/study-guides\/.+\.pdf$/);
+      expect(g.pageCount).toBeGreaterThan(0);
+    }
+  });
+
+  it("attributes COA lecture slides to Dr. Laila Al-Safoury, not the course professor", () => {
+    const materials = getMaterialsIndex("coa")!;
+    const lectures = materials.materials.filter((m) => m.category === "lecture");
+    expect(lectures.length).toBeGreaterThan(0);
+    for (const lec of lectures) {
+      expect(lec.instructor).toMatch(/Laila/i);
+      expect(lec.instructor).not.toMatch(/Ahmed/i);
+    }
+    // The subject-level professor remains the course professor/examiner.
+    expect(getSubject("coa")!.professor).toMatch(/Ahmed/i);
+  });
+});
+
+describe("os content", () => {
+  const subject = getSubject("os")!;
+  const bank = getBank("os")!;
+  const index = getExamsIndex("os")!;
+
+  it("contains a unique, well-formed question bank covering every chapter", () => {
+    expect(bank.questions).toHaveLength(326);
+    const ids = new Set(bank.questions.map((q) => q.id));
+    expect(ids.size).toBe(bank.questions.length);
+    const chapterIds = new Set(subject.chapters.map((c) => c.id));
+    for (const q of bank.questions) {
+      expect(chapterIds.has(q.chapterId)).toBe(true);
+      expect(q.questionText.trim().length).toBeGreaterThan(10);
+      expect(q.explanation.trim().length).toBeGreaterThan(0);
+      if (q.type === "essay") {
+        expect(q.modelAnswer.trim().length).toBeGreaterThan(0);
+        const scheme = q.markingScheme.reduce((sum, row) => sum + row.marks, 0);
+        expect(scheme).toBe(q.marks);
+      } else {
+        expect(q.options.length).toBeGreaterThanOrEqual(2);
+        expect(q.correctOptionIds.length).toBeGreaterThan(0);
+      }
+    }
+    for (const chapter of subject.chapters) {
+      const count = bank.questions.filter((q) => q.chapterId === chapter.id).length;
+      expect(count).toBeGreaterThanOrEqual(6);
+    }
+  });
+
+  it("references only existing questions in the seven historical papers", () => {
+    const ids = new Set(bank.questions.map((q) => q.id));
+    const historical = index.exams.filter((e) => e.group !== "mock");
+    expect(historical).toHaveLength(7);
+    expect(historical.map((e) => e.id)).not.toContain("final-2025");
+    for (const exam of historical) {
+      expect(exam.questionIds.length).toBeGreaterThan(0);
+      for (const qid of exam.questionIds) expect(ids.has(qid)).toBe(true);
+    }
+  });
+
+  it("defines the final mock template with five seeded mocks", () => {
+    const final = index.mockTemplates.find((t) => t.id === "final")!;
+    expect(index.mockTemplates).toEqual([final]);
+    expect(final.durationMinutes).toBe(120);
+    expect(final.slots).toHaveLength(8);
+    const mocks = index.exams.filter((e) => e.group === "mock");
+    expect(mocks).toHaveLength(5);
+    for (const mock of mocks) {
+      const paper = generateMockPaper(final, bank.questions, { kind: "full" }, mock.seed!);
+      expect(paper.missingSlots).toBe(0);
+      expect(paper.questionIds).toHaveLength(46);
+      const byId = new Map(bank.questions.map((q) => [q.id, q]));
+      const picked = paper.questionIds.map((id) => byId.get(id)!);
+      expect(picked.filter((q) => q.type === "true_false")).toHaveLength(20);
+      expect(picked.filter((q) => q.type === "mcq")).toHaveLength(20);
+      expect(picked.filter((q) => q.type === "essay")).toHaveLength(6);
+      expect(idsResolvable(paper.questionIds, bank.questions)).toBe(true);
+    }
+  });
+
+  it("publishes OS materials with valid categories and files", () => {
+    const materials = getMaterialsIndex("os")!;
+    const categoryIds = new Set(materials.categories.map((c) => c.id));
+    expect(materials.materials).toHaveLength(27);
+    for (const m of materials.materials) {
+      expect(categoryIds.has(m.category)).toBe(true);
+      if (m.kind === "text") {
+        expect((m.text ?? "").length).toBeGreaterThan(0);
+      } else {
+        expect(m.url).toMatch(/^\/content\/os\//);
+      }
+    }
+    for (const lec of materials.materials.filter((m) => m.category === "lecture")) {
+      expect(lec.instructor).toMatch(/Khaled/i);
+    }
+  });
+
+  it("publishes one study guide per OS chapter as PDF", () => {
+    const guides = getGuidesIndex("os")!.guides;
+    expect(guides).toHaveLength(7);
+    const chapterIds = new Set(subject.chapters.map((c) => c.id));
+    for (const g of guides) {
+      expect(chapterIds.has(g.chapterId)).toBe(true);
+      expect(g.pdfUrl).toMatch(/^\/content\/os\/study-guides\/.+\.pdf$/);
       expect(g.pageCount).toBeGreaterThan(0);
     }
   });

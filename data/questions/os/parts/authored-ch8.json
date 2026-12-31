@@ -1,0 +1,899 @@
+[
+  {
+    "id": "os-ch8-001",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.1",
+    "type": "mcq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "base-register",
+      "limit-register",
+      "address-translation"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "A user process executes with the relocation (base) register equal to 200000 and the limit register equal to 80000. Which of the following statements about its memory references is correct?",
+    "explanation": "The limit register holds the size (range) of the logical address space, so a logical address is legal only if it is strictly less than the limit: 0 <= address < 80000. Logical address 79999 passes the check and the MMU adds the base: physical address = 200000 + 79999 = 279999. An address equal to the limit (80000) already fails the check (the limit is exclusive), 90000 is out of range no matter what base + address would give, and the limit bounds the logical address rather than the physical address.",
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 8 - Main Memory.pdf",
+      "page": 5,
+      "lectureRef": "Lecture 06"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "a",
+        "text": "Logical address 79999 is legal and maps to physical address 279999."
+      },
+      {
+        "id": "b",
+        "text": "Logical address 80000 is legal because it equals the limit, and maps to physical address 280000."
+      },
+      {
+        "id": "c",
+        "text": "Logical address 90000 is legal because the limit register bounds the physical address, not the logical address."
+      },
+      {
+        "id": "d",
+        "text": "Logical address 79999 is illegal because the limit register must be added to the logical address before comparing with the base."
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ]
+  },
+  {
+    "id": "os-ch8-002",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.1",
+    "type": "true_false",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "address-binding",
+      "compile-time-binding",
+      "load-time-binding"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "If a program is bound to absolute memory addresses at compile time and its assigned starting location in memory later changes, the program only needs to be reloaded by the loader; recompilation is not required.",
+    "explanation": "False. Compile-time binding generates absolute code for a starting location that is known in advance; if that location changes later, the code must be recompiled. Only load-time binding produces relocatable code that the loader can place anywhere without recompiling, and execution-time binding postpones the mapping to run time using hardware such as base/limit registers. The textbook gives MS-DOS .COM programs as compile-time-bound code.",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§8.1.2"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ]
+  },
+  {
+    "id": "os-ch8-003",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.1",
+    "type": "msq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "address-binding",
+      "mmu",
+      "dynamic-loading",
+      "dynamic-linking",
+      "stub"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Which of the following statements about address binding, logical and physical addresses, dynamic loading and dynamic linking are correct according to §8.1? Select all that apply.",
+    "explanation": "Options a, b and d are the textbook statements of §8.1: compile-time and load-time binding produce identical logical and physical addresses, while execution-time binding makes them differ (a); the MMU is the hardware that maps logical addresses to physical addresses at run time (b); and a stub is the small piece of code in a dynamically linked image that locates or loads a library routine and then replaces itself with the routine's address (d). Option c swaps the two mechanisms: dynamic loading needs no special OS support (done through program design, though the OS may supply libraries), whereas dynamic linking/shared libraries generally require OS help. Option e reverses the arithmetic: the relocation register value is added to, not subtracted from, every logical address.",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§8.1"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compile-time and load-time binding produce identical logical and physical addresses, whereas execution-time binding makes logical and physical addresses differ."
+      },
+      {
+        "id": "b",
+        "text": "The memory-management unit (MMU) is the hardware device that maps logical addresses to physical addresses at run time."
+      },
+      {
+        "id": "c",
+        "text": "Dynamic loading requires explicit operating-system support to decide which routine to load, whereas dynamic linking requires no operating-system support at all."
+      },
+      {
+        "id": "d",
+        "text": "A stub is a small piece of code included for a library-routine reference; it locates or loads the routine and then replaces itself with the address of that routine."
+      },
+      {
+        "id": "e",
+        "text": "In execution-time binding, the value of the relocation register is subtracted from every logical address to obtain the physical address."
+      }
+    ],
+    "correctOptionIds": [
+      "a",
+      "b",
+      "d"
+    ],
+    "optionExplanations": {
+      "a": "Correct. With compile-time or load-time binding the logical and physical addresses are the same; only execution-time binding relocates addresses at run time, so the logical and physical address spaces differ.",
+      "b": "Correct. The MMU (memory-management unit) is the hardware that maps logical (virtual) addresses to physical addresses at run time; the relocation register is one simple MMU scheme.",
+      "c": "Incorrect. The two are swapped: dynamic loading does not require special support from the operating system (it is implemented through program design, though the OS may provide library routines), while dynamic linking and shared libraries generally require OS help.",
+      "d": "Correct. The stub checks whether the routine is already in memory, loads it if necessary, and then replaces itself with the routine's address so that later calls go directly to the routine.",
+      "e": "Incorrect. The relocation register value is added to the logical address at the time it is sent to memory (e.g., relocation 14000 maps logical 346 to physical 14346)."
+    }
+  },
+  {
+    "id": "os-ch8-004",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.2",
+    "type": "mcq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "swapping",
+      "backing-store",
+      "transfer-time",
+      "context-switch"
+    ],
+    "difficulty": "medium",
+    "marks": 1.5,
+    "questionText": "A process of 80 MB is swapped out to a backing store whose transfer rate is 40 MB/s, and later an equally sized process is swapped in. Ignoring disk latency and other overheads, how much time does the swapping component add to the context switch in total?",
+    "explanation": "Each transfer moves 80 MB at 40 MB/s: 80 / 40 = 2 seconds = 2000 ms. Swapping out and swapping in are two transfers, so the total swapping time is 2 x 2000 = 4000 ms. The lecture's example uses 100 MB at 50 MB/s to get 2000 ms per transfer and 4000 ms in total; here the same 4000 ms total comes from different numbers. Choosing 2000 ms is the single-transfer time, and 8000 ms would double it once more.",
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 8 - Main Memory.pdf",
+      "page": 18,
+      "lectureRef": "Lecture 06"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "a",
+        "text": "1000 ms"
+      },
+      {
+        "id": "b",
+        "text": "2000 ms"
+      },
+      {
+        "id": "c",
+        "text": "4000 ms"
+      },
+      {
+        "id": "d",
+        "text": "8000 ms"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ]
+  },
+  {
+    "id": "os-ch8-005",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.2",
+    "type": "true_false",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "swapping",
+      "mobile-systems",
+      "flash-memory"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Because flash memory keeps its contents without power, iOS and Android rely on standard swapping of whole processes to flash whenever free memory becomes low.",
+    "explanation": "False. Mobile systems typically do not support swapping in any form: flash memory has limited write endurance and poor throughput, so swapping would wear out the device and be slow. Instead, iOS asks applications to voluntarily relinquish allocated memory (read-only data can be removed and later reloaded; modified data are kept), and Android may terminate processes after saving their state to flash; both may terminate apps when memory stays low. Standard swapping is also not used in modern desktop/server operating systems, though modified forms exist.",
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 8 - Main Memory.pdf",
+      "page": 19,
+      "lectureRef": "Lecture 06"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ]
+  },
+  {
+    "id": "os-ch8-006",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.3",
+    "type": "essay",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "first-fit",
+      "best-fit",
+      "worst-fit",
+      "external-fragmentation",
+      "compaction"
+    ],
+    "difficulty": "hard",
+    "marks": 10,
+    "questionText": "A system uses variable-size contiguous partitions managed by dynamic storage allocation. At some instant the free holes, in address order, are:\n\nH0 = 120 KB, H1 = 450 KB, H2 = 180 KB, H3 = 250 KB, H4 = 520 KB.\n\nRequests arrive in this order: P1 = 180 KB, P2 = 360 KB, P3 = 95 KB, P4 = 410 KB. When a request is placed in a hole, the hole is split and the leftover stays available for later requests; ties between equal-sized holes go to the lower address; a request that cannot fit waits while later requests may still be tried.\n\n(a) For each of first-fit, best-fit and worst-fit, show the hole chosen and the leftover size for every request.\n(b) Draw the final memory map (in address order) after all four requests have been processed under each policy.\n(c) State which requests wait under each policy and explain why a process can wait even when the total free memory is larger than its request.\n(d) Explain how compaction would change the outcome and the conditions under which compaction is possible.",
+    "explanation": "Worked solution covers the three allocation traces, final memory maps, the external-fragmentation explanation, and compaction with its dynamic-relocation requirement.\n\n```visual\nos-fragmentation\n```\n",
+    "source": {
+      "type": "lab",
+      "filename": "Lab 6 - Memory Management.pdf",
+      "page": 20,
+      "note": "Exercise format adapted from Lab 6 Practice 1 (first/best/worst fit on holes in address order) with new hole and request sizes."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "modelAnswer": "**First-fit** (scan holes in address order; take the first hole that is big enough)\n\n| Request | Holes big enough (address order) | Chosen hole | Leftover |\n|---|---|---|---|\n| P1 (180) | H1 (450), H2 (180), H3 (250), H4 (520) | H1 (450) | 270 |\n| P2 (360) | H4 (520) | H4 (520) | 160 |\n| P3 (95) | H0 (120), H1 (270), H2 (180), H3 (250), H4 (160) | H0 (120) | 25 |\n| P4 (410) | none (largest hole is 270) | -- | waits |\n\nFinal memory map (address order, first-fit):\n\n```\nH0: [ P3 (95) | free 25 ]\nH1: [ P1 (180) | free 270 ]\nH2: [ free 180 ]\nH3: [ free 250 ]\nH4: [ P2 (360) | free 160 ]\n```\nFree total = 25 + 270 + 180 + 250 + 160 = **885 KB** (largest hole 270 KB).\n\n**Best-fit** (choose the smallest hole that is big enough; scan the whole list)\n\n| Request | Holes big enough (address order) | Chosen hole | Leftover |\n|---|---|---|---|\n| P1 (180) | H1 (450), H2 (180), H3 (250), H4 (520) | H2 (180) | 0 |\n| P2 (360) | H1 (450), H4 (520) | H1 (450) | 90 |\n| P3 (95) | H0 (120), H3 (250), H4 (520) | H0 (120) | 25 |\n| P4 (410) | H4 (520) | H4 (520) | 110 |\n\nFinal memory map (address order, best-fit):\n\n```\nH0: [ P3 (95) | free 25 ]\nH1: [ P2 (360) | free 90 ]\nH2: [ P1 (180) ]\nH3: [ free 250 ]\nH4: [ P4 (410) | free 110 ]\n```\nFree total = 25 + 90 + 250 + 110 = **475 KB**. All four requests are placed.\n\n**Worst-fit** (choose the largest hole; scan the whole list)\n\n| Request | Holes big enough (address order) | Chosen hole | Leftover |\n|---|---|---|---|\n| P1 (180) | H1 (450), H2 (180), H3 (250), H4 (520) | H4 (520) | 340 |\n| P2 (360) | H1 (450), H4 (340) | H1 (450) | 90 |\n| P3 (95) | H0 (120), H1 (90), H2 (180), H3 (250), H4 (340) | H4 (340) | 245 |\n| P4 (410) | none (largest hole is 250) | -- | waits |\n\nFinal memory map (address order, worst-fit):\n\n```\nH0: [ free 120 ]\nH1: [ P2 (360) | free 90 ]\nH2: [ free 180 ]\nH3: [ free 250 ]\nH4: [ P1 (180) | P3 (95) | free 245 ]\n```\nFree total = 120 + 90 + 180 + 250 + 245 = **885 KB** (largest hole 250 KB).\n\n(c) **Which requests wait, and why**\n\n- First-fit: P4 (410 KB) waits. Best-fit: no request waits. Worst-fit: P4 (410 KB) waits.\n- Under first-fit and worst-fit the total free memory is 885 KB, which exceeds 410 KB, yet no single hole is at least 410 KB. This is **external fragmentation**: the free memory exists but is scattered in noncontiguous holes, while contiguous allocation requires one hole large enough to hold the entire process.\n- Best-fit places all four because P1 exactly consumes H2, P2 and P4 take the two large holes (450 and 520), and the small requests fit the remaining holes.\n\n(d) **Compaction**\n\nCompaction shuffles the allocated blocks toward one end of memory (updating their relocation/base registers) so that all free memory forms one large block. Here it would produce one 885 KB hole, so P4 (410 KB) would fit and leave 475 KB free. Compaction is possible only if relocation is dynamic and done at execution time (compile-time or load-time relocation cannot move a running process). It is expensive because memory contents must be copied, and it has an I/O complication: a process with pending I/O cannot be moved, or I/O must be performed only into operating-system buffers (double buffering). The other solution to external fragmentation is to allow noncontiguous allocation (paging or segmentation).",
+    "markingScheme": [
+      {
+        "criterion": "First-fit trace: chosen hole and leftover for each request, plus correct final memory map",
+        "marks": 2
+      },
+      {
+        "criterion": "Best-fit trace: chosen hole and leftover for each request, plus correct final memory map",
+        "marks": 2
+      },
+      {
+        "criterion": "Worst-fit trace: chosen hole and leftover for each request, plus correct final memory map",
+        "marks": 2
+      },
+      {
+        "criterion": "Correctly identifies that P4 waits in first-fit and worst-fit (and none in best-fit) and explains external fragmentation: 885 KB free but no single hole of 410 KB",
+        "marks": 1.5
+      },
+      {
+        "criterion": "Compaction merges free memory into one 885 KB hole, so P4 fits leaving 475 KB",
+        "marks": 1.5
+      },
+      {
+        "criterion": "States compaction requires execution-time/dynamic relocation and mentions its cost or the pending-I/O constraint",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Using a hole's size after it was split when checking an earlier request, or picking holes in size order for first-fit instead of address order.",
+      "Claiming P4 fits under first-fit or worst-fit because the total free memory (885 KB) is larger than 410 KB.",
+      "Forgetting that best-fit rescans all holes after every split and therefore picks H1 (450) for P2 and H4 (520) for P4.",
+      "Saying compaction works with compile-time or load-time binding; it requires execution-time (dynamic) relocation."
+    ],
+    "timeLimitMinutes": 15
+  },
+  {
+    "id": "os-ch8-007",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.3",
+    "type": "mcq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "internal-fragmentation",
+      "external-fragmentation",
+      "compaction"
+    ],
+    "difficulty": "medium",
+    "marks": 1,
+    "questionText": "A system allocates variable-size contiguous partitions. Which statement correctly identifies the type of fragmentation in each situation and the appropriate remedy?",
+    "explanation": "Option a is correct: unused space inside an allocated partition (40 - 37 = 3 KB) is internal fragmentation; a process that waits because the free space is split into small holes, even though the total free space exceeds its request, is external fragmentation, and compaction can merge holes only if relocation is dynamic (at execution time). Option b reverses the two types. Option c confuses the roles: paging removes external fragmentation and may introduce internal fragmentation in the last frame. Option d swaps the definitions of internal and external fragmentation.\n\n```visual\nos-fragmentation\n```\n",
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 8 - Main Memory.pdf",
+      "page": 26,
+      "lectureRef": "Lecture 06"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "a",
+        "text": "A 37 KB process placed in a 40 KB partition wastes 3 KB of internal fragmentation; a 100 KB process may wait even though the free holes total more than 100 KB, which is external fragmentation. Compaction can merge the holes only if relocation is dynamic."
+      },
+      {
+        "id": "b",
+        "text": "A 37 KB process placed in a 40 KB partition wastes 3 KB of external fragmentation, which compaction removes; the 100 KB process waiting is internal fragmentation."
+      },
+      {
+        "id": "c",
+        "text": "Paging removes internal fragmentation by letting a process occupy noncontiguous frames, while it introduces external fragmentation in the last frame."
+      },
+      {
+        "id": "d",
+        "text": "External fragmentation means the allocated block is slightly larger than requested; internal fragmentation means free space is split into small holes."
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ]
+  },
+  {
+    "id": "os-ch8-008",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.3",
+    "type": "true_false",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "external-fragmentation",
+      "50-percent-rule",
+      "first-fit"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Statistical analysis of first-fit reveals the 50-percent rule: given N allocated blocks, about 0.5N blocks may be lost to fragmentation, so as much as one-third of memory may be unusable.",
+    "explanation": "True. Section 8.3.3 and the lecture state that, even with some optimization, first fit loses about 0.5N blocks to fragmentation for N allocated blocks, so up to one-third of memory may be unusable; this is known as the 50-percent rule. It is a statistical observation about external fragmentation, not a guarantee for every allocation.\n\n```visual\nos-fragmentation\n```\n",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§8.3.3"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ]
+  },
+  {
+    "id": "os-ch8-009",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.4",
+    "type": "essay",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "address-translation",
+      "base-and-limit",
+      "paging",
+      "tlb",
+      "segmentation",
+      "segment-table"
+    ],
+    "difficulty": "hard",
+    "marks": 9,
+    "questionText": "Illustrate by drawing only the address-translation process for each of the following three schemes. Your drawings must label the CPU-generated logical address, the relevant registers/tables, every check, the paths, and any trap.\n\n(a) **Contiguous allocation:** relocation (base) register = 30000, limit register = 8000. Show the translation of logical address 4321 and what happens for logical address 8500.\n(b) **Paging:** page size = 1 KB (1024 bytes). The TLB currently holds the entry (page 5 -> frame 11), and page-table entry 5 also maps page 5 to frame 11. Show the translation of logical address 5642.\n(c) **Segmentation:** STBR points to the segment table, STLR = 4, and the segment table contains: segment 0: base 1800, limit 900; segment 1: base 4200, limit 300; segment 2: base 6500, limit 1200; segment 3: base 3000, limit 500. Show the translation of (segment 2, offset 450), and show what happens for (segment 1, offset 380) and (segment 4, offset 20).",
+    "explanation": "Model answer contains ASCII drawings for all three schemes plus the step-by-step checks, the deliberate traps and the resulting physical addresses.\n\n```visual\nos-paging\n```\n\n```visual\nos-segmentation\n```\n",
+    "source": {
+      "type": "reframed",
+      "section": "§8.3–§8.5",
+      "note": "Adapted from the Final 2023 Q5 / Final 2024 Q2.2 theme ('illustrate by drawing only the address translation' for contiguous allocation, paging and segmentation) with new wording, registers and table values."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "modelAnswer": "(a) **Contiguous allocation**\n\n```\nCPU logical address = 4321\n        |\n        v\n  +---------------------------+\n  | 4321 < limit (8000) ?     |--- no ---> trap: addressing error\n  +---------------------------+\n        | yes\n        v\n  physical = base + logical = 30000 + 4321 = 34321\n```\nSteps: (1) compare the logical address with the limit register: 4321 < 8000, legal; (2) add the relocation register: 30000 + 4321 = 34321. For logical address 8500: 8500 < 8000 is false, so the CPU traps to the operating system and no memory access occurs.\n\n(b) **Paging**\n\n```\nlogical address 5642\n  p = 5642 / 1024 = 5      d = 5642 % 1024 = 522\n  | p = 5                    | d = 522 (copied unchanged)\n  v                          |\nTLB associative lookup       |\n  | hit ---------> f = 11    |\n  | miss                     |\n  v                          |\npage table (PTBR) [5] = 11 --+\n                             v\nphysical = f x page size + d = 11 x 1024 + 522 = 11786\n```\nSteps: (1) split the logical address into page number and offset; (2) search the TLB by page number 5; (3) on a hit, frame 11 is returned without touching the page table in memory (on a miss, entry 5 of the page table is read and (5 -> 11) is inserted into the TLB); (4) form the physical address as frame x page size + offset = 11 x 1024 + 522 = 11786, which lies in frame 11's range 11264..12287.\n\n(c) **Segmentation**\n\n```\nlogical (s = 2, d = 450)\n        |\n        v\n s < STLR ?  (2 < 4) --- no ---> trap (illegal segment number)\n        | yes\n        v\nsegment table entry [s] at STBR: base = 6500, limit = 1200\n        |\n        v\n d < segment limit ? (450 < 1200) --- no ---> trap (offset beyond segment)\n        | yes\n        v\n physical = base + d = 6500 + 450 = 6950\n```\nSteps: (1) check the segment number against STLR: 2 < 4, legal; (2) index the segment table at STBR + s to get base = 6500 and limit = 1200; (3) check the offset against the segment limit: 450 < 1200, legal; (4) physical address = base + offset = 6500 + 450 = 6950.\n\n- (segment 1, offset 380): s = 1 < STLR = 4 passes, but 380 >= limit 300, so the hardware traps (logical addressing attempt beyond the end of the segment).\n- (segment 4, offset 20): s = 4 is not less than STLR = 4, so the segment number is illegal and the hardware traps before indexing the table.",
+    "markingScheme": [
+      {
+        "criterion": "(a) Limit check 4321 < 8000 and base addition giving 34321",
+        "marks": 1.5
+      },
+      {
+        "criterion": "(a) Logical 8500 trapped because 8500 >= limit 8000",
+        "marks": 0.5
+      },
+      {
+        "criterion": "(b) Correct split p = 5, d = 522 from page size 1024",
+        "marks": 1
+      },
+      {
+        "criterion": "(b) TLB-hit path shown returning frame 11",
+        "marks": 1
+      },
+      {
+        "criterion": "(b) Miss path through page table also shown and physical address 11 x 1024 + 522 = 11786 computed",
+        "marks": 1
+      },
+      {
+        "criterion": "(c) STLR check s < 4 and STBR-indexed lookup of segment 2 (base 6500, limit 1200)",
+        "marks": 1
+      },
+      {
+        "criterion": "(c) Offset check 450 < 1200 and physical address 6500 + 450 = 6950",
+        "marks": 1
+      },
+      {
+        "criterion": "(c) (segment 1, offset 380) trapped because offset >= segment limit 300",
+        "marks": 1
+      },
+      {
+        "criterion": "(c) (segment 4, offset 20) trapped because segment number 4 is not < STLR = 4",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Adding the base to the logical address before checking it against the limit register, or treating the limit as an inclusive physical end address.",
+      "Using base + offset as the paging physical address instead of frame x page size + offset, or putting the offset into the page-table/TLB lookup.",
+      "Checking only one of the two segmentation checks (s < STLR and offset < segment limit) instead of both.",
+      "Drawing only the final physical address without the registers, table entries, checks and trap paths.",
+      "Treating STLR as the base address of the segment table (that is STBR) or as a segment's own limit."
+    ],
+    "timeLimitMinutes": 15
+  },
+  {
+    "id": "os-ch8-010",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.4",
+    "type": "msq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "segmentation",
+      "paging",
+      "segment-table",
+      "stlr",
+      "external-fragmentation"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Compare segmentation and paging. Which of the following statements are correct? Select all that apply.",
+    "explanation": "Options a, b and d are correct: segmentation matches the programmer's view of memory as variable-sized logical units, uses logical addresses <segment-number, offset> with STBR pointing to the segment table and s < STLR, and because segments vary in length, placing a segment is a dynamic storage-allocation problem that can still cause external fragmentation. Option c reverses the fragmentation behaviour: segmentation may suffer external fragmentation, whereas paging avoids external fragmentation and may cause internal fragmentation in the last frame. Option e is wrong because paging is precisely the scheme that allows a process's pages to be placed in any free frames (noncontiguously).",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§8.4"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "a",
+        "text": "Segmentation matches the programmer's view of memory as variable-sized logical units (main program, procedures, stack, arrays), whereas paging divides memory into fixed-size pages that are invisible to the programmer."
+      },
+      {
+        "id": "b",
+        "text": "A segmentation logical address is a pair <segment-number, offset>; STBR points to the segment table and a segment number is legal only if it is less than STLR."
+      },
+      {
+        "id": "c",
+        "text": "Segmentation eliminates external fragmentation, while paging can still suffer from external fragmentation."
+      },
+      {
+        "id": "d",
+        "text": "Because segments have different lengths, allocating them in memory is a dynamic storage-allocation problem: a new segment must be placed in a hole large enough to hold it."
+      },
+      {
+        "id": "e",
+        "text": "Paging requires every page of a process to be contiguous in physical memory, so the whole process occupies one contiguous section of memory."
+      }
+    ],
+    "correctOptionIds": [
+      "a",
+      "b",
+      "d"
+    ],
+    "optionExplanations": {
+      "a": "Correct. Segmentation supports the programmer's view of memory as a collection of variable-length segments (code, stack, heap, arrays, etc.); paging uses fixed-size pages and frames chosen by the system.",
+      "b": "Correct. A logical address is <segment-number, offset>; the segment-table base register (STBR) locates the table, and the segment-table length register (STLR) gives the number of segments, so s must be less than STLR.",
+      "c": "Incorrect. It is the other way round: segmentation may still cause external fragmentation because segments vary in length, while paging avoids external fragmentation (it can cause internal fragmentation in the last frame).",
+      "d": "Correct. Variable-length segments require finding a hole large enough for each segment, which is the dynamic storage-allocation problem (first-fit, best-fit, worst-fit) and can leave external fragmentation.",
+      "e": "Incorrect. Paging explicitly allows the physical address space of a process to be noncontiguous: each page can be loaded into any available free frame."
+    }
+  },
+  {
+    "id": "os-ch8-011",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.5",
+    "type": "essay",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "paging",
+      "page-table",
+      "tlb",
+      "ptlr",
+      "address-translation"
+    ],
+    "difficulty": "medium",
+    "marks": 8,
+    "questionText": "A 16-bit logical address space uses 1 KB pages and a 64 KB physical memory (64 frames). A process has six valid pages with the following page table:\n\npage 0 -> frame 9; page 1 -> frame 3; page 2 -> frame 14; page 3 -> frame 6; page 4 -> frame 22; page 5 -> frame 1.\n\nThe page-table length register (PTLR) is 6 and the TLB starts empty.\n\n(a) Draw only the translation process for logical address 2500, assuming the TLB already contains page 2 -> frame 14 (show the hit path and what the miss path would have done).\n(b) Trace the translation of logical address 1350 starting from a TLB miss, showing how p and d are obtained. What is its physical address?\n(c) What happens when the process references logical address 6200? Justify using the page number and PTLR.\n(d) How many bits are used for the offset and for the page number in a logical address on this system?",
+    "explanation": "Model answer gives the page/offset split, the TLB hit and miss paths, the physical addresses 14788 and 3398, the trap at 6200 and the bit counts.\n\n```visual\nos-paging\n```\n",
+    "source": {
+      "type": "lab",
+      "filename": "Lab 6 - Memory Management.pdf",
+      "page": 32,
+      "note": "Translation drill format from Lab 6 Practice 3 with a new page table and addresses."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "modelAnswer": "Page/frame size = 1 KB = 1024 bytes; 16-bit logical address, so offset = 10 bits and page number = 6 bits (at most 2^6 = 64 pages).\n\n(a) **Logical address 2500**\n\np = 2500 / 1024 = 2, d = 2500 % 1024 = 452\nBinary shortcut: 2500 = 000010 0111000100 -> p = 000010 (2), d = 0111000100 (452).\n\n```\n             logical address 2500\n              [ p = 2 | d = 452 ]\n                    |\n                    v\n          TLB associative lookup for p = 2\n          |  hit                          | miss\n          v                               v\n   frame f = 14                 page table (PTBR + 2) -> f = 14\n          |                               |\n          +---------------+---------------+\n                          v\n        physical = f x 1024 + d = 14 x 1024 + 452 = 14788\n```\nBecause the TLB already holds (2 -> 14), the hit path is taken: no page-table memory read is needed. A miss would have read entry 2 of the page table, obtained frame 14, and loaded (2 -> 14) into the TLB before forming the same physical address 14788 (in frame 14's range 14336..15359).\n\n(b) **Logical address 1350 (TLB miss)**\n\np = 1350 / 1024 = 1, d = 1350 % 1024 = 326.\nThe TLB does not contain page 1, so: TLB lookup misses -> read page-table entry 1 -> frame 3 -> insert (1 -> 3) into the TLB -> physical address = 3 x 1024 + 326 = 3072 + 326 = 3398.\n\n(c) **Logical address 6200**\n\np = 6200 / 1024 = 6, d = 6200 % 1024 = 56.\nPage number 6 is not less than PTLR = 6 (the valid pages are 0..5), so this is an invalid page reference: the hardware traps to the operating system and no physical address is produced.\n\n(d) **Address bits**\n\nOffset bits = log2(1024) = 10 bits; page-number bits = 16 - 10 = 6 bits (2^6 = 64 possible pages).",
+    "markingScheme": [
+      {
+        "criterion": "(a) Correct split of 2500 into p = 2 and d = 452",
+        "marks": 1
+      },
+      {
+        "criterion": "(a) TLB lookup by p = 2 and hit path returning frame 14",
+        "marks": 1.5
+      },
+      {
+        "criterion": "(a) Miss path through the page table also shown, frame 14 combined with offset: 14 x 1024 + 452 = 14788",
+        "marks": 1.5
+      },
+      {
+        "criterion": "(b) 1350 -> p = 1, d = 326; TLB miss -> page table[1] = 3 -> physical 3 x 1024 + 326 = 3398",
+        "marks": 2
+      },
+      {
+        "criterion": "(c) 6200 -> p = 6, d = 56; page number 6 >= PTLR (6) is invalid, so trap to the OS and no physical address",
+        "marks": 1.5
+      },
+      {
+        "criterion": "(d) Offset 10 bits, page number 6 bits",
+        "marks": 0.5
+      }
+    ],
+    "commonMistakes": [
+      "Using 1000 instead of 1024 for the page size when dividing/modulo-ing, or computing the physical address as frame x page size + page number.",
+      "Mapping logical 6200 to a frame instead of noticing that page 6 is outside the valid range (p >= PTLR = 6) and must trap.",
+      "Treating the TLB as an indexed array like the page table; the TLB is searched associatively by page number and stores only a few translations.",
+      "Forgetting that a TLB miss still gives the same physical address as a hit (the translation comes from the page table), and saying a TLB miss is a page fault."
+    ],
+    "timeLimitMinutes": 12
+  },
+  {
+    "id": "os-ch8-012",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.5",
+    "type": "mcq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "paging",
+      "frame-size",
+      "offset-bits",
+      "maximum-pages"
+    ],
+    "difficulty": "medium",
+    "marks": 1.5,
+    "questionText": "A paging system has 128 KB of physical memory divided into 32 frames, and the resident operating system occupies 16 KB. What is the maximum number of pages a process can take in this system?",
+    "explanation": "Frame (page) size = 128 KB / 32 = 4 KB (4096 bytes), so a logical address uses log2(4096) = 12 offset bits. The operating system occupies 16 KB / 4 KB = 4 frames, leaving 32 - 4 = 28 frames for user processes, so a process can hold at most 28 pages. Choosing 32 ignores the kernel's 4 frames; 24 and 16 pages do not correspond to the calculation (e.g., 24 would leave 8 frames for a 32 KB kernel).",
+    "source": {
+      "type": "reframed",
+      "section": "§8.5",
+      "note": "Same calculation chain as the Final 2023 problem MCQs 65-67 (page/frame size, offset bits, maximum pages with a resident kernel) using new numbers."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "a",
+        "text": "28 pages"
+      },
+      {
+        "id": "b",
+        "text": "32 pages"
+      },
+      {
+        "id": "c",
+        "text": "24 pages"
+      },
+      {
+        "id": "d",
+        "text": "16 pages"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ]
+  },
+  {
+    "id": "os-ch8-013",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.5",
+    "type": "essay",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "tlb",
+      "effective-access-time",
+      "hit-ratio",
+      "page-table"
+    ],
+    "difficulty": "medium",
+    "marks": 8,
+    "questionText": "A paging system uses a translation look-aside buffer (TLB). Assume that: a main-memory access takes 100 ns; an associative TLB lookup takes 10 ns; a TLB hit costs one TLB lookup plus one memory access; a TLB miss costs one TLB lookup, one memory access to read the page-table entry, and one more memory access to fetch the data; page faults are ignored and the page table is in main memory.\n\n(a) Write the effective access time (EAT) as a function of the hit ratio alpha, and compute EAT for alpha = 85% and alpha = 98%.\n(b) For each hit ratio, what percentage slowdown does paging with a TLB impose relative to a single 100 ns memory access? Compare with a system that has no TLB at all.\n(c) Find the minimum hit ratio alpha needed to keep EAT at or below 120 ns.\n(d) Explain what happens on a TLB miss and why a TLB is needed in the first place.",
+    "explanation": "Model answer derives EAT = 210 - 100 alpha, evaluates 125 ns and 112 ns, computes slowdowns 25% and 12% (vs 200 ns / 100% with no TLB), solves alpha >= 0.90, and explains TLB miss handling and the double-memory-access problem.\n\n```visual\nos-paging\n```\n",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§8.5"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "modelAnswer": "(a) **EAT formula and values**\n\n- TLB hit: 10 ns (associative lookup) + 100 ns (one memory access) = 110 ns.\n- TLB miss: 10 ns (associative lookup) + 100 ns (read page-table entry from memory) + 100 ns (access the data) = 210 ns.\n\nEAT = alpha x 110 + (1 - alpha) x 210 = 210 - 100 alpha nanoseconds.\n\n- alpha = 0.85: EAT = 0.85 x 110 + 0.15 x 210 = 93.5 + 31.5 = 125 ns.\n- alpha = 0.98: EAT = 0.98 x 110 + 0.02 x 210 = 107.8 + 4.2 = 112 ns.\n\n(b) **Slowdown relative to a single 100 ns access**\n\n- alpha = 0.85: (125 - 100) / 100 = 25% slowdown.\n- alpha = 0.98: (112 - 100) / 100 = 12% slowdown.\n- No TLB: every reference needs two memory accesses (one for the page-table entry, one for the data) = 200 ns, i.e. a 100% slowdown (memory access time is doubled).\n\n(c) **Minimum hit ratio for EAT <= 120 ns**\n\n210 - 100 alpha <= 120\n100 alpha >= 90\nalpha >= 0.90 (at least 90%; at 90% the EAT is exactly 120 ns).\n\n(d) **What a TLB miss does, and why the TLB is needed**\n\nOn a TLB miss the page number p is looked up in the page table in main memory (using PTBR + p), which yields frame f. The pair (p -> f) is inserted into the TLB (if the TLB is full, an existing entry is replaced using a policy such as LRU, round-robin or random; some entries can be wired down so they are never removed), and the physical address f x page size + d is formed and the access completes. The next reference to that page hits in the TLB. Without a TLB, the basic page-table-in-main-memory scheme needs two memory accesses per instruction/data reference, which slows memory access by a factor of two. The TLB is a small, fast associative cache of recent page-number-to-frame translations; it removes the extra page-table access on a hit and, for hierarchical page tables, avoids even more memory accesses on a miss. Some TLBs also store address-space identifiers (ASIDs) so entries of different processes can coexist and the TLB need not be flushed on every context switch.",
+    "markingScheme": [
+      {
+        "criterion": "(a) Hit time 110 ns, miss time 210 ns, and general formula EAT = alpha x 110 + (1 - alpha) x 210 = 210 - 100 alpha",
+        "marks": 2
+      },
+      {
+        "criterion": "(a) EAT(85%) = 125 ns and EAT(98%) = 112 ns",
+        "marks": 1.5
+      },
+      {
+        "criterion": "(b) Slowdowns 25% and 12%, compared with 200 ns / 100% slowdown for a system with no TLB",
+        "marks": 1.5
+      },
+      {
+        "criterion": "(c) Solving 210 - 100 alpha <= 120 gives alpha >= 0.90 (90%)",
+        "marks": 1.5
+      },
+      {
+        "criterion": "(d) TLB miss: read page table in memory, insert (p -> f) into TLB, replacement policy when full",
+        "marks": 1
+      },
+      {
+        "criterion": "(d) TLB purpose: avoid the two-memory-access-per-reference problem of a page table kept in main memory",
+        "marks": 0.5
+      }
+    ],
+    "commonMistakes": [
+      "Using EAT = alpha x 100 + (1 - alpha) x 200 and forgetting the 10 ns TLB lookup that occurs on every access.",
+      "Charging the 100 ns memory access time for the associative TLB lookup instead of 10 ns.",
+      "Calling a TLB miss a page fault: the page is still in memory, only its translation is missing from the TLB.",
+      "Reporting the minimum hit ratio as 90 ns instead of 90%, or reversing the inequality in part (c).",
+      "Forgetting that a TLB hit still needs the data memory access after the TLB lookup (110 ns, not 10 ns)."
+    ],
+    "timeLimitMinutes": 12
+  },
+  {
+    "id": "os-ch8-014",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.5",
+    "type": "msq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "valid-invalid-bit",
+      "shared-pages",
+      "internal-fragmentation",
+      "tlb"
+    ],
+    "difficulty": "medium",
+    "marks": 2,
+    "questionText": "Which of the following statements about paging, memory protection, shared pages and the TLB are correct according to §8.5? Select all that apply.",
+    "explanation": "Options a, b and d are correct. An invalid valid-invalid bit marks a page outside the process's logical address space, and an access traps to the OS (a). Reentrant, read-only code can be shared by mapping the page tables of several processes to the same physical frames while data pages stay private (b). Internal fragmentation in paging is bounded by one frame (worst case: almost a whole frame when a process needs n pages + 1 byte; on average half a frame) (d). Option c is wrong: paging avoids external fragmentation because any free frame can be allocated; scattering pages across frames is not external fragmentation. Option e is wrong: on a TLB hit the frame is returned directly from the TLB, so the page-table memory access is avoided.",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§8.5"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the valid-invalid scheme, an invalid entry means the page is not in the process's logical address space, and a reference to it traps to the operating system."
+      },
+      {
+        "id": "b",
+        "text": "Reentrant (non-self-modifying) code can be shared: the page tables of several processes are made to point to the same physical frames, while each process keeps its own private data pages."
+      },
+      {
+        "id": "c",
+        "text": "Paging can still suffer from external fragmentation because a process's pages may be scattered over noncontiguous frames."
+      },
+      {
+        "id": "d",
+        "text": "Internal fragmentation in paging is at most almost one whole frame (worst case) and averages about half a frame per process."
+      },
+      {
+        "id": "e",
+        "text": "A TLB hit still requires a main-memory access to read the page-table entry before the data can be accessed."
+      }
+    ],
+    "correctOptionIds": [
+      "a",
+      "b",
+      "d"
+    ],
+    "optionExplanations": {
+      "a": "Correct. A valid bit means the page is in the process's logical address space (a legal page); an invalid bit means it is not, and referencing it causes a trap to the OS. Some systems also use the page-table length register (PTLR) for this range check.",
+      "b": "Correct. Shared code must be reentrant (read-only, non-self-modifying); all sharing processes map the same frames for the code, while each process maps its own data pages to private frames.",
+      "c": "Incorrect. Paging avoids external fragmentation because physical memory is divided into fixed-size frames and any free frame can be given to a process; scattered pages are the intended behaviour, not external fragmentation.",
+      "d": "Correct. Only the last frame can be partially unused; the worst case wastes almost a whole frame (n pages + 1 byte needs n + 1 frames) and the average is about half a frame.",
+      "e": "Incorrect. On a TLB hit the frame number comes directly from the TLB and only the data access is made in main memory; the page table is consulted only on a TLB miss."
+    }
+  },
+  {
+    "id": "os-ch8-015",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.6",
+    "type": "essay",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "hierarchical-paging",
+      "hashed-page-table",
+      "inverted-page-table",
+      "shared-pages"
+    ],
+    "difficulty": "hard",
+    "marks": 8,
+    "questionText": "(a) A 32-bit logical address space uses 4 KB pages and page-table entries of 4 bytes. Compute the maximum number of entries and the size of a flat (single-level) page table, and explain why allocating it contiguously is undesirable.\n(b) Show how two-level hierarchical paging for the same system splits the 32-bit logical address, state the size of the outer page table and of one inner page table, and explain the memory saving.\n(c) Describe how a hashed page table translates an address and what each hash-chain element stores; mention the clustered page-table variant.\n(d) Describe an inverted page table: what one entry corresponds to, the fields it stores, its main advantage and its main costs (lookup time and shared memory).\n(e) Suppose 30 users run the same reentrant text editor whose code is 200 KB, and each user needs 60 KB of private data. Compare the total memory required with and without shared pages.",
+    "explanation": "Model answer works through the 4 MB flat table, the 10/10/12 split and 4 KB outer/inner tables, hashed and inverted page tables, and the 7800 KB vs 2000 KB shared-page calculation.",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§8.6"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "modelAnswer": "(a) **Flat page table**\n\nPage size = 4 KB = 2^12, so the offset is 12 bits and the page number is 32 - 12 = 20 bits.\nNumber of entries = 2^20 = 1,048,576 entries.\nSize = 1,048,576 x 4 bytes = 4,194,304 bytes = **4 MB per process**.\n\nAllocating a contiguous 4 MB page table for every process in main memory is very wasteful, especially since most processes use only a small fraction of their 32-bit address space.\n\n(b) **Two-level hierarchical paging**\n\nThe 20-bit page number is split into two 10-bit fields (p1 and p2):\n\n```\n 32-bit logical address:\n | p1 (10 bits) | p2 (10 bits) | d (12 bits) |\n       |              |              |\n       v              v              |\n  outer page table  inner page table |\n  (1024 entries)    (1024 entries)   |\n       |                  |           |\n       +--- points to --->+           |\n                          frame f ----+---> physical = f x 4096 + d\n```\n- Outer page table: 2^10 = 1024 entries x 4 bytes = **4 KB**.\n- Each inner page table: 2^10 = 1024 entries x 4 bytes = **4 KB** (it fits exactly in one page), but an inner table exists only if some page in that region of the address space is actually used.\n- A process using a small part of its address space needs the 4 KB outer table plus only a few 4 KB inner tables instead of a contiguous 4 MB table; the page tables themselves are paged and can be placed in noncontiguous frames. (Translation must walk the outer table, then the inner table, then access the data: more memory accesses per reference, which the TLB mitigates.)\n\n(c) **Hashed page tables**\n\nThe virtual page number is hashed into a hash table. Each hash-table entry heads a linked list (chain) of elements that hash to the same location, to handle collisions. Each element stores: (1) the virtual page number, (2) the value of the mapped page frame, and (3) a pointer to the next element in the chain. The virtual page number is compared with field 1 along the chain; when a match is found, the corresponding frame (field 2) is extracted to form the physical address. Hashed page tables are common for address spaces larger than 32 bits. The clustered page-table variant (useful for 64-bit, sparse address spaces) lets each hash-table entry refer to several pages (e.g., 16 pages) at once.\n\n(d) **Inverted page tables**\n\nAn inverted page table has one entry for each real page (physical frame) of memory, rather than one entry per virtual page. Each entry stores the virtual address (virtual page number and offset) of the page stored in that frame, together with information about the owning process (an address-space identifier / process id). Only one page table exists for the whole system and its size is proportional to physical memory, so the memory needed to store page tables decreases. The cost is lookup time: the table is sorted by physical address while lookups are by virtual address, so the whole table might have to be searched; a hash table is used to limit the search to one or a few entries, and the TLB accelerates access. Shared memory is difficult: normally several virtual addresses map to one shared physical frame, but with one virtual-page entry per physical frame this is not directly possible (only one mapping can exist; other references cause page faults). Examples: IBM RT, UltraSPARC, PowerPC.\n\n(e) **Shared pages**\n\nWithout sharing, each user has a private copy of code and data:\n30 x (200 + 60) = 30 x 260 = **7,800 KB**.\n\nWith shared pages, the reentrant (read-only, non-self-modifying) code is kept once in physical memory and each user has private data pages:\n200 + 30 x 60 = 200 + 1,800 = **2,000 KB**.\n\nSavings = 7,800 - 2,000 = **5,800 KB**. Each process's page table maps its code pages onto the same physical frames, while its data pages map onto different private frames.",
+    "markingScheme": [
+      {
+        "criterion": "(a) 20-bit page number, 2^20 = 1,048,576 entries, 4 MB table, and why contiguous allocation is wasteful",
+        "marks": 1.5
+      },
+      {
+        "criterion": "(b) 10/10/12 bit split; outer table 1024 entries = 4 KB; inner table 1024 entries = 4 KB; inner tables allocated only when needed",
+        "marks": 2
+      },
+      {
+        "criterion": "(c) Hash of VPN into a table with chains; element fields (VPN, frame, next pointer); lookup along chain; clustered variant",
+        "marks": 1.5
+      },
+      {
+        "criterion": "(d) One entry per physical frame; stores VPN and process id/ASID; advantage: less memory; costs: long search (hash/TLB needed) and difficult sharing",
+        "marks": 2
+      },
+      {
+        "criterion": "(e) 7,800 KB without sharing vs 2,000 KB with sharing (saving 5,800 KB), with reentrant-code explanation",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Confusing the 20-bit page number with the 12-bit offset, or computing the flat table size as 4 KB instead of 4 MB.",
+      "Claiming two-level paging reduces the total number of page-table entries; it reduces the resident/contiguous memory needed because unused inner tables need not exist.",
+      "Describing the inverted page table as one entry per virtual page, or saying it makes memory sharing easy.",
+      "Charging the reentrant code once per user (30 x 260) when computing the shared-page case.",
+      "Forgetting that a two-level walk needs an outer-table access and an inner-table access before the data access (the TLB reduces this cost)."
+    ],
+    "timeLimitMinutes": 15
+  },
+  {
+    "id": "os-ch8-016",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.6",
+    "type": "mcq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "hierarchical-paging",
+      "two-level-paging",
+      "page-table-size"
+    ],
+    "difficulty": "medium",
+    "marks": 1.5,
+    "questionText": "A 32-bit paging system uses 4 KB pages, 4-byte page-table entries and two-level hierarchical paging. At most, how many entries does each inner (second-level) page table contain, and how large is the outer page table?",
+    "explanation": "A 4 KB page is 2^12 bytes, so a logical address splits into a 20-bit page number and a 12-bit offset. Two-level paging splits the page number into p1 = 10 bits and p2 = 10 bits: the outer page table has 2^10 = 1024 entries, and each inner page table (one 4 KB page holding 4-byte entries: 4096 / 4 = 1024 entries) also has 1024 entries. The outer table size is 1024 x 4 bytes = 4 KB. Option d (4 MB) is the size of the entire flat page table, not the outer table; 256 entries would correspond to 1 KB pages.",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§8.6"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z",
+    "options": [
+      {
+        "id": "a",
+        "text": "1024 entries per inner table; outer page table 4 KB"
+      },
+      {
+        "id": "b",
+        "text": "256 entries per inner table; outer page table 1 KB"
+      },
+      {
+        "id": "c",
+        "text": "2048 entries per inner table; outer page table 8 KB"
+      },
+      {
+        "id": "d",
+        "text": "1024 entries per inner table; outer page table 4 MB"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ]
+  }
+]

@@ -264,6 +264,18 @@ function main() {
     const eligible = questions.filter((q) => q.type === "essay" && q.marks >= 5) as RawQuestion[];
     for (const template of examsIndex.mockTemplates) {
       for (const slot of template.slots) {
+        if (slot.kind === "mcq" || slot.kind === "true_false") {
+          const want = slot.count ?? 1;
+          const pool = questions.filter(
+            (q) => q.type === slot.kind && (q.topics as string[]).some((t) => slot.topics.includes(t))
+          );
+          if (pool.length < want) {
+            errors.push(`mock template ${template.id} slot "${slot.label}": only ${pool.length} ${slot.kind} questions (need ${want})`);
+          } else if (pool.length < want * 2) {
+            warnings.push(`mock template ${template.id} slot "${slot.label}": only ${pool.length} ${slot.kind} questions — objective items will repeat across seeds`);
+          }
+          continue;
+        }
         const matches = eligible.filter((q) => (q.topics as string[]).some((t) => slot.topics.includes(t)));
         if (matches.length === 0) {
           errors.push(`mock template ${template.id} slot "${slot.label}": no eligible essay (marks >= 5) for topics ${slot.topics.join(", ")}`);

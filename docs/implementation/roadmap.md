@@ -2,9 +2,9 @@
 
 **Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
 **Pattern:** Vertical slices — each slice delivers one complete, user-visible capability
-**Date:** 2026-12-29
+**Date:** 2026-12-31
 **Status:** Phases 0–5 **complete** for Computer Architecture & Organization (`coa`); Phase 6
-(Operating Systems) **not started** — coming-soon placeholder only.
+(Operating Systems, `os`) **complete** — both subjects available.
 
 The plan originally listed Sprints 1–19. This document records what was actually built and
 in what order, with the concrete artefacts of each slice. Where the original plan changed
@@ -32,7 +32,7 @@ in what order, with the concrete artefacts of each slice. Where the original pla
 - Next.js 16.5.3 static export (`output: "export"`, `trailingSlash: true`,
   `turbopack.root`, `images.unoptimized`), React 19.2.4, Tailwind 4, custom UI kit.
 - `data/subjects/{coa,os}.subject.json`; home grid with CAO available and OS coming-soon
-  (non-interactive card).
+  at launch (non-interactive card; OS became available in Phase 6).
 - Evidence: `/` route, `features/home/subject-card.tsx`, E2E spec 1.
 
 ### Slice 2 — Subject workspace + sidebar/drawer + Cairo countdown
@@ -66,7 +66,8 @@ in what order, with the concrete artefacts of each slice. Where the original pla
 ### Slice 6 — Historical papers & exam setup
 
 - `data/extraction/coa/exam-transcriptions.md` (verbatim transcripts), `data/exams/coa/index.json`
-  (10 historical exams, duplicate handling, mock templates, 3 predefined mocks).
+  (historical papers with duplicate handling and mock templates; the index now holds 9
+  historical entries + 5 predefined mocks after later expansion).
 - Past papers page (Midterms / Finals), exam setup page with simulation vs practice choice,
   attempt-in-progress resume, blueprint and attempt history.
 
@@ -110,7 +111,8 @@ in what order, with the concrete artefacts of each slice. Where the original pla
 
 ### Slice 13 — Hardening, tests, CI, docs
 
-- 39 Vitest tests (grade, session, mocks, db, content, question card).
+- 39 Vitest tests at hardening (grade, session, mocks, db, content, question card); the suite
+  now has 50 after Phase 6 (OS content + markdown-diagram tests).
 - Playwright E2E (4 specs) against the static export via `web/scripts/serve-out.mjs`.
 - CI: content job + web job (lint, typecheck, unit tests, build, Playwright, artifact).
 - Next.js security bump to 16.5.3; `npm audit` 0 vulnerabilities; `npm ci` verified for both
@@ -133,17 +135,24 @@ in what order, with the concrete artefacts of each slice. Where the original pla
 
 ---
 
-## Phase 6 — Operating Systems (`os`) — Not Started
+## Phase 6 — Operating Systems (`os`) — Complete (2026-12-31)
 
-Planned, gated on stakeholder sign-off of CAO content:
+Delivered with the same pipeline and schemas as CAO:
 
-- [ ] Ingest `subjects/os/` using `npm run inventory` (folder currently reserved).
-- [ ] Author `data/{materials,exams,study-guides,questions}/os/*` using the same schemas.
-- [ ] Compile OS study guides with the existing Typst template.
-- [ ] Flip `data/subjects/os.subject.json` `status` to `"available"` — no page code changes.
-
-The only OS content present today is its subject config (schedule Sat 2 Jan 2027, 09:00,
-coming-soon status) which renders the home card and the coming-soon workspace notice.
+- [x] Ingested `subjects/os/` (textbook 944 pp, 7 lectures, 6 labs, 5 midterms, 2 finals,
+      schedule, syllabus) → `data/materials/os/index.json` (27 entries).
+- [x] Authored `data/exams/os/index.json` — 7 historical exams (Final 2025 excluded by the
+      owner) + template `final` (20 T/F + 20 MCQ/complete + 6 written slots, 120 min) +
+      5 seeded mocks (2001–2005).
+- [x] Authored `data/questions/os/` — 326 questions in 10 part files (161 mcq, 83 true_false,
+      71 essay, 11 msq), assembled to `bank.json` v1 with `coverage-matrix.json`
+      (every non-exempt section covered).
+- [x] Compiled 7 Typst study guides (149 pages) in `data/study-guides/os/` using the shared
+      template + `lib/os.typ` helpers, with per-chapter coverage notes.
+- [x] Flipped `data/subjects/os.subject.json` `status` to `"available"` — no page code
+      changes were needed.
+- [x] Updated web tests (`content.test.ts`, `e2e/app.spec.ts`) for the two available
+      subjects; `validate:questions`, `validate:content`, lint, typecheck and unit tests pass.
 
 ---
 
@@ -153,4 +162,4 @@ coming-soon status) which renders the home card and the coming-soon workspace no
 - [x] Unit/integration tests for logic (Vitest) and E2E for the main flows (Playwright)
 - [x] Lint (`--max-warnings 0`), `tsc --noEmit` and static build pass
 - [x] Docs updated to match the shipped behaviour
-- [ ] Stakeholder sign-off of CAO content (pending)
+- [ ] Stakeholder sign-off of CAO and OS content (pending)

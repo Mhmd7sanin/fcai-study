@@ -79,6 +79,7 @@ export function MaterialViewer({
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted-foreground">
         <p>
+          {material.instructor ? `${material.instructor} · ` : ""}
           {material.pageCount
             ? `${material.pageCount} ${material.pageCount === 1 ? "page" : "pages"} · `
             : ""}

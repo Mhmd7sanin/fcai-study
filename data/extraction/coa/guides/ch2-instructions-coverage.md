@@ -5,7 +5,7 @@
   - Printed pp. 62–144 (PDF pp. 83–167; printed page = PDF page − 23).
   - §§2.8–2.9 = printed pp. 96–111 = PDF pp. 119–134, **excluded** from CS331 scope.
 - **Deliverables:**
-  - Typst source: `scripts/study-guide-generation/typst/ch2-instructions.typ`
+  - Typst source: `scripts/study-guide-generation/typst/coa/ch2-instructions.typ`
   - Compiled PDF: `data/study-guides/coa/pdfs/ch2-instructions.pdf` — **22 A4 pages** (cover p. 1, contents p. 2, explanatory material pp. 3–22 = 20 pages); compiled with Typst 0.15.1, zero errors.
   - Coverage notes: this file.
 

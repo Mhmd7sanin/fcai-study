@@ -1,6 +1,6 @@
 # Chapter 5 — Large and Fast: Exploiting Memory Hierarchy: coverage notes
 
-Companion to `data/study-guides/coa/pdfs/ch5-memory-hierarchy.pdf` (21 A4 pages; source `scripts/study-guide-generation/typst/ch5-memory-hierarchy.typ`).
+Companion to `data/study-guides/coa/pdfs/ch5-memory-hierarchy.pdf` (21 A4 pages; source `scripts/study-guide-generation/typst/coa/ch5-memory-hierarchy.typ`).
 Scope: §5.1–5.5 only (CS331 syllabus, no lectures) plus an `== Exam focus`. All content is grounded in the extracted 5th-edition Chapter 5 (§5.1 pp. 374–378, §5.2 pp. 378–383, §5.3 pp. 383–398, §5.4 pp. 398–418, §5.5 pp. 418–423) and the past-exam transcriptions (`data/extraction/coa/exam-transcriptions.md`). Out of scope and not covered: virtual machines (§5.6), virtual memory (§5.7), the detailed cache-controller/coherence material of §5.8–5.10, and RAID (§5.11).
 
 Component counts: 5 diagrams, 15 `#example` boxes, 12 tables, 11 definition boxes, 5 keypoints, 4 pitfalls, 3 exam-note boxes, 5 source notes.

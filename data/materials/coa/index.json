@@ -1,12 +1,36 @@
 {
   "subjectId": "coa",
   "categories": [
-    { "id": "textbook", "title": "Textbook", "description": "The primary knowledge source for the course." },
-    { "id": "lecture", "title": "Lecture notes", "description": "Dr. Ahmed Shawky Moussa's lecture slides, in course order." },
-    { "id": "lab", "title": "Labs", "description": "Practical exercises and assembly labs." },
-    { "id": "past-exam", "title": "Past exams", "description": "Original midterm and final papers, untouched." },
-    { "id": "schedule", "title": "Exam schedule", "description": "The official faculty schedule." },
-    { "id": "syllabus", "title": "Syllabus", "description": "The announced exam scope." }
+    {
+      "id": "textbook",
+      "title": "Textbook",
+      "description": "The primary knowledge source for the course."
+    },
+    {
+      "id": "lecture",
+      "title": "Lecture notes",
+      "description": "Dr. Laila Al-Safoury's lecture slides, in course order (course professor and examiner: Dr. Ahmed Shawky Moussa)."
+    },
+    {
+      "id": "lab",
+      "title": "Labs",
+      "description": "Practical exercises and assembly labs."
+    },
+    {
+      "id": "past-exam",
+      "title": "Past exams",
+      "description": "Original midterm and final papers, untouched."
+    },
+    {
+      "id": "schedule",
+      "title": "Exam schedule",
+      "description": "The official faculty schedule."
+    },
+    {
+      "id": "syllabus",
+      "title": "Syllabus",
+      "description": "The announced exam scope."
+    }
   ],
   "materials": [
     {
@@ -20,7 +44,12 @@
       "url": "/content/coa/originals/textbook.pdf",
       "pageCount": 1024,
       "description": "Primary knowledge source. Syllabus chapters: 1, 2 (except 2.8–2.9), 4.1–4.10, 5.1–5.5.",
-      "chapterIds": ["ch1", "ch2", "ch4", "ch5"]
+      "chapterIds": [
+        "ch1",
+        "ch2",
+        "ch4",
+        "ch5"
+      ]
     },
     {
       "id": "lec-01",
@@ -33,7 +62,8 @@
       "pageCount": 47,
       "lectureId": "lec-01",
       "chapterId": "ch1",
-      "description": "Course details, introduction to computer architecture, below your program, computer performance."
+      "description": "Course details, introduction to computer architecture, below your program, computer performance.",
+      "instructor": "Dr. Laila Al-Safoury"
     },
     {
       "id": "lec-02",
@@ -46,7 +76,8 @@
       "pageCount": 54,
       "lectureId": "lec-02",
       "chapterId": "ch1",
-      "description": "Performance (§1.6), computer operations (§2.1–2.2) and instruction operands (§2.3)."
+      "description": "Performance (§1.6), computer operations (§2.1–2.2) and instruction operands (§2.3).",
+      "instructor": "Dr. Laila Al-Safoury"
     },
     {
       "id": "lec-03",
@@ -59,7 +90,8 @@
       "pageCount": 31,
       "lectureId": "lec-03",
       "chapterId": "ch2",
-      "description": "MIPS instruction set: arithmetic, data transfer and immediate instructions."
+      "description": "MIPS instruction set: arithmetic, data transfer and immediate instructions.",
+      "instructor": "Dr. Laila Al-Safoury"
     },
     {
       "id": "lec-04",
@@ -72,7 +104,8 @@
       "pageCount": 20,
       "lectureId": "lec-04",
       "chapterId": "ch2",
-      "description": "Branch instructions, loops and compiling if/while statements (§2.7)."
+      "description": "Branch instructions, loops and compiling if/while statements (§2.7).",
+      "instructor": "Dr. Laila Al-Safoury"
     },
     {
       "id": "lec-05",
@@ -85,7 +118,8 @@
       "pageCount": 40,
       "lectureId": "lec-05",
       "chapterId": "ch2",
-      "description": "Encoding MIPS instructions: R/I/J formats, opcode, funct and addressing fields (§2.5, §2.10)."
+      "description": "Encoding MIPS instructions: R/I/J formats, opcode, funct and addressing fields (§2.5, §2.10).",
+      "instructor": "Dr. Laila Al-Safoury"
     },
     {
       "id": "lec-06",
@@ -98,7 +132,8 @@
       "pageCount": 48,
       "lectureId": "lec-06",
       "chapterId": "ch4",
-      "description": "Datapath building blocks and the single-cycle implementation (§4.1–4.4)."
+      "description": "Datapath building blocks and the single-cycle implementation (§4.1–4.4).",
+      "instructor": "Dr. Laila Al-Safoury"
     },
     {
       "id": "lec-07",
@@ -111,7 +146,8 @@
       "pageCount": 39,
       "lectureId": "lec-07",
       "chapterId": "ch4",
-      "description": "The main control unit, seven control signals, ALU control and control-word tables."
+      "description": "The main control unit, seven control signals, ALU control and control-word tables.",
+      "instructor": "Dr. Laila Al-Safoury"
     },
     {
       "id": "lec-08",
@@ -124,7 +160,8 @@
       "pageCount": 21,
       "lectureId": "lec-08",
       "chapterId": "ch4",
-      "description": "Jump instructions, single-cycle control for jumps and single-cycle performance."
+      "description": "Jump instructions, single-cycle control for jumps and single-cycle performance.",
+      "instructor": "Dr. Laila Al-Safoury"
     },
     {
       "id": "lec-09",
@@ -137,7 +174,8 @@
       "pageCount": 53,
       "lectureId": "lec-09",
       "chapterId": "ch4",
-      "description": "Pipelining overview, pipelined datapath and control, pipeline registers (§4.5–4.6)."
+      "description": "Pipelining overview, pipelined datapath and control, pipeline registers (§4.5–4.6).",
+      "instructor": "Dr. Laila Al-Safoury"
     },
     {
       "id": "lec-10",
@@ -150,7 +188,8 @@
       "pageCount": 44,
       "lectureId": "lec-10",
       "chapterId": "ch4",
-      "description": "Structural, data and control hazards; forwarding, stalling and branch handling (§4.7–4.8)."
+      "description": "Structural, data and control hazards; forwarding, stalling and branch handling (§4.7–4.8).",
+      "instructor": "Dr. Laila Al-Safoury"
     },
     {
       "id": "lec-11",
@@ -163,7 +202,8 @@
       "pageCount": 37,
       "lectureId": "lec-11",
       "chapterId": "ch4",
-      "description": "Forwarding unit, hazard detection unit and the pipelined datapath with hazard hardware."
+      "description": "Forwarding unit, hazard detection unit and the pipelined datapath with hazard hardware.",
+      "instructor": "Dr. Laila Al-Safoury"
     },
     {
       "id": "lab-1",
@@ -344,7 +384,7 @@
       "category": "schedule",
       "kind": "pdf",
       "code": "SCHEDULE",
-      "sourceFile": "../Final Exams Schedule General Programs - Fall 2026-2027 - V1.pdf",
+      "sourceFile": "Final Exams Schedule General Programs - Fall 2026-2027 - V1.pdf",
       "url": "/content/coa/originals/exam-schedule.pdf",
       "pageCount": 1,
       "description": "CS331 Computer Organization and Architecture — Tuesday 5/Jan/27, 9:00–11:00 slot (first column)."

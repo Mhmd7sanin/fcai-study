@@ -58,6 +58,11 @@ export function MaterialsIndex({ subject }: { subject: Subject }) {
                           {m.subtitle && (
                             <p className="mt-0.5 text-xs text-muted-foreground">{m.subtitle}</p>
                           )}
+                          {m.instructor && (
+                            <p className="mt-0.5 text-[11px] font-medium text-muted-foreground">
+                              Lecturer · {m.instructor}
+                            </p>
+                          )}
                         </div>
                         {m.code && (
                           <span className="shrink-0 rounded-md bg-ink/[0.06] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide text-ink-soft">

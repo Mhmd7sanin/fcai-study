@@ -18,7 +18,7 @@ Two independent collections in the Study section:
 | Collection | Source | Location |
 |---|---|---|
 | **Original Materials** | Professor's untouched PDFs/scans/text | `subjects/coa/` → `/content/coa/originals/...` |
-| **Visual Study Guides** | Typst sources in this repo | `scripts/study-guide-generation/typst/*.typ` → `data/study-guides/coa/pdfs/` → `/content/coa/study-guides/...` |
+| **Visual Study Guides** | Typst sources in this repo | `scripts/study-guide-generation/typst/<subject>/*.typ` → `data/study-guides/<subject>/pdfs/` → `/content/<subject>/study-guides/...` |
 
 ---
 
@@ -52,10 +52,12 @@ Coverage notes written during authoring (topic-by-topic mapping to source sectio
    no syllabus expansion (supplementary notes are marked as such).
 4. **Draw original visuals natively in Typst** using the template's helpers (`diagram`,
    `data-table`, `field-row`, `stage`, `arrow`) — vectors only, no decorative images.
-5. **Typeset the PDF** with the shared template `scripts/study-guide-generation/typst/lib/guide.typ`.
+5. **Typeset the PDF** with the shared template `scripts/study-guide-generation/typst/lib/guide.typ`
+   (OS guides use the thin `lib/os.typ` wrapper with the OS palette/helpers). Sources live in
+   `typst/<subject>/` and import `../lib/...`; the pipeline compiles with `typst compile --root typst/`.
 6. **Validate** topic coverage and compile cleanly; record final page count in the index.
-7. **Publish**: PDFs stay in `data/study-guides/coa/pdfs/`; `npm run sync` copies them to
-   `web/public/content/coa/study-guides/` and the index to `web/src/content/coa/guides.json`.
+7. **Publish**: PDFs stay in `data/study-guides/<subject>/pdfs/`; `npm run sync` copies them to
+   `web/public/content/<subject>/study-guides/` and the index to `web/src/content/<subject>/guides.json`.
 
 ---
 
@@ -77,11 +79,14 @@ Coverage notes written during authoring (topic-by-topic mapping to source sectio
 ```bash
 npm run build:guides -- ch1-computer-abstractions
 # → data/study-guides/coa/pdfs/ch1-computer-abstractions.pdf
+npm run build:guides -- os-ch1-introduction
+# → data/study-guides/os/pdfs/os-ch1-introduction.pdf
 npm run sync   # copy into web/public/content + registry
 ```
 
-`scripts/pdf-generation/typst-pipeline.ts` lists available guides when no id is given and
-fails loudly if Typst or the source file is missing.
+`scripts/pdf-generation/typst-pipeline.ts` resolves the guide's subject from
+`data/study-guides/*/index.json` (falling back to the `os-` id prefix), lists available
+guides when no id is given and fails loudly if Typst or the source file is missing.
 
 - **Web viewer:** the same `PdfViewer` (EmbedPDF + self-hosted `pdfium.wasm`) renders guide
   PDFs; the guide page also links the chapter's practice questions and the original

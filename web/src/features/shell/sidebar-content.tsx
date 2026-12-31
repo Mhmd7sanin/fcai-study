@@ -67,7 +67,9 @@ export function SidebarContent({
           {subject.name}
         </Link>
         {subject.professor && (
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{subject.professor}</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            Course professor · {subject.professor}
+          </p>
         )}
       </div>
 

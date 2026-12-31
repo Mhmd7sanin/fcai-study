@@ -69,7 +69,7 @@ No analytics, no external fonts, no CDN requests, no third-party runtime calls.
 |---|---|---|
 | `home` | `subject-card.tsx` | Subject grid cards |
 | `shell` | `subject-shell.tsx`, `sidebar-content.tsx`, `sidebar-nav.tsx`, `countdown.tsx`, `subject-icon.tsx` | Layout, drawer, navigation, Cairo countdown |
-| `workspace` | `workspace-overview.tsx`, `coming-soon-workspace.tsx`, `chapter-index.tsx`, `activity-lists.tsx` | Subject landing |
+| `workspace` | `workspace-overview.tsx`, `coming-soon-workspace.tsx` (future subjects only), `chapter-index.tsx`, `activity-lists.tsx` | Subject landing |
 | `materials` | `materials-index.tsx`, `material-viewer.tsx` | Original materials |
 | `guides` | `guides-index.tsx`, `guide-viewer.tsx` | Visual study guides |
 | `viewer` | `pdf-viewer.tsx` | EmbedPDF dynamic wrapper |

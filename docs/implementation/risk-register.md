@@ -37,7 +37,7 @@ happened during implementation so the register stays honest.
 | C4 | Bank too small for mock variety | Med | Med | **Mitigated with warning.** Validator warns when a single-topic slot has < 3 eligible essays; mock generator marks fallback picks in the UI. Current eligible essays ≥ 5 marks: 53. |
 | C5 | Duplicate / repeated papers mislabelled | Low | Med | **Handled.** `final-2012` is `duplicateOf: "final-2011"` and shares question ids; duplicate question text rejected by validator. |
 | C6 | Study guide technical error or wrong diagram | Med | Med | **Mitigated.** Guide authoring limited to textbook scope; per-chapter coverage notes; `validate:content` checks guide presence + page counts. **Residual:** human technical review before sign-off. |
-| C7 | Content beyond CAO (OS) accidentally shipped | Low | High | **Guarded.** OS has only a coming-soon config; no OS data folders exist; `validate:content` skips coming-soon subjects without datasets. |
+| C7 | A subject shipped before its content is complete | Low | High | **Guarded.** Subjects stay `coming-soon` (non-interactive card + notice) until datasets, guides and validations are complete; `validate:content` skips coming-soon subjects and enforces completeness for `available` ones. OS was launched through this gate on 2026-12-31; the risk now applies to future subjects. |
 
 ---
 

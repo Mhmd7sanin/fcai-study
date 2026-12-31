@@ -28,6 +28,11 @@ export function MocksPage({ subject }: { subject: Subject }) {
 
   const predefined = index.exams.filter((e) => e.group === "mock");
   const template = index.mockTemplates[0];
+  const objectiveCount = (template?.slots ?? []).reduce(
+    (n, s) => n + (s.kind && s.kind !== "essay" ? (s.count ?? 1) : 0),
+    0
+  );
+  const writtenCount = (template?.slots ?? []).filter((s) => !s.kind || s.kind === "essay").length;
 
   return (
     <div>
@@ -36,7 +41,7 @@ export function MocksPage({ subject }: { subject: Subject }) {
         title="Mocks"
         description={
           template
-            ? `Seeded, generated papers modelled on the real final blueprint — ${template.slots.length} long questions, ${template.durationMinutes} minutes. Every mock supports a timed simulation and an untimed practice run.`
+            ? `Seeded, generated papers modelled on the real final blueprint — ${objectiveCount > 0 ? `${objectiveCount} objective questions plus ` : ""}${writtenCount} long questions, ${template.durationMinutes} minutes. Every mock supports a timed simulation and an untimed practice run.`
             : "Seeded, generated papers modelled on the real final blueprint. Every mock supports a timed simulation and an untimed practice run."
         }
       />

@@ -1,0 +1,3446 @@
+[
+  {
+    "id": "os-f23-q1-01",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.1",
+    "type": "true_false",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "virtual-memory",
+      "system-throughput",
+      "cpu-utilization"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Virtual memory increases the system throughput.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. With virtual memory, only part of a program needs to be in physical memory to execute, so each program takes less memory while running and more programs can run at the same time. The Chapter 9 lecture (Background) states that this gives \"increased CPU utilization and throughput with no increase in response time or turnaround time\".",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(1)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-02",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.2",
+    "type": "true_false",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "page-fault",
+      "valid-invalid-bit",
+      "mmu-translation"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "During MMU address translation, a page fault routine will be executed if the page is a memory resident.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ],
+    "explanation": "False. During MMU address translation the page table entry's valid-invalid bit is checked: a page fault occurs only when the bit is invalid (i), meaning the page is not in memory. If the page is memory resident (valid bit v), the frame number is used directly and no page-fault routine runs.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(2)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-03",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.2",
+    "type": "true_false",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "page-fault",
+      "trap",
+      "software-interrupt"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "The operating system executes the page fault routine through a software interrupt.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. A page fault traps to the operating system: the lecture (Page Fault) states that the first reference to a page that is not in memory \"will trap to operating system: page fault\", and the first stage of demand paging is \"Trap to the operating system\". A trap (exception) is a software-generated interrupt used by the OS to enter its page-fault handling routine.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(3)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-04",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.2",
+    "type": "true_false",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "demand-paging",
+      "context-switch",
+      "page-fault-handling"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "During the demand paging the operating system doesn't need to perform a context switch.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ],
+    "explanation": "False. In the demand-paging page-fault routine the OS saves the user registers and process state, and while the page is being read from disk it allocates the CPU to another user process (stage 6 of the lecture's \"Stages in Demand Paging\"), then later switches back and restores the state. This switching of the CPU to another process is a context switch, so the statement that demand paging needs no context switch is false.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(4)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-05",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.2",
+    "type": "true_false",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "effective-access-time",
+      "demand-paging",
+      "performance-evaluation"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Effective access time is a measure to evaluate the demand paging implementation.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. The lecture (Performance of Demand Paging) defines EAT = (1 - p) x memory access + p x (page fault overhead + swap page out + swap page in), where p is the page-fault rate. Effective access time is the standard measure used to evaluate the performance of a demand-paging implementation.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(5)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-06",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.3",
+    "type": "true_false",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "zero-fill-on-demand",
+      "copy-on-write",
+      "free-frame-pool"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Zero-fill-on-demand pages have been zeroed out while being allocated thus erasing the previous content.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. The Chapter 9 lecture (Copy-on-Write) states: \"Zero-fill-on-demand pages have been zeroed-out before being allocated, thus erasing previous contents.\" Free frames are allocated from a pool of zero-fill-on-demand pages, so the previous contents of a recycled frame are erased before the frame is given to a process.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(6)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-07",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.4",
+    "type": "true_false",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "dirty-bit",
+      "modify-bit",
+      "page-replacement"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Page replacement algorithms make use of a dirty bit to reduce the overhead of page transfer.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. The lecture (Page Replacement) states: \"Use modify (dirty) bit to reduce overhead of page transfers; only modified pages are written to disk.\" When a victim is replaced, the dirty bit tells whether the page must be written back to disk; clean pages can simply be overwritten.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(7)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-08",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.5",
+    "type": "true_false",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "frame-allocation",
+      "fixed-allocation",
+      "frames-per-process"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "The frame allocation algorithm determines how many frames to be given for each process.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. The lecture (Allocation of Frames) says that the allocation scheme decides how many frames each process receives; two major schemes are fixed allocation (equal or proportional) and priority allocation.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(8)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-09",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.4",
+    "type": "true_false",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "second-chance",
+      "reference-bit",
+      "lru-approximation"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "LRU page replacement algorithm with a second chance if the page to be replaced has reference bit = 1, it will be left in memory and updated to 0.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. The lecture presents the second-chance (clock) algorithm under \"LRU Approximation Algorithms\": when a page is to be replaced, if its reference bit is 0 it is replaced; if its reference bit is 1 it is given a second chance - the reference bit is set to 0 and the page is left in memory, and the next page is examined by the same rule.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(9)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-10",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.5",
+    "type": "true_false",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "equal-allocation",
+      "fixed-allocation",
+      "frame-allocation"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "If there are 100 frames and 5 processes, a fixed frame allocation algorithm will allocate 20 frames for each process.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. The lecture (Fixed Allocation - Equal allocation) gives exactly this example: if there are 100 frames and 5 processes, equal allocation gives each process 100 / 5 = 20 frames.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(10)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-11",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.6",
+    "type": "true_false",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "thrashing",
+      "page-fault-rate",
+      "frame-allocation"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "The thrashing phenomenon occurs when a process has more frames than it needs.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ],
+    "explanation": "False. Thrashing occurs when a process does not have \"enough\" frames (too few frames): its page-fault rate becomes very high, it keeps replacing pages and quickly needing them back, and it is busy swapping pages in and out. Having more frames than it needs does not cause thrashing.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(11)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-12",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.3",
+    "type": "true_false",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "relocation-register",
+      "limit-register",
+      "contiguous-allocation"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "If the request address is less than the value within the base register, the CPU checks the value against the limit register to grant access.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ],
+    "explanation": "False. With contiguous allocation using relocation (base) and limit registers, the MMU first checks the logical address against the limit register: the address must be strictly less than the limit (otherwise an addressing-error trap occurs). Only if this check passes is the value in the relocation (base) register added to form the physical address. The base register holds the smallest physical address, not a threshold for triggering the limit check, so the described procedure is wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(12)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-13",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.3",
+    "type": "true_false",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "external-fragmentation",
+      "compaction",
+      "dynamic-relocation"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "External fragmentation could be reduced by using Compaction techniques.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. The lecture (Fragmentation) states: \"Reduce external fragmentation by compaction\" - shuffle memory contents to place all free memory together in one large block. Compaction is possible only if relocation is dynamic and is done at execution time.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(13)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-14",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.4",
+    "type": "true_false",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "segmentation",
+      "segment-table",
+      "two-dimensional-address"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Mapping of two-dimensional logical addresses of each process into one-dimensional physical addresses is done using a page table.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ],
+    "explanation": "False. The lecture (Segmentation Architecture) states that a segment table is used to map the two-dimensional logical addresses <segment-number, offset> of each process into one-dimensional physical addresses. A page table instead maps a one-dimensional page number to a frame number; it is not the structure for two-dimensional logical addresses.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(14)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-15",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.4",
+    "type": "true_false",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "segmentation",
+      "stbr",
+      "stlr"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "STLR register points to the segment table's location in memory.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ],
+    "explanation": "False. The segment-table base register (STBR) points to the segment table's location in memory, whereas the segment-table length register (STLR) indicates the number of segments used by the process (segment number s is legal only if s < STLR). The statement swaps the roles of the two registers.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(15)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-16",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.4",
+    "type": "true_false",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "segmentation",
+      "paging",
+      "user-view",
+      "system-view"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "Segmentation is a memory-management scheme that supports the user view of memory, while paging is a memory-management scheme that supports the system view of memory.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. Segmentation is a memory-management scheme that supports the programmer's (user's) view of memory: a program is seen as a collection of logical units such as main program, procedures, stacks, and data. Paging supports the system view: it divides physical memory into fixed-size frames and logical memory into pages, hiding the process's logical view from physical placement (process view and physical memory now very different).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(16)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-17",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.5",
+    "type": "true_false",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "tlb",
+      "paging",
+      "double-memory-access"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "TLB is used to solve the double memory access problem in paging-based memory management systems.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. When the page table is kept in main memory, every data/instruction access requires two memory accesses (one for the page-table entry and one for the data). The lecture states that \"the two memory access problem can be solved using a special fast lookup memory cache called translation look-aside buffer (TLB)\", which caches page-number to frame-number translations.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(17)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-18",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.5",
+    "type": "true_false",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "paging",
+      "segmentation",
+      "fragmentation"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "Paging eliminates external fragmentation, while segmentation eliminates internal fragmentation.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. Paging allocates memory in fixed-size frames, so any free frame can be used and external fragmentation is avoided (some internal fragmentation may remain in the last page). Segmentation allocates variable-size segments that match logical units exactly, so there is no internal fragmentation, but external fragmentation can occur as segments are allocated and freed. (Chapter 8 slides: Paging \"Avoids external fragmentation\" / \"Still have Internal fragmentation\"; segmentation is a dynamic storage-allocation problem.)",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(18)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-19",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.1",
+    "type": "true_false",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "dispatcher",
+      "dispatch-latency",
+      "context-switch"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "The time it takes for a dispatcher to stop one process and start another one is called dispatcher latency.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. The dispatcher is the module that gives control of the CPU to the process selected by the short-term scheduler (switching context, switching to user mode, jumping to the proper location). The time it takes for the dispatcher to stop one process and start another running is called the dispatch (dispatcher) latency.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 2,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(19)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-20",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "true_false",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "sjf",
+      "optimal-scheduling",
+      "average-waiting-time"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "SJF is the optimal CPU scheduling algorithm for minimizing the average waiting time.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. The lecture (Shortest-Job-First Scheduling) states: \"SJF is optimal - gives minimum average waiting time for a given set of processes.\" It associates with each process the length of its next CPU burst and runs the process with the shortest time.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(20)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-21",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "true_false",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "fcfs",
+      "round-robin",
+      "time-quantum"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "FCFS CPU scheduling is the same as RR with infinite quantum.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. Round Robin gives each process a time quantum q; if q is very large (infinite), no process is ever preempted by the timer, so each process runs until it blocks or finishes - exactly FCFS. The lecture notes for RR: \"q large -> FIFO\". So FCFS is RR with an infinite quantum.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(21)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-22",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "true_false",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "multilevel-queue",
+      "starvation",
+      "fixed-priority"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Multilevel queue CPU scheduling algorithm cannot suffer from starvation.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ],
+    "explanation": "False. In multilevel queue scheduling the ready queue is partitioned into separate queues with processes permanently assigned to a queue, and scheduling between queues is typically fixed-priority (e.g., serve all foreground jobs before background jobs). The lecture explicitly lists \"Possibility of starvation\" for multilevel queue scheduling, so it can suffer from starvation.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(22)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-23",
+    "subjectId": "os",
+    "chapterId": "ch5",
+    "lectureId": "lec-04",
+    "sectionId": "5.2",
+    "type": "true_false",
+    "topics": [
+      "synchronization"
+    ],
+    "concepts": [
+      "critical-section",
+      "entry-section",
+      "exit-section"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Within the context of the critical section problem, each process must ask permission to enter the critical section in the entry section.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. The general structure of a process in the critical-section problem consists of the entry section, in which the process requests (asks) permission to enter its critical section; the critical section; the exit section, which releases the lock/permission; and the remainder section.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(23)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-24",
+    "subjectId": "os",
+    "chapterId": "ch5",
+    "lectureId": "lec-04",
+    "sectionId": "5.2",
+    "type": "true_false",
+    "topics": [
+      "synchronization"
+    ],
+    "concepts": [
+      "critical-section",
+      "mutual-exclusion",
+      "progress",
+      "bounded-waiting"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "The solution to the critical section problem should satisfy only bounded waiting.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ],
+    "explanation": "False. A solution to the critical-section problem must satisfy three requirements: (1) mutual exclusion, (2) progress, and (3) bounded waiting. Satisfying only bounded waiting is not enough.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(24)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-25",
+    "subjectId": "os",
+    "chapterId": "ch5",
+    "lectureId": "lec-04",
+    "sectionId": "5.3",
+    "type": "true_false",
+    "topics": [
+      "synchronization"
+    ],
+    "concepts": [
+      "peterson-solution",
+      "mutual-exclusion",
+      "progress",
+      "bounded-waiting"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Peterson Algorithms for critical section problems guarantee mutual exclusion, progress, and bounded waiting.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. Peterson's solution is a software solution to the critical-section problem for two processes that satisfies all three requirements: mutual exclusion, progress, and bounded waiting (Chapter 5 lecture, Peterson's Solution).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(25)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-26",
+    "subjectId": "os",
+    "chapterId": "ch5",
+    "lectureId": "lec-04",
+    "sectionId": "5.4",
+    "type": "true_false",
+    "topics": [
+      "synchronization"
+    ],
+    "concepts": [
+      "compare-and-swap",
+      "atomic-instruction",
+      "synchronization-hardware"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "The compare and swap hardware instructions could be Interruptible.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ],
+    "explanation": "False. Synchronization hardware instructions such as compare_and_swap() and test_and_set() are executed atomically - as one uninterruptible unit. The lecture describes compare-and-swap as operating atomically on its operands, which is precisely why it can be used to implement locks without interruption.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(26)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-27",
+    "subjectId": "os",
+    "chapterId": "ch5",
+    "lectureId": "lec-04",
+    "sectionId": "5.6",
+    "type": "true_false",
+    "topics": [
+      "synchronization"
+    ],
+    "concepts": [
+      "semaphore",
+      "deadlock",
+      "semaphore-misuse"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Incorrect use of semaphore operations might lead to deadlock.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "True. The lecture (Semaphores) warns that incorrect use of semaphore operations can lead to deadlock - for example two processes each waiting on a semaphore the other should signal (or both calling wait() on a mutex). The textbook illustrates deadlock caused by wait/signal in the wrong order.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(27)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-28",
+    "subjectId": "os",
+    "chapterId": "ch3",
+    "lectureId": "lec-03",
+    "sectionId": "3.4",
+    "type": "true_false",
+    "topics": [
+      "ipc"
+    ],
+    "concepts": [
+      "ipc",
+      "direct-ipc",
+      "indirect-ipc",
+      "mailbox"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "With direct Inter-process communication, the messages are sent to and received from mailboxes, or ports.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ],
+    "explanation": "False. Sending to and receiving from mailboxes (ports) is indirect inter-process communication. With direct IPC the processes name each other explicitly: send(P, message) sends to process P and receive(Q, message) receives from process Q. No mailbox is used.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(28)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-29",
+    "subjectId": "os",
+    "chapterId": "ch2",
+    "lectureId": "lec-02",
+    "sectionId": "2.1",
+    "type": "true_false",
+    "topics": [
+      "os-structures"
+    ],
+    "concepts": [
+      "os-services",
+      "resource-allocation",
+      "program-execution"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "Program execution and resource allocation are examples of operating-system services that provide functions that are helpful to the user.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ],
+    "explanation": "False. The OS services are divided into two groups: functions helpful to the user (user interface, program execution, I/O operations, file-system manipulation, communications, error detection) and functions that ensure efficient operation of the system itself (resource allocation, accounting, protection and security). Program execution is in the first group, but resource allocation is in the second group, so the mixed statement is false.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(29)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q1-30",
+    "subjectId": "os",
+    "chapterId": "ch1",
+    "lectureId": "lec-01",
+    "sectionId": "1.5",
+    "type": "true_false",
+    "topics": [
+      "os-intro"
+    ],
+    "concepts": [
+      "dual-mode",
+      "user-mode",
+      "kernel-mode"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "To prevent user programs from interfering with the proper operation of the system, the hardware has three modes: user mode, system mode, and kernel mode.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ],
+    "explanation": "False. Dual-mode operation provides two modes: user mode and kernel mode (kernel mode is also called system mode). The mode bit provided by the hardware distinguishes user code from kernel code; there are not three distinct modes.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q1(30)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-01",
+    "subjectId": "os",
+    "chapterId": "ch1",
+    "lectureId": "lec-01",
+    "sectionId": "1.1",
+    "type": "mcq",
+    "topics": [
+      "os-intro"
+    ],
+    "concepts": [
+      "kernel",
+      "bootstrap",
+      "loadable-modules"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Which one of the following is not true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The kernel is the program that constitutes the central core of the operating system"
+      },
+      {
+        "id": "b",
+        "text": "The kernel is the first part of the operating system to load into memory during booting"
+      },
+      {
+        "id": "c",
+        "text": "The kernel is made of various modules which cannot be loaded into the running operating system"
+      },
+      {
+        "id": "d",
+        "text": "The kernel remains in the memory during the entire computer session"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "Option (c) is NOT true, so it is the answer. The kernel is the central core of the OS and the one program running at all times (a), it is loaded into memory first by the bootstrap program during boot (b), and it remains in memory for the entire computer session (d). Modern kernels are modular: modules (e.g., device drivers, file-system modules) can be loaded into and unloaded from the running kernel on demand, so they are not restricted from being loaded into a running OS.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(31)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-02",
+    "subjectId": "os",
+    "chapterId": "ch3",
+    "lectureId": "lec-03",
+    "sectionId": "3.3",
+    "type": "mcq",
+    "topics": [
+      "processes"
+    ],
+    "concepts": [
+      "process-termination",
+      "normal-exit",
+      "fatal-error"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "A process can be terminated due to ______",
+    "options": [
+      {
+        "id": "a",
+        "text": "normal exit"
+      },
+      {
+        "id": "b",
+        "text": "fatal error"
+      },
+      {
+        "id": "c",
+        "text": "killed by another process"
+      },
+      {
+        "id": "d",
+        "text": "all of the mentioned"
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "All of the listed causes are valid ways for a process to terminate (§3.3 Operations on Processes): normal exit (the process finishes and calls exit()), fatal error (e.g., divide by zero, illegal memory access, invalid instruction), and being killed by another process (one process uses a system call such as kill()/TerminateProcess() to abort another). Hence d.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(32)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-03",
+    "subjectId": "os",
+    "chapterId": "ch3",
+    "lectureId": "lec-03",
+    "sectionId": "3.2",
+    "type": "mcq",
+    "topics": [
+      "processes"
+    ],
+    "concepts": [
+      "short-term-scheduler",
+      "long-term-scheduler",
+      "scheduler-frequency"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "The primary distinction between the short-term scheduler and the long-term scheduler is ______",
+    "options": [
+      {
+        "id": "a",
+        "text": "The length of their queues"
+      },
+      {
+        "id": "b",
+        "text": "The type of processes they schedule"
+      },
+      {
+        "id": "c",
+        "text": "The frequency of their execution"
+      },
+      {
+        "id": "d",
+        "text": "None of the mentioned"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "The long-term scheduler (job scheduler) selects processes from the job pool and loads them into memory; it is invoked relatively infrequently (new processes may take seconds or minutes to arrive). The short-term scheduler (CPU scheduler) selects from the ready queue and dispatches a process to the CPU; it must select a new process very frequently (every few milliseconds). Thus the primary distinction is the frequency of their execution (§3.2 Process Scheduling).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(33)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-04",
+    "subjectId": "os",
+    "chapterId": "ch1",
+    "lectureId": "lec-01",
+    "sectionId": "1.4",
+    "type": "mcq",
+    "topics": [
+      "os-intro"
+    ],
+    "concepts": [
+      "multiprogramming",
+      "memory-residency",
+      "job-pool"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "In a multiprogramming environment ______",
+    "options": [
+      {
+        "id": "a",
+        "text": "the processor executes more than one process at a time"
+      },
+      {
+        "id": "b",
+        "text": "the programs are developed by more than one person"
+      },
+      {
+        "id": "c",
+        "text": "more than one process resides in the memory"
+      },
+      {
+        "id": "d",
+        "text": "a single user can execute many programs at the same time"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "Multiprogramming keeps several jobs (processes) in memory simultaneously, so that when one job has to wait (e.g., for I/O) the operating system can switch to and execute another job, keeping the CPU busy (§1.4). Only one process actually executes on the CPU at any instant, so (a) is wrong; (b) is unrelated, and (d) is not the definition of multiprogramming.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(34)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-05",
+    "subjectId": "os",
+    "chapterId": "ch3",
+    "lectureId": "lec-03",
+    "sectionId": "3.1",
+    "type": "mcq",
+    "topics": [
+      "processes"
+    ],
+    "concepts": [
+      "process-control-block",
+      "process-attributes",
+      "process-state"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the purpose of a process control block (PCB)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To control the execution of a process by issuing commands to the CPU, memory, and I/O devices."
+      },
+      {
+        "id": "b",
+        "text": "To allocate and deallocate the resources needed by a process, such as memory, CPU time, and I/O devices."
+      },
+      {
+        "id": "c",
+        "text": "To store the information about the process state, program counter, CPU registers, and other attributes of a process."
+      },
+      {
+        "id": "d",
+        "text": "To communicate with other processes by sending and receiving messages."
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "Each process is represented in the OS by a process control block (PCB, also called a task control block). It is the repository of the information about a process: process state, program counter, CPU registers, CPU-scheduling information, memory-management information, accounting information, and I/O status information (§3.1 Process Concept). Option (a) describes kernel control, (b) resource allocation, and (d) IPC, not the PCB.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(35)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-06",
+    "subjectId": "os",
+    "chapterId": "ch1",
+    "lectureId": "lec-01",
+    "sectionId": "1.4",
+    "type": "mcq",
+    "topics": [
+      "os-intro"
+    ],
+    "concepts": [
+      "multiprogramming",
+      "time-sharing",
+      "timer-interrupt"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "What is the difference between multiprogramming and time-sharing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Multiprogramming allows multiple processes to run concurrently on a single CPU, while time-sharing allows multiple users to share a single CPU."
+      },
+      {
+        "id": "b",
+        "text": "Multiprogramming allows multiple processes to run concurrently on a single CPU by switching among them, while time-sharing allows multiple processes to share a single CPU by using a timer interrupt."
+      },
+      {
+        "id": "c",
+        "text": "Multiprogramming allows multiple processes to run concurrently on multiple CPUs, while time-sharing allows multiple processes to run concurrently on a single CPU."
+      },
+      {
+        "id": "d",
+        "text": "Multiprogramming allows multiple processes to share a single CPU by using a timer interrupt, while time-sharing allows multiple processes to run concurrently on a single CPU by switching among them."
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Multiprogramming increases CPU utilization by organizing several jobs in memory so that the CPU always has one to execute; the OS switches among them when a job has to wait (e.g., for I/O). Time sharing (multitasking) is a logical extension of multiprogramming in which the CPU executes multiple jobs by switching among them so frequently - driven by a timer interrupt - that users can interact with each program while it runs (§1.4). Option (d) reverses the two; (a) wrongly reduces time-sharing to multiple users only; (c) wrongly says multiprogramming runs on multiple CPUs.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 3,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(36)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-07",
+    "subjectId": "os",
+    "chapterId": "ch3",
+    "lectureId": "lec-03",
+    "sectionId": "3.3",
+    "type": "mcq",
+    "topics": [
+      "processes"
+    ],
+    "concepts": [
+      "unix-system-calls",
+      "fork",
+      "exit"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What are the system calls used to create and terminate a process in UNIX?",
+    "options": [
+      {
+        "id": "a",
+        "text": "create() and terminate()"
+      },
+      {
+        "id": "b",
+        "text": "fork() and exit()"
+      },
+      {
+        "id": "c",
+        "text": "spawn() and kill()"
+      },
+      {
+        "id": "d",
+        "text": "exec() and wait()"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "In UNIX/Linux a new process is created by fork(), which makes a copy of the calling process, and a process terminates itself with exit() (§3.3 Operations on Processes). exec() replaces the process image with a new program, and wait() makes a parent wait for a child to finish. create()/terminate()/spawn() are not the UNIX creation/termination pair.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 4,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(37)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-08",
+    "subjectId": "os",
+    "chapterId": "ch3",
+    "lectureId": "lec-03",
+    "sectionId": "3.4",
+    "type": "mcq",
+    "topics": [
+      "ipc"
+    ],
+    "concepts": [
+      "ipc-models",
+      "shared-memory",
+      "message-passing"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What are the two models of Interprocess communication (IPC)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Shared memory and message passing"
+      },
+      {
+        "id": "b",
+        "text": "Message queue and pipe"
+      },
+      {
+        "id": "c",
+        "text": "Semaphore and mutex"
+      },
+      {
+        "id": "d",
+        "text": "Signal and socket"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "The textbook (§3.4 Interprocess Communication) defines two models of IPC: shared memory, in which processes share a region of memory that each reads/writes, and message passing, in which processes exchange messages via send()/receive(). Message queues, pipes, signals, and sockets are mechanisms built on these models; semaphores and mutexes are synchronization tools, not the two IPC models.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 4,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(38)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-09",
+    "subjectId": "os",
+    "chapterId": "ch5",
+    "lectureId": "lec-04",
+    "sectionId": "5.7",
+    "type": "mcq",
+    "topics": [
+      "synchronization"
+    ],
+    "concepts": [
+      "semaphore",
+      "producer-consumer",
+      "counting-semaphore"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "How can a semaphore be used to solve the producer-consumer problem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "By using two semaphores: one to lock the buffer when the producer is writing and one to lock the buffer when the consumer is reading."
+      },
+      {
+        "id": "b",
+        "text": "By using one semaphore: to count the number of items in the buffer, and block the producer or the consumer when the buffer is full or empty."
+      },
+      {
+        "id": "c",
+        "text": "By using one semaphore: to signal the producer or the consumer when the buffer is ready for writing or reading."
+      },
+      {
+        "id": "d",
+        "text": "By using two semaphores: one to count the number of empty buffers, and one to count the number of full buffers."
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "In the classic bounded-buffer solution (§5.7) the producer and consumer coordinate through two counting semaphores: empty (initialized to n, the number of empty slots) and full (initialized to 0, the number of filled slots), plus a binary mutex for exclusive access. The producer waits on empty, writes, then signals full; the consumer waits on full, reads, then signals empty. Option (d) names the two slot-counting semaphores. A single semaphore cannot track both the number of filled and empty slots (so b and c are wrong), and 'locking the buffer for writing/reading' (a) describes a mutex-like use, not the empty/full counting mechanism.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 4,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(39)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-10",
+    "subjectId": "os",
+    "chapterId": "ch2",
+    "lectureId": "lec-02",
+    "sectionId": "2.2",
+    "type": "mcq",
+    "topics": [
+      "os-structures"
+    ],
+    "concepts": [
+      "gui",
+      "cli",
+      "user-interface"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Which of the following is an advantage of using a graphical user interface (GUI) over a command-line interface (CLI)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A GUI is more portable and compatible than a CLI."
+      },
+      {
+        "id": "b",
+        "text": "A GUI is more efficient and faster than a CLI."
+      },
+      {
+        "id": "c",
+        "text": "A GUI is more intuitive and user-friendly than a CLI."
+      },
+      {
+        "id": "d",
+        "text": "A GUI is more powerful and flexible than a CLI."
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "A GUI provides a visual interface with windows, icons, menus, and a mouse/pointer; users generally choose it because it is more intuitive and user-friendly (especially for beginners) than a CLI (§2.2 User and Operating-System Interface). A CLI is typically more efficient/faster for expert users and scripting, and is not less portable or powerful, so a, b, d are not the main advantage.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 4,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(40)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-11",
+    "subjectId": "os",
+    "chapterId": "ch2",
+    "lectureId": "lec-02",
+    "sectionId": "2.10",
+    "type": "mcq",
+    "topics": [
+      "os-structures"
+    ],
+    "concepts": [
+      "system-boot",
+      "bootstrap-loader",
+      "kernel-loading"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Which of the following is a process that loads the operating system into the main memory and starts its execution?",
+    "options": [
+      {
+        "id": "a",
+        "text": "System boot"
+      },
+      {
+        "id": "b",
+        "text": "System generation"
+      },
+      {
+        "id": "c",
+        "text": "System initialization"
+      },
+      {
+        "id": "d",
+        "text": "System termination"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "System boot (§2.10) is the process of bringing the computer up: a small bootstrap loader stored in ROM/firmware initializes the system and then loads the operating system kernel into memory and starts its execution. System generation/initialization is the configuration of an OS for a particular machine configuration; system termination is shutting the system down.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 4,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(41)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-12",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.1",
+    "type": "mcq",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "cpu-scheduling",
+      "cpu-allocation",
+      "scheduling-objective"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the main objective of CPU scheduling?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To minimize CPU utilization"
+      },
+      {
+        "id": "b",
+        "text": "To maximize turnaround time"
+      },
+      {
+        "id": "c",
+        "text": "To balance the load among different processes"
+      },
+      {
+        "id": "d",
+        "text": "To allocate CPU time according to some criteria"
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "CPU scheduling is the process of determining which process in the ready queue gets the CPU and for how long - i.e., allocating CPU time among processes according to chosen criteria (maximize CPU utilization and throughput, minimize turnaround, waiting, and response times; §6.1-6.2). Option (a) is backwards (scheduling seeks to maximize CPU utilization) and (b) is backwards (minimize turnaround time); load balancing is a concern specific to multiprocessor scheduling, not the main objective of CPU scheduling.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 4,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(42)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-13",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "mcq",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "fcfs",
+      "convoy-effect",
+      "waiting-time"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the disadvantage of using the first-come, first-served (FCFS) scheduling algorithm?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It may cause starvation, where low-priority processes never get the CPU"
+      },
+      {
+        "id": "b",
+        "text": "It may cause the convoy effect, where short processes wait behind long processes"
+      },
+      {
+        "id": "c",
+        "text": "It may cause thrashing, where processes switch between ready and waiting states frequently"
+      },
+      {
+        "id": "d",
+        "text": "All of the above"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "The disadvantage of FCFS is the convoy effect (§6.3.1): one long CPU-bound process holds the CPU while many short processes wait behind it, producing a large average waiting time. FCFS has no priorities, so it does not starve low-priority processes (a); starvation is typical of priority/SJF-type policies. Thrashing (c) is a virtual-memory phenomenon, not a CPU-scheduling effect.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 4,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(43)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-14",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "mcq",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "multilevel-queue",
+      "process-grouping",
+      "queue-attributes"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "What is one reason to use a multilevel queue over a single queue for CPU scheduling?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It allows processes to be grouped by priority, memory size, or other attributes"
+      },
+      {
+        "id": "b",
+        "text": "It allows processes to move between queues based on their changing characteristics"
+      },
+      {
+        "id": "c",
+        "text": "It allows processes to have different time quanta for round-robin scheduling"
+      },
+      {
+        "id": "d",
+        "text": "It allows different scheduling algorithms to be used for different queues"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "Multilevel queue scheduling partitions the ready queue into several separate queues and processes are permanently assigned to one queue, generally based on some property of the process such as memory size, process priority, or process type - e.g., foreground (interactive) and background (batch) queues in the lecture (§6.3.5). Option (b) describes the multilevel feedback queue, where processes may move between queues; (c) and (d) are features of the scheme, but grouping processes by attributes is the reason for using separate queues.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 4,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(44)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-15",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.5",
+    "type": "mcq",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "multiprocessor-scheduling",
+      "load-balancing",
+      "processor-affinity"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "What is one challenge of scheduling processes in a multiprocessor system?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Load balancing"
+      },
+      {
+        "id": "b",
+        "text": "Processor affinity"
+      },
+      {
+        "id": "c",
+        "text": "Cache coherence"
+      },
+      {
+        "id": "d",
+        "text": "Synchronization"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "With multiple CPUs, scheduling must keep the workload evenly distributed across all processors to fully utilize the multiprocessors: the lecture (§6.5 Multiple-Processor Scheduling - Load Balancing) presents load balancing as the challenge, with push migration and pull migration mechanisms (§6.5.2). Processor affinity and cache coherence are related considerations (keeping a process on its processor and keeping caches consistent) discussed alongside, but the challenge emphasized for scheduling the workload is load balancing.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 5,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(45)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-16",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.1",
+    "type": "mcq",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "preemptive-scheduling",
+      "nonpreemptive-scheduling",
+      "timer-interrupt"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "What is the difference between preemptive and non-preemptive scheduling?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Preemptive scheduling allows a process to be interrupted by the scheduler, while non-preemptive scheduling does not"
+      },
+      {
+        "id": "b",
+        "text": "Preemptive scheduling requires a timer interrupt, while non-preemptive scheduling does not"
+      },
+      {
+        "id": "c",
+        "text": "Preemptive scheduling is more responsive, while non-preemptive scheduling is more predictable"
+      },
+      {
+        "id": "d",
+        "text": "All of the above"
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "All three statements are true. Under preemptive scheduling the CPU can be taken away from a running process (e.g., when its time quantum expires via a timer interrupt, or a higher-priority process arrives), while non-preemptive scheduling lets a process run until it terminates or blocks (a). Preemption relies on a timer interrupt (b), and preemption is more responsive for interactive users while non-preemptive scheduling is more predictable with fewer context-switch concerns (c). Hence (d) All of the above.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 5,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(46)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-17",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.1",
+    "type": "mcq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "logical-address",
+      "physical-address",
+      "mmu"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the difference between logical address and physical address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Logical address is generated by the CPU, physical address is computed by the MMU"
+      },
+      {
+        "id": "b",
+        "text": "Logical address is computed by the MMU, physical address is generated by the CPU"
+      },
+      {
+        "id": "c",
+        "text": "Logical address is the address of a byte in memory, physical address is the address of a word in memory"
+      },
+      {
+        "id": "d",
+        "text": "Logical address is the address of a word in memory, physical address is the address of a byte in memory"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "The logical address (virtual address) is the address generated by the CPU; the physical address is the address seen by the memory unit and is computed by the memory-management unit (MMU), which adds the relocation register value / translates at run time (§8.1 Background). Options (b), (c), and (d) invert or misstate the definitions.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 5,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(47)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-18",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.1",
+    "type": "mcq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "dynamic-loading",
+      "memory-utilization",
+      "lazy-loading"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "What is the benefit of dynamic loading?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It allows a program to be larger than the size of physical memory"
+      },
+      {
+        "id": "b",
+        "text": "It allows a program to be executed without being completely loaded in memory"
+      },
+      {
+        "id": "c",
+        "text": "It avoids internal fragmentation"
+      },
+      {
+        "id": "d",
+        "text": "Both A and B"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "With dynamic loading, a routine is not loaded until it is called; all routines are kept on disk in a relocatable load format, and an unused routine is never loaded. This gives better memory-space utilization and allows a program to be executed without being completely loaded in memory (§8.1.3). Letting a program be larger than physical memory (a) is the job of virtual memory/demand paging (and overlays), not dynamic loading, and internal fragmentation (c) is unrelated; therefore (d) is wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 5,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(48)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-19",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.3",
+    "type": "mcq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "contiguous-allocation",
+      "external-fragmentation",
+      "partitioning"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the disadvantage of contiguous memory allocation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It causes internal fragmentation"
+      },
+      {
+        "id": "b",
+        "text": "It causes external fragmentation"
+      },
+      {
+        "id": "c",
+        "text": "It allows a program to be larger than the size of physical memory"
+      },
+      {
+        "id": "d",
+        "text": "All of the mentioned"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Contiguous allocation with variable-size partitions suffers from external fragmentation (§8.3.3): total free memory may be sufficient for a request but is scattered in non-contiguous holes. Internal fragmentation (a) is typical of fixed partitions/paging (memory allocated slightly larger than requested), and contiguous allocation cannot allow a program larger than physical memory (c) - that requires virtual memory. Hence only (b).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 5,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(49)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-20",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.5",
+    "type": "mcq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "global-replacement",
+      "local-replacement",
+      "victim-frame"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "What is the difference between global and local page replacement policies?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Global policy selects a victim frame from the set of frames allocated to the process that caused the page fault, local policy selects a victim frame from the set of all frames"
+      },
+      {
+        "id": "b",
+        "text": "Global policy selects a victim frame from the set of all frames, local policy selects a victim frame from the set of frames allocated to the process that caused the page fault"
+      },
+      {
+        "id": "c",
+        "text": "Global policy selects a victim frame from the set of all frames, local policy selects a victim frame from the set of frames allocated to the process that caused the page fault"
+      },
+      {
+        "id": "d",
+        "text": "Global policy selects a victim frame based on the local page reference string, local policy selects a victim frame based on the global page reference string"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Global replacement lets a process select a victim frame from the set of all frames (so one process can take a frame from another; it gives greater throughput and is more common). Local replacement restricts each process to selecting a victim frame only from its own set of allocated frames (more consistent per-process performance, but memory may be underutilized) - Chapter 9 lecture, Global vs. Local Allocation (§9.5). Option (a) reverses the definitions and (d) is invented. Note: on the original paper option (c) is printed with the exact same text as option (b) (a typographical duplication); the keyed/intended option is (b).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 5,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(50)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-21",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.5",
+    "type": "mcq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "tlb",
+      "paging",
+      "address-translation"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the purpose of a translation look-aside buffer (TLB)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It caches the translations of physical addresses to logical addresses"
+      },
+      {
+        "id": "b",
+        "text": "It caches the translations of segment numbers to page numbers"
+      },
+      {
+        "id": "c",
+        "text": "It caches the translations of logical addresses to physical addresses"
+      },
+      {
+        "id": "d",
+        "text": "It caches the translations of page numbers to segment numbers"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "The TLB is a special fast associative lookup cache that stores page-number to frame-number translations, i.e., it caches the translation of logical addresses to physical addresses (§8.5 Implementation of Page Table). On a TLB hit the frame number is obtained without accessing the page table in memory, solving the two-memory-access problem. Options (a), (b), and (d) misstate the direction or the types of the cached translation.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 5,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(51)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-22",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.6",
+    "type": "mcq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "thrashing",
+      "swapping",
+      "degree-of-multiprogramming"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the difference between thrashing and swapping?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thrashing is the process of moving a process from memory to disk, and swapping is the process of moving a process from disk to memory"
+      },
+      {
+        "id": "b",
+        "text": "Thrashing is the process of moving a process from disk to memory, and swapping is the process of moving a process from memory to disk"
+      },
+      {
+        "id": "c",
+        "text": "Thrashing is the phenomenon of excessive page faults due to insufficient memory, and swapping is the technique of moving processes in and out of memory to increase multiprogramming level"
+      },
+      {
+        "id": "d",
+        "text": "Thrashing is the technique of moving processes in and out of memory to increase multiprogramming level, and swapping is the phenomenon of excessive page faults due to insufficient memory"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "Thrashing (§9.6) is the phenomenon in which a process does not have \"enough\" frames, so its page-fault rate becomes very high and it is busy swapping pages in and out (low CPU utilization). Swapping (§8.2) is the technique of moving a process temporarily out of memory to a backing store and back in, which allows the total memory of processes to exceed physical memory and increases the degree of multiprogramming. Options (a), (b) describe swapping only as one-directional moves, and (d) reverses the two definitions.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 5,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(52)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-23",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.1",
+    "type": "mcq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "virtual-memory",
+      "logical-address-space",
+      "physical-memory"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the main advantage of virtual memory over contiguous memory allocation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It reduces external fragmentation."
+      },
+      {
+        "id": "b",
+        "text": "It reduces internal fragmentation."
+      },
+      {
+        "id": "c",
+        "text": "It allows programs to be larger than physical memory."
+      },
+      {
+        "id": "d",
+        "text": "It simplifies memory management."
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "Virtual memory separates user logical memory from physical memory, so only part of a program needs to be in memory for execution and the logical address space can be much larger than the physical address space - programs can be larger than physical memory (§9.1 Background). Reducing external fragmentation is a benefit of paging, not the main advantage of virtual memory over contiguous allocation, and paging may even introduce internal fragmentation, so (b) and (d) are wrong.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 6,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(53)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-24",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.2",
+    "type": "mcq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "valid-bit",
+      "dirty-bit",
+      "page-table-entry"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the difference between a valid bit and a dirty bit in a page table entry?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Valid bit indicates whether the page is writable or not, dirty bit indicates whether the page is accessible or not"
+      },
+      {
+        "id": "b",
+        "text": "Valid bit indicates whether the page is accessible or not, dirty bit indicates whether the page is writable or not"
+      },
+      {
+        "id": "c",
+        "text": "Valid bit indicates whether the page has been modified or not, dirty bit indicates whether the page is in memory or not"
+      },
+      {
+        "id": "d",
+        "text": "Valid bit indicates whether the page is in memory or not, dirty bit indicates whether the page has been modified or not"
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "The valid-invalid bit in each page-table entry indicates whether the page is in memory (v = memory resident) or not (i = not in memory, causes a page fault) - Chapter 9 lecture, Valid-Invalid Bit. The dirty (modify) bit indicates whether the page has been modified since it was brought into memory, so that only modified pages need to be written back to disk when replaced. Options (a) and (b) confuse these bits with protection/access-permission bits, and (c) reverses the two definitions.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 6,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(54)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-25",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.2",
+    "type": "mcq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "demand-paging",
+      "lazy-loading",
+      "page-fault"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the basic idea of demand paging?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To replace a page that is no longer needed by the process."
+      },
+      {
+        "id": "b",
+        "text": "To bring a page into memory only when it is needed by the process."
+      },
+      {
+        "id": "c",
+        "text": "To allocate a fixed number of pages to each process."
+      },
+      {
+        "id": "d",
+        "text": "To divide the virtual address space into equal-sized pages."
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Demand paging is the technique of bringing a page into memory only when it is needed (referenced): \"Or bring a page into memory only when it is needed\" - Chapter 9 lecture, Demand Paging - so that less I/O is needed, less memory is used, and response is faster. Page replacement (a), frame allocation (c), and dividing the address space into pages (d) are different concepts.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 6,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(55)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-26",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.4",
+    "type": "mcq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "belady-anomaly",
+      "fifo",
+      "page-replacement"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Which of the following page-replacement algorithms suffers from Belady's anomaly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "LRU (Least Recently Used)"
+      },
+      {
+        "id": "b",
+        "text": "LFU (Least Frequently Used)"
+      },
+      {
+        "id": "c",
+        "text": "OPT (Optimal)"
+      },
+      {
+        "id": "d",
+        "text": "FIFO (First-In, First-Out)"
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "Belady's anomaly is the situation in which increasing the number of frames increases the number of page faults. It is exhibited by the FIFO page-replacement algorithm - the lecture shows the classic reference string 1,2,3,4,1,2,5,1,2,3,4,5 producing more faults with 4 frames than with 3 frames (FIFO Illustrating Belady's Anomaly). LRU and OPT are stack algorithms and do not suffer from the anomaly.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 6,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(56)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-27",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.6",
+    "type": "mcq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "working-set",
+      "locality",
+      "frame-allocation"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "What is the working set of a process?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The set of pages that the process is currently using."
+      },
+      {
+        "id": "b",
+        "text": "The set of pages that the process will use in the future."
+      },
+      {
+        "id": "c",
+        "text": "The set of pages that the process has used in the past."
+      },
+      {
+        "id": "d",
+        "text": "The set of pages that the process may use at some point."
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "The working set is the set of pages that a process is actively referencing - an approximation of its current locality, e.g., the pages referenced in the most recent delta page references (§9.6 Working-Set Model). It is \"the set of pages that the process is currently using\" (if a page is in active use it will be in the working set; after delta time units from its last reference it drops out). It is not the future set (b), all past pages ever used (c), or all pages it may ever use (d).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 6,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(57)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-28",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.3",
+    "type": "mcq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "internal-fragmentation",
+      "allocation-waste",
+      "fixed-partition"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Which of the following statements is correct regarding internal fragmentation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Internal fragmentation occurs when a process is allocated less memory than it needs"
+      },
+      {
+        "id": "b",
+        "text": "Internal fragmentation occurs when a process is allocated more memory than it needs"
+      },
+      {
+        "id": "c",
+        "text": "Internal fragmentation occurs when there is enough total memory, but it is not contiguous"
+      },
+      {
+        "id": "d",
+        "text": "none of the above"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Internal fragmentation is the unused memory internal to an allocated partition/block: allocated memory may be slightly larger than the requested memory, so the process is given more memory than it needs and the difference is wasted (§8.3.3 Fragmentation). Option (c) defines external fragmentation; (a) is the opposite of the definition; hence (b).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 6,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(58)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-29",
+    "subjectId": "os",
+    "chapterId": "ch3",
+    "lectureId": "lec-03",
+    "sectionId": "3.6",
+    "type": "mcq",
+    "topics": [
+      "ipc"
+    ],
+    "concepts": [
+      "zero-capacity-queue",
+      "message-passing",
+      "synchronization"
+    ],
+    "difficulty": "medium",
+    "marks": 0.5,
+    "questionText": "In the Zero capacity queue ______",
+    "options": [
+      {
+        "id": "a",
+        "text": "the queue can store at least one message"
+      },
+      {
+        "id": "b",
+        "text": "the sender blocks until the receiver receives the message"
+      },
+      {
+        "id": "c",
+        "text": "the sender keeps sending and the messages don't wait in the queue"
+      },
+      {
+        "id": "d",
+        "text": "None of the mentioned"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "In message passing (§3.6 Communication in Client-Server Systems) a zero-capacity queue has maximum length 0, so the link cannot have any messages waiting in it: the sender must block until the recipient receives the message (synchronous rendezvous). Option (a) describes a bounded queue with capacity >= 1, and (c) describes an unbounded queue; therefore (b).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 6,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(59)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q2-30",
+    "subjectId": "os",
+    "chapterId": "ch3",
+    "lectureId": "lec-03",
+    "sectionId": "3.2",
+    "type": "mcq",
+    "topics": [
+      "processes"
+    ],
+    "concepts": [
+      "ready-queue",
+      "short-term-scheduler",
+      "process-selection"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "A process is selected from the ______ queue by the ______ scheduler, to be executed.",
+    "options": [
+      {
+        "id": "a",
+        "text": "blocked, short term"
+      },
+      {
+        "id": "b",
+        "text": "wait, long term"
+      },
+      {
+        "id": "c",
+        "text": "ready, short term"
+      },
+      {
+        "id": "d",
+        "text": "ready, long term"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "The short-term scheduler (CPU scheduler) selects a process from the ready queue and dispatches it to the CPU for execution (§3.2 Process Scheduling). The long-term scheduler selects processes from the job pool (new processes waiting on disk) and loads them into memory; blocked/wait queues hold processes waiting for an event, not processes chosen to execute.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 6,
+      "examRef": "final-2023",
+      "examQuestion": "Q2(60)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q3-01",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "mcq",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "fcfs",
+      "average-waiting-time",
+      "gantt-chart"
+    ],
+    "difficulty": "easy",
+    "marks": 1.5,
+    "questionText": "**Consider the following set of processes:**\n\n| Process | Arrival Time | Burst Time | Priority |\n|---|---|---|---|\n| P1 | 0 | 5 | 2 |\n| P2 | 1 | 3 | 1 |\n| P3 | 2 | 8 | 4 |\n| P4 | 3 | 6 | 3 |\n\nWhat is the average waiting time for the process set if the first-come, first-served (FCFS) scheduling algorithm is used?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5.75"
+      },
+      {
+        "id": "b",
+        "text": "6.75"
+      },
+      {
+        "id": "c",
+        "text": "7.25"
+      },
+      {
+        "id": "d",
+        "text": "8.25"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "FCFS runs processes in arrival order: P1 (arrives 0), P2 (1), P3 (2), P4 (3).\n\n**Gantt chart:**\n```\n| P1 | P2 | P3 | P4 |\n0    5    8    16   22\n```\n| Process | Arrival | Burst | Start | Completion | Waiting = Start - Arrival |\n|---|---|---|---|---|---|\n| P1 | 0 | 5 | 0 | 5 | 0 |\n| P2 | 1 | 3 | 5 | 8 | 4 |\n| P3 | 2 | 8 | 8 | 16 | 6 |\n| P4 | 3 | 6 | 16 | 22 | 13 |\n\nSum of waiting times = 0 + 4 + 6 + 13 = 23. Average waiting time = 23 / 4 = **5.75** -> option (a).\n\n```gantt\ntitle: Final 2023 Q61 — FCFS (avg waiting 5.75)\nP1:0-5\nP2:5-8\nP3:8-16\nP4:16-22\n```\n",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 7,
+      "examRef": "final-2023",
+      "examQuestion": "Q3(61)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q3-02",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "mcq",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "preemptive-sjf",
+      "srtf",
+      "average-waiting-time"
+    ],
+    "difficulty": "medium",
+    "marks": 1.5,
+    "questionText": "**Consider the following set of processes:**\n\n| Process | Arrival Time | Burst Time | Priority |\n|---|---|---|---|\n| P1 | 0 | 5 | 2 |\n| P2 | 1 | 3 | 1 |\n| P3 | 2 | 8 | 4 |\n| P4 | 3 | 6 | 3 |\n\nWhat is the average waiting time for the process set if the preemptive shortest-job-first (SJF) scheduling algorithm is used?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "5"
+      },
+      {
+        "id": "d",
+        "text": "6"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "Preemptive SJF (Shortest-Remaining-Time-First) always runs the ready process with the smallest remaining burst.\n\n**Timeline:**\n- t = 0: only P1 is ready -> P1 runs (remaining 5).\n- t = 1: P2 arrives with burst 3 < P1's remaining 4 -> P2 preempts P1 and runs 1-4 to completion (at t = 3 P4 arrives with 6, but P2 has remaining 2, still the shortest).\n- t = 4: ready P1 (remaining 4), P3 (8), P4 (6) -> P1 runs 4-8 to completion.\n- t = 8: P4 (6) < P3 (8) -> P4 runs 8-14 to completion.\n- t = 14: P3 runs 14-22 to completion.\n\n**Gantt chart:**\n```\n| P1 | P2  | P1  | P4  | P3  |\n0    1     4     8     14    22\n```\n| Process | Arrival | Burst | Completion | Waiting = Completion - Arrival - Burst |\n|---|---|---|---|---|\n| P1 | 0 | 5 | 8 | 8 - 0 - 5 = 3 |\n| P2 | 1 | 3 | 4 | 4 - 1 - 3 = 0 |\n| P3 | 2 | 8 | 22 | 22 - 2 - 8 = 12 |\n| P4 | 3 | 6 | 14 | 14 - 3 - 6 = 5 |\n\nSum = 3 + 0 + 12 + 5 = 20. Average waiting time = 20 / 4 = **5** -> option (c).\n\n```gantt\ntitle: Final 2023 Q62 — SRTF (avg waiting 5.0)\nP1:0-1\nP2:1-4\nP1:4-8\nP4:8-14\nP3:14-22\n```\n",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 7,
+      "examRef": "final-2023",
+      "examQuestion": "Q3(62)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q3-03",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "mcq",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "round-robin",
+      "time-quantum",
+      "average-waiting-time"
+    ],
+    "difficulty": "hard",
+    "marks": 1.5,
+    "questionText": "**Consider the following set of processes:**\n\n| Process | Arrival Time | Burst Time | Priority |\n|---|---|---|---|\n| P1 | 0 | 5 | 2 |\n| P2 | 1 | 3 | 1 |\n| P3 | 2 | 8 | 4 |\n| P4 | 3 | 6 | 3 |\n\nWhat is the average waiting time for the process set if the round-robin (RR) scheduling algorithm is used with a time quantum of 2?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5.25"
+      },
+      {
+        "id": "b",
+        "text": "6.75"
+      },
+      {
+        "id": "c",
+        "text": "8.25"
+      },
+      {
+        "id": "d",
+        "text": "10.25"
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "Round robin with quantum q = 2: each process runs for at most 2 time units, then is preempted and placed at the tail of the ready queue; new arrivals enter the queue in arrival order.\n\n**Queue trace (ready queue after each slice):**\n- t=0-2: P1 runs (remaining 3). P2 arrives at 1, P3 at 2 -> queue [P2, P3, P1].\n- t=2-4: P2 runs (remaining 1). P4 arrives at 3 -> queue [P3, P1, P4, P2].\n- t=4-6: P3 runs (remaining 6) -> queue [P1, P4, P2, P3].\n- t=6-8: P1 runs (remaining 1) -> queue [P4, P2, P3, P1].\n- t=8-10: P4 runs (remaining 4) -> queue [P2, P3, P1, P4].\n- t=10-11: P2 runs its last unit -> P2 completes at 11. Queue [P3, P1, P4].\n- t=11-13: P3 runs (remaining 4) -> queue [P1, P4, P3].\n- t=13-14: P1 runs its last unit -> P1 completes at 14. Queue [P4, P3].\n- t=14-16: P4 runs (remaining 2) -> queue [P3, P4].\n- t=16-18: P3 runs (remaining 2) -> queue [P4, P3].\n- t=18-20: P4 runs its last 2 units -> P4 completes at 20.\n- t=20-22: P3 runs its last 2 units -> P3 completes at 22.\n\n**Gantt chart:**\n```\n| P1 | P2 | P3 | P1 | P4 | P2 | P3 | P1 | P4 | P3 | P4 | P3 |\n0    2    4    6    8    10   11   13   14   16   18   20   22\n```\n| Process | Arrival | Burst | Completion | Waiting = Completion - Arrival - Burst |\n|---|---|---|---|---|\n| P1 | 0 | 5 | 14 | 14 - 0 - 5 = 9 |\n| P2 | 1 | 3 | 11 | 11 - 1 - 3 = 7 |\n| P3 | 2 | 8 | 22 | 22 - 2 - 8 = 12 |\n| P4 | 3 | 6 | 20 | 20 - 3 - 6 = 11 |\n\nSum = 9 + 7 + 12 + 11 = 39 (total waiting time). Exact average waiting time = 39 / 4 = **9.75**.\n\nNote: 9.75 is not among the printed choices. The closest printed option (and the exam's keyed/intended answer) is **d. 10.25** (difference 0.5; the annotated paper itself notes \"9.75 is the correct answer - closest 10.25\"). Alternative queue-tie conventions (re-queueing the preempted process before/after a simultaneous arrival) give 9.25 or 9.75, never exactly 10.25, so option (d) is the expected answer.\n\n```gantt\ntitle: Final 2023 Q63 — Round Robin q = 2 (exact trace; avg waiting 9.75)\nP1:0-2\nP2:2-4\nP3:4-6\nP1:6-8\nP4:8-10\nP2:10-11\nP3:11-13\nP1:13-14\nP4:14-16\nP3:16-18\nP4:18-20\nP3:20-22\n```\n",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 7,
+      "examRef": "final-2023",
+      "examQuestion": "Q3(63)",
+      "note": "Strict RR q=2 simulation yields an average waiting time of 9.75 (total wait 39), which is absent from the printed options; option d (10.25) is the closest printed choice and the keyed/intended answer."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q3-04",
+    "subjectId": "os",
+    "chapterId": "ch6",
+    "lectureId": "lec-05",
+    "sectionId": "6.3",
+    "type": "mcq",
+    "topics": [
+      "scheduling"
+    ],
+    "concepts": [
+      "priority-scheduling",
+      "nonpreemptive",
+      "average-waiting-time"
+    ],
+    "difficulty": "medium",
+    "marks": 1.5,
+    "questionText": "**Consider the following set of processes:**\n\n| Process | Arrival Time | Burst Time | Priority |\n|---|---|---|---|\n| P1 | 0 | 5 | 2 |\n| P2 | 1 | 3 | 1 |\n| P3 | 2 | 8 | 4 |\n| P4 | 3 | 6 | 3 |\n\nWhat is the average waiting time for the process set if the nonpreemptive priority scheduling algorithm is used given that (a lower value means a higher priority)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5.25"
+      },
+      {
+        "id": "b",
+        "text": "6.75"
+      },
+      {
+        "id": "c",
+        "text": "7.5"
+      },
+      {
+        "id": "d",
+        "text": "8.25"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "Non-preemptive priority: the CPU is given to the ready process with the highest priority (smallest priority number) and it runs until completion.\n\n**Trace:**\n- t = 0: only P1 is available -> P1 runs 0-5 (non-preemptive, so P2 arriving at 1 must wait).\n- t = 5: ready P2 (priority 1), P3 (priority 4), P4 (priority 3) -> P2 has the highest priority -> P2 runs 5-8.\n- t = 8: ready P4 (priority 3) and P3 (priority 4) -> P4 runs 8-14.\n- t = 14: P3 runs 14-22.\n\n**Gantt chart:**\n```\n| P1 | P2 | P4  | P3  |\n0    5    8     14    22\n```\n| Process | Arrival | Burst | Priority | Start | Completion | Waiting = Start - Arrival |\n|---|---|---|---|---|---|---|\n| P1 | 0 | 5 | 2 | 0 | 5 | 0 |\n| P2 | 1 | 3 | 1 | 5 | 8 | 4 |\n| P3 | 2 | 8 | 4 | 14 | 22 | 12 |\n| P4 | 3 | 6 | 3 | 8 | 14 | 5 |\n\nSum of waiting times = 0 + 4 + 12 + 5 = 21. Average waiting time = 21 / 4 = **5.25** -> option (a).\n\n```gantt\ntitle: Final 2023 Q64 — non-preemptive priority (avg waiting 5.25)\nP1:0-5\nP2:5-8\nP4:8-14\nP3:14-22\n```\n",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 7,
+      "examRef": "final-2023",
+      "examQuestion": "Q3(64)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q3-05",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.5",
+    "type": "mcq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "paging",
+      "page-size",
+      "frames"
+    ],
+    "difficulty": "easy",
+    "marks": 1.5,
+    "questionText": "**Consider a system applying paging memory allocation such that the physical memory size is 64 KB partitioned into 16 frames:**\n\nWhat is the size of each page in that system?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1 KB"
+      },
+      {
+        "id": "b",
+        "text": "2 KB"
+      },
+      {
+        "id": "c",
+        "text": "4 KB"
+      },
+      {
+        "id": "d",
+        "text": "8 KB"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "In paging, physical memory is divided into fixed-size frames and logical memory into pages of the same size. Page (frame) size = physical memory size / number of frames = 64 KB / 16 = **4 KB** -> option (c).\n\n```visual\nos-paging\n```\n",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 7,
+      "examRef": "final-2023",
+      "examQuestion": "Q3(65)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q3-06",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.5",
+    "type": "mcq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "paging",
+      "page-offset",
+      "address-bits"
+    ],
+    "difficulty": "easy",
+    "marks": 1.5,
+    "questionText": "**Consider a system applying paging memory allocation such that the physical memory size is 64 KB partitioned into 16 frames:**\n\nHow many bits are there for the offset in any logical address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "9 bits"
+      },
+      {
+        "id": "b",
+        "text": "12 bits"
+      },
+      {
+        "id": "c",
+        "text": "14 bits"
+      },
+      {
+        "id": "d",
+        "text": "16 bits"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "From Q65, the page size is 4 KB = 4096 bytes = 2^12 bytes. In a logical address the offset selects a byte within the page, so the offset field needs log2(4096) = **12 bits** (a page size of 2^n bytes uses an n-bit offset) -> option (b). (The page-number field takes the remaining bits of the logical address; with 16 frames the physical frame number is 4 bits.)",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 7,
+      "examRef": "final-2023",
+      "examQuestion": "Q3(66)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q3-07",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.5",
+    "type": "mcq",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "paging",
+      "frame-allocation",
+      "kernel-frames"
+    ],
+    "difficulty": "medium",
+    "marks": 1.5,
+    "questionText": "**Consider a system applying paging memory allocation such that the physical memory size is 64 KB partitioned into 16 frames:**\n\nWhat is the maximum number of pages any process can take in that system (assuming the kernel size is 12 KB)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "9 Pages"
+      },
+      {
+        "id": "b",
+        "text": "10 Pages"
+      },
+      {
+        "id": "c",
+        "text": "12 Pages"
+      },
+      {
+        "id": "d",
+        "text": "13 Pages"
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "The system has 16 frames of 4 KB each. The kernel occupies 12 KB: 12 KB / 4 KB = 3 frames. The frames left for user processes are 16 - 3 = 13 frames, and each page needs one frame, so any process can take at most **13 pages** -> option (d).",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 7,
+      "examRef": "final-2023",
+      "examQuestion": "Q3(67)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q3-08",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.4",
+    "type": "mcq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "lru",
+      "page-faults",
+      "page-replacement"
+    ],
+    "difficulty": "medium",
+    "marks": 1.5,
+    "questionText": "**Giving the reference string 7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1 with 3 frames:**\n\nLRU page replacement algorithm will result in ______ page faults.",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "9"
+      },
+      {
+        "id": "c",
+        "text": "12"
+      },
+      {
+        "id": "d",
+        "text": "15"
+      }
+    ],
+    "correctOptionIds": [
+      "c"
+    ],
+    "explanation": "LRU replaces the page that has not been used for the longest time; on every hit the referenced page becomes the most recently used.\n\n| Ref | Frames after reference | Result |\n|---|---|---|\n| 7 | [7] | Fault |\n| 0 | [7, 0] | Fault |\n| 1 | [7, 0, 1] | Fault |\n| 2 | [0, 1, 2] | Fault |\n| 0 | [1, 2, 0] | Hit |\n| 3 | [2, 0, 3] | Fault |\n| 0 | [2, 3, 0] | Hit |\n| 4 | [3, 0, 4] | Fault |\n| 2 | [0, 4, 2] | Fault |\n| 3 | [4, 2, 3] | Fault |\n| 0 | [2, 3, 0] | Fault |\n| 3 | [2, 0, 3] | Hit |\n| 0 | [2, 3, 0] | Hit |\n| 3 | [2, 0, 3] | Hit |\n| 2 | [0, 3, 2] | Hit |\n| 1 | [3, 2, 1] | Fault |\n| 2 | [3, 1, 2] | Hit |\n| 0 | [1, 2, 0] | Fault |\n| 1 | [2, 0, 1] | Hit |\n| 7 | [0, 1, 7] | Fault |\n| 0 | [1, 7, 0] | Hit |\n| 1 | [7, 0, 1] | Hit |\n\nCounting the Fault rows gives **12 page faults** -> option (c). (Check: the hits are at references 0, 0, 3, 0, 3, 2, 2, 1, 0, 1.)",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 7,
+      "examRef": "final-2023",
+      "examQuestion": "Q3(68)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q3-09",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.4",
+    "type": "mcq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "fifo",
+      "page-replacements",
+      "page-replacement"
+    ],
+    "difficulty": "hard",
+    "marks": 1.5,
+    "questionText": "**Giving the reference string 7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1 with 3 frames:**\n\nFIFO page replacement algorithm will result in ______ page replacements.",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "9"
+      },
+      {
+        "id": "c",
+        "text": "12"
+      },
+      {
+        "id": "d",
+        "text": "15"
+      }
+    ],
+    "correctOptionIds": [
+      "d"
+    ],
+    "explanation": "FIFO keeps the frames in a queue (oldest first) and on a fault replaces the page that has been in memory the longest.\n\n| Ref | Frames after reference | Result |\n|---|---|---|\n| 7 | [7] | Fault |\n| 0 | [7, 0] | Fault |\n| 1 | [7, 0, 1] | Fault |\n| 2 | [2, 0, 1] | Fault |\n| 0 | [2, 0, 1] | Hit |\n| 3 | [2, 3, 1] | Fault |\n| 0 | [2, 3, 0] | Fault |\n| 4 | [4, 3, 0] | Fault |\n| 2 | [4, 2, 0] | Fault |\n| 3 | [4, 2, 3] | Fault |\n| 0 | [0, 2, 3] | Fault |\n| 3 | [0, 2, 3] | Hit |\n| 0 | [0, 2, 3] | Hit |\n| 3 | [0, 2, 3] | Hit |\n| 2 | [0, 2, 3] | Hit |\n| 1 | [0, 1, 3] | Fault |\n| 2 | [0, 1, 2] | Fault |\n| 0 | [0, 1, 2] | Hit |\n| 1 | [0, 1, 2] | Hit |\n| 7 | [7, 1, 2] | Fault |\n| 0 | [7, 0, 2] | Fault |\n| 1 | [7, 0, 1] | Fault |\n\nThe table shows **15 page faults / page replacements** -> the keyed answer is option (d) 15.\n\nTerminology note: every reference that misses causes a page to be brought into memory (a page fault, counted as a page replacement event); the first 3 faults (references 7, 0, 1) fill the initially empty frames and the remaining 12 faults evict an existing page. If 'page replacements' were read strictly as victim evictions only, the count would be 12 (option c); the exam's keyed/intended answer for this blank is **15 (option d)**, matching the page-fault counts asked in Q68 and Q70.",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 7,
+      "examRef": "final-2023",
+      "examQuestion": "Q3(69)",
+      "note": "Reference string verified from the page image (ends ...,0,1); FIFO yields 15 page faults (option d keyed). Strictly 12 victim evictions occur after the 3 cold-start loads (option c)."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q3-10",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.4",
+    "type": "mcq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "optimal-replacement",
+      "page-faults",
+      "page-replacement"
+    ],
+    "difficulty": "medium",
+    "marks": 1.5,
+    "questionText": "**Giving the reference string 7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1 with 3 frames:**\n\nOptimal page replacement algorithm will result in ______ page faults.",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "9"
+      },
+      {
+        "id": "c",
+        "text": "12"
+      },
+      {
+        "id": "d",
+        "text": "15"
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Optimal (OPT) page replacement replaces the page that will not be used for the longest period of time (looks ahead in the reference string).\n\n| Ref | Frames after reference | Result |\n|---|---|---|\n| 7 | [7] | Fault |\n| 0 | [7, 0] | Fault |\n| 1 | [7, 0, 1] | Fault |\n| 2 | [2, 0, 1] | Fault |\n| 0 | [2, 0, 1] | Hit |\n| 3 | [2, 0, 3] | Fault |\n| 0 | [2, 0, 3] | Hit |\n| 4 | [2, 4, 3] | Fault |\n| 2 | [2, 4, 3] | Hit |\n| 3 | [2, 4, 3] | Hit |\n| 0 | [2, 0, 3] | Fault |\n| 3 | [2, 0, 3] | Hit |\n| 0 | [2, 0, 3] | Hit |\n| 3 | [2, 0, 3] | Hit |\n| 2 | [2, 0, 3] | Hit |\n| 1 | [2, 0, 1] | Fault |\n| 2 | [2, 0, 1] | Hit |\n| 0 | [2, 0, 1] | Hit |\n| 1 | [2, 0, 1] | Hit |\n| 7 | [7, 0, 1] | Fault |\n| 0 | [7, 0, 1] | Hit |\n| 1 | [7, 0, 1] | Hit |\n\nCounting the Fault rows gives **9 page faults** -> option (b). (Replacement decisions: at 2 replace 7; at 3 replace 1; at 4 replace 0; at 0 replace 4; at 1 replace 3; at 7 replace 2.)",
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 7,
+      "examRef": "final-2023",
+      "examQuestion": "Q3(70)"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q4",
+    "subjectId": "os",
+    "chapterId": "ch2",
+    "lectureId": "lec-02",
+    "sectionId": "2.3",
+    "type": "essay",
+    "topics": [
+      "os-structures"
+    ],
+    "concepts": [
+      "system-calls",
+      "system-programs",
+      "parameter-passing",
+      "kernel-mode"
+    ],
+    "difficulty": "medium",
+    "marks": 6,
+    "questionText": "What is the purpose of system calls? What is the purpose of system programs? Describe the three methods for passing parameters needed by system calls.",
+    "modelAnswer": "**(a) Purpose of system calls (2 marks)**\n\n- **System calls provide the programming interface to the services provided by the operating system.** They are the mechanism by which user programs ask the kernel to perform privileged operations (e.g., reading/writing files, creating and terminating processes, allocating memory, communicating over a network).\n- A system call is the controlled entry point from **user mode into kernel mode**: executing a system call changes the mode to kernel, and returning from it resets the mode to user. This protects the OS and other processes because user code cannot directly perform privileged operations.\n- In practice, programs usually invoke system calls indirectly through an **API** (e.g., Win32 API, POSIX API, Java API) rather than direct system-call calls. The system-call interface keeps a table indexed by system-call numbers, invokes the requested kernel routine, and returns the status and any results.\n- System calls are commonly grouped by purpose: process control, file management, device management, information maintenance, communications, and protection.\n\n**(b) Purpose of system programs (2 marks)**\n\n- **System programs provide a convenient environment for program development and execution.** They are the user-level programs that ship with the operating system.\n- Some of them are simply **user interfaces (wrappers) to system calls** (e.g., a command interpreter, file-copy utility); others are considerably more complex (e.g., compilers, editors, debuggers).\n- **Most users' view of the operating system is defined by system programs, not by the actual system calls.**\n- Categories include: file manipulation, file modification, status information, programming-language support, program loading and execution, communications, background services, and application programs.\n\n**(c) Three methods for passing parameters to system calls (2 marks)**\n\n1. **Pass the parameters in registers.**\n   - The parameters are placed directly in CPU registers.\n   - This is the simplest and fastest method, but it is limited because there may be more parameters than there are registers available.\n2. **Store the parameters in a block (table) in memory, and pass the address of the block as a parameter in a register.**\n   - The kernel reads the parameters from the memory block pointed to by the register.\n   - This approach is taken by Linux and Solaris, and it does not limit the number or length of the parameters.\n3. **Push the parameters onto the stack by the program, and pop them off the stack by the operating system.**\n   - The parameters are placed on the stack by the calling program and removed by the OS.\n   - Like the block method, it does not limit the number or length of parameters being passed.\n\n```\nMethod 1: registers           Method 2: block/table         Method 3: stack\n+------+------+------+        R1 = address of block        +--------+\n| R1   | R2   | R3   |        +------------------+  push   | param3 |\n+------+------+------+        | param1 | param2  |  ---->  | param2 |\n  (limited to #registers)     | param3 | ...     |  pop    | param1 |\n                              +------------------+  <----  +--------+\n                                                                SP\n```",
+    "markingScheme": [
+      {
+        "criterion": "Purpose of system calls: programming interface to OS services, controlled entry from user mode to kernel mode (via the system-call interface / API), and main categories of calls.",
+        "marks": 2
+      },
+      {
+        "criterion": "Purpose of system programs: convenient environment for program development and execution; wrappers around system calls vs complex utilities; most of the user's view of the OS; categories.",
+        "marks": 2
+      },
+      {
+        "criterion": "Three parameter-passing methods (registers; block/table address in a register; stack), each explained with its trade-off (registers limited in number; block and stack do not limit number or length).",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Listing only one parameter-passing method or describing 'pass by value' in a general programming-language sense instead of the three OS mechanisms (registers, memory block/table, stack).",
+      "Forgetting that the block method passes the *address* of the block in a register, not the parameters themselves in registers.",
+      "Saying system programs are the same as system calls; system programs are user-level programs (some are simply interfaces to system calls), while system calls are the kernel's programming interface.",
+      "Claiming the register method can pass an unlimited number of parameters (it is limited by the number of registers)."
+    ],
+    "explanation": "Chapter 2 (§2.3 System Calls, §2.5 System Programs, and the lecture slide 'System Call Parameter Passing'): system calls are the programming interface to OS services, usually accessed through APIs; system programs provide a convenient environment for program development and execution and define most of the user's view of the OS; parameters are passed in registers, in a memory block whose address is in a register, or on the stack.",
+    "timeLimitMinutes": 8,
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 7,
+      "examRef": "final-2023",
+      "examQuestion": "Q4"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-f23-q5",
+    "subjectId": "os",
+    "chapterId": "ch8",
+    "lectureId": "lec-06",
+    "sectionId": "8.3",
+    "type": "essay",
+    "topics": [
+      "memory"
+    ],
+    "concepts": [
+      "address-translation",
+      "contiguous-allocation",
+      "paging",
+      "segmentation",
+      "mmu"
+    ],
+    "difficulty": "hard",
+    "marks": 9,
+    "questionText": "Illustrate by drawing only the process of logical to physical address translation in the case of:\n\na. Contiguous Allocation\nb. Paging\nc. Segmentation",
+    "modelAnswer": "The question asks for **drawing only** the logical-to-physical address translation process for each of the three schemes. Each diagram shows the hardware/translation path from the CPU's logical address to the physical address sent to memory.\n\n**(a) Contiguous Allocation - relocation (base) + limit registers (3 marks)**\n\nEach process occupies one contiguous block of physical memory. The MMU holds a **relocation (base) register** = smallest physical address of the process, and a **limit register** = size (range) of the logical address space.\n\n```\n CPU\n  |  logical address LA\n  v\n+-------------------+\n|  LA < limit ?     |---- no ----> trap: addressing error (out of bounds)\n+-------------------+\n          | yes\n          v\n+---------------------------+\n|  PA = LA + base register  |   (base = relocation register)\n+---------------------------+\n          |  physical address PA\n          v\n      +----------+\n      |  Memory  |   (process image stored contiguously)\n      +----------+\n```\nSteps: (1) CPU generates logical address LA; (2) hardware checks LA against the limit register - if LA >= limit, an addressing-error trap is raised; (3) otherwise the base (relocation) register value is added: PA = LA + base; (4) PA is sent to the memory unit.\n\n**(b) Paging (3 marks)**\n\nLogical memory is divided into equal-size **pages** and physical memory into equal-size **frames**. A **page table** maps each page number to its frame number.\n\n```\n logical address (generated by CPU)\n +----------------+----------------+\n | page number p  |  offset d      |\n +----------------+----------------+\n        |\n        | index into page table (page-table base register, PTBR)\n        v\n +-----------------------+        +-------------------+\n | page table            |        | frame # (f)       |\n |  p  ->  frame f       |------->| (valid bit = v)   |\n +-----------------------+        +-------------------+\n                                           |\n                 +-------------------------+ (offset d is copied unchanged)\n                 v\n physical address sent to memory\n +----------------+----------------+\n | frame number f |  offset d      |\n +----------------+----------------+\n        |\n        v\n     Memory (frame f at physical address f * page_size + d)\n```\nSteps: (1) the CPU generates a logical address split into page number **p** and offset **d** (page size = 2^n gives n offset bits); (2) p is used as an index into the page table to obtain the frame number **f** (if the valid bit is invalid -> page fault); (3) the physical address is formed by concatenating f with the same offset d: **PA = f * page_size + d** (equivalently `f | d`). A TLB may cache the p -> f translation.\n\n**(c) Segmentation (3 marks)**\n\nA logical address is two-dimensional: **< segment number s, offset d >**. A **segment table** holds, for each segment, a **base** (starting physical address) and a **limit** (length of the segment). **STBR** points to the segment table in memory and **STLR** gives the number of segments.\n\n```\n logical address (generated by CPU)\n +-------------------+----------------+\n | segment number s  |  offset d      |\n +-------------------+----------------+\n        |\n        |  check s < STLR, then index segment table via STBR\n        v\n +------------------------------+\n | segment table (at STBR)      |\n |  s  ->  | base | limit |     |\n +------------------------------+\n        |         |\n        |         +---- check d < limit ? ---- no ----> trap: addressing error\n        | yes\n        v\n +---------------------------+\n |  PA = base + d            |\n +---------------------------+\n        |  physical address PA\n        v\n     Memory (segment s occupies [base, base + limit))\n```\nSteps: (1) the CPU generates a two-dimensional logical address <s, d>; (2) the hardware checks **s < STLR** and locates the segment's entry in the segment table pointed to by **STBR**; (3) the entry supplies **base** and **limit**; check **d < limit** (otherwise addressing-error trap); (4) physical address = **base + d**.",
+    "markingScheme": [
+      {
+        "criterion": "(a) Contiguous allocation: drawing shows the logical address checked against the limit register (trap on violation) and added to the relocation/base register to produce the physical address.",
+        "marks": 3
+      },
+      {
+        "criterion": "(b) Paging: drawing shows the logical address split into page number p and offset d, p indexing the page table (PTBR) to get frame f, and the physical address formed as f + d (same offset).",
+        "marks": 3
+      },
+      {
+        "criterion": "(c) Segmentation: drawing shows the two-dimensional logical address <segment s, offset d>, segment table at STBR with base and limit (s < STLR, d < limit check), and physical address = base + d.",
+        "marks": 3
+      }
+    ],
+    "commonMistakes": [
+      "Confusing the page table with the segment table: a page table maps a one-dimensional page number to a frame number, while a segment table holds base and limit for each segment and maps a two-dimensional address.",
+      "Omitting the bounds checks: LA < limit for contiguous allocation, valid-bit check for paging, s < STLR and d < limit for segmentation.",
+      "Adding the offset to the frame number (or multiplying the offset) in paging instead of keeping the offset unchanged and combining it with the frame number.",
+      "Swapping STBR and STLR: STBR points to the segment table's location, STLR gives the number of segments.",
+      "For contiguous allocation, checking the limit after adding the base register, or comparing the request address with the base register."
+    ],
+    "explanation": "Chapter 8 address translation: contiguous allocation uses base (relocation) and limit registers (PA = LA + base, with LA < limit); paging splits the logical address into page number p and offset d and uses the page table to get frame f (PA = f | d); segmentation splits the logical address into segment number s and offset d and uses the segment table (base + limit, STBR/STLR, d < limit) to compute PA = base + d.",
+    "timeLimitMinutes": 12,
+    "source": {
+      "type": "historical_exam",
+      "filename": "9- Final 2023.pdf",
+      "page": 8,
+      "examRef": "final-2023",
+      "examQuestion": "Q5"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  }
+]

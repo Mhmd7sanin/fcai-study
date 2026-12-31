@@ -1,6 +1,6 @@
 # Chapter 1 — Computer Abstractions and Technology: coverage notes
 
-Companion to `data/study-guides/coa/pdfs/ch1-computer-abstractions.pdf` (22 A4 pages at last compile; source `scripts/study-guide-generation/typst/ch1-computer-abstractions.typ`).
+Companion to `data/study-guides/coa/pdfs/ch1-computer-abstractions.pdf` (22 A4 pages at last compile; source `scripts/study-guide-generation/typst/coa/ch1-computer-abstractions.typ`).
 Heading order: `== 1.1 Introduction` … `== 1.11 Concluding Remarks`, ending `== Exam focus`. Content is grounded in the extracted 5th-edition Chapter 1 (`C:/Users/LOQ/AppData/Local/Temp/coa-txt/ch1-full.txt`, PDF pages 25–81; printed page = PDF page − 23), the Lecture 01–02 extracts, and the past-exam transcriptions (`data/extraction/coa/exam-transcriptions.md`). Template: `lib/guide.typ` (`guide-doc`, `definition`, `keypoint`, `example`, `exam-note`, `pitfall`, `source-note`, `diagram`, `data-table`, `code-block`).
 
 ## Section-by-section coverage

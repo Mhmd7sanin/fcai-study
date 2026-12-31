@@ -29,10 +29,12 @@ Content is data-driven: subjects, syllabus, exam formats and questions live unde
 ## Status
 
 - **Computer Architecture and Organization** (`coa`, CS331) — **implemented**: original
-  materials, 4 visual study guides, 10 historical papers, generated mocks, 126-question bank,
+  materials, 4 visual study guides, 9 historical papers, 5 seeded mocks, 126-question bank,
   practice, simulations, results/review and saved questions.
-- **Operating Systems** (`os`, CS341) — **coming soon** placeholder only. No OS content is
-  processed until CAO is signed off.
+- **Operating Systems** (`os`, CS341) — **implemented**: original materials (textbook, 7
+  lectures, 6 labs, 7 historical papers, schedule, syllabus), 7 visual study guides, 5
+  generated mocks, 326-question bank, practice, simulations, results/review and saved
+  questions.
 - See [`docs/implementation/progress.md`](docs/implementation/progress.md) for the detailed
   state, known limitations and verification steps.
 
@@ -54,7 +56,7 @@ Full rationale and trade-offs: [`docs/decisions/architecture-decisions.md`](docs
 
 ## Features
 
-- **Home** — calm subject grid (CAO available, OS coming soon) with exam date and backup dialog.
+- **Home** — calm subject grid (CAO and OS both available) with exam date and backup dialog.
 - **Subject workspace** — persistent sidebar (desktop) / drawer (mobile) with Cairo-timezone
   exam countdown, Study / Exams / Practice groups, and local backup.
 - **Original Materials** — untouched professor files (textbook, 11 lectures, 5 labs, 9 past
@@ -160,7 +162,7 @@ works too: run `npm run build` in `web/` and serve the resulting `web/out/` dire
 | Content validation | `npm run validate:content` (root) | all datasets, files, PDF page counts |
 | Lint | `npm run lint` (web) | ESLint, zero warnings |
 | Typecheck | `npm run typecheck` (web) | `tsc --noEmit` |
-| Unit / integration | `npm test` (web) | 39 Vitest tests (grading, sessions, mocks, DB, content, question UI) |
+| Unit / integration | `npm test` (web) | 50 Vitest tests (grading, sessions, mocks, DB, content, question UI, markdown diagrams) |
 | End-to-end | `npm run test:e2e` (web) | 4 Playwright specs against the static export |
 
 CI (`.github/workflows/ci.yml`) runs content validation, then lint, typecheck, unit tests,

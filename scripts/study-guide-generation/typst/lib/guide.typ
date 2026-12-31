@@ -33,6 +33,9 @@
   description: "",
   lectures: "",
   exam-matters: "",
+  course-label: "Computer Architecture and Organization",
+  source-title: "Computer Organization and Design, 5th ed.",
+  source-authors: "Patterson & Hennessy",
   body,
 ) = {
   set document(title: title, author: "QB Study Guides — FCAI Year 3")
@@ -73,7 +76,7 @@
   page(footer: none)[
     #set par(justify: false)
     #text(font: "DejaVu Sans", size: 8pt, fill: g-accent)[
-      #upper[Computer Architecture and Organization] \ #h(0.4em) Visual Study Guide
+      #upper[#course-label] \ #h(0.4em) Visual Study Guide
     ]
     #v(1fr)
     #text(font: "DejaVu Sans", size: 9pt, fill: g-muted)[#upper[#chapter-label]]
@@ -96,8 +99,8 @@
         columns: (1fr, 1fr),
         row-gutter: 5pt,
         [#text(font: "DejaVu Sans", size: 7.5pt, fill: g-muted)[#upper[Primary source]] \
-         #text(size: 9.5pt)[Computer Organization and Design, 5th ed.] \
-         #text(size: 9.5pt)[Patterson & Hennessy]],
+         #text(size: 9.5pt)[#source-title] \
+         #text(size: 9.5pt)[#source-authors]],
         [#text(font: "DejaVu Sans", size: 7.5pt, fill: g-muted)[#upper[Course alignment]] \
          #if lectures != "" [#text(size: 9.5pt)[#lectures] \ ] \
          #text(size: 9.5pt)[Syllabus sections #range]],

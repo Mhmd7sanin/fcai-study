@@ -1,0 +1,920 @@
+[
+  {
+    "id": "os-ch9-001",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.1",
+    "type": "msq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "virtual-memory-basics",
+      "logical-vs-physical-memory",
+      "address-space-sharing"
+    ],
+    "difficulty": "easy",
+    "marks": 2,
+    "questionText": "Which of the following statements about virtual memory are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It separates a process's user logical memory from physical memory, so the logical address space can be larger than the physical address space."
+      },
+      {
+        "id": "b",
+        "text": "It allows address spaces to be shared by several processes."
+      },
+      {
+        "id": "c",
+        "text": "It lets more programs run concurrently and needs less I/O to load or swap processes into memory."
+      },
+      {
+        "id": "d",
+        "text": "It requires the whole program to be loaded into physical memory before execution starts."
+      },
+      {
+        "id": "e",
+        "text": "It can be implemented only through demand paging; demand segmentation is not a virtual-memory technique."
+      }
+    ],
+    "correctOptionIds": [
+      "a",
+      "b",
+      "c"
+    ],
+    "optionExplanations": {
+      "a": "Correct. Section 9.1 (slides p. 5) defines virtual memory as the separation of user logical memory from physical memory; only part of the program needs to be in memory for execution, so the logical address space can be much larger than physical memory.",
+      "b": "Correct. The slides list 'allows address spaces to be shared by several processes' as a benefit of virtual memory (§9.1).",
+      "c": "Correct. Each program takes less memory while running, so more programs can run at the same time (increased CPU utilization and throughput), and less I/O is needed to load or swap processes (§9.1).",
+      "d": "Incorrect. Only the part of the program that is needed has to be in memory; the remaining pages can stay on secondary storage and be brought in on demand.",
+      "e": "Incorrect. Slide 6 states that virtual memory can be implemented via demand paging or demand segmentation."
+    },
+    "explanation": "Virtual memory separates logical memory from physical memory, lets logical address spaces exceed physical memory, allows address spaces to be shared by several processes, permits more concurrent programs with less I/O, and can be implemented using either demand paging or demand segmentation. Options d and e contradict these points.",
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 9 - Virtual Memory.pdf",
+      "page": 5,
+      "lectureRef": "Lecture 07",
+      "section": "§9.1",
+      "note": "Background slides: PDF pp. 4–7 (virtual memory, logical vs physical, implementation via demand paging or demand segmentation)."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-ch9-002",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.1",
+    "type": "mcq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "virtual-address-space",
+      "logical-vs-physical-memory",
+      "backing-store"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "A process has a 4 GB logical address space, but the computer has only 1 GB of physical RAM. Which statement best explains why the process can still run on this computer?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The operating system compresses the process's pages so that 4 GB of logical data fits inside the 1 GB of physical RAM."
+      },
+      {
+        "id": "b",
+        "text": "The MMU maps logical pages to physical frames; only the pages currently needed have to reside in physical memory, while the other pages can remain on secondary storage and be brought into memory on demand."
+      },
+      {
+        "id": "c",
+        "text": "The CPU registers are used as extra physical memory, so the size of the logical address space is no longer limited by RAM."
+      },
+      {
+        "id": "d",
+        "text": "Virtual memory widens the physical address bus so that the RAM can hold 4 GB."
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Section 9.1: virtual memory separates user logical memory from physical memory. Only part of the program needs to be in memory for execution, so the logical address space can be much larger than physical memory. The MMU maps logical pages to physical frames; pages that are not resident stay on the backing store (swap space) and are brought in on demand by a page fault. Option a confuses virtual capacity with compression, option c is false (registers are not extra main memory), and option d is false because virtual memory does not change the amount of physical RAM or its address width.",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§9.1"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-ch9-003",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.2",
+    "type": "essay",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "demand-paging",
+      "page-fault-handling",
+      "pure-demand-paging",
+      "lazy-swapper",
+      "effective-access-time"
+    ],
+    "difficulty": "medium",
+    "marks": 8,
+    "questionText": "A demand-paged system has a memory access time of 100 ns and an average page-fault service time of 10 ms.\n\n(a) Explain what demand paging is, and distinguish between pure demand paging and a lazy swapper (pager).\n(b) List, in the correct order, the steps the operating system performs to handle a page fault, from the trap until the interrupted instruction resumes.\n(c) Starting from `EAT = (1 − p) × ma + p × (page-fault service time)`, calculate:\n  (i) the effective access time when one memory access in every 1,000 causes a page fault;\n  (ii) the largest page-fault probability p that keeps the performance degradation below 10%;\n  (iii) the effective access time when two accesses out of every 10,000 cause page faults.",
+    "modelAnswer": "**(a) Demand paging, pure demand paging, and the lazy swapper/pager**\n\n- **Demand paging:** instead of loading the entire process into memory at load time, pages are brought into memory only when they are actually needed (referenced). This needs less I/O and less memory, gives faster response, allows more users, and is similar to a paging system with swapping. Each page-table entry carries a **valid–invalid bit**: `v` = in memory (memory-resident), `i` = not in memory.\n- **Lazy swapper / pager:** a lazy swapper never swaps a page into memory unless that page will actually be needed. When the swapper operates on **pages** rather than on whole processes, it is called a **pager**.\n- **Pure demand paging:** the extreme case in which a process starts with **no pages in memory**. The OS sets the instruction pointer to the first instruction, which is non-resident, so it immediately causes a page fault; every page is faulted in on its first access. The pain can be reduced by locality of reference, and one instruction may cause several page faults if it accesses several new pages (e.g., a block move or an autoincrement/autodecrement location).\n- **Hardware support needed:** a page table with a valid–invalid bit, secondary memory (a swap device with swap space), and the ability to restart any instruction after a page fault.\n\n**(b) Handling a page fault (in order)**\n\n1. **Trap to the OS (software trap):** during MMU address translation the valid–invalid bit is found to be `i`, so a page-fault trap transfers control to the OS page-fault routine. (The OS saves the user registers and process state and determines that the interrupt was a page fault.)\n2. **Check the process's internal table:** the OS checks whether the reference was legal. An **invalid reference** aborts the process (e.g., illegal address); a page that is merely **not in memory** is handled by locating it on disk.\n3. **Find a free frame:** if a free frame exists, use it. If no frame is free, run the page-replacement algorithm to select a victim frame, write the victim out to disk if its modify (dirty) bit is set, and use the freed frame.\n4. **Swap the page in:** issue a disk read for the desired page into the free frame; the request waits in the device queue, then waits for seek/latency, then the transfer begins. While waiting, the CPU may be allocated to another process.\n5. **Update the tables on I/O completion:** when the disk I/O completes (disk interrupt), correct the page table and other tables so the page is marked valid (`v`) and points to its frame (and update any TLB entry as required).\n6. **Restart the instruction:** restore the saved registers and process state and resume the instruction that caused the page fault. The instruction must be restartable exactly in the same place and state; now that the page is in memory, it can complete.\n\n*(The lecture slides summarise this as five steps: look at the process's internal table (abort if invalid) → find a free frame → swap the page into the frame via a scheduled disk operation → reset the tables / set the validation bit = v → restart the instruction that caused the page fault.)*\n\n**(c) Effective access time (EAT)**\n\n`EAT = (1 − p) × ma + p × (page-fault service time)`, where p is the page-fault probability (0 ≤ p ≤ 1), `ma = 100 ns`, and the page-fault service time is `10 ms = 10,000,000 ns`:\n\n`EAT = (1 − p)(100) + p(10,000,000) = 100 + 9,999,900 p  ns`.\n\n- **(i)** One access in 1,000 faults → `p = 0.001`:\n  `EAT = 100 + 9,999,900 × 0.001 = 100 + 9,999.9 = 10,099.9 ns ≈ 10.1 µs` (about 101 times slower than 100 ns).\n- **(ii)** Degradation below 10% means `EAT < 1.10 × 100 = 110 ns`:\n  `100 + 9,999,900 p < 110` → `9,999,900 p < 10` → `p < 10 / 9,999,900 ≈ 1.0 × 10⁻⁶`.\n  So fewer than about **one page fault in 999,990 memory accesses** is allowed.\n- **(iii)** Two accesses in 10,000 fault → `p = 0.0002`:\n  `EAT = 100 + 9,999,900 × 0.0002 = 100 + 1,999.98 = 2,099.98 ns ≈ 2.1 µs` (about 21 times slower than 100 ns).\n\n**Conclusion:** EAT is directly proportional to the page-fault probability, so even a tiny page-fault rate slows execution dramatically; the page-fault rate must be kept extremely small (here on the order of 10⁻⁶).",
+    "markingScheme": [
+      {
+        "criterion": "Explains demand paging (pages loaded only when needed; valid–invalid bit; less I/O and memory; more users)",
+        "marks": 1
+      },
+      {
+        "criterion": "Distinguishes pure demand paging (starts with no pages, first instruction faults) from a lazy swapper/pager",
+        "marks": 1
+      },
+      {
+        "criterion": "Correct ordered page-fault handling: trap to OS → check internal table (abort if invalid) → find free frame/victim → swap page in → update tables / valid bit → restart instruction",
+        "marks": 3
+      },
+      {
+        "criterion": "Writes the EAT formula and derives EAT = 100 + 9,999,900p ns",
+        "marks": 1
+      },
+      {
+        "criterion": "Computes (i) ≈ 10.1 µs and (iii) ≈ 2.1 µs",
+        "marks": 1
+      },
+      {
+        "criterion": "Solves (ii): p < 10/9,999,900 ≈ 1.0 × 10⁻⁶ (about one fault per million accesses)",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Saying the MMU or CPU itself reads the page from disk; the fault traps to the OS page-fault routine (via a software trap), which does the I/O and table updates.",
+      "Restarting the next instruction instead of restarting the instruction that caused the page fault.",
+      "Claiming pure demand paging preloads some pages; pure demand paging starts with no pages in memory.",
+      "Confusing a lazy swapper with a pager, or saying a lazy swapper swaps whole processes only.",
+      "Forgetting to convert 10 ms to 10,000,000 ns before substituting into EAT, or treating p as a percentage.",
+      "Omitting the check for an invalid reference: an illegal reference aborts the process and is not loaded from disk."
+    ],
+    "timeLimitMinutes": 12,
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 9 - Virtual Memory.pdf",
+      "page": 13,
+      "lectureRef": "Lecture 07",
+      "section": "§9.2",
+      "note": "Page fault (PDF p. 13), steps in handling a page fault (p. 14), aspects/pure demand paging (p. 15), performance and EAT (pp. 17–19); textbook §9.2."
+    },
+    "explanation": "Demand paging loads pages only when referenced, using a valid–invalid bit; pure demand paging starts with no resident pages, while a lazy swapper (pager) never brings a page in unless it is needed. A page fault traps to the OS, which checks validity, finds a free frame (or replaces a victim), loads the page, updates the page table, and restarts the instruction. EAT = (1 − p)·ma + p·(page-fault time) = 100 + 9,999,900p ns, giving ≈10.1 µs for p = 0.001, p < 1.0×10⁻⁶ for <10% degradation, and ≈2.1 µs for p = 0.0002.\n\n```visual\nos-page-fault\n```\n",
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-ch9-004",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.2",
+    "type": "mcq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "valid-invalid-bit",
+      "page-fault",
+      "software-trap",
+      "demand-paging"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "During address translation the MMU finds that the valid–invalid bit of the referenced page-table entry is `i`. Which statement best describes what happens next?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The MMU reads the missing page from disk into a free frame by itself and then retries the translation, without involving the operating system."
+      },
+      {
+        "id": "b",
+        "text": "A page-fault trap transfers control to the OS; the OS checks its internal table (aborting only if the reference is invalid) and, if the page is simply not in memory, finds a free frame, brings the page in, updates the page table, and restarts the instruction."
+      },
+      {
+        "id": "c",
+        "text": "The operating system immediately terminates the process, because a valid–invalid bit equal to `i` always means an illegal address."
+      },
+      {
+        "id": "d",
+        "text": "The CPU treats the access as a hit and uses frame 0 for the page."
+      }
+    ],
+    "correctOptionIds": [
+      "b"
+    ],
+    "explanation": "Slides p. 11 and p. 13 (and textbook §9.2): the valid–invalid bit is `v` when the page is memory-resident and `i` when it is not. During MMU address translation, a bit of `i` raises a page fault — a trap to the operating system (a software trap handled by the OS page-fault routine, not by MMU hardware performing I/O). The OS first checks the process's internal table: an invalid reference aborts the process, while a page that is merely not in memory is loaded into a free frame (or a victim frame), the tables are updated (bit set to v), and the instruction that caused the fault is restarted. Option a is wrong because the MMU does not perform disk I/O; c is wrong because `i` does not always mean illegal; d is wrong because a fault is not a hit.",
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 9 - Virtual Memory.pdf",
+      "page": 11,
+      "lectureRef": "Lecture 07",
+      "section": "§9.2",
+      "note": "Valid–invalid bit (PDF p. 11), page fault (p. 13), steps in handling a page fault (p. 14)."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-ch9-005",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.3",
+    "type": "essay",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "copy-on-write",
+      "fork",
+      "vfork",
+      "zero-fill-on-demand",
+      "shared-pages"
+    ],
+    "difficulty": "medium",
+    "marks": 7,
+    "questionText": "Copy-on-write (COW) is used during process creation.\n\n(a) Explain how `fork()` uses copy-on-write, what happens when either process writes to a COW page, and why this makes process creation more efficient.\n(b) Explain zero-fill-on-demand pages and why the OS keeps a pool of free frames for them.\n(c) Explain how `vfork()` differs from `fork()` with COW, and state when it is appropriate to use it.\n(d) Worked scenario: A parent process has 6 pages — pages A and B hold read-only executable code, while pages C, D, E and F are writable data/stack pages. Immediately after `fork()`, how many frames are shared and how many pages are copied? Suppose the child then writes to pages C and D, and the parent later writes to page E. For each write, state what the OS does and how many physical frames the two processes use in total. Compare with a traditional `fork()` that copies every page of the parent (12 frames). What happens in the common case where the child calls `exec()` right after `fork()`?",
+    "modelAnswer": "**(a) fork() with copy-on-write**\n\n- `fork()` creates a child process that is a duplicate of its parent. Traditionally this worked by copying the parent's entire address space for the child.\n- With **copy-on-write**, the parent and child initially **share the same pages** in memory instead of copying them. Pages that could be modified are marked as **copy-on-write** pages (e.g., in their page-table entries); pages that cannot be modified (such as executable code) can simply be shared by both processes because a write will never occur.\n- When either process first **writes** to a shared COW page, the OS creates a copy of that page: it allocates a new physical frame, copies the contents of the shared page into the new frame, and updates the page-table entry of the process that performed the write to point to the new frame. That process then modifies its private copy; the other process keeps the original page and is unaffected.\n- Only pages that are actually modified are copied; all unmodified pages remain shared. This gives **rapid process creation** and **minimises the number of new pages** allocated to the new process, and it is used by Windows, Linux and Solaris.\n\n**(b) Zero-fill-on-demand**\n\n- When a page must be allocated (for a COW copy, or when a process's stack/heap expands), many systems take a free frame from a pool of **zero-fill-on-demand** pages.\n- Zero-fill-on-demand pages have been **zeroed out before being allocated**, which erases any previous contents of the frame (preventing old data of one process from leaking to another).\n- The OS keeps a pool of free frames so a page fault can be serviced quickly; the kernel does not want to have to free a frame as well as perform all the other work of page-fault handling at fault time.\n\n**(c) vfork()**\n\n- `vfork()` is a variation of `fork()` (virtual-memory fork) provided by several UNIX versions (including Solaris and Linux).\n- With `vfork()`, the **parent process is suspended** and the **child uses the address space of the parent directly**. It does **not** use copy-on-write: if the child changes any page of the parent's address space, those altered pages are visible to the parent once it resumes.\n- Therefore `vfork()` must be used with caution to ensure that the child does not modify the parent's address space. It is intended for the case where the child calls `exec()` immediately after creation (so the address space is replaced anyway).\n- Because no copying of pages takes place at all, `vfork()` is an extremely efficient method of process creation and is sometimes used to implement UNIX command-line shell interfaces.\n\n**(d) Worked scenario**\n\n- **Immediately after fork() (COW):** the parent and child share the same **6 frames** (A, B, C, D, E, F). **Zero pages are copied** at fork time. Pages C, D, E and F are marked copy-on-write; A and B (read-only code) are shared and never need to be copied.\n- **Child writes page C:** a COW fault occurs on C. The OS allocates a new frame (say **frame 7**) from the zero-fill-on-demand pool, copies the contents of C into frame 7, updates the child's page-table entry for C to point to frame 7, and lets the write proceed there. The parent still uses the original frame of C. Total frames in use: 6 + 1 = **7**.\n- **Child writes page D:** another copy is made into a new frame (**frame 8**) for the child. Total: **8 frames** = the 6 original frames (A, B, C, D, E, F) plus the child's two private copies C′ and D′.\n- **Parent writes page E:** a COW fault occurs on E for the parent. The OS allocates a new frame (**frame 9**) and copies E for the parent; the child keeps the original E. Total: **9 frames** (A, B, C, D, E, F originals + child's copies C′ and D′ + parent's copy E′). Pages A, B and F are still shared.\n- **Comparison with traditional fork:** copying all 6 parent pages for the child would use 6 + 6 = **12 frames**. COW uses only 8 frames after the child's two writes and 9 after the parent's write, and only 6 if no page is written at all. In the common case where the child calls `exec()` immediately after `fork()`, no page is ever copied before the old address space is discarded, so the copying cost of `fork()` is avoided entirely.",
+    "markingScheme": [
+      {
+        "criterion": "Explains fork() with COW: parent and child initially share pages; writable pages marked COW; a copy is created only on the first write; read-only pages (code) can always be shared",
+        "marks": 2
+      },
+      {
+        "criterion": "Explains zero-fill-on-demand (frames zeroed before allocation, erasing previous contents) and the purpose of the free-frame pool",
+        "marks": 1
+      },
+      {
+        "criterion": "Explains vfork(): parent suspended, child uses the parent's address space, no COW, changes visible to the parent, intended when the child calls exec() immediately",
+        "marks": 1
+      },
+      {
+        "criterion": "Worked scenario: 6 frames shared and 0 copies at fork; child's writes to C and D each allocate a new copy frame (→ 8 frames); parent's write to E adds one more copy (→ 9 frames)",
+        "marks": 2
+      },
+      {
+        "criterion": "Compares with traditional fork (12 frames) and/or states the fork()+exec() case makes no copies",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Claiming fork() with COW copies the whole address space, or that pages are copied at fork time rather than on the first write.",
+      "Forgetting that read-only pages (executable code) can be shared without COW and never need copying.",
+      "Saying vfork() gives the child a copy-on-write copy of the parent's space; in vfork() the child uses the parent's address space directly and the parent is suspended.",
+      "Confusing zero-fill-on-demand with demand paging: zero-fill-on-demand zeroes a frame before allocating it so previous contents are erased.",
+      "Miscounting frames in the scenario (e.g., copying read-only pages A and B, or counting pages instead of physical frames)."
+    ],
+    "timeLimitMinutes": 10,
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 9 - Virtual Memory.pdf",
+      "page": 21,
+      "lectureRef": "Lecture 07",
+      "section": "§9.3",
+      "note": "Copy-on-Write slides pp. 21–23 (before/after modification figures on pp. 22–23); textbook §9.3."
+    },
+    "explanation": "COW lets parent and child share pages initially and copies a page only when either process writes it; read-only code can be shared forever. Zero-fill-on-demand frames are zeroed before allocation and kept in a free-frame pool for fast fault handling. vfork() suspends the parent and lets the child use the parent's address space directly without COW, so changes are visible to the parent; it is safe only when the child immediately calls exec(). In the worked scenario the pair uses 6 shared frames at fork, 8 after the child writes C and D (C′ and D′ copies), and 9 after the parent writes E, versus 12 frames for a traditional copying fork.",
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-ch9-006",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.4",
+    "type": "essay",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "page-replacement",
+      "fifo",
+      "optimal-replacement",
+      "lru",
+      "reference-string",
+      "page-fault-count"
+    ],
+    "difficulty": "hard",
+    "marks": 10,
+    "questionText": "Consider the following reference string of page numbers, with **3 frames** allocated to the process:\n\n`5, 7, 3, 7, 4, 2, 1, 4, 2, 0, 4, 2, 0, 7, 3, 7, 4, 1, 5, 7, 1`\n\nAll frames start empty. For each of the following page-replacement algorithms, show the contents of the frames after every reference, mark each hit/fault, and count the total number of page faults:\n(a) FIFO (First-In-First-Out)\n(b) Optimal (OPT)\n(c) LRU (Least Recently Used)\n(d) Compare the three algorithms: which produces the fewest faults, why can Optimal not be implemented in a real system, and how does LRU relate to OPT? Explain how LRU can be implemented with counters or a stack.",
+    "modelAnswer": "**Reference string (21 references, pages 0–7, 3 frames):** `5, 7, 3, 7, 4, 2, 1, 4, 2, 0, 4, 2, 0, 7, 3, 7, 4, 1, 5, 7, 1`\n\n### (a) FIFO — 15 page faults\n\n| Ref | 5 | 7 | 3 | 7 | 4 | 2 | 1 | 4 | 2 | 0 | 4 | 2 | 0 | 7 | 3 | 7 | 4 | 1 | 5 | 7 | 1 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| F1 | 5 | 5 | 5 | 5 | 4 | 4 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 7 | 7 | 7 | 7 | 1 | 1 | 1 | 1 |\n| F2 | – | 7 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 2 | 4 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 5 | 5 | 5 |\n| F3 | – | – | 3 | 3 | 3 | 3 | 1 | 1 | 1 | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 4 | 4 | 4 | 7 | 7 |\n| Fault? | F | F | F | H | F | F | F | H | H | F | F | F | H | F | F | H | F | F | F | F | H |\n| Out | – | – | – | – | 5 | 7 | 3 | – | – | 4 | 2 | 1 | – | 0 | 4 | – | 2 | 7 | 3 | 4 | – |\n\nFIFO replaces the page that was loaded earliest (it ignores hits when tracking age). The first three references fill the frames and give 3 initial faults; the remaining 12 faults are replacements. **Total = 15 page faults (12 replacements).**\n\n### (b) Optimal (OPT) — 11 page faults\n\n| Ref | 5 | 7 | 3 | 7 | 4 | 2 | 1 | 4 | 2 | 0 | 4 | 2 | 0 | 7 | 3 | 7 | 4 | 1 | 5 | 7 | 1 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| F1 | 5 | 5 | 5 | 5 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 1 | 1 | 1 | 1 |\n| F2 | – | 7 | 7 | 7 | 7 | 7 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 3 | 3 | 5 | 5 | 5 |\n| F3 | – | – | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 |\n| Fault? | F | F | F | H | F | F | F | H | H | F | H | H | H | F | F | H | H | F | F | H | H |\n| Out | – | – | – | – | 5 | 3 | 7 | – | – | 1 | – | – | – | 2 | 0 | – | – | 4 | 3 | – | – |\n\nOPT evicts the page whose next use is farthest in the future (a page never used again is evicted first). When two pages are never used again, this trace evicts the one loaded earliest; any consistent tie-break gives the same fault count. **Total = 11 page faults (8 replacements) — the minimum possible on this string.**\n\n### (c) LRU — 13 page faults\n\n| Ref | 5 | 7 | 3 | 7 | 4 | 2 | 1 | 4 | 2 | 0 | 4 | 2 | 0 | 7 | 3 | 7 | 4 | 1 | 5 | 7 | 1 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| F1 | 5 | 5 | 5 | 5 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 7 | 7 | 7 | 7 | 7 | 5 | 5 | 5 |\n| F2 | – | 7 | 7 | 7 | 7 | 7 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 4 | 4 | 7 | 7 |\n| F3 | – | – | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 3 | 3 | 3 | 1 | 1 | 1 | 1 |\n| Fault? | F | F | F | H | F | F | F | H | H | F | H | H | H | F | F | H | F | F | F | F | H |\n| Out | – | – | – | – | 5 | 3 | 7 | – | – | 1 | – | – | – | 4 | 2 | – | 0 | 3 | 7 | 4 | – |\n\nLRU evicts the page whose last use is farthest in the past (a hit refreshes the page's recency). **Total = 13 page faults (10 replacements).**\n\n### (d) Comparison\n\n| Algorithm | Page faults | Replacements (faults − 3 initial fills) |\n|---|---|---|\n| FIFO | 15 | 12 |\n| LRU | 13 | 10 |\n| Optimal (OPT) | 11 | 8 |\n\n**Ranking:** OPT (11) < LRU (13) < FIFO (15). OPT gives the lowest possible page-fault rate for a fixed number of frames because it replaces the page that will not be used for the longest period of time. However, **OPT cannot be implemented in a real system** because it requires future knowledge of the reference string; it is used only as a benchmark to measure how well a practical algorithm performs.\n\n**LRU vs OPT:** LRU uses past knowledge instead of the future — it replaces the page that has not been used for the most time, on the assumption that the recent past predicts the near future. It is generally a good algorithm and frequently used, and it does not suffer from Belady's anomaly.\n\n**Implementing LRU:**\n- **Counter implementation:** each page-table entry has a time-of-use field; whenever a page is referenced, the current clock value is copied into that field. On a page fault, scan the page table and replace the page with the smallest time value. This requires a search of the entire page table for each replacement.\n- **Stack implementation:** keep a stack (doubly linked list with head and tail pointers) of page numbers; whenever a page is referenced, remove it from its position and put it on top of the stack. The least recently used page is always at the bottom of the stack. Each update changes up to 6 pointers (more expensive per reference), but there is no search for a replacement victim.",
+    "markingScheme": [
+      {
+        "criterion": "FIFO frame trace is correct (frames, hits/faults, victims) and total = 15 page faults",
+        "marks": 2
+      },
+      {
+        "criterion": "Optimal frame trace is correct and total = 11 page faults",
+        "marks": 2
+      },
+      {
+        "criterion": "LRU frame trace is correct and total = 13 page faults",
+        "marks": 2
+      },
+      {
+        "criterion": "Compares the counts (OPT 11 < LRU 13 < FIFO 15); explains OPT is the minimum but needs future knowledge, so it is only a benchmark",
+        "marks": 2
+      },
+      {
+        "criterion": "Explains an LRU implementation: time-of-use counter (clock copied on reference, replace smallest, scans page table) and/or stack (move page to top on reference, victim at bottom, changes 6 pointers, no search)",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Treating a reference to a page already in a frame as a fault; the first 3 distinct pages are faults in every algorithm here, and repeated pages already resident are hits.",
+      "Using FIFO's oldest-loaded rule for LRU; LRU evicts the page with the oldest last use, not the oldest load time.",
+      "For OPT, choosing the page that was used least in the past instead of the page whose next use is farthest in the future (or never comes).",
+      "Letting a hit change the FIFO queue order; FIFO tracks load order and hits do not affect the victim.",
+      "Claiming OPT can be implemented by recording future references; it is only a theoretical benchmark because it requires future knowledge."
+    ],
+    "timeLimitMinutes": 18,
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 9 - Virtual Memory.pdf",
+      "page": 32,
+      "lectureRef": "Lecture 07",
+      "section": "§9.4",
+      "note": "FIFO, Optimal and LRU evaluation on a reference string (slides pp. 32–38); original string in the same format as the lecture/lab examples; textbook §9.4."
+    },
+    "explanation": "FIFO gives 15 page faults, LRU gives 13, and OPT gives 11 on the 21-reference string with 3 frames. OPT is the theoretical minimum but requires future knowledge and serves as a benchmark. LRU approximates OPT using past references (evict the least recently used page) and can be implemented with per-page time-of-use counters or a stack/doubly-linked list keeping the least recently used page at the bottom.",
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-ch9-007",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.4",
+    "type": "essay",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "second-chance",
+      "clock-replacement",
+      "reference-bit",
+      "enhanced-second-chance",
+      "page-fault-count"
+    ],
+    "difficulty": "medium",
+    "marks": 6,
+    "questionText": "The second-chance (clock) page-replacement algorithm is a FIFO approximation that uses a reference bit. Use **3 frames**, initially empty, with the reference string:\n\n`2, 1, 5, 6, 1, 0, 1, 3, 2, 0, 4, 3, 1, 6, 2, 4`\n\nAssume the hand starts at frame F1, every newly loaded page enters with reference bit 1, and the hand moves to the next frame after a page is placed. For every reference:\n(a) Trace the contents of the frames and their reference bits, the victim chosen (if any), the hand position, and whether the reference is a hit or a fault.\n(b) Count the total number of page faults and compare it with FIFO on the same string (FIFO gives 15 faults). Explain which references were hits because of the second chance.\n(c) Explain how the enhanced second-chance algorithm extends this idea using both the reference bit and the modify bit, listing the four classes in order from best to worst victim.",
+    "modelAnswer": "### (a) Clock / second-chance trace (3 frames)\n\n**Rule used:** each frame stores `(page, R)` where R is the reference bit. On a **hit**, set that page's R = 1. On a **fault**, inspect the frame at the hand: if R = 0, replace that page with the new page (R = 1) and advance the hand; if R = 1, clear R to 0, give the page a second chance, advance the hand, and keep scanning. A newly loaded page enters with R = 1 and the hand advances past its frame. Initially all frames are empty, all R = 0, and the hand is at F1.\n\n| # | Ref | F1 (page, R) | F2 (page, R) | F3 (page, R) | Evicted | Hand after | Result |\n|---|---|---|---|---|---|---|---|\n| 1 | 2 | (2,1) | (–,0) | (–,0) | – | F2 | Fault |\n| 2 | 1 | (2,1) | (1,1) | (–,0) | – | F3 | Fault |\n| 3 | 5 | (2,1) | (1,1) | (5,1) | – | F1 | Fault |\n| 4 | 6 | (6,1) | (1,0) | (5,0) | 2 | F2 | Fault |\n| 5 | 1 | (6,1) | (1,1) | (5,0) | – | F2 | Hit |\n| 6 | 0 | (6,1) | (1,0) | (0,1) | 5 | F1 | Fault |\n| 7 | 1 | (6,1) | (1,1) | (0,1) | – | F1 | Hit |\n| 8 | 3 | (3,1) | (1,0) | (0,0) | 6 | F2 | Fault |\n| 9 | 2 | (3,1) | (2,1) | (0,0) | 1 | F3 | Fault |\n| 10 | 0 | (3,1) | (2,1) | (0,1) | – | F3 | Hit |\n| 11 | 4 | (3,0) | (2,0) | (4,1) | 0 | F1 | Fault |\n| 12 | 3 | (3,1) | (2,0) | (4,1) | – | F1 | Hit |\n| 13 | 1 | (3,0) | (1,1) | (4,1) | 2 | F3 | Fault |\n| 14 | 6 | (6,1) | (1,1) | (4,0) | 3 | F2 | Fault |\n| 15 | 2 | (6,1) | (1,0) | (2,1) | 4 | F1 | Fault |\n| 16 | 4 | (6,0) | (4,1) | (2,1) | 1 | F3 | Fault |\n\n**Notes on key steps:**\n- Step 4 (ref 6): all three pages have R = 1, so the hand clears all three bits (giving each page a second chance) and then evicts page 2 from F1.\n- Step 6 (ref 0): the hand at F2 finds page 1 with R = 1, clears it, and evicts page 5 (R = 0) from F3 — page 1 is spared by its second chance.\n- Step 8 (ref 3): page 6, page 1 and page 0 all have R = 1; the hand clears them and evicts page 0.\n- Step 11 (ref 4): pages 3, 2 and 0 all have R = 1, so the hand clears all three bits and then evicts page 0 from F3, loading page 4 there with R = 1.\n- Step 13 (ref 1): page 3 has R = 1, so it is cleared and page 2 is evicted from F2.\n\n### (b) Fault count\n\n- The faults occur at references **1, 2, 3, 4, 6, 8, 9, 11, 13, 14, 15, 16** and the hits at references **5, 7, 10, 12**.\n- **Total = 12 page faults** (4 hits). FIFO gives **15 faults** on the same string, so second chance saves 3 faults here.\n- The reference bits protect recently used pages: for example at reference 6, page 1 had R = 1 and was cleared instead of evicted, so reference 7 (page 1) is a hit; at reference 12, page 3 is a hit after being spared; and the second chances on pages 6/1/0 at step 8 prevent evicting pages that are used again soon.\n\n### (c) Enhanced second-chance algorithm\n\nEnhanced second chance uses the ordered pair **(reference bit, modify bit)** and replaces a page in the lowest non-empty class using the clock scheme:\n\n1. **(0, 0)** — neither recently used nor modified: **best page to replace**.\n2. **(0, 1)** — not recently used but modified: not quite as good, must be written out to disk before replacement.\n3. **(1, 0)** — recently used but clean: probably will be used again soon.\n4. **(1, 1)** — recently used and modified: probably will be used again soon and must be written out before replacement.\n\nThe algorithm uses the clock scheme but replaces a page from the lowest non-empty class, and it may need to search the circular queue several times. Pairing the modify bit with the reference bit avoids writing out pages that are both unreferenced and clean, and avoids evicting pages likely to be used again.",
+    "markingScheme": [
+      {
+        "criterion": "Correct clock trace: frames and reference bits updated correctly, hand movement shown, second-chance bit clearing shown, and every reference marked hit/fault with the victim identified",
+        "marks": 3
+      },
+      {
+        "criterion": "Correct total = 12 page faults, comparison with FIFO's 15 faults, and explanation of how the reference bit spares recently used pages",
+        "marks": 1
+      },
+      {
+        "criterion": "Enhanced second-chance: uses the (reference, modify) pair, lists the four classes in the correct order, and replaces a page from the lowest non-empty class using the clock scheme",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting to set the reference bit to 1 on a hit, or to clear it to 0 when a page receives its second chance.",
+      "Evicting the first page whose reference bit is 1 instead of clearing the bit and advancing the hand (that turns the algorithm into plain FIFO).",
+      "Not advancing the hand after loading a page, or starting the hand at the wrong frame.",
+      "Ordering the enhanced second-chance classes incorrectly (e.g., placing (0,1) before (0,0), or ignoring that a modified victim must be written back).",
+      "Counting a hit as a fault, or missing the full clearing pass at step 4 where all three reference bits are 1."
+    ],
+    "timeLimitMinutes": 12,
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 9 - Virtual Memory.pdf",
+      "page": 40,
+      "lectureRef": "Lecture 07",
+      "section": "§9.4",
+      "note": "Second-chance/clock algorithm (PDF p. 40) and enhanced second-chance (p. 41); original trace string; textbook §9.4.5.3."
+    },
+    "explanation": "With 3 frames and the given string, second-chance (clock) gives 12 page faults (faults at 1,2,3,4,6,8,9,11,13,14,15,16) versus 15 for FIFO on the same string. Recently referenced pages have R = 1, so the hand clears the bit and gives them a second chance instead of evicting them immediately. Enhanced second chance uses the pair (reference, modify) in the class order (0,0), (0,1), (1,0), (1,1) and replaces a page from the lowest non-empty class.",
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-ch9-008",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.4",
+    "type": "essay",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "beladys-anomaly",
+      "fifo",
+      "stack-algorithm",
+      "optimal-replacement",
+      "lru",
+      "page-fault-count"
+    ],
+    "difficulty": "hard",
+    "marks": 8,
+    "questionText": "This question demonstrates Belady's anomaly. Use the reference string:\n\n`0, 1, 2, 1, 4, 0, 1, 5, 0, 5, 3, 1, 4, 5, 2, 4, 3, 0, 2, 4`\n\n(a) Run FIFO with **3 frames** (frames start empty). Show the frame contents after each reference, mark faults, and count the total faults.\n(b) Run FIFO with **4 frames** on the same string. Show the frame contents, mark faults, and count the total faults.\n(c) What is Belady's anomaly? Do your counts demonstrate it? Explain why FIFO can exhibit this behaviour.\n(d) Do LRU and Optimal suffer from Belady's anomaly? Justify your answer using the stack-algorithm property.",
+    "modelAnswer": "### (a) FIFO with 3 frames — 11 page faults\n\n| Ref | 0 | 1 | 2 | 1 | 4 | 0 | 1 | 5 | 0 | 5 | 3 | 1 | 4 | 5 | 2 | 4 | 3 | 0 | 2 | 4 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| F1 | 0 | 0 | 0 | 0 | 4 | 4 | 4 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 2 | 2 | 2 | 2 | 2 | 2 |\n| F2 | – | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 0 | 0 | 0 |\n| F3 | – | – | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 1 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |\n| Fault? | F | F | F | H | F | F | F | F | H | H | F | H | F | H | F | H | H | F | H | H |\n| Out | – | – | – | – | 0 | 1 | 2 | 4 | – | – | 0 | – | 1 | – | 5 | – | – | 3 | – | – |\n\nFIFO replaces the page that has been in memory longest (the first one loaded). **Total = 11 page faults** (at references 1, 2, 3, 5, 6, 7, 8, 11, 13, 15 and 18), i.e. 3 initial fills + 8 replacements.\n\n### (b) FIFO with 4 frames — 14 page faults\n\n| Ref | 0 | 1 | 2 | 1 | 4 | 0 | 1 | 5 | 0 | 5 | 3 | 1 | 4 | 5 | 2 | 4 | 3 | 0 | 2 | 4 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| F1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 5 | 5 | 5 | 5 | 4 | 4 | 4 | 4 | 4 | 0 | 0 | 0 |\n| F2 | – | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 5 | 5 | 5 | 5 | 5 | 5 | 4 |\n| F3 | – | – | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 2 |\n| F4 | – | – | – | – | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 1 | 1 | 1 | 1 | 1 | 3 | 3 | 3 | 3 |\n| Fault? | F | F | F | H | F | H | H | F | F | H | F | F | F | F | F | H | F | F | H | F |\n| Out | – | – | – | – | – | – | – | 0 | 1 | – | 2 | 4 | 5 | 0 | 3 | – | 1 | 4 | – | 5 |\n\nWith a fourth frame, FIFO's circular replacement order changes, so different pages are evicted. **Total = 14 page faults** (at references 1, 2, 3, 5, 8, 9, 11, 12, 13, 14, 15, 17, 18 and 20), i.e. 4 initial fills + 10 replacements.\n\n### (c) Belady's anomaly\n\n**Belady's anomaly** is the unexpected result that, for some page-replacement algorithms and reference strings, **increasing the number of frames can increase the number of page faults**. Yes, the counts demonstrate it: the same string causes **11 faults with 3 frames** but **14 faults with 4 frames** — more memory produces more faults.\n\n**Why FIFO can do this:** FIFO is **not a stack algorithm** — it does not have the property that the set of pages in memory with n frames is a subset of the set of pages in memory with n+1 frames. FIFO replaces pages solely by load order and ignores reference/hit information, so adding a frame shifts the cyclic eviction sequence. A page that the 3-frame run happens to retain until its next use can be evicted earlier in the 4-frame run (and then faulted back in), while extra frames cause additional pages to be loaded and evicted in a different order. The net effect can be more faults with more frames.\n\n### (d) LRU and Optimal\n\n**No.** LRU and Optimal **never suffer from Belady's anomaly because both are stack algorithms**: for a fixed reference string, the set of pages in memory with n frames is always a subset of the set of pages that would be in memory with n+1 frames.\n- For **LRU**, the resident pages are the n most recently used pages (kept in a stack with the most recent on top). These n pages are a subset of the n+1 most recently used pages, so adding a frame can only keep an extra recently used page and cannot increase the fault count.\n- For **OPT**, an (n+1)-frame policy can always simulate the n-frame optimal evictions and keep one additional page, so OPT(n+1) ≤ OPT(n) faults.\n\nCheck on this string: LRU produces **15 faults with 3 frames and 10 with 4 frames**, and OPT produces **9 faults with 3 frames and 8 with 4 frames** — both decrease (or stay the same) as frames are added, whereas FIFO goes from 11 to 14.",
+    "markingScheme": [
+      {
+        "criterion": "FIFO with 3 frames: correct frame trace and total = 11 page faults",
+        "marks": 2
+      },
+      {
+        "criterion": "FIFO with 4 frames: correct frame trace and total = 14 page faults",
+        "marks": 2
+      },
+      {
+        "criterion": "Defines Belady's anomaly (more frames can cause more page faults) and identifies that 14 > 11 demonstrates it",
+        "marks": 1
+      },
+      {
+        "criterion": "Explains why FIFO can exhibit it: FIFO is not a stack algorithm; its replacement order depends on load order and shifts when a frame is added",
+        "marks": 1
+      },
+      {
+        "criterion": "States that LRU and Optimal never suffer because they are stack algorithms (n-frame memory contents ⊆ (n+1)-frame contents), supported with the counts",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Assuming more frames always means fewer or equal page faults; Belady's anomaly shows this is false for FIFO.",
+      "Applying the FIFO victim pointer/queue inconsistently when the fourth frame is added; the changed cyclic eviction order is exactly what causes the anomaly.",
+      "Claiming LRU or Optimal also suffer from Belady's anomaly; both are stack algorithms and never do.",
+      "Confusing Belady's anomaly with thrashing: the anomaly compares two frame counts on the same reference string, whereas thrashing is excessive paging because a process lacks frames for its active locality.",
+      "Miscounting: on this string FIFO gives 11 faults with 3 frames and 14 faults with 4 frames."
+    ],
+    "timeLimitMinutes": 14,
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 9 - Virtual Memory.pdf",
+      "page": 33,
+      "lectureRef": "Lecture 07",
+      "section": "§9.4",
+      "note": "Belady's anomaly in FIFO (slides pp. 33–34); original reference string; textbook §9.4.2 (stack algorithms in §9.4.4)."
+    },
+    "explanation": "On the given string, FIFO gives 11 faults with 3 frames but 14 faults with 4 frames, demonstrating Belady's anomaly. FIFO is not a stack algorithm, so adding a frame changes its eviction order and can evict pages that would have been needed soon. LRU and OPT are stack algorithms and never suffer the anomaly: on the same string LRU goes 15 → 10 faults and OPT goes 9 → 8 faults when moving from 3 to 4 frames.",
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-ch9-009",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.4",
+    "type": "essay",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "lfu",
+      "mfu",
+      "page-buffering",
+      "enhanced-second-chance",
+      "reference-bit",
+      "modify-bit"
+    ],
+    "difficulty": "medium",
+    "marks": 6,
+    "questionText": "Besides FIFO, Optimal and LRU, operating systems use several other page-replacement techniques.\n\n(a) Describe the LFU (Least Frequently Used) and MFU (Most Frequently Used) counting algorithms. What is the main weakness of LFU?\n(b) Explain how page-buffering algorithms work (free-frame pool, modified-page list, and keeping free frames' contents), and why they are used in addition to a replacement algorithm.\n(c) Explain the enhanced second-chance algorithm using the (reference, modify) bit pair: list the four classes in order from best to worst victim, and using the clock scheme, state which page is chosen in this example: frames in circular order from the hand are `F1=(1,1), F2=(0,1), F3=(1,0), F4=(1,0)`.",
+    "modelAnswer": "**(a) Counting algorithms: LFU and MFU**\n\nBoth keep a **counter of the number of references** that have been made to each page (they are not common in practice).\n- **LFU (Least Frequently Used):** replaces the page with the **smallest** reference count. It is based on the idea that an actively used page should have a large reference count.\n- **MFU (Most Frequently Used):** replaces the page with the **largest** reference count. It is based on the argument that a page with the smallest count was probably just brought in and has yet to be used.\n- **Weakness of LFU:** a page that was used very heavily during an initial phase of a process but is never used again keeps a large reference count and therefore stays in memory, even though it is no longer needed; other, currently active pages may be replaced instead. (One remedy is to age or periodically reduce the counters, but the basic LFU algorithm suffers from this stale-count problem.)\n\n**(b) Page-buffering algorithms**\n\nPage buffering is used **in addition to** a specific replacement algorithm to reduce the penalty of replacing a page that may be needed again:\n- **Pool of free frames:** the OS always keeps a pool of free frames available. When a page fault occurs, the desired page is read into a free frame first, and the victim is selected afterwards and removed from memory (written out when convenient) to replenish the free pool. The frame is therefore available when needed rather than having to be found and freed at fault time.\n- **Modified-page list:** the OS may keep a list of modified pages. When the paging device is otherwise idle, pages on this list are written to backing store and their modify (dirty) bits are cleared (set to non-dirty), so they are cleaner if later chosen as victims.\n- **Keep free-frame contents undamaged:** the OS may keep the contents of free frames intact and remember which page is in which frame. If a page is referenced again before its frame is reused, it can be brought back from the free frame without loading it from disk again.\n- **Benefit:** page buffering reduces the penalty when the replacement algorithm picks a wrong victim and helps smooth paging I/O.\n\n**(c) Enhanced second-chance algorithm**\n\nEnhanced second chance improves on the second-chance (clock) algorithm by using the **reference bit and the modify bit together** as the ordered pair `(reference, modify)`. The four classes, from best to worst page to replace, are:\n\n1. **(0, 0)** — neither recently used nor modified: **best page to replace**.\n2. **(0, 1)** — not recently used but modified: not quite as good, because it must be written out to disk before replacement.\n3. **(1, 0)** — recently used but clean: probably will be used again soon.\n4. **(1, 1)** — recently used and modified: probably will be used again soon and must be written out before replacement.\n\nThe algorithm uses the **clock scheme** but replaces a page in the **lowest non-empty class**; it may have to search the circular queue several times.\n\n**Example:** `F1 = (1,1)` is class 4, `F2 = (0,1)` is class 2, and `F3 = (1,0)` and `F4 = (1,0)` are class 3. There is no page in class 1 `(0,0)`, so the lowest non-empty class is class 2. Therefore **F2 with `(0,1)` is chosen as the victim**; its modified contents must be written back to disk before its frame is reused.",
+    "markingScheme": [
+      {
+        "criterion": "LFU (replace smallest count; weakness: heavily used early then unused keeps a high count) and MFU (replace largest count; smallest count probably just brought in)",
+        "marks": 2
+      },
+      {
+        "criterion": "Page buffering: pool of free frames, read into a free frame then pick victim, modified-page list written when idle, keeping free-frame contents to avoid reloading; used in addition to a replacement algorithm to reduce the penalty of a wrong victim",
+        "marks": 2
+      },
+      {
+        "criterion": "Enhanced second chance: uses the (reference, modify) pair and lists the four classes in the correct order from best to worst",
+        "marks": 1
+      },
+      {
+        "criterion": "Selects F2 = (0,1) from the lowest non-empty class (there is no (0,0) page), noting it must be written out first",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Swapping LFU and MFU, or claiming LFU automatically fixes the stale-count problem.",
+      "Thinking page buffering replaces the page-replacement algorithm; it is used in addition to one.",
+      "Ordering the enhanced second-chance classes incorrectly (e.g., placing (0,1) before (0,0), or treating modified pages as just as good as clean ones).",
+      "Choosing a clean (1,0) page in the example just because it is clean, ignoring that F2 with (0,1) is in a better (lower) class.",
+      "Forgetting that a modified victim must be written back to disk before its frame is reused."
+    ],
+    "timeLimitMinutes": 8,
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 9 - Virtual Memory.pdf",
+      "page": 41,
+      "lectureRef": "Lecture 07",
+      "section": "§9.4",
+      "note": "Enhanced second-chance (p. 41), counting algorithms LFU/MFU (p. 42), page-buffering (p. 43); textbook §9.4.5."
+    },
+    "explanation": "LFU replaces the smallest reference count and MFU the largest; LFU's weakness is that a page used heavily early keeps a high count forever. Page buffering keeps a pool of free frames, writes modified pages when the device is idle, and may keep free-frame contents intact; it supplements a replacement algorithm to reduce the penalty of a wrong victim. Enhanced second chance uses (reference, modify) classes in the order (0,0), (0,1), (1,0), (1,1) and replaces a page from the lowest non-empty class; in the example F2 = (0,1) is that page.",
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-ch9-010",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.4",
+    "type": "mcq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "page-replacement",
+      "fifo",
+      "optimal-replacement",
+      "lru",
+      "lab-exercise"
+    ],
+    "difficulty": "easy",
+    "marks": 1,
+    "questionText": "Lab 6 (Practice 4) uses the reference string `4, 7, 6, 1, 7, 6, 1, 2, 7, 2` with 3 initially empty frames. How many page faults do FIFO, Optimal and LRU produce, respectively?",
+    "options": [
+      {
+        "id": "a",
+        "text": "FIFO = 6, Optimal = 5, LRU = 6"
+      },
+      {
+        "id": "b",
+        "text": "FIFO = 5, Optimal = 6, LRU = 6"
+      },
+      {
+        "id": "c",
+        "text": "FIFO = 6, Optimal = 6, LRU = 5"
+      },
+      {
+        "id": "d",
+        "text": "FIFO = 7, Optimal = 5, LRU = 8"
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "Tracing the Lab 6 warm-up string with 3 frames: the first four references 4, 7, 6, 1 are faults in every algorithm (4 fills a frame, then 1 evicts 4), and references 7, 6, 1 are hits. At reference 2 (step 8) every algorithm faults; OPT evicts page 6 (never used again), so references 9 (page 7) and 10 (page 2) are both hits → OPT = 5 faults. FIFO and LRU evict page 7 at step 8, so reference 7 at step 9 faults again (evicting page 6) → FIFO = 6 (faults at steps 1,2,3,4,8,9) and LRU = 6 (same fault positions here) → LRU = 6. Thus FIFO 6, Optimal 5, LRU 6.",
+    "source": {
+      "type": "lab",
+      "filename": "Lab 6 - Memory Management.pdf",
+      "page": 43,
+      "note": "Practice 4 warm-up on PDF p. 43; worked solution on p. 44."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-ch9-011",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.4",
+    "type": "mcq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "lru",
+      "simulator-trace",
+      "page-fault",
+      "physical-address"
+    ],
+    "difficulty": "medium",
+    "marks": 1,
+    "questionText": "Lab 6's `MemorySimulator` uses `MEMORY_SIZE = 50`, `FRAME_SIZE = 10` (so 5 frames) and LRU replacement. Its `main()` requests the logical addresses `22, 33, 13, 55, 6, 8, 53, 11, 23, 67` in that order. For the final request `67`, which page is swapped out, and what physical address is printed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Page 3 is swapped out; physical address 17 is printed."
+      },
+      {
+        "id": "b",
+        "text": "Page 0 is swapped out; physical address 7 is printed."
+      },
+      {
+        "id": "c",
+        "text": "Page 2 is swapped out; physical address 27 is printed."
+      },
+      {
+        "id": "d",
+        "text": "Page 1 is swapped out; physical address 13 is printed."
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "The first five requests (22, 33, 13, 55, 6) fault and fill frames 0–4 with pages 2, 3, 1, 5, 0 at clock times 1–5. Requests 8 (page 0), 53 (page 5), 11 (page 1) and 23 (page 2) are hits and refresh their reference times to 6, 7, 8 and 9. Page 3, last used at time 2, is therefore the least recently used page. Request 67 has page = 67 / 10 = 6 and offset = 67 % 10 = 7; page 6 takes page 3's frame (frame 1, base 10), so the printed physical address is 10 + 7 = 17. Overall the run has 6 faults and 4 hits (hit ratio 40%).",
+    "source": {
+      "type": "lab",
+      "filename": "Lab 6 - Memory Management.pdf",
+      "page": 56,
+      "note": "Simulator trace on PDF p. 56 and final swap drawing on p. 57 (requestAddress code on p. 53)."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-ch9-012",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.4",
+    "type": "true_false",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "valid-bit",
+      "dirty-bit",
+      "page-replacement"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "A page-table entry's valid bit tells whether the page is currently in memory, while its modify (dirty) bit tells whether the page has been modified and therefore must be written back to disk before its frame is reused.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "true"
+    ],
+    "explanation": "Section 9.4 and slide p. 26: the valid–invalid bit records whether the page is memory-resident (`v`) or not (`i`), whereas the modify (dirty) bit is used during page replacement to reduce page-transfer overhead — only modified pages have to be written back to disk when chosen as a victim, while clean pages can simply be overwritten. The two bits answer different questions.",
+    "source": {
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§9.4",
+      "note": "Dirty/modify bit and basic page replacement (lecture PDF pp. 26–27)."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-ch9-013",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.5",
+    "type": "essay",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "frame-allocation",
+      "equal-allocation",
+      "proportional-allocation",
+      "priority-allocation",
+      "global-vs-local-replacement"
+    ],
+    "difficulty": "medium",
+    "marks": 8,
+    "questionText": "Frame allocation and replacement policy work together in a virtual-memory system.\n\n(a) Why does each process need a *minimum* number of frames, and what is the maximum? Illustrate the minimum using the IBM 370 `SS MOVE` instruction example.\n(b) Explain equal allocation and proportional allocation. For a system with m = 100 frames and three processes of sizes s1 = 40, s2 = 60 and s3 = 150 pages, compute the number of frames allocated to each process by proportional allocation.\n(c) Explain priority allocation, including what happens when a process causes a page fault.\n(d) Distinguish global replacement from local replacement (advantages/disadvantages of each), and explain how global replacement can lead to thrashing.",
+    "modelAnswer": "**(a) Minimum and maximum number of frames**\n\n- Each process needs a **minimum number of frames** to execute, determined by the computer architecture (instruction set). Because all instructions a process executes must be in memory when executed, an instruction may span pages and may reference several pages of data. If fewer than the minimum number of frames are allocated to a process (e.g., a low-priority process), its execution must be suspended and its remaining pages paged out, freeing its frames.\n- **Maximum:** the maximum number of frames a process can have is the **total number of frames in the system** (physical memory).\n- **IBM 370 SS MOVE example (minimum = 6 frames):** the instruction itself is 6 bytes and may span **2 pages**; its source operand (the `from` field) may span **2 pages**; its destination operand (the `to` field) may span **2 pages**. So the instruction can touch 2 + 2 + 2 = **6 pages**, and the process needs at least **6 frames** to guarantee that this instruction can complete.\n\n**(b) Equal allocation and proportional allocation**\n\n- **Equal allocation:** split the m frames equally among n processes — each process gets floor(m/n) frames (ignoring frames needed by the OS). Leftover frames can be used as a free-frame buffer pool. Example: 100 frames and 5 processes → 20 frames each; 93 frames and 5 processes → 18 frames each with 3 frames left for the free-frame buffer pool.\n- **Proportional allocation:** allocate frames according to the size of each process. Let s_i be the size of the virtual memory of process p_i, let S = Σ s_i, and let m be the total number of available frames; then process p_i receives a_i ≈ (s_i / S) × m frames (adjusted to an integer that is at least the process's minimum and with the sum not exceeding m). Allocation is dynamic as the degree of multiprogramming and process sizes change.\n- **Worked numbers:** m = 100 frames; sizes s1 = 40, s2 = 60, s3 = 150 pages. Then S = 40 + 60 + 150 = 250.\n  - a1 = (40 / 250) × 100 = **16 frames**\n  - a2 = (60 / 250) × 100 = **24 frames**\n  - a3 = (150 / 250) × 100 = **60 frames**\n  - Check: 16 + 24 + 60 = 100 = m. The larger process receives proportionally more frames.\n\n**(c) Priority allocation**\n\nInstead of (or in addition to) allocating in proportion to process size, frames are allocated proportionally to the **priorities** of the processes (or to a combination of size and priority): a high-priority process receives more frames so it can run faster, at the expense of lower-priority processes. If a process P_i causes a page fault, the OS may select a replacement frame either from P_i's own frames or from a process with a **lower priority**.\n\n**(d) Global vs local replacement**\n\n| | Global replacement | Local replacement |\n|---|---|---|\n| Victim frame | A process may select a replacement frame from the **set of all frames**, even a frame currently allocated to another process (one process can take a frame from another). | Each process selects a victim only from **its own set of allocated frames**. |\n| Advantages | Greater system throughput; more commonly used. | More consistent per-process performance; the set of pages in memory for a process depends only on its own paging behaviour. |\n| Disadvantages | A process's execution time can vary greatly (the same process might take 0.5 s in one run and 10.3 s in another) because its resident set depends on other processes' paging behaviour; it cannot control its own page-fault rate. | Memory may be underutilized; a process cannot use another process's less-used frames, even when it needs them. |\n\n**How global replacement can lead to thrashing:** suppose a process enters a new phase and needs more frames. It starts page-faulting and, under global replacement, takes frames away from other processes. Those processes now lack frames for pages they are actively using, so they also fault and take frames from others. All the faulting processes queue for the paging device, the ready queue empties, and **CPU utilization drops**. The OS sees the low CPU utilization and increases the degree of multiprogramming by adding a new process; the new process takes frames from running processes, causing even more page faults and longer paging queues. CPU utilization drops further and the OS adds still more processes — a feedback loop that produces **thrashing**, where processes spend all their time paging and no useful work gets done. Using a **local** or priority replacement policy limits this: if one process starts thrashing, it cannot steal frames from another process and make it thrash too.",
+    "markingScheme": [
+      {
+        "criterion": "Explains why a minimum number of frames is needed (instruction set; instruction may span pages and reference several pages), gives the IBM 370 SS MOVE example (6 frames = 2 for the 6-byte instruction + 2 for the source + 2 for the destination), and states the maximum is all frames in the system",
+        "marks": 2
+      },
+      {
+        "criterion": "Explains equal allocation (m/n, leftovers to free-frame buffer pool) and proportional allocation (a_i ≈ s_i/S × m)",
+        "marks": 1
+      },
+      {
+        "criterion": "Correct proportional allocation arithmetic: S = 250; a1 = 16, a2 = 24, a3 = 60 frames (sum = 100)",
+        "marks": 2
+      },
+      {
+        "criterion": "Explains priority allocation (proportional to priority or size+priority; on a fault, replace own frame or a frame of a lower-priority process)",
+        "marks": 1
+      },
+      {
+        "criterion": "Distinguishes global replacement (all frames; another process's frame can be taken; greater throughput but variable execution time) from local replacement (only own frames; consistent but possibly underutilized memory)",
+        "marks": 1
+      },
+      {
+        "criterion": "Explains how global replacement leads to thrashing (a faulting process steals frames → other processes fault → paging device queue grows → CPU utilization drops → OS adds processes → feedback loop)",
+        "marks": 1
+      }
+    ],
+    "commonMistakes": [
+      "Omitting the instruction fetch pages when counting the IBM 370 minimum (the 6-byte SS MOVE instruction may span 2 pages, plus 2 pages for the source and 2 for the destination = 6 frames).",
+      "Using equal allocation where proportional allocation is asked, or forgetting to divide by S = Σ s_i before multiplying by m.",
+      "Rounding proportional allocations so their sum exceeds m, or ignoring that each allocation must be at least the process's minimum number of frames.",
+      "Reversing global and local replacement: global selects from all frames and can take another process's frame; local selects only from the process's own allocated frames.",
+      "Claiming local replacement spreads thrashing; it is global replacement that lets one process take frames from another and cause a chain of faulting."
+    ],
+    "timeLimitMinutes": 12,
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 9 - Virtual Memory.pdf",
+      "page": 44,
+      "lectureRef": "Lecture 07",
+      "section": "§9.5",
+      "note": "Allocation of frames (PDF p. 44), equal/proportional allocation (p. 45), priority allocation (p. 46), global vs local replacement (p. 47); textbook §9.5."
+    },
+    "explanation": "Every process needs at least the minimum number of frames required by the instruction set (IBM 370 SS MOVE needs 6: 2 for the instruction, 2 for source, 2 for destination) and can have at most all frames. Equal allocation gives m/n each; proportional allocation gives a_i ≈ (s_i/S)m — here S = 250, so 16, 24 and 60 frames. Priority allocation bases the share on priority and lets a faulting process replace its own frame or a lower-priority process's frame. Global replacement allows a process to take any frame, giving greater throughput but variable execution time and enabling a thrashing chain; local replacement restricts a process to its own frames, giving more consistent performance but possibly underutilized memory.",
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-ch9-014",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.5",
+    "type": "true_false",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "global-vs-local-replacement",
+      "page-replacement-policy"
+    ],
+    "difficulty": "easy",
+    "marks": 0.5,
+    "questionText": "Under local page replacement, a process may choose as its victim a frame that is currently allocated to another process.",
+    "options": [
+      {
+        "id": "true",
+        "text": "True"
+      },
+      {
+        "id": "false",
+        "text": "False"
+      }
+    ],
+    "correctOptionIds": [
+      "false"
+    ],
+    "explanation": "Local replacement requires each process to select a replacement frame only from its own set of allocated frames. It is **global** replacement that allows a process to select a victim from the set of all frames, even a frame currently allocated to another process. Local replacement gives more consistent per-process performance but may leave memory underutilized; global replacement gives greater system throughput and is more common.",
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 9 - Virtual Memory.pdf",
+      "page": 47,
+      "lectureRef": "Lecture 07",
+      "section": "§9.5"
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-ch9-015",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.6",
+    "type": "essay",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "thrashing",
+      "working-set-model",
+      "page-fault-frequency",
+      "locality",
+      "degree-of-multiprogramming"
+    ],
+    "difficulty": "hard",
+    "marks": 8,
+    "questionText": "(a) Define thrashing and explain the chain of events by which it develops, including the role of CPU utilization and the degree of multiprogramming. Sketch (describe) the curve of CPU utilization versus degree of multiprogramming.\n(b) Explain the working-set model: define the window Δ, the working set, the working-set size WSS_i, and the total demand D. For the reference string `2, 5, 1, 2, 5, 5, 3, 4, 3, 4, 1, 1, 6, 1` with Δ = 5, find the working set after references 6, 8 and 14. What does the model recommend when D > m?\n(c) Four processes have working-set sizes 12, 16, 20 and 18 frames, and the system has m = 60 frames. Apply the working-set model.\n(d) Explain the page-fault frequency (PFF) strategy, including its upper and lower bounds, and how it compares with the working-set model.",
+    "modelAnswer": "**(a) Thrashing and how it develops**\n\n- **Definition:** a process is **thrashing** if it is spending more time paging (swapping pages in and out) than executing. It occurs when the process does not have enough frames to hold the pages it is actively using: it faults for a page, replaces a page that it will need again immediately, faults again, and so on — a very high page-fault rate and low CPU utilization.\n- **Chain of events:** the OS monitors CPU utilization. If utilization is too low, the OS increases the **degree of multiprogramming** by introducing another process. With a global page-replacement policy, a process entering a new phase that needs more frames starts faulting and takes frames from other processes; those processes then lack frames they need and also fault and take frames from others. All faulting processes queue for the paging device, the ready queue empties, and CPU utilization falls. The CPU scheduler sees the low utilization and increases the degree of multiprogramming again, adding a process that steals more frames and causes more page faults and longer paging-device queues. CPU utilization falls further and the cycle repeats — the system is thrashing and throughput plunges.\n- **CPU utilization vs degree of multiprogramming (Figure 9.18):** as the degree of multiprogramming increases, CPU utilization initially increases (more slowly as contention grows) until it reaches a maximum. If the degree of multiprogramming is increased further, **thrashing sets in and CPU utilization drops sharply**. At that point the OS must **decrease** the degree of multiprogramming (e.g., suspend/swap out a process) to restore CPU utilization.\n- **Locality model:** a program is composed of localities — sets of pages that are actively used together — and as the process executes it moves from one locality to another. Thrashing occurs when the frames allocated to a process are smaller than its current locality. To limit thrashing, local or priority replacement can prevent one process from stealing another's frames, though the paging-device queue can still slow every process.\n\n**(b) Working-set model**\n\n- The working-set model uses a parameter **Δ**, the **working-set window**: a fixed number of the most recent page references. The **working set** WS(t) is the set of pages referenced in that window — an approximation of the program's current locality.\n- **WSS_i** is the **working-set size** of process i (the number of distinct pages in its working set). The **total demand** is `D = Σ WSS_i`.\n- **Accuracy:** if Δ is too small it will not encompass the entire locality; if it is too large it may encompass several localities; if Δ is infinite the working set is every page touched during execution.\n- **Worked example:** reference string `2, 5, 1, 2, 5, 5, 3, 4, 3, 4, 1, 1, 6, 1`, Δ = 5 (the most recent 5 references ending at the given time):\n  - **After reference 6:** references 2–6 = `5, 1, 2, 5, 5` → WS = **{1, 2, 5}**, WSS = 3.\n  - **After reference 8:** references 4–8 = `2, 5, 5, 3, 4` → WS = **{2, 3, 4, 5}**, WSS = 4.\n  - **After reference 14:** references 10–14 = `4, 1, 1, 6, 1` → WS = **{1, 4, 6}**, WSS = 3.\n- **Policy:** if `D > m` (total demand exceeds the total number of available frames), thrashing will occur; the OS selects one or more processes to **suspend/swap out** and reallocates their frames to the remaining processes. The suspended processes can be restarted later. If frames remain available, the OS can start another process.\n- **Implementation:** approximate the working set with a fixed-interval timer interrupt and reference bits (e.g., Δ = 10,000 references with an interrupt every 5,000 references and 2 history bits per page; at each interrupt copy and clear the reference bits; a page with any bit = 1 is in the working set). It is not exact because we cannot tell where inside the 5,000-reference interval a reference occurred; 10 bits and an interrupt every 1,000 references improve accuracy at a higher interrupt cost.\n\n**(c) Applying the working-set model**\n\n`D = 12 + 16 + 20 + 18 = 66 frames`, while `m = 60 frames`. Since **D = 66 > 60 = m**, the total demand exceeds the available frames and **thrashing will occur**. The OS should suspend/swap out at least one process so that the remaining demand fits in 60 frames — for example, suspending the process with WSS 18 leaves D = 12 + 16 + 20 = **48 ≤ 60** frames (and even 12 spare frames), freeing 18 frames for the others. The suspended process can be restarted when frames become available.\n\n**(d) Page-fault frequency (PFF)**\n\n- PFF is a **more direct approach** to preventing thrashing than the working-set model: it establishes an acceptable **page-fault rate** for each process, with an **upper bound** and a **lower bound**, and uses a **local** replacement policy.\n- If the process's actual page-fault rate **exceeds the upper bound**, the process is faulting too much and needs more frames — **allocate another frame** to it.\n- If the actual rate **falls below the lower bound**, the process has more frames than it needs — **remove a frame** from it.\n- If the rate is too high and **no free frames** are available, the OS must select a process and **swap it out** to backing store, then distribute the freed frames to processes with high page-fault rates.\n- **Comparison:** the working-set model (WSS) requires tracking the working-set window of every process, which is somewhat clumsy; PFF directly measures and controls the page-fault rate and reacts by adding/removing frames. Both need to swap out processes when frames are insufficient.",
+    "markingScheme": [
+      {
+        "criterion": "Defines thrashing (spends more time paging than executing; high page-fault rate because the process lacks frames for its active pages)",
+        "marks": 1
+      },
+      {
+        "criterion": "Chain of events: fault → replaces a page needed soon → faults again → frames stolen from other processes → paging-device queue grows → CPU utilization drops → OS increases degree of multiprogramming → more faults and lower utilization; curve rises to a maximum then drops sharply, and the OS must decrease the degree of multiprogramming",
+        "marks": 2
+      },
+      {
+        "criterion": "Working-set definitions (Δ = window of recent references, working set, WSS_i, D = Σ WSS_i) and correct working sets: t=6 {1,2,5}, t=8 {2,3,4,5}, t=14 {1,4,6}",
+        "marks": 2
+      },
+      {
+        "criterion": "Applies D > m: D = 66 > 60, so thrashing occurs; suspend/swap out a process (e.g., the WSS 18 process leaves D = 48 ≤ 60)",
+        "marks": 1
+      },
+      {
+        "criterion": "PFF: upper/lower bounds on acceptable page-fault rate; above upper → add a frame, below lower → remove a frame, swap out a process if no free frames; more direct than the working-set model",
+        "marks": 2
+      }
+    ],
+    "commonMistakes": [
+      "Saying the OS should increase the degree of multiprogramming when CPU utilization drops during thrashing; adding processes steals more frames and makes thrashing worse.",
+      "Confusing the working-set window Δ (a number of recent references) with the working-set size WSS (number of distinct pages in that window); Δ is a window, not a frame count.",
+      "Writing D < m as the thrashing condition (it is D > m), or thinking WSS is the number of frames available.",
+      "Computing the working set over the first Δ references of the whole string instead of the most recent Δ references ending at the given point.",
+      "Reversing the PFF bounds: a rate above the upper bound means too few frames (add a frame), while a rate below the lower bound means too many frames (remove one)."
+    ],
+    "timeLimitMinutes": 14,
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 9 - Virtual Memory.pdf",
+      "page": 48,
+      "lectureRef": "Lecture 07",
+      "section": "§9.6",
+      "note": "Thrashing (pp. 48–50), locality (p. 51), working-set model (pp. 52–54), page-fault frequency (p. 55); textbook §9.6."
+    },
+    "explanation": "Thrashing is excessive paging: a process lacks frames for its active locality, so CPU utilization falls, the OS adds more processes (or faults steal frames under global replacement), and utilization collapses; the curve rises to a maximum then drops sharply. The working-set model uses Δ recent references to estimate each process's locality: WSS_i is the number of pages in its working set and D = Σ WSS_i; if D > m (here 66 > 60) the OS must suspend/swap out a process (e.g., the 18-frame one → D = 48 ≤ 60). PFF instead uses upper/lower bounds on the page-fault rate: above the upper bound add a frame, below the lower bound remove one, and swap out a process if no free frames exist.\n\n```visual\nos-thrashing\n```\n",
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "os-ch9-016",
+    "subjectId": "os",
+    "chapterId": "ch9",
+    "lectureId": "lec-07",
+    "sectionId": "9.6",
+    "type": "mcq",
+    "topics": [
+      "virtual-memory"
+    ],
+    "concepts": [
+      "working-set-model",
+      "total-demand",
+      "frame-allocation"
+    ],
+    "difficulty": "medium",
+    "marks": 1,
+    "questionText": "Three processes have working-set sizes of 18, 24 and 15 frames, and the system has m = 64 available frames. According to the working-set model, which statement is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "D = 57 ≤ 64, so there is no thrashing and 7 spare frames remain that could be given to another process whose working set fits."
+      },
+      {
+        "id": "b",
+        "text": "D = 57 > 64, so the system is thrashing and one process must be suspended."
+      },
+      {
+        "id": "c",
+        "text": "D = 64 > 57, so the system is thrashing and Δ must be increased."
+      },
+      {
+        "id": "d",
+        "text": "The working-set model cannot decide without the page-fault frequencies of the processes."
+      }
+    ],
+    "correctOptionIds": [
+      "a"
+    ],
+    "explanation": "The total demand is the sum of the working-set sizes: D = Σ WSS_i = 18 + 24 + 15 = 57 frames. Since D = 57 ≤ m = 64, all working sets fit and thrashing will not occur; 64 − 57 = 7 frames remain, so the OS may start another process if its working set fits within those 7 frames (otherwise it waits). Option b misstates the comparison (57 is not greater than 64); option c reverses the numbers and confuses total demand D with the available frames m; option d is wrong because the working-set model decides from D and m, whereas page-fault frequency is a separate, more direct strategy.",
+    "source": {
+      "type": "lecture",
+      "filename": "Chapter 9 - Virtual Memory.pdf",
+      "page": 53,
+      "lectureRef": "Lecture 07",
+      "section": "§9.6",
+      "note": "Working-set model and D = Σ WSS_i vs m (PDF p. 53); textbook §9.6.2."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2026-12-29T00:00:00Z"
+  }
+]

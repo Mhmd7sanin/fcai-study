@@ -1,0 +1,1565 @@
+{
+  "subjectId": "os",
+  "bankVersion": 1,
+  "generatedAt": "2026-12-31T03:15:42.788Z",
+  "totalQuestions": 326,
+  "byType": {
+    "essay": 71,
+    "msq": 11,
+    "true_false": 83,
+    "mcq": 161
+  },
+  "bySourceType": {
+    "textbook": 51,
+    "lab": 13,
+    "lecture": 42,
+    "reframed": 10,
+    "historical_exam": 210
+  },
+  "chapters": [
+    {
+      "chapterId": "ch1",
+      "title": "Introduction",
+      "range": "1.1–1.12",
+      "questionCount": 42,
+      "sections": [
+        {
+          "id": "1.1",
+          "title": "What Operating Systems Do",
+          "status": "covered",
+          "questionCount": 4,
+          "questionIds": [
+            "os-ch1-006",
+            "os-f23-q2-01",
+            "os-m22-q2-01",
+            "os-m22-q3"
+          ],
+          "concepts": [
+            "os-functions",
+            "user-interface",
+            "resource-management",
+            "kernel",
+            "bootstrap",
+            "loadable-modules",
+            "os-definition",
+            "operating-system",
+            "process-definition",
+            "caching",
+            "storage-hierarchy"
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Computer-System Organization",
+          "status": "covered",
+          "questionCount": 10,
+          "questionIds": [
+            "os-ch1-007",
+            "os-ch1-008",
+            "os-m19-q1-01",
+            "os-m19-q1-02",
+            "os-m19b-q1-1",
+            "os-m19b-q1-2",
+            "os-m19b-q1-3",
+            "os-m19b-q1-4",
+            "os-m22-q1-03",
+            "os-m26-q1-04"
+          ],
+          "concepts": [
+            "bootstrap",
+            "kernel",
+            "firmware",
+            "computer-startup",
+            "interrupt-vector",
+            "interrupt-service-routine",
+            "interrupt-handling",
+            "device-driver",
+            "device-controller",
+            "io-structure",
+            "solid-state-disk",
+            "storage-hierarchy",
+            "volatility",
+            "capacity",
+            "storage-size",
+            "cost",
+            "storage-device",
+            "access-speed",
+            "asynchronous-io",
+            "synchronous-io"
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Computer-System Architecture",
+          "status": "covered",
+          "questionCount": 5,
+          "questionIds": [
+            "os-ch1-004",
+            "os-ch1-009",
+            "os-m19-q3",
+            "os-m22-q1-04",
+            "os-m22-q2-03"
+          ],
+          "concepts": [
+            "single-processor",
+            "symmetric-multiprocessing",
+            "asymmetric-multiprocessing",
+            "multicore",
+            "clustered-systems",
+            "numa",
+            "graceful-degradation",
+            "boss-worker",
+            "multiprocessor-advantages",
+            "multiprocessor",
+            "throughput",
+            "reliability"
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "Operating-System Structure",
+          "status": "covered",
+          "questionCount": 5,
+          "questionIds": [
+            "os-ch1-002",
+            "os-f23-q2-04",
+            "os-f23-q2-06",
+            "os-m21-q2",
+            "os-m26-q1-05"
+          ],
+          "concepts": [
+            "multiprogramming",
+            "time-sharing",
+            "cpu-scheduling",
+            "virtual-memory",
+            "job-pool",
+            "memory-residency",
+            "timer-interrupt",
+            "multiprocessor",
+            "multicore",
+            "multitasking",
+            "cpu-utilization"
+          ]
+        },
+        {
+          "id": "1.5",
+          "title": "Operating-System Operations",
+          "status": "covered",
+          "questionCount": 7,
+          "questionIds": [
+            "os-ch1-003",
+            "os-ch1-010",
+            "os-f23-q1-30",
+            "os-m19-q1-03",
+            "os-m22-q1-01",
+            "os-m22-q1-02",
+            "os-m26-q1-06"
+          ],
+          "concepts": [
+            "dual-mode",
+            "mode-bit",
+            "privileged-instructions",
+            "timer",
+            "trap",
+            "system-call",
+            "user-mode",
+            "kernel-mode",
+            "privileged-instruction",
+            "mode-switch",
+            "interrupt-driven",
+            "os-operations"
+          ]
+        },
+        {
+          "id": "1.6",
+          "title": "Process Management",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "os-ch1-011",
+            "os-m22-q1-07"
+          ],
+          "concepts": [
+            "process",
+            "program",
+            "passive-active-entity",
+            "process-management",
+            "os-responsibilities"
+          ]
+        },
+        {
+          "id": "1.7",
+          "title": "Memory Management",
+          "status": "covered",
+          "questionCount": 1,
+          "questionIds": [
+            "os-ch1-012"
+          ],
+          "concepts": [
+            "memory-management",
+            "main-memory",
+            "multiprogramming"
+          ]
+        },
+        {
+          "id": "1.8",
+          "title": "Storage Management",
+          "status": "covered",
+          "questionCount": 3,
+          "questionIds": [
+            "os-ch1-001",
+            "os-ch1-013",
+            "os-m22-q2-04"
+          ],
+          "concepts": [
+            "storage-hierarchy",
+            "caching",
+            "cache-coherency",
+            "volatility",
+            "linux-commands",
+            "rm",
+            "rmdir",
+            "file-system",
+            "file-system-management",
+            "storage-management",
+            "secondary-storage"
+          ]
+        },
+        {
+          "id": "1.9",
+          "title": "Protection and Security",
+          "status": "covered",
+          "questionCount": 1,
+          "questionIds": [
+            "os-ch1-014"
+          ],
+          "concepts": [
+            "protection",
+            "security",
+            "authentication",
+            "access-control"
+          ]
+        },
+        {
+          "id": "1.10",
+          "title": "Kernel Data Structures",
+          "status": "gap",
+          "questionCount": 0,
+          "questionIds": [],
+          "concepts": []
+        },
+        {
+          "id": "1.11",
+          "title": "Computing Environments",
+          "status": "covered",
+          "questionCount": 3,
+          "questionIds": [
+            "os-ch1-005",
+            "os-ch1-015",
+            "os-m19-q1-04"
+          ],
+          "concepts": [
+            "client-server",
+            "peer-to-peer",
+            "virtualization",
+            "cloud-computing",
+            "real-time-systems",
+            "distributed-systems",
+            "virtual-machine",
+            "vm-file",
+            "time-constraints",
+            "embedded-systems"
+          ]
+        },
+        {
+          "id": "1.12",
+          "title": "Open-Source Operating Systems",
+          "status": "covered",
+          "questionCount": 1,
+          "questionIds": [
+            "os-ch1-016"
+          ],
+          "concepts": [
+            "open-source",
+            "gpl",
+            "copyleft",
+            "linux"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch2",
+      "title": "Operating-System Structures",
+      "range": "2.1–2.7, 2.10",
+      "questionCount": 35,
+      "sections": [
+        {
+          "id": "2.1",
+          "title": "Operating-System Services",
+          "status": "covered",
+          "questionCount": 4,
+          "questionIds": [
+            "os-ch2-001",
+            "os-ch2-002",
+            "os-f23-q1-29",
+            "os-m19-q1-06"
+          ],
+          "concepts": [
+            "os-services",
+            "user-services",
+            "system-services",
+            "system-efficiency-services",
+            "resource-allocation",
+            "program-execution"
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "User and Operating-System Interface",
+          "status": "covered",
+          "questionCount": 4,
+          "questionIds": [
+            "os-ch2-003",
+            "os-ch2-004",
+            "os-f23-q2-10",
+            "os-f24-q1-40"
+          ],
+          "concepts": [
+            "command-interpreter",
+            "shell",
+            "system-programs",
+            "cli",
+            "gui",
+            "choice-of-interface",
+            "user-interface",
+            "commands"
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "System Calls",
+          "status": "covered",
+          "questionCount": 8,
+          "questionIds": [
+            "os-ch2-005",
+            "os-ch2-006",
+            "os-ch2-007",
+            "os-f23-q4",
+            "os-m19-q2",
+            "os-m19b-q3",
+            "os-m21-q1-08",
+            "os-m21-q3"
+          ],
+          "concepts": [
+            "system-calls",
+            "system-programs",
+            "parameter-passing",
+            "system-call-interface",
+            "api",
+            "standard-c-library",
+            "system-call-parameters",
+            "table-method",
+            "kernel-mode",
+            "system-call",
+            "registers",
+            "stack",
+            "os-interface"
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "Types of System Calls",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "os-ch2-008",
+            "os-ch2-009"
+          ],
+          "concepts": [
+            "types-of-system-calls",
+            "process-control",
+            "file-management",
+            "communications",
+            "system-call-categories",
+            "unix-system-calls",
+            "system-call-examples"
+          ]
+        },
+        {
+          "id": "2.5",
+          "title": "System Programs",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "os-ch2-010",
+            "os-ch2-011"
+          ],
+          "concepts": [
+            "system-programs",
+            "user-view",
+            "daemons",
+            "background-services",
+            "user-context"
+          ]
+        },
+        {
+          "id": "2.6",
+          "title": "Operating-System Design and Implementation",
+          "status": "covered",
+          "questionCount": 3,
+          "questionIds": [
+            "os-ch2-012",
+            "os-m19b-q4",
+            "os-m21-q1-04"
+          ],
+          "concepts": [
+            "design-goals",
+            "policy-vs-mechanism",
+            "high-level-language",
+            "mechanism",
+            "policy",
+            "flexibility",
+            "os-design"
+          ]
+        },
+        {
+          "id": "2.7",
+          "title": "Operating-System Structure",
+          "status": "covered",
+          "questionCount": 7,
+          "questionIds": [
+            "os-ch2-013",
+            "os-ch2-014",
+            "os-f24-q1-54",
+            "os-f24-q1-55",
+            "os-f24-q1-56",
+            "os-m19-q1-07",
+            "os-m21-q1-02"
+          ],
+          "concepts": [
+            "monolithic",
+            "layered-approach",
+            "microkernel",
+            "loadable-kernel-modules",
+            "hybrid-systems",
+            "os-structure",
+            "layer-0",
+            "user-interface",
+            "policy-mechanism-separation",
+            "os-design",
+            "flexibility",
+            "mechanism",
+            "macos",
+            "linux",
+            "windows",
+            "virtual-machine",
+            "message-passing"
+          ]
+        },
+        {
+          "id": "2.10",
+          "title": "System Boot",
+          "status": "covered",
+          "questionCount": 5,
+          "questionIds": [
+            "os-ch2-015",
+            "os-ch2-016",
+            "os-f23-q2-11",
+            "os-m22-q2-02",
+            "os-m26-q1-03"
+          ],
+          "concepts": [
+            "system-boot",
+            "bootstrap-loader",
+            "firmware",
+            "kernel-initialization",
+            "grub",
+            "boot-block",
+            "kernel-loading",
+            "bootstrap",
+            "eprom",
+            "kernel"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch3",
+      "title": "Processes",
+      "range": "3.1–3.6",
+      "questionCount": 66,
+      "sections": [
+        {
+          "id": "3.1",
+          "title": "Process Concept",
+          "status": "covered",
+          "questionCount": 14,
+          "questionIds": [
+            "os-ch3-001",
+            "os-ch3-002",
+            "os-ch3-003",
+            "os-ch3-004",
+            "os-f23-q2-05",
+            "os-f24-q1-41",
+            "os-f24-q1-42",
+            "os-m19b-q5",
+            "os-m21-q1-01",
+            "os-m21-q1-07",
+            "os-m21-q1-11",
+            "os-m22-q1-06",
+            "os-m22-q1-08",
+            "os-m26-q2"
+          ],
+          "concepts": [
+            "process-states",
+            "state-transitions",
+            "process-lifecycle",
+            "process-image",
+            "stack",
+            "process-memory",
+            "thread-definition",
+            "shared-address-space",
+            "execution-path",
+            "thread-join",
+            "thread-waiting",
+            "lab2-matrix-addition",
+            "process-control-block",
+            "process-attributes",
+            "process-state",
+            "waiting-state",
+            "ready-state",
+            "io",
+            "process-stack",
+            "stack-frame",
+            "local-variables",
+            "data-segment",
+            "process-structure",
+            "stack-section",
+            "program-vs-process",
+            "passive-active",
+            "threads",
+            "program-counter"
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Process Scheduling",
+          "status": "covered",
+          "questionCount": 18,
+          "questionIds": [
+            "os-ch3-005",
+            "os-ch3-006",
+            "os-ch3-007",
+            "os-f23-q2-03",
+            "os-f23-q2-30",
+            "os-f24-q1-43",
+            "os-f24-q1-44",
+            "os-f24-q1-45",
+            "os-f24-q1-46",
+            "os-f24-q1-47",
+            "os-m19-q1-08",
+            "os-m19-q1-09",
+            "os-m19b-q2-1",
+            "os-m19b-q2-2",
+            "os-m21-q1-03",
+            "os-m21-q1-06",
+            "os-m21-q1-13",
+            "os-m26-q1-08"
+          ],
+          "concepts": [
+            "pcb",
+            "scheduling-queues",
+            "schedulers",
+            "context-switch",
+            "device-queue",
+            "io-wait",
+            "medium-term-scheduler",
+            "swapping",
+            "degree-of-multiprogramming",
+            "short-term-scheduler",
+            "long-term-scheduler",
+            "scheduler-frequency",
+            "ready-queue",
+            "process-selection",
+            "frequency",
+            "process-scheduling",
+            "multiprogramming",
+            "cpu-utilization",
+            "objective",
+            "io-bound",
+            "process-behavior",
+            "program-counter",
+            "cpu-registers",
+            "processes-in-memory",
+            "job-queue",
+            "job-scheduler",
+            "overhead",
+            "io-device",
+            "dispatcher",
+            "cpu-scheduler"
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Operations on Processes",
+          "status": "covered",
+          "questionCount": 11,
+          "questionIds": [
+            "os-ch3-008",
+            "os-ch3-009",
+            "os-ch3-010",
+            "os-f23-q2-02",
+            "os-f23-q2-07",
+            "os-f24-q1-39",
+            "os-m19b-q2-3",
+            "os-m19b-q6",
+            "os-m19b-q8",
+            "os-m21-q1-05",
+            "os-m26-q1-02"
+          ],
+          "concepts": [
+            "process-creation",
+            "fork-exec-wait-exit",
+            "zombie",
+            "orphan",
+            "cascading-termination",
+            "fork-tree",
+            "fork-return-value",
+            "process-counting",
+            "parent-child",
+            "process-termination",
+            "normal-exit",
+            "fatal-error",
+            "unix-system-calls",
+            "fork",
+            "exit",
+            "child-process",
+            "abort",
+            "zombie-process",
+            "orphan-process",
+            "process-tree",
+            "exec",
+            "address-space"
+          ]
+        },
+        {
+          "id": "3.4",
+          "title": "Interprocess Communication",
+          "status": "covered",
+          "questionCount": 14,
+          "questionIds": [
+            "os-ch3-011",
+            "os-ch3-012",
+            "os-ch3-013",
+            "os-f23-q1-28",
+            "os-f23-q2-08",
+            "os-f24-q1-49",
+            "os-f24-q1-50",
+            "os-f24-q1-51",
+            "os-m19-q1-05",
+            "os-m19b-q2-4",
+            "os-m21-q1-09",
+            "os-m21-q1-10",
+            "os-m21-q1-14",
+            "os-m22-q4"
+          ],
+          "concepts": [
+            "shared-memory",
+            "message-passing",
+            "cooperating-processes",
+            "direct-communication",
+            "indirect-communication",
+            "mailbox",
+            "synchronization",
+            "buffering",
+            "bounded-buffer",
+            "producer-consumer",
+            "busy-waiting",
+            "ipc",
+            "direct-ipc",
+            "indirect-ipc",
+            "ipc-models",
+            "send",
+            "receive",
+            "zero-capacity-queue",
+            "blocking-send",
+            "rendezvous",
+            "blocking-receive",
+            "communication-link"
+          ]
+        },
+        {
+          "id": "3.5",
+          "title": "Examples of IPC Systems",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "os-ch3-014",
+            "os-ch3-015"
+          ],
+          "concepts": [
+            "posix-shared-memory",
+            "shm-open",
+            "mmap",
+            "mach-ports",
+            "windows-alpc",
+            "ipc-examples"
+          ]
+        },
+        {
+          "id": "3.6",
+          "title": "Communication in Client–Server Systems",
+          "status": "covered",
+          "questionCount": 7,
+          "questionIds": [
+            "os-ch3-016",
+            "os-ch3-017",
+            "os-ch3-018",
+            "os-f23-q2-29",
+            "os-f24-q1-52",
+            "os-f24-q1-53",
+            "os-m19b-q2-5"
+          ],
+          "concepts": [
+            "pipes",
+            "ordinary-pipes",
+            "named-pipes",
+            "fifo",
+            "sockets",
+            "rpc",
+            "stubs",
+            "marshalling",
+            "xdr",
+            "port-numbers",
+            "socket-pair",
+            "zero-capacity-queue",
+            "message-passing",
+            "synchronization",
+            "client-stub",
+            "remote-procedure-call",
+            "rmi",
+            "remote-method-invocation",
+            "distributed-systems",
+            "java",
+            "parent-child"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch5",
+      "title": "Process Synchronization",
+      "range": "5.1–5.7",
+      "questionCount": 40,
+      "sections": [
+        {
+          "id": "5.1",
+          "title": "Background",
+          "status": "covered",
+          "questionCount": 4,
+          "questionIds": [
+            "os-ch5-001",
+            "os-ch5-002",
+            "os-f24-q1-38",
+            "os-m21-q1-12"
+          ],
+          "concepts": [
+            "race-condition",
+            "interleaving",
+            "shared-counter",
+            "data-consistency",
+            "shared-data",
+            "concurrency",
+            "critical-section",
+            "data-inconsistency"
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "The Critical-Section Problem",
+          "status": "covered",
+          "questionCount": 7,
+          "questionIds": [
+            "os-ch5-003",
+            "os-ch5-004",
+            "os-f23-q1-23",
+            "os-f23-q1-24",
+            "os-f24-q1-48",
+            "os-m19-q1-10",
+            "os-m19b-q7"
+          ],
+          "concepts": [
+            "critical-section",
+            "mutual-exclusion",
+            "progress",
+            "bounded-waiting",
+            "preemptive-kernel",
+            "kernel-race-conditions",
+            "smp",
+            "entry-section",
+            "exit-section",
+            "priority-inversion"
+          ]
+        },
+        {
+          "id": "5.3",
+          "title": "Peterson's Solution",
+          "status": "covered",
+          "questionCount": 4,
+          "questionIds": [
+            "os-ch5-005",
+            "os-ch5-006",
+            "os-f23-q1-25",
+            "os-m26-q3"
+          ],
+          "concepts": [
+            "peterson",
+            "mutual-exclusion",
+            "progress",
+            "bounded-waiting",
+            "busy-waiting",
+            "two-process-restriction",
+            "peterson-solution",
+            "critical-section"
+          ]
+        },
+        {
+          "id": "5.4",
+          "title": "Synchronization Hardware",
+          "status": "covered",
+          "questionCount": 5,
+          "questionIds": [
+            "os-ch5-007",
+            "os-ch5-008",
+            "os-f23-q1-26",
+            "os-m19b-q2-6",
+            "os-m26-q1-01"
+          ],
+          "concepts": [
+            "test-and-set",
+            "compare-and-swap",
+            "bounded-waiting",
+            "atomic-instruction",
+            "mutual-exclusion",
+            "synchronization-hardware",
+            "uninterruptible"
+          ]
+        },
+        {
+          "id": "5.5",
+          "title": "Mutex Locks",
+          "status": "covered",
+          "questionCount": 3,
+          "questionIds": [
+            "os-ch5-009",
+            "os-ch5-010",
+            "os-m26-q1-07"
+          ],
+          "concepts": [
+            "mutex-lock",
+            "acquire-release",
+            "spinlock",
+            "critical-section",
+            "synchronized-methods",
+            "java-lock",
+            "interleaving",
+            "busy-waiting",
+            "context-switch"
+          ]
+        },
+        {
+          "id": "5.6",
+          "title": "Semaphores",
+          "status": "covered",
+          "questionCount": 9,
+          "questionIds": [
+            "os-ch5-011",
+            "os-ch5-012",
+            "os-ch5-013",
+            "os-f23-q1-27",
+            "os-f24-q1-57",
+            "os-f24-q1-58",
+            "os-f24-q1-60",
+            "os-m19-q4",
+            "os-m21-q4"
+          ],
+          "concepts": [
+            "semaphore-implementation",
+            "block-wakeup",
+            "waiting-queue",
+            "atomicity",
+            "counting-semaphore",
+            "semaphore-value",
+            "blocking",
+            "priority-inversion",
+            "priority-inheritance",
+            "semaphore",
+            "deadlock",
+            "semaphore-misuse",
+            "mutex",
+            "critical-section",
+            "mutual-exclusion",
+            "wait",
+            "busy-waiting",
+            "spinlock",
+            "cpu-waste",
+            "semaphore-without-busy-waiting",
+            "wait-queue",
+            "readers-writers"
+          ]
+        },
+        {
+          "id": "5.7",
+          "title": "Classic Problems of Synchronization",
+          "status": "covered",
+          "questionCount": 8,
+          "questionIds": [
+            "os-ch5-014",
+            "os-ch5-015",
+            "os-ch5-016",
+            "os-ch5-017",
+            "os-ch5-018",
+            "os-f23-q2-09",
+            "os-f24-q1-59",
+            "os-m22-q5"
+          ],
+          "concepts": [
+            "bounded-buffer",
+            "producer-consumer",
+            "counting-semaphore",
+            "mutex",
+            "deadlock",
+            "readers-writers",
+            "rw-mutex",
+            "starvation",
+            "read-count",
+            "dining-philosophers",
+            "circular-wait",
+            "java-semaphore",
+            "buffer",
+            "blocking",
+            "semaphore",
+            "reader-priority",
+            "synchronization"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch6",
+      "title": "CPU Scheduling",
+      "range": "6.1–6.3, 6.5, 6.8",
+      "questionCount": 42,
+      "sections": [
+        {
+          "id": "6.1",
+          "title": "Basic Concepts",
+          "status": "covered",
+          "questionCount": 7,
+          "questionIds": [
+            "os-ch6-001",
+            "os-ch6-002",
+            "os-ch6-003",
+            "os-f23-q1-19",
+            "os-f23-q2-12",
+            "os-f23-q2-16",
+            "os-f24-q1-05"
+          ],
+          "concepts": [
+            "cpu-io-burst-cycle",
+            "io-bound-process",
+            "cpu-bound-process",
+            "short-term-scheduler",
+            "dispatcher",
+            "dispatch-latency",
+            "preemptive-scheduling",
+            "scheduler-vs-dispatcher",
+            "preemption",
+            "kernel-race-conditions",
+            "context-switch",
+            "cpu-scheduling",
+            "cpu-allocation",
+            "scheduling-objective",
+            "nonpreemptive-scheduling",
+            "timer-interrupt",
+            "scheduling-criteria"
+          ]
+        },
+        {
+          "id": "6.2",
+          "title": "Scheduling Criteria",
+          "status": "covered",
+          "questionCount": 4,
+          "questionIds": [
+            "os-ch6-004",
+            "os-ch6-005",
+            "os-f24-q1-01",
+            "os-m26-q1-10"
+          ],
+          "concepts": [
+            "response-time",
+            "turnaround-time",
+            "scheduling-criteria",
+            "cpu-utilization",
+            "waiting-time",
+            "cpu-scheduling",
+            "optimization-goals",
+            "throughput"
+          ]
+        },
+        {
+          "id": "6.3",
+          "title": "Scheduling Algorithms",
+          "status": "covered",
+          "questionCount": 25,
+          "questionIds": [
+            "os-ch6-006",
+            "os-ch6-007",
+            "os-ch6-008",
+            "os-ch6-009",
+            "os-ch6-010",
+            "os-ch6-011",
+            "os-ch6-012",
+            "os-f23-q1-20",
+            "os-f23-q1-21",
+            "os-f23-q1-22",
+            "os-f23-q2-13",
+            "os-f23-q2-14",
+            "os-f23-q3-01",
+            "os-f23-q3-02",
+            "os-f23-q3-03",
+            "os-f23-q3-04",
+            "os-f24-q1-02",
+            "os-f24-q1-03",
+            "os-f24-q1-04",
+            "os-f24-q1-06",
+            "os-f24-q1-07",
+            "os-f24-q1-08",
+            "os-f24-q2-3",
+            "os-m26-q1-09",
+            "os-m26-q4"
+          ],
+          "concepts": [
+            "fcfs",
+            "sjf",
+            "convoy-effect",
+            "average-waiting-time",
+            "srtf",
+            "preemptive-sjf",
+            "turnaround-time",
+            "priority-scheduling",
+            "round-robin",
+            "time-quantum",
+            "starvation",
+            "exponential-averaging",
+            "cpu-burst-prediction",
+            "context-switch-overhead",
+            "waiting-time",
+            "multilevel-queue",
+            "multilevel-feedback-queue",
+            "aging",
+            "optimal-scheduling",
+            "fixed-priority",
+            "process-grouping",
+            "queue-attributes",
+            "gantt-chart",
+            "nonpreemptive",
+            "cpu-bound",
+            "scheduling-algorithms",
+            "optimality",
+            "time-sharing",
+            "preemption",
+            "priority",
+            "response-time",
+            "interactive-systems",
+            "shortest-remaining-time-first",
+            "average-turnaround-time"
+          ]
+        },
+        {
+          "id": "6.5",
+          "title": "Multiple-Processor Scheduling",
+          "status": "covered",
+          "questionCount": 3,
+          "questionIds": [
+            "os-ch6-013",
+            "os-ch6-014",
+            "os-f23-q2-15"
+          ],
+          "concepts": [
+            "multiprocessor-scheduling",
+            "processor-affinity",
+            "load-balancing",
+            "multicore-multithreading",
+            "hard-affinity",
+            "soft-affinity"
+          ]
+        },
+        {
+          "id": "6.8",
+          "title": "Algorithm Evaluation",
+          "status": "covered",
+          "questionCount": 3,
+          "questionIds": [
+            "os-ch6-015",
+            "os-ch6-016",
+            "os-f24-q2-1"
+          ],
+          "concepts": [
+            "algorithm-evaluation",
+            "deterministic-modeling",
+            "queueing-models",
+            "simulation",
+            "littles-formula",
+            "waiting-time",
+            "implementation",
+            "littles-law"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch8",
+      "title": "Main Memory",
+      "range": "8.1–8.6",
+      "questionCount": 48,
+      "sections": [
+        {
+          "id": "8.1",
+          "title": "Background",
+          "status": "covered",
+          "questionCount": 10,
+          "questionIds": [
+            "os-ch8-001",
+            "os-ch8-002",
+            "os-ch8-003",
+            "os-f23-q2-17",
+            "os-f23-q2-18",
+            "os-f24-q1-10",
+            "os-f24-q1-16",
+            "os-f24-q1-18",
+            "os-f24-q1-19",
+            "os-f24-q1-20"
+          ],
+          "concepts": [
+            "base-register",
+            "limit-register",
+            "address-translation",
+            "address-binding",
+            "compile-time-binding",
+            "load-time-binding",
+            "mmu",
+            "dynamic-loading",
+            "dynamic-linking",
+            "stub",
+            "logical-address",
+            "physical-address",
+            "memory-utilization",
+            "lazy-loading",
+            "shared-libraries",
+            "linking",
+            "relocation-register",
+            "dynamic-relocation",
+            "address-space",
+            "relocatable-load",
+            "routines",
+            "execution-time"
+          ]
+        },
+        {
+          "id": "8.2",
+          "title": "Swapping",
+          "status": "covered",
+          "questionCount": 2,
+          "questionIds": [
+            "os-ch8-004",
+            "os-ch8-005"
+          ],
+          "concepts": [
+            "swapping",
+            "backing-store",
+            "transfer-time",
+            "context-switch",
+            "mobile-systems",
+            "flash-memory"
+          ]
+        },
+        {
+          "id": "8.3",
+          "title": "Contiguous Memory Allocation",
+          "status": "covered",
+          "questionCount": 12,
+          "questionIds": [
+            "os-ch8-006",
+            "os-ch8-007",
+            "os-ch8-008",
+            "os-f23-q1-12",
+            "os-f23-q1-13",
+            "os-f23-q2-19",
+            "os-f23-q2-28",
+            "os-f23-q5",
+            "os-f24-q1-09",
+            "os-f24-q1-12",
+            "os-f24-q1-14",
+            "os-f24-q1-21"
+          ],
+          "concepts": [
+            "first-fit",
+            "best-fit",
+            "worst-fit",
+            "external-fragmentation",
+            "compaction",
+            "internal-fragmentation",
+            "50-percent-rule",
+            "relocation-register",
+            "limit-register",
+            "contiguous-allocation",
+            "dynamic-relocation",
+            "partitioning",
+            "allocation-waste",
+            "fixed-partition",
+            "address-translation",
+            "paging",
+            "segmentation",
+            "mmu",
+            "base-register",
+            "memory-protection",
+            "relocation",
+            "dynamic-storage-allocation",
+            "hole",
+            "free-memory",
+            "fragmentation-overhead"
+          ]
+        },
+        {
+          "id": "8.4",
+          "title": "Segmentation",
+          "status": "covered",
+          "questionCount": 6,
+          "questionIds": [
+            "os-ch8-009",
+            "os-ch8-010",
+            "os-f23-q1-14",
+            "os-f23-q1-15",
+            "os-f23-q1-16",
+            "os-f24-q1-22"
+          ],
+          "concepts": [
+            "address-translation",
+            "base-and-limit",
+            "paging",
+            "tlb",
+            "segmentation",
+            "segment-table",
+            "stlr",
+            "external-fragmentation",
+            "two-dimensional-address",
+            "stbr",
+            "user-view",
+            "system-view",
+            "segment-table-length-register"
+          ]
+        },
+        {
+          "id": "8.5",
+          "title": "Paging",
+          "status": "covered",
+          "questionCount": 15,
+          "questionIds": [
+            "os-ch8-011",
+            "os-ch8-012",
+            "os-ch8-013",
+            "os-ch8-014",
+            "os-f23-q1-17",
+            "os-f23-q1-18",
+            "os-f23-q2-21",
+            "os-f23-q3-05",
+            "os-f23-q3-06",
+            "os-f23-q3-07",
+            "os-f24-q1-11",
+            "os-f24-q1-13",
+            "os-f24-q1-15",
+            "os-f24-q1-17",
+            "os-f24-q2-2"
+          ],
+          "concepts": [
+            "paging",
+            "page-table",
+            "tlb",
+            "ptlr",
+            "address-translation",
+            "frame-size",
+            "offset-bits",
+            "maximum-pages",
+            "effective-access-time",
+            "hit-ratio",
+            "valid-invalid-bit",
+            "shared-pages",
+            "internal-fragmentation",
+            "double-memory-access",
+            "segmentation",
+            "fragmentation",
+            "page-size",
+            "frames",
+            "page-offset",
+            "address-bits",
+            "frame-allocation",
+            "kernel-frames",
+            "external-fragmentation",
+            "fixed-size-blocks",
+            "frame-waste",
+            "unused-space",
+            "caching",
+            "paging-performance",
+            "relocation-register",
+            "segment-table",
+            "limit-register"
+          ]
+        },
+        {
+          "id": "8.6",
+          "title": "Structure of the Page Table",
+          "status": "covered",
+          "questionCount": 3,
+          "questionIds": [
+            "os-ch8-015",
+            "os-ch8-016",
+            "os-f24-q1-23"
+          ],
+          "concepts": [
+            "hierarchical-paging",
+            "hashed-page-table",
+            "inverted-page-table",
+            "shared-pages",
+            "two-level-paging",
+            "page-table-size",
+            "page-table-structure",
+            "memory-overhead",
+            "lookup-time"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch9",
+      "title": "Virtual Memory",
+      "range": "9.1–9.6",
+      "questionCount": 53,
+      "sections": [
+        {
+          "id": "9.1",
+          "title": "Background",
+          "status": "covered",
+          "questionCount": 5,
+          "questionIds": [
+            "os-ch9-001",
+            "os-ch9-002",
+            "os-f23-q1-01",
+            "os-f23-q2-23",
+            "os-m22-q1-05"
+          ],
+          "concepts": [
+            "virtual-memory-basics",
+            "logical-vs-physical-memory",
+            "address-space-sharing",
+            "virtual-address-space",
+            "backing-store",
+            "virtual-memory",
+            "system-throughput",
+            "cpu-utilization",
+            "logical-address-space",
+            "physical-memory",
+            "partial-in-memory",
+            "logical-memory"
+          ]
+        },
+        {
+          "id": "9.2",
+          "title": "Demand Paging",
+          "status": "covered",
+          "questionCount": 12,
+          "questionIds": [
+            "os-ch9-003",
+            "os-ch9-004",
+            "os-f23-q1-02",
+            "os-f23-q1-03",
+            "os-f23-q1-04",
+            "os-f23-q1-05",
+            "os-f23-q2-24",
+            "os-f23-q2-25",
+            "os-f24-q1-24",
+            "os-f24-q1-29",
+            "os-f24-q1-30",
+            "os-f24-q1-32"
+          ],
+          "concepts": [
+            "demand-paging",
+            "page-fault-handling",
+            "pure-demand-paging",
+            "lazy-swapper",
+            "effective-access-time",
+            "valid-invalid-bit",
+            "page-fault",
+            "software-trap",
+            "mmu-translation",
+            "trap",
+            "software-interrupt",
+            "context-switch",
+            "performance-evaluation",
+            "valid-bit",
+            "dirty-bit",
+            "page-table-entry",
+            "lazy-loading",
+            "swap-space",
+            "backing-store",
+            "virtual-memory",
+            "pager",
+            "page-fault-rate",
+            "eat"
+          ]
+        },
+        {
+          "id": "9.3",
+          "title": "Copy-on-Write",
+          "status": "covered",
+          "questionCount": 4,
+          "questionIds": [
+            "os-ch9-005",
+            "os-f23-q1-06",
+            "os-f24-q1-25",
+            "os-f24-q1-36"
+          ],
+          "concepts": [
+            "copy-on-write",
+            "fork",
+            "vfork",
+            "zero-fill-on-demand",
+            "shared-pages",
+            "free-frame-pool",
+            "memory-efficiency",
+            "process-creation",
+            "page-sharing"
+          ]
+        },
+        {
+          "id": "9.4",
+          "title": "Page Replacement",
+          "status": "covered",
+          "questionCount": 18,
+          "questionIds": [
+            "os-ch9-006",
+            "os-ch9-007",
+            "os-ch9-008",
+            "os-ch9-009",
+            "os-ch9-010",
+            "os-ch9-011",
+            "os-ch9-012",
+            "os-f23-q1-07",
+            "os-f23-q1-09",
+            "os-f23-q2-26",
+            "os-f23-q3-08",
+            "os-f23-q3-09",
+            "os-f23-q3-10",
+            "os-f24-q1-26",
+            "os-f24-q1-28",
+            "os-f24-q1-34",
+            "os-f24-q1-35",
+            "os-f24-q2-4"
+          ],
+          "concepts": [
+            "page-replacement",
+            "fifo",
+            "optimal-replacement",
+            "lru",
+            "reference-string",
+            "page-fault-count",
+            "second-chance",
+            "clock-replacement",
+            "reference-bit",
+            "enhanced-second-chance",
+            "beladys-anomaly",
+            "stack-algorithm",
+            "lfu",
+            "mfu",
+            "page-buffering",
+            "modify-bit",
+            "lab-exercise",
+            "simulator-trace",
+            "page-fault",
+            "physical-address",
+            "valid-bit",
+            "dirty-bit",
+            "lru-approximation",
+            "belady-anomaly",
+            "page-faults",
+            "page-replacements",
+            "optimal",
+            "clock-algorithm",
+            "circular-buffer"
+          ]
+        },
+        {
+          "id": "9.5",
+          "title": "Allocation of Frames",
+          "status": "covered",
+          "questionCount": 7,
+          "questionIds": [
+            "os-ch9-013",
+            "os-ch9-014",
+            "os-f23-q1-08",
+            "os-f23-q1-10",
+            "os-f23-q2-20",
+            "os-f24-q1-33",
+            "os-f24-q1-37"
+          ],
+          "concepts": [
+            "frame-allocation",
+            "equal-allocation",
+            "proportional-allocation",
+            "priority-allocation",
+            "global-vs-local-replacement",
+            "page-replacement-policy",
+            "fixed-allocation",
+            "frames-per-process",
+            "global-replacement",
+            "local-replacement",
+            "victim-frame",
+            "page-replacement",
+            "process-size",
+            "frames"
+          ]
+        },
+        {
+          "id": "9.6",
+          "title": "Thrashing",
+          "status": "covered",
+          "questionCount": 7,
+          "questionIds": [
+            "os-ch9-015",
+            "os-ch9-016",
+            "os-f23-q1-11",
+            "os-f23-q2-22",
+            "os-f23-q2-27",
+            "os-f24-q1-27",
+            "os-f24-q1-31"
+          ],
+          "concepts": [
+            "thrashing",
+            "working-set-model",
+            "page-fault-frequency",
+            "locality",
+            "degree-of-multiprogramming",
+            "total-demand",
+            "frame-allocation",
+            "page-fault-rate",
+            "swapping",
+            "working-set",
+            "working-set-window",
+            "cpu-utilization"
+          ]
+        }
+      ]
+    }
+  ]
+}

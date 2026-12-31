@@ -285,7 +285,7 @@
     "correctOptionIds": [
       "d"
     ],
-    "explanation": "The block address is the byte address divided by the block size: 1200 / 16 = 75. The cache block is block address modulo the number of blocks: 75 mod 64 = 11, and this block holds byte addresses 1200 through 1215.",
+    "explanation": "The block address is the byte address divided by the block size: 1200 / 16 = 75. The cache block is block address modulo the number of blocks: 75 mod 64 = 11, and this block holds byte addresses 1200 through 1215.\n\n```bits\ntitle: 64-block direct-mapped cache · 16-byte blocks\ntag:22|index:6|offset:4\n```\n",
     "source": {
       "type": "textbook",
       "section": "§5.3",
@@ -332,7 +332,7 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "A 4-word block of 32-bit words is 16 bytes, so the byte offset is log2(16) = 4 bits. The cache has 16 KiB / 16 B = 1024 = 2^10 blocks, so the index is 10 bits. The tag is therefore 32 − 10 − 4 = 18 bits.",
+    "explanation": "A 4-word block of 32-bit words is 16 bytes, so the byte offset is log2(16) = 4 bits. The cache has 16 KiB / 16 B = 1024 = 2^10 blocks, so the index is 10 bits. The tag is therefore 32 − 10 − 4 = 18 bits.\n\n```bits\ntitle: 16 KiB direct-mapped · 4-word blocks\ntag:18|index:10|offset:4\n```\n",
     "source": {
       "type": "textbook",
       "section": "§5.3",
@@ -454,7 +454,7 @@
     "difficulty": "hard",
     "marks": 8,
     "questionText": "A direct-mapped cache has 1 MiB of data capacity, uses 4-word blocks with 32-bit words, and the processor uses 64-bit byte addresses. The cache is write-through (so no dirty bits are needed). Determine the offset, index, and tag field widths, the number of bits required per block, and the total size of the cache in bits, bytes, and MiB. Show your steps.",
-    "explanation": "The 1 MiB capacity is 2^20 bytes, so 16-byte blocks give 2^16 blocks with a 16-bit index and a 4-bit offset; the 64-bit address leaves a 44-bit tag. Each block stores 128 data bits plus 44 tag bits and 1 valid bit, so the cache needs about 1.35 MiB of storage including overhead.",
+    "explanation": "The 1 MiB capacity is 2^20 bytes, so 16-byte blocks give 2^16 blocks with a 16-bit index and a 4-bit offset; the 64-bit address leaves a 44-bit tag. Each block stores 128 data bits plus 44 tag bits and 1 valid bit, so the cache needs about 1.35 MiB of storage including overhead.\n\n```bits\ntitle: 1 MiB direct-mapped · 64-bit address · 16-byte blocks\ntag:44|index:16|offset:4\n```\n",
     "modelAnswer": "Given: data capacity C = 1 MiB = 2^20 bytes; block size B = 4 words × 4 bytes = 16 bytes = 2^4 bytes; address width A = 64 bits; word size = 32 bits.\n\n1. **Offset bits:** log2(B) = log2(16) = 4 bits.\n2. **Number of blocks:** C / B = 2^20 / 2^4 = 2^16 = 65,536 blocks. In a direct-mapped cache each block is one cache entry (one line), so there are 65,536 lines.\n3. **Index bits:** log2(65,536) = 16 bits.\n4. **Tag bits:** A − index − offset = 64 − 16 − 4 = 44 bits.\n5. **Bits per block:** data = 4 words × 32 bits = 128 bits; tag = 44 bits; valid = 1 bit; total = 128 + 44 + 1 = 173 bits. (A write-back design would also need 1 dirty bit, giving 174 bits, but this cache is write-through.)\n6. **Total cache size in bits:** 65,536 × 173 = 11,337,728 bits.\n7. **Total cache size in bytes:** 11,337,728 / 8 = 1,417,216 bytes = 1,417,216 / 2^20 ≈ 1.35 MiB. This is about 1.35 times the 1 MiB data capacity, so tag and valid-bit overhead adds roughly 35%.",
     "markingScheme": [
       {
@@ -541,7 +541,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "AMAT = hit time + miss rate × miss penalty = 1 + 0.04 × 50 = 1 + 2 = 3.0 clock cycles. The miss-rate term contributes 2 cycles per access on average.",
+    "explanation": "AMAT = hit time + miss rate × miss penalty = 1 + 0.04 × 50 = 1 + 2 = 3.0 clock cycles. The miss-rate term contributes 2 cycles per access on average.\n\n```visual\ncoa-cache\n```\n",
     "source": {
       "type": "textbook",
       "section": "§5.4",
@@ -588,7 +588,7 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "With two sets, blocks 0, 8, 0, 6, and 8 all map to set 0. References 0 and 8 miss and fill the set; the second 0 hits; 6 misses and replaces 8 (LRU); the final 8 misses and replaces 0, for 4 misses total. For comparison, the direct-mapped cache has 5 misses and the fully associative cache has 3.",
+    "explanation": "With two sets, blocks 0, 8, 0, 6, and 8 all map to set 0. References 0 and 8 miss and fill the set; the second 0 hits; 6 misses and replaces 8 (LRU); the final 8 misses and replaces 0, for 4 misses total. For comparison, the direct-mapped cache has 5 misses and the fully associative cache has 3.\n\n```visual\ncoa-cache\n```\n",
     "source": {
       "type": "textbook",
       "section": "§5.4",

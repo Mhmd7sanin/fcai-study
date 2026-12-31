@@ -1,9 +1,9 @@
 # Content Ingestion Pipeline
 
 **Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
-**Subject:** Computer Architecture and Organization (`coa`, CS331)
-**Date:** 2026-12-29
-**Status:** Implemented for CAO (OS not started)
+**Subjects:** Computer Architecture and Organization (`coa`, CS331) and Operating Systems (`os`, CS341)
+**Date:** 2026-12-31
+**Status:** Implemented for both CAO and OS (OS Phase 6 completed 2026-12-31)
 
 ---
 
@@ -20,7 +20,7 @@ Verified with `npm run inventory` → `data/manifests/inventory-coa.json` (24 PD
 | `labs/Lab 1…5 - *.pdf` | Labs | 5 | C, arithmetic, MIPS syscalls/QtSpim, conditionals, loops |
 | `exams/final/` | Finals 2009, 2011, 2012, 2013, 2014, 2016, 2017 | 7 files (2 JPG scans: 2011, 2017) | Professor final style |
 | `exams/midterm/` | Midterm 2026 Part 1 (JPEG named `.pdf`), Part 2 | 2 | Professor midterm style |
-| `Final Exams Schedule General Programs - Fall 2026-2027 - V1.pdf` | Schedule | 1 | Real exam date for CAO (and OS in coming-soon config) |
+| `Final Exams Schedule General Programs - Fall 2026-2027 - V1.pdf` | Schedule | 1 | Real exam date for both subjects (CAO 5 Jan 2027, OS 2 Jan 2027); a copy lives in each `subjects/<id>/` folder |
 
 **Syllabus scope:** ch1 whole; ch2 up to 2.14 excluding 2.8 and 2.9; ch4 up to 4.10; ch5 up
 to 5.5. **Organization:** lecture-based (11 lectures), chapters carry the textbook section
@@ -39,7 +39,7 @@ IDs used for coverage.
 | 5. Materials catalog | Author `data/materials/coa/index.json` | 28 material entries in 6 categories (textbook 1, lecture 11, lab 5, past-exam 9, schedule 1, syllabus 1), real `sourceFile` paths, real page counts |
 | 6. Study guide coverage notes | Chapter-by-chapter coverage check | `data/extraction/coa/guides/ch{1,2,4,5}-*-coverage.md` |
 | 7. Study guides | Typst sources in `scripts/study-guide-generation/typst/` | `data/study-guides/coa/pdfs/*.pdf` + `data/study-guides/coa/index.json` |
-| 8. Exam index | Author `data/exams/coa/index.json` | 10 historical exams + 3 predefined mocks + 2 mock templates |
+| 8. Exam index | Author `data/exams/<subject>/index.json` + `exam-structure.json` | CAO: 9 historical + 5 mocks + 1 essay template; OS: 7 historical + 5 mocks + 1 mixed template |
 | 9. Question authoring | Parts written against the textbook/exams | `data/questions/coa/parts/*.json` (7 files: authored ch1/ch2/ch4/ch5 + historical a/b/c) |
 | 10. Assemble | `npx tsx scripts/question-processing/assemble.ts` | Merges parts → `bank.json` (sorted, unique ids), runs validator with `--coverage` |
 | 11. Validate | `npm run validate:questions`, `npm run validate:content`, `npm run coverage` | 0 errors, 0 warnings; `coverage-matrix.json` regenerated |
@@ -98,16 +98,22 @@ the build.
 
 ```text
 data/
-├── subjects/coa.subject.json
-├── subjects/os.subject.json              # status: coming-soon (placeholder only)
+├── subjects/coa.subject.json             # available
+├── subjects/os.subject.json              # available
 ├── materials/coa/index.json              # 28 materials
-├── exams/coa/index.json                  # 10 historical + 3 mocks + 2 templates
+├── materials/os/index.json               # 27 materials
+├── exams/coa/index.json                  # 9 historical entries + 5 mocks + 1 final template
+├── exams/os/index.json                   # 7 historical + 5 mocks + 1 mixed template
+├── exams/<subject>/exam-structure.json   # real paper/section/mark structure
 ├── study-guides/coa/index.json + pdfs/   # 4 guides
+├── study-guides/os/index.json + pdfs/    # 7 guides
 ├── questions/coa/bank.json               # 126 questions, version 2
-├── questions/coa/coverage-matrix.json
-├── questions/coa/parts/*.json            # 7 authored parts
+├── questions/os/bank.json                # 326 questions, version 1
+├── questions/<subject>/coverage-matrix.json
+├── questions/<subject>/parts/*.json
 ├── extraction/coa/exam-transcriptions.md
-├── extraction/coa/guides/*-coverage.md
+├── extraction/os/exam-transcriptions.md
+└── extraction/<subject>/guides/*-coverage.md
 └── manifests/inventory-coa.json
 ```
 

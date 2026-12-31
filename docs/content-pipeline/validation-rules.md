@@ -93,7 +93,18 @@ Checks every dataset under `data/` plus the raw files they reference:
 ### Subjects
 - All `data/subjects/*.subject.json` parse with `SubjectSchema`; unique `id` and `order`.
 - Chapter/lecture/lab ids unique; every lecture's `chapterId` exists.
-- `coming-soon` subjects (OS) skip content checks (no datasets required).
+- `coming-soon` subjects skip content checks (no datasets required; none remain — both
+  `coa` and `os` are `available`).
+- Each available subject should have `data/exams/<id>/exam-structure.json` with matching
+  `subjectId`; every id in `derivedFromExams` must exist in that subject's exam index
+  (missing file is a warning, bad references are errors).
+- Materials may carry `instructor` (lecture-slide author); it is free text but should match
+  the source slides — the subject `professor` is the course professor/examiner and the two
+  need not be the same person (COA: lectures by Dr. Laila Al-Safoury, course professor
+  Dr. Ahmed Shawky Moussa).
+- Mock-template slots may be typed: `kind: "mcq" | "true_false"` + `count` for objective
+  sections (validated against the bank pool), defaulting to one essay ≥ 5 marks. The OS
+  template uses 20 T/F + 20 MCQ/complete + 6 essay slots; CAO stays essay-only.
 
 ### For each `available` subject (`coa`)
 - **Bank:** exists, parses; `bank.subjectId` matches; `bank.version` === subject
@@ -124,7 +135,7 @@ Output summary lists subjects, validated available content, error/warning counts
 ## 3. App-Level Guards
 
 - `web/src/tests/content.test.ts` (Vitest): checks the synced registry from the app's point
-  of view — `coa` available / `os` coming soon, unique well-formed questions, every chapter
+  of view — `coa` available / `os` available, unique well-formed questions, every chapter
   has questions, historical exams reference existing ids, mock templates and predefined
   mocks exist, materials have valid categories and files, one study guide per chapter with
   `.pdf` url.

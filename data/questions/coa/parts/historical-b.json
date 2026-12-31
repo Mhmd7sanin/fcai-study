@@ -5,17 +5,28 @@
     "chapterId": "ch1",
     "lectureId": "lec-02",
     "sectionId": "1.6",
-    "topics": ["performance"],
+    "topics": [
+      "performance"
+    ],
     "difficulty": "medium",
     "marks": 15,
     "type": "essay",
     "questionText": "**Question 1 [15 points]** — A programmer was able to write 40% of his program code in parallel. If the program runs on a Blue Gene with 2048 processors.\n\na. What is the limit of the speedup gained by the parallelization?\nb. What if we add one rack to the Blue Gene to have 4096 processors?\nc. What if the processors return to 2048 but the programmer parallelizes 60% of the code.",
-    "explanation": "Apply Amdahl's law: if a fraction p of the execution time can be parallelized over n processors, the speedup is S = 1 / ((1 − p) + p/n). The serial fraction (1 − p) puts a hard ceiling S_max = 1/(1 − p) no matter how many processors are added. Compute each case numerically and compare with the ceiling.",
+    "explanation": "Apply Amdahl's law: if a fraction p of the execution time can be parallelized over n processors, the speedup is S = 1 / ((1 − p) + p/n). The serial fraction (1 − p) puts a hard ceiling S_max = 1/(1 − p) no matter how many processors are added. Compute each case numerically and compare with the ceiling.\n\n```visual\ncoa-amdahl\n```\n",
     "modelAnswer": "**Amdahl's law.** If a fraction `p` of the program is parallelizable and runs on `n` processors, while the remaining fraction `(1 − p)` is strictly serial:\n\n$$S(n) = \\frac{1}{(1-p) + \\frac{p}{n}}, \\qquad S_{\\max} = \\lim_{n\\to\\infty} S(n) = \\frac{1}{1-p}$$\n\n**(a) 40% parallel, n = 2048**\n\n- `p = 0.4`, `1 − p = 0.6`\n- `S = 1 / (0.6 + 0.4/2048) = 1 / (0.6 + 0.0001953125) = 1 / 0.6001953125 ≈ 1.6661`\n\nThe limit (maximum possible speedup) is `1/0.6 = 1.667` (5/3). Because 60% of the work is serial, even infinitely many processors cannot exceed **1.667×**; with 2048 processors we are already at essentially that limit (~1.666×).\n\n**(b) Same 40% parallel, n = 4096**\n\n- `S = 1 / (0.6 + 0.4/4096) = 1 / (0.6 + 0.00009765625) = 1 / 0.60009765625 ≈ 1.6664`\n\nDoubling the processor count from 2048 to 4096 buys only about **0.0002× extra speedup** (1.6664 vs 1.6661). The result is still bounded by the same limit `1/0.6 ≈ 1.667`; adding processors is not worthwhile because the serial 60% dominates.\n\n**(c) 60% parallel, n = 2048**\n\n- `p = 0.6`, `1 − p = 0.4`\n- `S = 1 / (0.4 + 0.6/2048) = 1 / (0.4 + 0.00029296875) = 1 / 0.40029296875 ≈ 2.4982`\n\nThe limit is now `1/0.4 = 2.5×`. With 2048 processors the speedup is **≈ 2.5×**, compared with ≈ 1.667× in (a). Halving the serial portion from 60% to 40% raises the speedup ceiling by 50% (from 5/3 to 5/2) — improving the parallel fraction matters far more than adding processors.",
     "markingScheme": [
-      { "criterion": "(a) States Amdahl's law with (1 − p) + p/n, substitutes p = 0.4, n = 2048 correctly and obtains S ≈ 1.666–1.667 (ceiling 1.667).", "marks": 5 },
-      { "criterion": "(b) Substitutes n = 4096, obtains S ≈ 1.6664 and concludes the gain is negligible because the same 1/0.6 ≈ 1.667 serial-bound limit applies.", "marks": 5 },
-      { "criterion": "(c) Substitutes p = 0.6, n = 2048, obtains S ≈ 2.498–2.5 and notes the limit rises to 2.5× (compared with 1.667×).", "marks": 5 }
+      {
+        "criterion": "(a) States Amdahl's law with (1 − p) + p/n, substitutes p = 0.4, n = 2048 correctly and obtains S ≈ 1.666–1.667 (ceiling 1.667).",
+        "marks": 5
+      },
+      {
+        "criterion": "(b) Substitutes n = 4096, obtains S ≈ 1.6664 and concludes the gain is negligible because the same 1/0.6 ≈ 1.667 serial-bound limit applies.",
+        "marks": 5
+      },
+      {
+        "criterion": "(c) Substitutes p = 0.6, n = 2048, obtains S ≈ 2.498–2.5 and notes the limit rises to 2.5× (compared with 1.667×).",
+        "marks": 5
+      }
     ],
     "commonMistakes": [
       "Claiming the speedup is 2048× (or 40% × 2048) by ignoring the serial fraction.",
@@ -30,7 +41,13 @@
       "examRef": "final-2013",
       "examQuestion": "Q1"
     },
-    "concepts": ["Amdahl's law", "speedup", "parallelism", "serial fraction", "multiprocessors"],
+    "concepts": [
+      "Amdahl's law",
+      "speedup",
+      "parallelism",
+      "serial fraction",
+      "multiprocessors"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -41,7 +58,9 @@
     "chapterId": "ch1",
     "lectureId": "lec-02",
     "sectionId": "1.6",
-    "topics": ["performance"],
+    "topics": [
+      "performance"
+    ],
     "difficulty": "medium",
     "marks": 10,
     "type": "essay",
@@ -49,9 +68,18 @@
     "explanation": "Use Amdahl's law with 90% of the time improved by a factor of 1000 and the remaining 10% unchanged. The new execution time is 0.1 + 0.9/1000 of the old time; invert for speedup. Then compare the ~9.91× speed gain against the 100× price increase.",
     "modelAnswer": "Let `T` be the original execution time. Floating-point work is 90% of the time and is made 1000× faster; the remaining 10% (non-FP work) is unchanged.\n\n**New execution time:**\n\n$$T_{\\text{new}} = 0.1\\,T + \\frac{0.9\\,T}{1000} = 0.1\\,T + 0.0009\\,T = 0.1009\\,T$$\n\n**Speedup:**\n\n$$S = \\frac{T}{T_{\\text{new}}} = \\frac{1}{0.1009} \\approx 9.91\\times$$\n\nEquivalently, by Amdahl's law:\n\n$$S = \\frac{1}{(1-0.9) + \\frac{0.9}{1000}} = \\frac{1}{0.1 + 0.0009} \\approx 9.91$$\n\nEven if the FP operations were made *infinitely* fast, the ceiling would be\n\n$$S_{\\max} = \\frac{1}{1-0.9} = 10\\times$$\n\nbecause the unimproved 10% of the work still has to be executed.\n\n**Decision: I would NOT agree.** The machine becomes only about **9.91× faster** (at most 10×, even for infinite FP speed), while its price becomes **100×** higher. The price per unit of performance becomes `100 / 9.91 ≈ 10.1×` worse than the original system. Amdahl's law shows the 10% non-floating-point work limits the benefit, so the 1000× FP improvement cannot remotely justify a 100× price increase.",
     "markingScheme": [
-      { "criterion": "Correctly applies Amdahl's law / weighted-time expression T_new = 0.1T + 0.9T/1000.", "marks": 3 },
-      { "criterion": "Computes T_new = 0.1009T and S = 1/0.1009 ≈ 9.91× correctly.", "marks": 3 },
-      { "criterion": "States the decision (disagree) and justifies it by comparing ≈ 9.91× (ceiling 10×) speedup with the 100× price increase.", "marks": 4 }
+      {
+        "criterion": "Correctly applies Amdahl's law / weighted-time expression T_new = 0.1T + 0.9T/1000.",
+        "marks": 3
+      },
+      {
+        "criterion": "Computes T_new = 0.1009T and S = 1/0.1009 ≈ 9.91× correctly.",
+        "marks": 3
+      },
+      {
+        "criterion": "States the decision (disagree) and justifies it by comparing ≈ 9.91× (ceiling 10×) speedup with the 100× price increase.",
+        "marks": 4
+      }
     ],
     "commonMistakes": [
       "Saying the machine becomes 1000× faster (or 900× = 0.9 × 1000) and ignoring the 10% non-FP work.",
@@ -66,7 +94,12 @@
       "examRef": "final-2013",
       "examQuestion": "Q2"
     },
-    "concepts": ["Amdahl's law", "speedup", "cost-performance", "floating-point units"],
+    "concepts": [
+      "Amdahl's law",
+      "speedup",
+      "cost-performance",
+      "floating-point units"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -77,7 +110,9 @@
     "chapterId": "ch1",
     "lectureId": "lec-02",
     "sectionId": "1.6",
-    "topics": ["performance"],
+    "topics": [
+      "performance"
+    ],
     "difficulty": "medium",
     "marks": 15,
     "type": "essay",
@@ -85,9 +120,18 @@
     "explanation": "Check units for each formula: (instructions/program) × (cycles/instruction) × (sec/cycle) = sec/program gives Es; instructions × cycles/instruction = cycles gives Ec; and (instructions/sec)/(cycles/sec) = instructions/cycle = 1/CPI is the missing factor in Ps = (1/CPI) × CR.",
     "modelAnswer": "**1. `Es = I × CPI × CT`**\n\nThe blank is **`I`**. Dimensional check:\n\n$$\\left[\\frac{\\text{instructions}}{\\text{program}}\\right]\\times\\left[\\frac{\\text{cycles}}{\\text{instruction}}\\right]\\times\\left[\\frac{\\text{seconds}}{\\text{cycle}}\\right] = \\frac{\\text{seconds}}{\\text{program}}$$\n\nSo `Es = I × CPI × CT`.\n\n**2. `Ec = I × CPI`**\n\nThe missing left-hand side is **`Ec`**. Dimensional check:\n\n$$\\left[\\frac{\\text{instructions}}{\\text{program}}\\right]\\times\\left[\\frac{\\text{cycles}}{\\text{instruction}}\\right] = \\frac{\\text{cycles}}{\\text{program}}$$\n\nSo `Ec = I × CPI` (equivalently `Es = Ec × CT`).\n\n**3. `Ps = ____ × CR`**\n\nThe blank is **`1 / CPI`** (the reciprocal of cycles per instruction):\n\n$$P_s = \\frac{1}{CPI} \\times CR = \\frac{CR}{CPI} \\quad\\Longleftrightarrow\\quad \\frac{\\text{cycles}/\\text{sec}}{\\text{cycles}/\\text{instruction}} = \\frac{\\text{instructions}}{\\text{sec}}$$\n\nIt cannot be completed with any single supplied parameter directly (e.g. just `I` or `CPI`) because the rate must be divided by CPI, not multiplied by it; the factor is a ratio of parameters, `1/CPI`. Equivalently, since `CR = 1/CT`, `Ps = 1/(CPI × CT)`, or from the definitions `Ps = I / Es = I / (I × CPI × CT) = 1/(CPI × CT)`.\n\n**Summary**\n\n| Formula | Answer |\n|---|---|\n| `Es = ____ × CPI × CT` | `I` |\n| `____ = I × CPI` | `Ec` |\n| `Ps = ____ × CR` | `1/CPI` |",
     "markingScheme": [
-      { "criterion": "`Es = I × CPI × CT` completed with I and justified by units/definition.", "marks": 5 },
-      { "criterion": "`Ec = I × CPI` completed with Ec and justified by units/definition.", "marks": 5 },
-      { "criterion": "`Ps = (1/CPI) × CR` derived with unit cancellation (or equivalent Ps = CR/CPI = 1/(CPI·CT)); explains it is not a single parameter times CR.", "marks": 5 }
+      {
+        "criterion": "`Es = I × CPI × CT` completed with I and justified by units/definition.",
+        "marks": 5
+      },
+      {
+        "criterion": "`Ec = I × CPI` completed with Ec and justified by units/definition.",
+        "marks": 5
+      },
+      {
+        "criterion": "`Ps = (1/CPI) × CR` derived with unit cancellation (or equivalent Ps = CR/CPI = 1/(CPI·CT)); explains it is not a single parameter times CR.",
+        "marks": 5
+      }
     ],
     "commonMistakes": [
       "Writing `Es = CR × CPI × CT` (using clock rate instead of instruction count) or `Es = I × CPI × CR`.",
@@ -102,7 +146,13 @@
       "examRef": "final-2013",
       "examQuestion": "Q3"
     },
-    "concepts": ["CPU performance equation", "CPU time", "clock rate", "CPI", "dimensional analysis"],
+    "concepts": [
+      "CPU performance equation",
+      "CPU time",
+      "clock rate",
+      "CPI",
+      "dimensional analysis"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -113,7 +163,9 @@
     "chapterId": "ch2",
     "lectureId": "lec-05",
     "sectionId": "2.5",
-    "topics": ["machine-code"],
+    "topics": [
+      "machine-code"
+    ],
     "difficulty": "medium",
     "marks": 12,
     "type": "essay",
@@ -121,9 +173,18 @@
     "explanation": "`lw` is an I-format instruction: 6-bit opcode, 5-bit rs (base register), 5-bit rt (destination), 16-bit immediate. Convert register names to numbers ($v0 = 2, $v1 = 3), assemble the 32 bits, group into hex, then give the decimal interpretation.",
     "modelAnswer": "`lw $v0, 4($v1)` is an **I-format** instruction with fields: `opcode | rs | rt | immediate` = 6 + 5 + 5 + 16 = 32 bits.\n\n- **opcode** for `lw` = 35 = `100011` (6 bits)\n- **rs** = base register `$v1` = register 3 = `00011` (5 bits)\n- **rt** = destination register `$v0` = register 2 = `00010` (5 bits)\n- **immediate** = offset 4 = `0000000000000100` (16 bits, two's complement)\n\n**Field-by-field binary encoding:**\n\n```\nopcode   rs     rt     immediate\n100011   00011  00010  0000000000000100\n```\n\nFull 32-bit word (grouped into nibbles for hex):\n\n```\n1000 1100 0110 0010 0000 0000 0000 0100\n  8    C    6    2    0    0    0    4\n```\n\n**Result**\n\n- Machine code (hex): **`0x8C620004`**\n- Unsigned decimal: **2,355,232,772**\n- Signed 32-bit decimal (bit 31 = 1, so negative): `2,355,232,772 − 4,294,967,296` = **−1,939,734,524**\n\n| Field | Bits | Value |\n|---|---|---|\n| opcode (`lw`) | 6 | `100011` (35) |\n| rs (`$v1` = 3) | 5 | `00011` |\n| rt (`$v0` = 2) | 5 | `00010` |\n| immediate (4) | 16 | `0000000000000100` |\n| **Total** | **32** | **`0x8C620004`** |",
     "markingScheme": [
-      { "criterion": "Identifies I-format field layout and correct widths (6/5/5/16) and identifies opcode of lw = 35 = 100011.", "marks": 4 },
-      { "criterion": "Correct register numbers rs = $v1 = 3 (00011), rt = $v0 = 2 (00010), and immediate 4 in 16-bit binary; correct concatenated 32-bit binary.", "marks": 4 },
-      { "criterion": "Correct hex conversion 0x8C620004 and correct decimal value (unsigned 2,355,232,772 / signed −1,939,734,524).", "marks": 4 }
+      {
+        "criterion": "Identifies I-format field layout and correct widths (6/5/5/16) and identifies opcode of lw = 35 = 100011.",
+        "marks": 4
+      },
+      {
+        "criterion": "Correct register numbers rs = $v1 = 3 (00011), rt = $v0 = 2 (00010), and immediate 4 in 16-bit binary; correct concatenated 32-bit binary.",
+        "marks": 4
+      },
+      {
+        "criterion": "Correct hex conversion 0x8C620004 and correct decimal value (unsigned 2,355,232,772 / signed −1,939,734,524).",
+        "marks": 4
+      }
     ],
     "commonMistakes": [
       "Swapping rs and rt: putting $v0 (2) in rs and $v1 (3) in rt, which encodes `lw $v0, 4($v0)` / wrong base register (gives 0x8C430004).",
@@ -138,7 +199,13 @@
       "examRef": "final-2013",
       "examQuestion": "Q4"
     },
-    "concepts": ["MIPS I-format", "instruction encoding", "opcode", "register fields", "hexadecimal"],
+    "concepts": [
+      "MIPS I-format",
+      "instruction encoding",
+      "opcode",
+      "register fields",
+      "hexadecimal"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -149,7 +216,9 @@
     "chapterId": "ch2",
     "lectureId": "lec-04",
     "sectionId": "2.7",
-    "topics": ["mips-assembly"],
+    "topics": [
+      "mips-assembly"
+    ],
     "difficulty": "hard",
     "marks": 12,
     "type": "essay",
@@ -157,10 +226,22 @@
     "explanation": "Trace each version against the intended task (count z[i] < m for i = 0..n−1 and store the result at the address in $10). Version 1 clobbers $7 (which initially holds m) with the loop-test result before using it in the comparison, and never stores its count through $10. Version 2 fixes both, but its calling convention assumes m arrives in $13 rather than $7. A corrected version uses a separate temporary for the loop test and stores $2 to 0($10).",
     "modelAnswer": "**Intended behaviour.** Given `m` (positive), `n` (positive), base address of `z` in `$9`, and address of `s` in `$10`, compute `s = count of i in [0, n) with z[i] < m` and store `s` into memory at the address in `$10`.\n\n**Version 1 — two defects**\n\n1. **`m` is clobbered before it is used.** On entry `m` is in `$7`. The loop test `slt $7,$3,$8` overwrites `$7` with `(i < n)`, which is always `0` or `1` on any iteration that reaches the load. The later `slt $11,$5,$7` therefore computes `z[i] < (i < n)`, i.e. it compares `z[i]` with 0 or 1, instead of `z[i] < m`. For example, with `m = 5` and `z[i] = 3`, the intended result is a match (`3 < 5`), but Version 1 compares `3 < 1` → `0`, so the count is wrong whenever `m ≠ 1` (and always 0 for any `z[i] ≥ 1`).\n2. **Result is never stored to memory.** Version 1 keeps the count only in register `$2` and returns via `jr $31` without executing `sw` to the address in `$10`. The caller's memory location `s` is never updated, so the function fails its contract. (The loop bound, pointer advance by 4 bytes, index increment, and branch structure are otherwise correct.)\n\n**Version 2 — logic fixed, but entry assumption changed**\n\n- The loop test still uses `$7` as a temporary (`slt $7,$3,$8`), but the comparison now uses `$13` (`slt $11,$5,$13`). Since `$13` is never overwritten, `m` is preserved and `slt $11,$5,$13` correctly computes `z[i] < m`.\n- The count is accumulated in `$2` and, on exit (`i >= n`), `wha: sw $2,($10)` writes it to the address in `$10`. The loop runs for `i = 0, 1, ..., n−1` (it terminates when `i < n` is false), loads `z[i]` via `$4` initialized to `$9` and advanced by 4 each iteration, so both the access pattern and the count are correct.\n- **Caveat:** Version 2's precondition is now **`m` in `$13`**, not `$7`. A caller following the original assumption (passing `m` in `$7`) would leave `$13` with an arbitrary value, so Version 2 would compare against garbage. It also still requires `n` in `$8`, `&z[0]` in `$9`, and `&s` in `$10`. Both versions are leaf functions and use only caller-saved registers (`$2`–`$5`, `$7`, `$8`–`$11`, `$13`), so no stack save is needed.\n\n**Corrected and annotated version** (keeps the original convention `m` in `$7`, uses `$12` for the loop-test temporary, and stores the result):\n\n```mips\n# Entry: $7 = m (>0), $8 = n (>0), $9 = &z[0] (word aligned), $10 = &s (word aligned)\n# Exit:  memory at &s contains the number of i in [0, n) with z[i] < m\nfunct:\n  addi $2, $0, 0        # s (count) = 0 in $2\n  addi $3, $0, 0        # i = 0 in $3\n  add  $4, $0, $9       # $4 = &z[0] (byte pointer)\nagain:\n  slt  $12, $3, $8      # $12 = (i < n) -- do NOT use $7 (holds m)\n  beq  $12, $0, endit   # exit when i >= n\n  lw   $5, 0($4)        # $5 = z[i]\n  slt  $11, $5, $7      # $11 = (z[i] < m), $7 still holds m\n  addu $2, $2, $11      # count += (z[i] < m)\n  addiu $4, $4, 4       # advance to &z[i+1]\n  addi $3, $3, 1        # i++\n  j    again\nendit:\n  sw   $2, 0($10)       # store s into memory at address in $10\n  jr   $31              # return to caller\n```\n\n**Trace check:** for `i = 0..n−1` the loop loads `z[i]`, adds 1 to `$2` exactly when `z[i] < m` (signed comparison, matching signed `m` and `z`), advances both pointer and index, terminates at `i = n`, and writes the final count to `0($10)`.",
     "markingScheme": [
-      { "criterion": "Identifies the $7 clobber in Version 1 (`slt $7,$3,$8` overwrites m) and explains its effect on `slt $11,$5,$7` (compares z[i] with 0/1).", "marks": 3 },
-      { "criterion": "Identifies that Version 1 never stores the count to memory through $10 (returns with result only in $2).", "marks": 2 },
-      { "criterion": "Analyses Version 2: confirms loop/count/store logic is correct and notes the changed entry assumption (m must be in $13, not $7).", "marks": 3 },
-      { "criterion": "Provides a complete corrected/annotated MIPS version that preserves m, counts z[i] < m for i = 0..n−1, advances pointers correctly and stores the result to 0($10).", "marks": 4 }
+      {
+        "criterion": "Identifies the $7 clobber in Version 1 (`slt $7,$3,$8` overwrites m) and explains its effect on `slt $11,$5,$7` (compares z[i] with 0/1).",
+        "marks": 3
+      },
+      {
+        "criterion": "Identifies that Version 1 never stores the count to memory through $10 (returns with result only in $2).",
+        "marks": 2
+      },
+      {
+        "criterion": "Analyses Version 2: confirms loop/count/store logic is correct and notes the changed entry assumption (m must be in $13, not $7).",
+        "marks": 3
+      },
+      {
+        "criterion": "Provides a complete corrected/annotated MIPS version that preserves m, counts z[i] < m for i = 0..n−1, advances pointers correctly and stores the result to 0($10).",
+        "marks": 4
+      }
     ],
     "commonMistakes": [
       "Missing that `slt $7,$3,$8` overwrites `m` in `$7`, and concluding Version 1 counts correctly.",
@@ -176,7 +257,14 @@
       "examQuestion": "Q5",
       "note": "Page 2 of the 2013 scan prints only the register assumptions and the two MIPS versions; the printed prompt sentence is missing/truncated. The function is intended to count elements z[i] < m and store the count in s."
     },
-    "concepts": ["MIPS loops", "slt", "register clobbering", "function preconditions", "store word", "debugging assembly"],
+    "concepts": [
+      "MIPS loops",
+      "slt",
+      "register clobbering",
+      "function preconditions",
+      "store word",
+      "debugging assembly"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -186,7 +274,10 @@
     "subjectId": "coa",
     "chapterId": "ch5",
     "sectionId": "5.1",
-    "topics": ["locality", "cache-memory"],
+    "topics": [
+      "locality",
+      "cache-memory"
+    ],
     "difficulty": "medium",
     "marks": 15,
     "type": "essay",
@@ -194,9 +285,18 @@
     "explanation": "Write a C program that traverses the same 2D array in row-major order (stride 1, good spatial locality) and column-major order (stride N, poor spatial locality), timing each loop with clock(). Then state the language (C) and explain spatial locality (contiguous elements share cache lines; prefetching) and temporal locality (loop variables/accumulator reused; blocking/repeated passes reuse cached lines).",
     "modelAnswer": "**a. C program demonstrating the performance effect of locality**\n\n```c\n#include <stdio.h>\n#include <time.h>\n\n#define N 2048\nstatic int a[N][N];          /* 2048 x 2048 x 4 B = 16 MB, larger than a typical cache */\n\nint main(void) {\n    int i, j;\n    long long sum = 0;\n    clock_t t0, t1;\n\n    /* Initialise the array (row-major) */\n    for (i = 0; i < N; i++)\n        for (j = 0; j < N; j++)\n            a[i][j] = i + j;\n\n    /* Version 1: row-major traversal -- stride 1 int (good spatial locality) */\n    t0 = clock();\n    for (i = 0; i < N; i++)\n        for (j = 0; j < N; j++)\n            sum += a[i][j];\n    t1 = clock();\n    printf(\"row-major   : %.3f s (sum = %lld)\\n\",\n           (double)(t1 - t0) / CLOCKS_PER_SEC, sum);\n\n    /* Version 2: column-major traversal -- stride N ints (poor spatial locality) */\n    t0 = clock();\n    for (j = 0; j < N; j++)\n        for (i = 0; i < N; i++)\n            sum += a[i][j];\n    t1 = clock();\n    printf(\"column-major: %.3f s (sum = %lld)\\n\",\n           (double)(t1 - t0) / CLOCKS_PER_SEC, sum);\n\n    return 0;\n}\n```\n\nBoth loops perform exactly the same number of additions (`N² = 4,194,304`), so any large timing difference comes from memory locality. On a typical machine the row-major loop is several times faster (often ~5–15×) than the column-major loop.\n\n**b. Language and types of locality**\n\n- **Language used: C** (C++ would be equivalent).\n- **Spatial locality** — recently accessed addresses make it likely that nearby addresses will be accessed soon. C stores a 2D array in **row-major order**, so in Version 1 `a[i][0], a[i][1], a[i][2], ...` are consecutive 4-byte words. A 64-byte cache block holds 16 `int`s, so one miss brings in 16 elements: the next 15 accesses are hits (miss rate ≈ 1/16) and the sequential pattern triggers hardware prefetching. In Version 2, `a[i][j]` and `a[i+1][j]` are `N × 4 = 8192` bytes apart, so almost every access touches a different cache block (and the power-of-two stride can map many elements to the same set, causing conflict misses) → high miss rate and long memory stalls.\n- **Temporal locality** — recently accessed items are likely to be accessed again soon. The accumulator `sum` and the loop counters `i`, `j` are reused every iteration and stay in registers; calling the sum function repeatedly on a smaller (cache-resident) array, or using **loop blocking/tiling** so a sub-block is reused while still in cache, exploits temporal locality further.\n- **Effect:** exploiting locality (Version 1 / tiling) reduces the cache miss rate and memory stall cycles, so the program runs much faster with the same operation count.",
     "markingScheme": [
-      { "criterion": "High-level program (e.g. C) that accesses the same data with a locality-friendly and locality-unfriendly pattern (or repeated reuse), including a timing/measurement mechanism (e.g. clock()) to demonstrate the performance effect.", "marks": 10 },
-      { "criterion": "States the language used (C/C++ or similar) and correctly identifies spatial locality with a concrete explanation of how the program exploits it (contiguous/stride-1 access, cache line reuse).", "marks": 3 },
-      { "criterion": "Correctly identifies temporal locality and explains how the program exploits it (reused variables/data or reuse of cached blocks).", "marks": 2 }
+      {
+        "criterion": "High-level program (e.g. C) that accesses the same data with a locality-friendly and locality-unfriendly pattern (or repeated reuse), including a timing/measurement mechanism (e.g. clock()) to demonstrate the performance effect.",
+        "marks": 10
+      },
+      {
+        "criterion": "States the language used (C/C++ or similar) and correctly identifies spatial locality with a concrete explanation of how the program exploits it (contiguous/stride-1 access, cache line reuse).",
+        "marks": 3
+      },
+      {
+        "criterion": "Correctly identifies temporal locality and explains how the program exploits it (reused variables/data or reuse of cached blocks).",
+        "marks": 2
+      }
     ],
     "commonMistakes": [
       "Writing a program whose two versions do different amounts of work (different iteration counts) so the timing comparison is invalid.",
@@ -211,7 +311,14 @@
       "examRef": "final-2014",
       "examQuestion": "Q1"
     },
-    "concepts": ["spatial locality", "temporal locality", "cache line", "row-major order", "loop interchange", "performance measurement"],
+    "concepts": [
+      "spatial locality",
+      "temporal locality",
+      "cache line",
+      "row-major order",
+      "loop interchange",
+      "performance measurement"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -222,7 +329,9 @@
     "chapterId": "ch2",
     "lectureId": "lec-04",
     "sectionId": "2.7",
-    "topics": ["mips-assembly"],
+    "topics": [
+      "mips-assembly"
+    ],
     "difficulty": "hard",
     "marks": 15,
     "type": "essay",
@@ -230,10 +339,22 @@
     "explanation": "Define a calling convention: $a0 passes the character/string address, $v0 returns the result. is_small checks 97 ≤ c ≤ 122 and is a leaf function (jr $ra). count_small_letters walks the NUL-terminated byte string with lbu, calls is_small via jal, accumulates the count in a callee-saved register, and therefore must save $ra, $s0 and $s1 on the stack. main calls count_small_letters and prints/exits via syscalls.",
     "modelAnswer": "**Calling convention used**\n\n- Arguments in `$a0`; return value in `$v0`.\n- `is_small(char c)`: `$a0` = character (ASCII code), returns `$v0 = 1` if `97 ≤ c ≤ 122` else `0`. Leaf function — no stack needed.\n- `count_small_letters(char *str)`: `$a0` = address of NUL-terminated string, returns count in `$v0`. It calls `is_small`, so `$ra` must be saved on the stack, along with the callee-saved `$s0` (string pointer) and `$s1` (count).\n\n**Complete program**\n\n```mips\n        .data\nstr:    .asciiz \"Hello World 123!\"\nprompt: .asciiz \"Number of small letters = \"\n\n        .text\n        .globl main\n\n# ---------------- main ----------------\nmain:\n        addi $sp, $sp, -4       # save $ra (main calls a function)\n        sw   $ra, 0($sp)\n\n        la   $a0, str           # argument: address of the string\n        jal  count_small_letters\n        move $s0, $v0           # save returned count\n\n        li   $v0, 4             # print_string\n        la   $a0, prompt\n        syscall\n        li   $v0, 1             # print_int\n        move $a0, $s0\n        syscall\n        li   $v0, 10            # exit\n        syscall\n\n# -------- int is_small(char c) --------\n# $a0 = character; returns $v0 = 1 if 'a' <= c <= 'z' (97..122), else 0\nis_small:\n        li   $v0, 0             # default: not a small letter\n        li   $t0, 97            # 'a'\n        blt  $a0, $t0, is_done  # if c < 97 -> return 0\n        li   $t0, 122           # 'z'\n        bgt  $a0, $t0, is_done  # if c > 122 -> return 0\n        li   $v0, 1             # 97 <= c <= 122\nis_done:\n        jr   $ra                # leaf function: return\n\n# ---- int count_small_letters(char *str) ----\n# $a0 = address of NUL-terminated string; returns count in $v0\ncount_small_letters:\n        addi $sp, $sp, -12      # allocate 3 words on the stack\n        sw   $ra, 8($sp)        # save return address (we will call is_small)\n        sw   $s0, 4($sp)        # save callee-saved $s0\n        sw   $s1, 0($sp)        # save callee-saved $s1\n\n        move $s0, $a0           # $s0 = pointer to current character\n        li   $s1, 0             # $s1 = count = 0\ncs_loop:\n        lbu  $t0, 0($s0)        # load current byte, zero-extended\n        beq  $t0, $0, cs_done   # NUL terminator -> end of string\n        move $a0, $t0           # pass the character to is_small\n        jal  is_small           # $v0 = is_small(c)\n        addu $s1, $s1, $v0      # count += result (0 or 1)\n        addiu $s0, $s0, 1       # advance to next character (1 byte)\n        j    cs_loop\ncs_done:\n        move $v0, $s1           # return count in $v0\n        lw   $s1, 0($sp)        # restore registers (reverse order)\n        lw   $s0, 4($sp)\n        lw   $ra, 8($sp)\n        addi $sp, $sp, 12       # deallocate stack frame\n        jr   $ra                # return to caller\n```\n\n**How it works**\n\n- `is_small`: initialises `$v0 = 0`; if the character is below 97 or above 122 it branches directly to `is_done` and returns 0; otherwise it sets `$v0 = 1`. (`blt`/`bgt`/`li` are assembler pseudo-instructions expanded to `slt`/`bne`/`addi`.)\n- `count_small_letters`: saves `$ra`, `$s0`, `$s1` because it makes a `jal` call and uses callee-saved registers; loads each character with `lbu` until the NUL terminator, passes it to `is_small` in `$a0`, adds `$v0` to the count, advances the byte pointer by 1, restores the frame and returns the count in `$v0`. For the sample string `\"Hello World 123!\"` the letters `e, l, l, o, o, r, l, d` give **8**.",
     "markingScheme": [
-      { "criterion": "is_small correctly checks 97 ≤ c ≤ 122 using $a0 for input and $v0 for output, returning 1 for a–z and 0 otherwise; leaf return via jr $ra.", "marks": 5 },
-      { "criterion": "count_small_letters correctly traverses the NUL-terminated string (lbu + sentinel test), calls is_small with jal for each character, and accumulates the returned 0/1 in the count.", "marks": 6 },
-      { "criterion": "Proper stack handling: saves/restores $ra (required because of jal) and any callee-saved registers used ($s0/$s1), keeps $sp balanced, and returns count in $v0.", "marks": 3 },
-      { "criterion": "main function sets up the argument, calls count_small_letters, and handles the result (e.g. prints it / exits via syscall).", "marks": 1 }
+      {
+        "criterion": "is_small correctly checks 97 ≤ c ≤ 122 using $a0 for input and $v0 for output, returning 1 for a–z and 0 otherwise; leaf return via jr $ra.",
+        "marks": 5
+      },
+      {
+        "criterion": "count_small_letters correctly traverses the NUL-terminated string (lbu + sentinel test), calls is_small with jal for each character, and accumulates the returned 0/1 in the count.",
+        "marks": 6
+      },
+      {
+        "criterion": "Proper stack handling: saves/restores $ra (required because of jal) and any callee-saved registers used ($s0/$s1), keeps $sp balanced, and returns count in $v0.",
+        "marks": 3
+      },
+      {
+        "criterion": "main function sets up the argument, calls count_small_letters, and handles the result (e.g. prints it / exits via syscall).",
+        "marks": 1
+      }
     ],
     "commonMistakes": [
       "Not saving $ra in count_small_letters before `jal is_small`, so the return address back to main is destroyed.",
@@ -248,7 +369,14 @@
       "examRef": "final-2014",
       "examQuestion": "Q2"
     },
-    "concepts": ["MIPS functions", "calling convention", "stack frame", "jal/jr", "string traversal", "slt and pseudoinstructions"],
+    "concepts": [
+      "MIPS functions",
+      "calling convention",
+      "stack frame",
+      "jal/jr",
+      "string traversal",
+      "slt and pseudoinstructions"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -259,7 +387,9 @@
     "chapterId": "ch2",
     "lectureId": "lec-05",
     "sectionId": "2.5",
-    "topics": ["machine-code"],
+    "topics": [
+      "machine-code"
+    ],
     "difficulty": "medium",
     "marks": 10,
     "type": "essay",
@@ -267,9 +397,18 @@
     "explanation": "Choose a branch-free sequence of 4 consecutive instructions from the solution to Question 2 — the first four instructions of count_small_letters (the stack-frame prologue) — so no address-dependent branch encoding is needed. All four are I-format instructions; encode opcode, rs, rt and 16-bit immediate, then convert each to hex.",
     "modelAnswer": "**Selected sequence (first 4 instructions of `count_small_letters` from Question 2):**\n\n```mips\naddi $sp, $sp, -12\nsw   $ra, 8($sp)\nsw   $s0, 4($sp)\nsw   $s1, 0($sp)\n```\n\nAll four are **I-format**: `opcode (6) | rs (5) | rt (5) | immediate (16)`.\nRegister numbers: `$sp = 29`, `$ra = 31`, `$s0 = 16`, `$s1 = 17`.\n\n**1. `addi $sp, $sp, -12`**\n- opcode `addi` = 8 = `001000`; rs = `$sp` = 29 = `11101`; rt = `$sp` = 29 = `11101`; imm = −12 = `1111111111110100`\n- Binary: `001000 11101 11101 1111111111110100`\n- Hex: `0010 0011 1011 1101 1111 1111 1111 0100` = **`0x23BDFFF4`**\n\n**2. `sw $ra, 8($sp)`**\n- opcode `sw` = 43 = `101011`; rs = `$sp` = 29 = `11101`; rt = `$ra` = 31 = `11111`; imm = 8 = `0000000000001000`\n- Binary: `101011 11101 11111 0000000000001000`\n- Hex: `1010 1111 1011 1111 0000 0000 0000 1000` = **`0xAFBF0008`**\n\n**3. `sw $s0, 4($sp)`**\n- opcode `sw` = 43 = `101011`; rs = `$sp` = 29 = `11101`; rt = `$s0` = 16 = `10000`; imm = 4 = `0000000000000100`\n- Binary: `101011 11101 10000 0000000000000100`\n- Hex: `1010 1111 1011 0000 0000 0000 0000 0100` = **`0xAFB00004`**\n\n**4. `sw $s1, 0($sp)`**\n- opcode `sw` = 43 = `101011`; rs = `$sp` = 29 = `11101`; rt = `$s1` = 17 = `10001`; imm = 0 = `0000000000000000`\n- Binary: `101011 11101 10001 0000000000000000`\n- Hex: `1010 1111 1011 0001 0000 0000 0000 0000` = **`0xAFB10000`**\n\n**Summary table**\n\n| Instruction | opcode (6) | rs (5) | rt (5) | immediate (16) | Hex |\n|---|---|---|---|---|---|\n| `addi $sp,$sp,-12` | `001000` (8) | `11101` (29) | `11101` (29) | `1111111111110100` (−12) | `0x23BDFFF4` |\n| `sw $ra,8($sp)` | `101011` (43) | `11101` (29) | `11111` (31) | `0000000000001000` (8) | `0xAFBF0008` |\n| `sw $s0,4($sp)` | `101011` (43) | `11101` (29) | `10000` (16) | `0000000000000100` (4) | `0xAFB00004` |\n| `sw $s1,0($sp)` | `101011` (43) | `11101` (29) | `10001` (17) | `0000000000000000` (0) | `0xAFB10000` |",
     "markingScheme": [
-      { "criterion": "Selects a valid sequence of 3–5 instructions from Question 2 and identifies the I-format field layout.", "marks": 2 },
-      { "criterion": "Correctly separates the fields and writes the binary encoding (opcode, rs, rt, 16-bit immediate including proper two's-complement −12) for all selected instructions.", "marks": 4 },
-      { "criterion": "Correctly converts every instruction to hexadecimal (0x23BDFFF4, 0xAFBF0008, 0xAFB00004, 0xAFB10000).", "marks": 4 }
+      {
+        "criterion": "Selects a valid sequence of 3–5 instructions from Question 2 and identifies the I-format field layout.",
+        "marks": 2
+      },
+      {
+        "criterion": "Correctly separates the fields and writes the binary encoding (opcode, rs, rt, 16-bit immediate including proper two's-complement −12) for all selected instructions.",
+        "marks": 4
+      },
+      {
+        "criterion": "Correctly converts every instruction to hexadecimal (0x23BDFFF4, 0xAFBF0008, 0xAFB00004, 0xAFB10000).",
+        "marks": 4
+      }
     ],
     "commonMistakes": [
       "Using the lw opcode (100011 = 35) instead of sw (101011 = 43) for the stores.",
@@ -284,7 +423,14 @@
       "examRef": "final-2014",
       "examQuestion": "Q3"
     },
-    "concepts": ["MIPS I-format", "instruction encoding", "two's complement immediate", "sw", "addi", "hexadecimal"],
+    "concepts": [
+      "MIPS I-format",
+      "instruction encoding",
+      "two's complement immediate",
+      "sw",
+      "addi",
+      "hexadecimal"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -295,7 +441,10 @@
     "chapterId": "ch4",
     "lectureId": "lec-09",
     "sectionId": "4.7",
-    "topics": ["pipeline-hazards", "datapath-control"],
+    "topics": [
+      "pipeline-hazards",
+      "datapath-control"
+    ],
     "difficulty": "hard",
     "marks": 20,
     "type": "essay",
@@ -303,10 +452,22 @@
     "explanation": "Use the 4-instruction sequence from Question 3: addi $sp,$sp,-12 followed by three stores sw $ra/$s0/$s1 using $sp. Single-cycle executes each instruction in 1 long clock cycle (4 cycles total). Multi-cycle splits instructions into 3–5 shorter cycles (4 cycles per instruction here, 16 total). The pipelined version overlaps instructions; because all three sw read $sp written by addi, a pipeline without forwarding must stall until addi writes back. Adding forwarding (and split-cycle register file access) removes all stalls, giving the ideal 4 + 5 − 1 = 8 cycles.",
     "modelAnswer": "**Instructions selected in Question 3 (assumed for all parts):**\n\n```mips\nI1: addi $sp, $sp, -12\nI2: sw   $ra, 8($sp)\nI3: sw   $s0, 4($sp)\nI4: sw   $s1, 0($sp)\n```\n\nData dependency: **I2, I3 and I4 all read `$sp`, which I1 writes** (RAW dependency on `$sp`). No other dependences exist (the stores read `$ra/$s0/$s1`, which are not modified).\n\n---\n\n**a. Single-cycle implementation [5 marks]**\n\nEvery instruction is fetched, decoded, executed, accesses memory and writes back within **one clock cycle**; the clock period is set by the longest instruction path (typically `lw`, ≈ 800 ps in the classic MIPS model). Each instruction therefore takes **1 cycle**:\n\n| Instruction | Cycle 1 | Cycle 2 | Cycle 3 | Cycle 4 |\n|---|---|---|---|---|\n| I1 `addi $sp,$sp,-12` | IF+ID+EX+MEM+WB | | | |\n| I2 `sw $ra,8($sp)` | | IF+ID+EX+MEM+WB | | |\n| I3 `sw $s0,4($sp)` | | | IF+ID+EX+MEM+WB | |\n| I4 `sw $s1,0($sp)` | | | | IF+ID+EX+MEM+WB |\n\n- Cycles per instruction `CPI = 1`; the `$sp` dependency needs no stall because I1 completes (including write-back) before I2 starts.\n- **Total = 4 instructions × 1 cycle = 4 cycles** (e.g. `4 × 800 ps = 3200 ps` if the critical path is 800 ps). The `sw` instructions do not use the WB stage but the clock is still fixed by the slowest instruction.\n\n---\n\n**b. Multi-cycle implementation, no pipelining [5 marks]**\n\nEach instruction is broken into separate steps, each taking one shorter clock cycle (roughly 1/5 of the single-cycle period, e.g. ≈ 200 ps each). Instructions take different numbers of cycles:\n\n- `addi` (I-type ALU): **4 cycles** — IF, ID, EX, WB (no MEM stage; ALU result written to register file).\n- `sw` (store word): **4 cycles** — IF, ID, EX (compute address `$sp + offset`), MEM (write data to memory); no WB.\n\n| Instruction | Cycles | Stage sequence |\n|---|---|---|\n| I1 `addi $sp,$sp,-12` | 4 (cycles 1–4) | IF → ID → EX → WB |\n| I2 `sw $ra,8($sp)` | 4 (cycles 5–8) | IF → ID → EX → MEM |\n| I3 `sw $s0,4($sp)` | 4 (cycles 9–12) | IF → ID → EX → MEM |\n| I4 `sw $s1,0($sp)` | 4 (cycles 13–16) | IF → ID → EX → MEM |\n\n- Only one instruction is in the datapath at a time; the `$sp` dependency is automatically satisfied because I1 finishes WB before I2 starts.\n- **Total = 4 + 4 + 4 + 4 = 16 cycles.** With equal stage delays of 200 ps this is `16 × 200 = 3200 ps` — the same as the single-cycle time here, because the 3 stores waste the WB slot and the fixed stages are not overlapped.\n\n---\n\n**c. Pipelined multi-cycle implementation (no forwarding) [5 marks]**\n\nClassic 5-stage pipeline: **IF, ID, EX, MEM, WB** (numbered 1–5). Assume no forwarding paths and no special register-file bypass beyond the standard split-cycle convention (write in first half of WB, read in second half of ID). I2, I3 and I4 each read `$sp` in ID, which is produced by I1 in WB cycle 5. I1's result is not available until its WB stage, so the consumer must be held in ID (and the pipeline behind it stalls) until it can read the new `$sp` in cycle 5. I2 stays in ID in cycles 3–5 (two stall cycles), moves to EX in cycle 6; the younger instructions follow one per cycle.\n\n| Instruction | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| I1 `addi $sp,$sp,-12` | IF | ID | EX | MEM | WB | | | | | | |\n| I2 `sw $ra,8($sp)` | | IF | ID | stall | stall (ID, reads new $sp) | EX | MEM | WB | | | |\n| I3 `sw $s0,4($sp)` | | | | | | IF | ID | EX | MEM | WB | | |\n| I4 `sw $s1,0($sp)` | | | | | | | IF | ID | EX | MEM | WB | | |\n\n- I1 completes in cycle 5; I2 reads the updated `$sp` at the end of cycle 5 (second half of ID) and computes its address in EX cycle 6; I3 and I4 already see the updated `$sp` when they reach ID (cycles 7 and 8), so no further stalls are needed.\n- **Total = 11 cycles** (ideal with no hazard would be `4 + 5 − 1 = 8` cycles; the `$sp` dependency costs 3 extra cycles). With a 200 ps cycle: `11 × 200 = 2200 ps`. (If the register file could not read the value written in the same cycle, add one more stall → 12 cycles.)\n\n---\n\n**d. Pipelined multi-cycle implementation with best performance (forwarding + split-cycle register file) [5 marks]**\n\nAdd forwarding (bypass) paths from the EX/MEM and MEM/WB pipeline registers to the ALU inputs, and the hazard-detection/forwarding control. I1 computes the new `$sp` in EX in cycle 3; that value is latched in the EX/MEM register and can be **forwarded directly to the EX stage of I2 in cycle 4** (I2 needs `$sp` as its base register for the address addition in EX). No stall is inserted. I3 and I4 read `$sp` normally after I1 has written it back (WB cycle 5), or could equivalently be forwarded as well.\n\n| Instruction | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|---|\n| I1 `addi $sp,$sp,-12` | IF | ID | EX | MEM | WB | | | |\n| I2 `sw $ra,8($sp)` | | IF | ID | EX (forwarded $sp) | MEM | WB | | |\n| I3 `sw $s0,4($sp)` | | | IF | ID | EX | MEM | WB | |\n| I4 `sw $s1,0($sp)` | | | | IF | ID | EX | MEM | WB |\n\n- No stalls: the RAW dependency on `$sp` is resolved by forwarding (I1 → I2) and by normal register-file reads after WB (I1 → I3/I4).\n- **Total = 8 cycles = 4 + (5 − 1)** — the ideal pipeline time for 4 instructions, steady-state CPI = 1. With 200 ps cycles: `8 × 200 = 1600 ps`, twice as fast as the single-cycle and multi-cycle designs here (`3200 ps`) and faster than the stalled pipeline (`2200 ps`).\n\n**Comparison summary**\n\n| Implementation | Cycles | Time (200 ps pipeline cycle / 800 ps single cycle) |\n|---|---|---|\n| Single-cycle | 4 | 4 × 800 = 3200 ps |\n| Multi-cycle (no pipeline) | 16 | 16 × 200 = 3200 ps |\n| Pipelined, no forwarding | 11 (stalls on $sp) | 2200 ps |\n| Pipelined + forwarding (best) | 8 (ideal) | 1600 ps |",
     "markingScheme": [
-      { "criterion": "(a) Single-cycle: each of the 4 instructions completes in exactly 1 clock cycle (fixed long cycle), correct stage usage (sw has no WB), total 4 cycles.", "marks": 5 },
-      { "criterion": "(b) Multi-cycle: correct variable stage counts per instruction (addi 4: IF-ID-EX-WB; sw 4: IF-ID-EX-MEM), one instruction at a time, total 16 cycles.", "marks": 5 },
-      { "criterion": "(c) Pipelined without forwarding: correct 5-stage overlap, identifies the $sp RAW dependency, stalls consumers until I1's WB, shows cycle table and total ≈ 11–12 cycles.", "marks": 5 },
-      { "criterion": "(d) Pipelined with best performance: adds forwarding, resolves the $sp dependency without stalls, shows 8 cycles (4 + 5 − 1) and states CPI ≈ 1.", "marks": 5 }
+      {
+        "criterion": "(a) Single-cycle: each of the 4 instructions completes in exactly 1 clock cycle (fixed long cycle), correct stage usage (sw has no WB), total 4 cycles.",
+        "marks": 5
+      },
+      {
+        "criterion": "(b) Multi-cycle: correct variable stage counts per instruction (addi 4: IF-ID-EX-WB; sw 4: IF-ID-EX-MEM), one instruction at a time, total 16 cycles.",
+        "marks": 5
+      },
+      {
+        "criterion": "(c) Pipelined without forwarding: correct 5-stage overlap, identifies the $sp RAW dependency, stalls consumers until I1's WB, shows cycle table and total ≈ 11–12 cycles.",
+        "marks": 5
+      },
+      {
+        "criterion": "(d) Pipelined with best performance: adds forwarding, resolves the $sp dependency without stalls, shows 8 cycles (4 + 5 − 1) and states CPI ≈ 1.",
+        "marks": 5
+      }
     ],
     "commonMistakes": [
       "Assuming single-cycle CPI differs by instruction type or that sw takes fewer cycles in the single-cycle machine.",
@@ -321,7 +482,15 @@
       "examRef": "final-2014",
       "examQuestion": "Q4"
     },
-    "concepts": ["single-cycle datapath", "multi-cycle datapath", "5-stage pipeline", "RAW dependency", "pipeline stall", "forwarding", "CPI"],
+    "concepts": [
+      "single-cycle datapath",
+      "multi-cycle datapath",
+      "5-stage pipeline",
+      "RAW dependency",
+      "pipeline stall",
+      "forwarding",
+      "CPI"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -331,7 +500,9 @@
     "subjectId": "coa",
     "chapterId": "ch5",
     "sectionId": "5.3",
-    "topics": ["cache-memory"],
+    "topics": [
+      "cache-memory"
+    ],
     "difficulty": "medium",
     "marks": 5,
     "type": "essay",
@@ -339,9 +510,18 @@
     "explanation": "Find the number of blocks from data capacity / block size (1 MB / 16 B = 65,536). Split the 64-bit address into offset (4 bits), index (16 bits) and tag (44 bits). Each entry needs 128 data bits + 44 tag bits + 1 valid bit (no dirty bit assumed for a write-through cache). Multiply and convert to bytes/MiB.",
     "modelAnswer": "**1. Number of blocks**\n\n- Data capacity = 1 MB = 2²⁰ bytes = 1,048,576 B\n- Block size = 4 words = 4 × 4 B = 16 B = 2⁴ B\n- Number of blocks = 2²⁰ / 2⁴ = **2¹⁶ = 65,536 blocks**\n\n**2. Address fields (64-bit byte address)**\n\n- Block offset = log₂(16) = **4 bits**\n- Index = log₂(65,536) = **16 bits**\n- Tag = 64 − 16 − 4 = **44 bits**\n\n**3. Bits per cache entry**\n\n| Field | Bits |\n|---|---|\n| Data (4 words × 32 bits) | 128 |\n| Tag | 44 |\n| Valid bit | 1 |\n| Dirty bit (write-through assumed) | 0 |\n| **Total per block** | **173 bits** |\n\nA dirty bit is **not counted** because the cache is assumed to be **write-through** (main memory is always up to date, so no dirty state is needed). Only 1 valid bit is required. (If a write-back policy were used, add 1 dirty bit → 174 bits/block.)\n\n**4. Total real size**\n\n$$\\text{Total} = 65{,}536 \\times 173 = 11{,}337{,}728 \\text{ bits}$$\n\n$$= \\frac{11{,}337{,}728}{8} = 1{,}417{,}216 \\text{ bytes} \\approx 1.3516 \\text{ MiB} \\approx 1.35 \\text{ MiB}$$\n\nIn decimal units: 1,417,216 B ≈ **1.42 MB**. Equivalently, the overhead factor is `173/128 = 1.3516`, so real size ≈ 1.35 × data size.\n\n**(Write-back variant: 65,536 × 174 = 11,403,264 bits = 1,425,408 B ≈ 1.359 MiB.)**\n\n**Answer:** Number of blocks = 65,536; offset = 4 bits, index = 16 bits, tag = 44 bits; **real cache size = 11,337,728 bits = 1,417,216 bytes ≈ 1.35 MiB (≈ 1.42 MB)** assuming write-through (no dirty bit).",
     "markingScheme": [
-      { "criterion": "Computes number of blocks = 1 MB / 16 B = 65,536 and address split offset = 4 bits, index = 16 bits, tag = 44 bits.", "marks": 2 },
-      { "criterion": "Computes per-entry storage = 128 data + 44 tag + 1 valid = 173 bits (dirty bit excluded with write-through justification, or explicitly added with write-back assumption).", "marks": 2 },
-      { "criterion": "Total = 65,536 × 173 = 11,337,728 bits = 1,417,216 B ≈ 1.35 MiB (correct unit conversion).", "marks": 1 }
+      {
+        "criterion": "Computes number of blocks = 1 MB / 16 B = 65,536 and address split offset = 4 bits, index = 16 bits, tag = 44 bits.",
+        "marks": 2
+      },
+      {
+        "criterion": "Computes per-entry storage = 128 data + 44 tag + 1 valid = 173 bits (dirty bit excluded with write-through justification, or explicitly added with write-back assumption).",
+        "marks": 2
+      },
+      {
+        "criterion": "Total = 65,536 × 173 = 11,337,728 bits = 1,417,216 B ≈ 1.35 MiB (correct unit conversion).",
+        "marks": 1
+      }
     ],
     "commonMistakes": [
       "Forgetting tag and valid bits and answering 1 MB (that is only the data array).",
@@ -356,7 +536,14 @@
       "examRef": "final-2014",
       "examQuestion": "Q5"
     },
-    "concepts": ["direct-mapped cache", "block size", "tag/index/offset", "valid bit", "dirty bit", "cache size calculation"],
+    "concepts": [
+      "direct-mapped cache",
+      "block size",
+      "tag/index/offset",
+      "valid bit",
+      "dirty bit",
+      "cache size calculation"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -367,7 +554,9 @@
     "chapterId": "ch4",
     "lectureId": "lec-10",
     "sectionId": "4.7",
-    "topics": ["pipeline-hazards"],
+    "topics": [
+      "pipeline-hazards"
+    ],
     "difficulty": "hard",
     "marks": 30,
     "type": "essay",
@@ -375,12 +564,30 @@
     "explanation": "Write a short, coherent R2000 loop that contains: (1) a structural hazard — a load/store using the single memory in MEM while a younger instruction is fetched; (2) data hazards — a back-to-back load-use RAW dependency plus ALU-ALU RAW dependencies; (3) control hazards — a conditional branch and a jump whose outcome/target is not known when the following instruction is fetched. Then list each hazard by instruction pair/type and give a software and a hardware fix for one of each type.",
     "modelAnswer": "**Part 1 — R2000 program containing structural, data and control hazards [10 marks]**\n\nThe program counts the positive elements of a 5-element array and stores the count in `result`. Assumption for the structural hazard: the baseline R2000 pipeline has a **single-port unified memory** used for both instruction fetch and data access (as in the lecture's structural-hazard example), and a single-port register file that writes in the first half and reads in the second half of the cycle.\n\n```mips\n        .data\narray:  .word 3, -1, 7, 0, 5\nresult: .word 0\n\n        .text\nmain:\n        la   $s0, array        # $s0 = base address of array (lui + ori pseudo-op)\n        addi $s1, $0, 5        # $s1 = n = 5\n        addi $s2, $0, 0        # $s2 = count of positive elements = 0\n        add  $t0, $s0, $0      # $t0 = loop pointer = &array[0]\nloop:\n        lw   $t1, 0($t0)       # (1) load array[i]   -> memory access in MEM\n        add  $t2, $t1, $0      # (2) RAW load-use data hazard on $t1\n        slt  $t3, $zero, $t2   # (3) $t3 = (array[i] > 0)  (RAW on $t2)\n        addu $s2, $s2, $t3     # (4) count += $t3          (RAW on $t3)\n        addi $t0, $t0, 4       # (5) advance pointer\n        addi $s1, $s1, -1      # (6) n--\n        beq  $s1, $zero, done  # (7) conditional branch -> control hazard\n        add  $t4, $s2, $zero   # (8) fetched after branch; wrong path if branch taken\n        j    loop              # (9) jump -> control hazard\n done:\n        la   $t5, result\n        sw   $s2, 0($t5)       # (10) store result -> memory access in MEM\n        li   $v0, 10           # exit syscall\n        syscall\n```\n\n(On a real R2000 the instruction after `beq` is a branch-delay-slot instruction and executes; `add $t4, $s2, $zero` writes only a dead temporary, so the program still produces the right count = 3 (elements 3, 7, 5).)\n\n---\n\n**Part 2 — Identification and classification of all hazards [10 marks]**\n\n**(A) Structural hazards (resource conflicts — two instructions want the same unit in the same clock cycle)**\n\n- **S1:** `lw $t1, 0($t0)` accesses data memory in its MEM stage (cycle 4 of the loop), while a younger instruction — the 4th instruction after the fetch stream (`addu $s2,$s2,$t3`) — needs an **instruction fetch** from the same single-port memory in that same cycle. Both want one memory in the same clock cycle, so instruction fetch must stall for one cycle.\n- **S2:** `sw $s2, 0($t5)` at `done` has the same conflict with the IF stage of the next instruction (and likewise every `la` expansion / load instruction).\n- **S3 (register file):** any cycle in which an older instruction is in WB (writing a register) while a younger instruction is in ID (reading registers) would conflict on a single-port register file; the standard split-cycle write-then-read timing (or separate read/write ports) removes this structural hazard.\n\n**(B) Data hazards (RAW — instruction needs a value not yet produced)**\n\n- **D1 (load-use):** `lw $t1, 0($t0)` → `add $t2, $t1, $0`: `$t1` is read by `add` in EX one cycle after `lw` reads it from memory in MEM; `$t1` is not available until the end of `lw`'s MEM stage, so a 1-cycle stall (bubble) is required even with forwarding.\n- **D2 (ALU-ALU):** `add $t2, $t1, $0` → `slt $t3, $zero, $t2`: `$t2` is produced in EX and needed by `slt` in the next instruction's EX; forwarding from EX/MEM resolves it without a stall.\n- **D3 (ALU-ALU):** `slt $t3, $zero, $t2` → `addu $s2, $s2, $t3`: `$t3` forwarded from EX/MEM to the next instruction's EX; no stall.\n- **D4 (ALU→branch):** `addi $s1, $s1, -1` → `beq $s1, $zero, done`: `$s1` produced by `addi` must be forwarded to the branch comparator (or the branch must stall one cycle if comparison is done in ID).\n- **D5 (loop-carried):** `addu $s2, $s2, $t3` writes `$s2`, and on the next iteration `addu` reads `$s2` again. The distance is several instructions, so the new `$s2` is written back to the register file before the next read — no stall (this is a dependency, but not a hazard in the 5-stage pipeline).\n\n**(C) Control hazards (next PC/decision depends on an instruction still in the pipeline)**\n\n- **C1 (conditional branch):** `beq $s1, $zero, done` — the branch outcome is determined only in EX/MEM (after `$s1` is compared), but the pipeline has already fetched the following instruction `add $t4, $s2, $zero` in the next cycle. If the branch is taken (last iteration), that fetched instruction is on the wrong path and must be flushed (or treated as a harmless delay-slot instruction).\n- **C2 (unconditional jump):** `j loop` — the jump target comes from `PC+4` upper bits concatenated with `target<<2`; the sequentially fetched instruction after the jump must be discarded/flushed (or is the R2000 architectural delay slot).\n- **C1/C2 taken redirects** also mean the pipeline must flush the IF/ID register when the branch/jump target is latched.\n\n---\n\n**Part 3 — Software and hardware solutions for one hazard of each type [10 marks]**\n\n**1. Structural hazard (S1: `lw`/`sw` MEM vs IF on a single memory)**\n\n- **Hardware solution:** Provide **separate instruction and data memories/caches** (a split/Harvard-style level-1 cache, dual-ported memory, or extra memory ports), so the load/store data access in MEM and the instruction fetch in IF proceed in the same cycle with no stall. (Equivalently, add a small instruction buffer/prefetch queue — the R2000's 4-word instruction cache/buffer — to decouple IF from the shared bus.)\n- **Software solution:** Reduce the number of memory instructions competing with fetches: keep frequently used variables in registers, use wider loads (`lw` instead of several `lbu`/`lh`), schedule loads/stores apart from each other, and reuse loaded values instead of reloading. This cannot remove every conflict on a strictly single-port memory, but it lowers how often memory is needed and avoids back-to-back `lw`/`sw` that would cause repeated fetch stalls.\n\n**2. Data hazard (D1: load-use `lw $t1, 0($t0)` → `add $t2, $t1, $0`)**\n\n- **Software solution (instruction scheduling):** Move an independent instruction into the load-use delay slot between the `lw` and the consumer so the load has time to complete, e.g. reorder to:\n\n  ```mips\n  lw   $t1, 0($t0)       # load\n  addi $t0, $t0, 4       # independent: fills the load-delay slot\n  add  $t2, $t1, $0      # now $t1 arrives in time (with forwarding)\n  ```\n\n  More generally the compiler can reorder code or keep the value in a register to shorten the dependence distance.\n- **Hardware solution:** Add **forwarding (bypass) paths** from the EX/MEM and MEM/WB pipeline registers to the ALU inputs, plus a **hazard-detection unit** that detects a load-use dependency and inserts one stall cycle (bubble) automatically. Forwarding resolves the ALU-ALU cases (D2, D3) with zero stalls; for the load-use case, forwarding from MEM/WB plus one stall delivers the loaded value.\n\n**3. Control hazard (C1: `beq $s1, $zero, done`)**\n\n- **Software solution:** Fill the **branch delay slot** with an independent useful instruction that is executed regardless of branch outcome (R2000 has an architectural delay slot), e.g. move `addi $t0, $t0, 4` or `add $t4, $s2, $zero` (if harmless) into the slot, or restructure/unroll the loop to reduce the number of branches.\n- **Hardware solution:** (i) Move branch comparison/target calculation earlier into the ID stage (dedicated comparator and adder) to resolve the branch a cycle sooner; (ii) use **branch prediction** (e.g. static predict-not-taken or a dynamic predictor) and flush the incorrectly fetched instructions on a misprediction; (iii) flush the IF/ID register when the branch is taken (or support a delayed-branch pipeline as in the R2000).\n\n---\n\n**Summary table**\n\n| Hazard type | Example in the code | Software solution | Hardware solution |\n|---|---|---|---|\n| Structural | `lw`/`sw` MEM vs IF (single memory) | Reduce/reorder memory ops, keep data in registers | Separate I/D caches or multi-ported memory / prefetch buffer |\n| Data (load-use) | `lw $t1,0($t0)` → `add $t2,$t1,$0` | Schedule an independent instruction after the load (reorder) | Forwarding + hazard detection unit (1 stall for load-use) |\n| Control | `beq $s1,$zero,done` (and `j loop`) | Fill branch delay slot with useful independent instruction | Early branch resolution, prediction + flush, or delayed branch |",
     "markingScheme": [
-      { "criterion": "Program is a coherent R2000 assembly program that contains a structural hazard (load/store data access colliding with instruction fetch or similar resource conflict).", "marks": 4 },
-      { "criterion": "Program contains a data hazard (clear RAW dependency, ideally a load-use pair).", "marks": 3 },
-      { "criterion": "Program contains a control hazard (conditional branch and/or jump whose outcome/target is unresolved during fetch).", "marks": 3 },
-      { "criterion": "Identifies all hazards in the code and classifies each correctly as structural, data, or control (with the instruction pair/conflict causing it).", "marks": 10 },
-      { "criterion": "Gives a correct software solution for one hazard of each type (scheduling/delay slot/reducing memory ops, etc.).", "marks": 5 },
-      { "criterion": "Gives a correct hardware solution for one hazard of each type (split I/D caches or ports; forwarding + hazard detection/stall; branch prediction/early resolution/flush).", "marks": 5 }
+      {
+        "criterion": "Program is a coherent R2000 assembly program that contains a structural hazard (load/store data access colliding with instruction fetch or similar resource conflict).",
+        "marks": 4
+      },
+      {
+        "criterion": "Program contains a data hazard (clear RAW dependency, ideally a load-use pair).",
+        "marks": 3
+      },
+      {
+        "criterion": "Program contains a control hazard (conditional branch and/or jump whose outcome/target is unresolved during fetch).",
+        "marks": 3
+      },
+      {
+        "criterion": "Identifies all hazards in the code and classifies each correctly as structural, data, or control (with the instruction pair/conflict causing it).",
+        "marks": 10
+      },
+      {
+        "criterion": "Gives a correct software solution for one hazard of each type (scheduling/delay slot/reducing memory ops, etc.).",
+        "marks": 5
+      },
+      {
+        "criterion": "Gives a correct hardware solution for one hazard of each type (split I/D caches or ports; forwarding + hazard detection/stall; branch prediction/early resolution/flush).",
+        "marks": 5
+      }
     ],
     "commonMistakes": [
       "Labeling a RAW register dependency as a 'structural hazard' — structural hazards are resource conflicts (memory, register-file port, ALU), not data dependencies.",
@@ -395,7 +602,16 @@
       "examRef": "final-2016",
       "examQuestion": "Q1"
     },
-    "concepts": ["structural hazard", "data hazard", "load-use hazard", "control hazard", "forwarding", "stall bubble", "branch delay slot", "hazard detection"],
+    "concepts": [
+      "structural hazard",
+      "data hazard",
+      "load-use hazard",
+      "control hazard",
+      "forwarding",
+      "stall bubble",
+      "branch delay slot",
+      "hazard detection"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -405,7 +621,9 @@
     "subjectId": "coa",
     "chapterId": "ch5",
     "sectionId": "5.3",
-    "topics": ["cache-memory"],
+    "topics": [
+      "cache-memory"
+    ],
     "difficulty": "medium",
     "marks": 20,
     "type": "essay",
@@ -413,10 +631,22 @@
     "explanation": "Same method as the 1 MB cache problem: 2 MB / 16 B = 131,072 blocks; offset = 4 bits, index = 17 bits. For 64-bit addresses tag = 64 − 21 = 43 bits; for 32-bit addresses tag = 32 − 21 = 11 bits. Each entry = 128 data + tag + 1 valid (write-through, no dirty). Multiply by 131,072 and convert.",
     "modelAnswer": "**Common quantities**\n\n- Data capacity = 2 MB = 2²¹ bytes = 2,097,152 B\n- Block size = 4 words = 4 × 4 B = 16 B = 2⁴ B\n- Number of blocks = 2²¹ / 2⁴ = **2¹⁷ = 131,072 blocks**\n- Block offset = log₂(16) = **4 bits**\n- Index = log₂(131,072) = **17 bits**\n- Data bits per block = 4 × 32 = **128 bits**\n- Metadata per block = tag + **1 valid bit** (write-through assumed, so **no dirty bit**)\n\n---\n\n**Part 1 — 64-bit addressing system [10 marks]**\n\n- Tag = 64 − 17 (index) − 4 (offset) = **43 bits**\n- Bits per entry = 128 (data) + 43 (tag) + 1 (valid) = **172 bits**\n\n$$\\text{Total} = 131{,}072 \\times 172 = 22{,}544{,}384 \\text{ bits}$$\n\n$$= \\frac{22{,}544{,}384}{8} = 2{,}818{,}048 \\text{ bytes} = \\frac{2{,}818{,}048}{2^{20}} \\approx 2.6875 \\text{ MiB} \\approx 2.69 \\text{ MiB}$$\n\nDecimal: 2,818,048 B ≈ **2.82 MB**.\n\n---\n\n**Part 2 — 32-bit addressing system [10 marks]**\n\n- Tag = 32 − 17 (index) − 4 (offset) = **11 bits**\n- Bits per entry = 128 (data) + 11 (tag) + 1 (valid) = **140 bits**\n\n$$\\text{Total} = 131{,}072 \\times 140 = 18{,}350{,}080 \\text{ bits}$$\n\n$$= \\frac{18{,}350{,}080}{8} = 2{,}293{,}760 \\text{ bytes} = \\frac{2{,}293{,}760}{2^{20}} \\approx 2.1875 \\text{ MiB} \\approx 2.19 \\text{ MiB}$$\n\nDecimal: 2,293,760 B ≈ **2.29 MB**.\n\n---\n\n**Summary**\n\n| System | Blocks | Offset | Index | Tag | Bits/block | Total bits | Total bytes | MiB |\n|---|---|---|---|---|---|---|---|---|\n| 64-bit | 131,072 | 4 | 17 | 43 | 128+43+1 = 172 | 22,544,384 | 2,818,048 | ≈ 2.69 |\n| 32-bit | 131,072 | 4 | 17 | 11 | 128+11+1 = 140 | 18,350,080 | 2,293,760 | ≈ 2.19 |\n\n*If a write-back policy with a dirty bit is assumed instead, add 1 bit per entry: 64-bit → 131,072 × 173 = 22,675,456 bits = 2,834,432 B ≈ 2.70 MiB; 32-bit → 131,072 × 141 = 18,481,152 bits = 2,310,144 B ≈ 2.20 MiB.*",
     "markingScheme": [
-      { "criterion": "64-bit system: number of blocks = 131,072 (2 MB / 16 B); offset = 4 bits, index = 17 bits, tag = 43 bits; per block = 128 + 43 + 1 = 172 bits (valid bit, no dirty bit).", "marks": 5 },
-      { "criterion": "64-bit system: total = 131,072 × 172 = 22,544,384 bits = 2,818,048 B ≈ 2.69 MiB (correct conversion).", "marks": 5 },
-      { "criterion": "32-bit system: same blocks/offset/index; tag = 32 − 21 = 11 bits; per block = 128 + 11 + 1 = 140 bits.", "marks": 5 },
-      { "criterion": "32-bit system: total = 131,072 × 140 = 18,350,080 bits = 2,293,760 B ≈ 2.19 MiB (correct conversion).", "marks": 5 }
+      {
+        "criterion": "64-bit system: number of blocks = 131,072 (2 MB / 16 B); offset = 4 bits, index = 17 bits, tag = 43 bits; per block = 128 + 43 + 1 = 172 bits (valid bit, no dirty bit).",
+        "marks": 5
+      },
+      {
+        "criterion": "64-bit system: total = 131,072 × 172 = 22,544,384 bits = 2,818,048 B ≈ 2.69 MiB (correct conversion).",
+        "marks": 5
+      },
+      {
+        "criterion": "32-bit system: same blocks/offset/index; tag = 32 − 21 = 11 bits; per block = 128 + 11 + 1 = 140 bits.",
+        "marks": 5
+      },
+      {
+        "criterion": "32-bit system: total = 131,072 × 140 = 18,350,080 bits = 2,293,760 B ≈ 2.19 MiB (correct conversion).",
+        "marks": 5
+      }
     ],
     "commonMistakes": [
       "Reporting 2 MB as the cache size by forgetting tag and valid bits.",
@@ -431,7 +661,14 @@
       "examRef": "final-2016",
       "examQuestion": "Q2"
     },
-    "concepts": ["direct-mapped cache", "address bits", "tag width", "valid bit", "dirty bit", "MiB conversion"],
+    "concepts": [
+      "direct-mapped cache",
+      "address bits",
+      "tag width",
+      "valid bit",
+      "dirty bit",
+      "MiB conversion"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -441,7 +678,11 @@
     "subjectId": "coa",
     "chapterId": "ch5",
     "sectionId": "5.1",
-    "topics": ["locality", "mips-assembly", "machine-code"],
+    "topics": [
+      "locality",
+      "mips-assembly",
+      "machine-code"
+    ],
     "difficulty": "medium",
     "marks": 20,
     "type": "essay",
@@ -449,10 +690,22 @@
     "explanation": "Write a small C function that sums an array sequentially: consecutive elements a[i] are contiguous in memory (spatial locality — one 64-byte cache line serves 16 ints, and the stream is prefetched) and the loop counters/accumulator are reused every iteration (temporal locality). Translate it line-by-line to MIPS R2000 using $a0 for the array base, $a1 for n, and $v0 for the sum, then encode all instructions with their fields.",
     "modelAnswer": "**1. C program and explanation of locality [10 marks]**\n\n```c\nint sum_array(int a[], int n) {\n    int i;\n    int sum = 0;\n    for (i = 0; i < n; i++)\n        sum += a[i];\n    return sum;\n}\n```\n\n**Explanation**\n\n- **Spatial locality:** `a[0], a[1], a[2], ...` are stored in consecutive 4-byte words. In the loop, consecutive iterations access consecutive addresses (stride 1). When `a[i]` misses and brings in a cache block of, say, 64 bytes (16 `int`s), the next 15 iterations hit in the cache; sequential access also enables hardware prefetching of the next block. This is why the miss rate is only about 1/16 instead of 100%.\n- **Temporal locality:** `i`, `sum` and `n` are used on every iteration of the loop; the compiler keeps them in registers, and even at memory level the same stack/array locations are touched repeatedly. If `sum_array` is called repeatedly on the same (cache-resident) array, the array's cache blocks are reused, exploiting temporal locality as well.\n- **Performance effect:** thanks to spatial/temporal locality most `lw` instructions hit in the cache, so the loop runs near processor speed; with stride > block size (e.g. column traversal of a row-major matrix) nearly every access would miss and the program would be much slower.\n\n**2. Translation to MIPS R2000 assembly [5 marks]**\n\nCalling convention: `$a0` = base address of `a`, `$a1` = `n`, result returned in `$v0`; `$t0` = `i`, `$t1` = loop-test temp, `$t2` = address temp, `$t3` = loaded element. Leaf function (`jr $ra`).\n\n```mips\n# int sum_array(int a[], int n)\n# $a0 = a, $a1 = n; returns sum in $v0\nsum_array:\n        addi $v0, $0, 0        # sum = 0\n        addi $t0, $0, 0        # i = 0\nloop:\n        slt  $t1, $t0, $a1     # $t1 = (i < n)\n        beq  $t1, $0, done     # if i >= n, exit loop\n        sll  $t2, $t0, 2       # $t2 = i * 4\n        addu $t2, $a0, $t2     # $t2 = &a[i]\n        lw   $t3, 0($t2)       # $t3 = a[i]\n        addu $v0, $v0, $t3     # sum += a[i]\n        addi $t0, $t0, 1       # i++\n        j    loop              # repeat\n done:\n        jr   $ra               # return sum in $v0\n```\n\n**3. Machine code with fields separated [5 marks]**\n\nAssume the function starts at byte address `0x00000000` (relocation base 0). Each instruction occupies 4 bytes, so instruction k is at address `4k`. If the code is loaded at the usual SPIM `.text` base `0x00400000`, the branch offset is unchanged and only the `j` target changes: `j loop` becomes `0x08100002` (target field `0x00100002`); everything else stays the same.\n\nAddresses: `addi` 0, `addi` 4, `slt` 8, `beq` 12, `sll` 16, `addu` 20, `lw` 24, `addu` 28, `addi` 32, `j` 36, `jr` 40 (`done = 40`, `loop = 8`).\n\n- `beq $t1,$0,done` at 12: offset = (40 − 16)/4 = 6 → imm = 6.\n- `j loop`: target = 8 → 26-bit field = 8/4 = 2.\n\n| Addr | Instruction | Format | Fields (binary) | Hex |\n|---|---|---|---|---|\n| 0 | `addi $v0,$0,0` | I | `001000 00000 00010 0000000000000000` | `0x20020000` |\n| 4 | `addi $t0,$0,0` | I | `001000 00000 01000 0000000000000000` | `0x20080000` |\n| 8 | `slt $t1,$t0,$a1` | R | `000000 01000 00101 01001 00000 101010` | `0x0105482A` |\n| 12 | `beq $t1,$0,done` | I | `000100 01001 00000 0000000000000110` | `0x11200006` |\n| 16 | `sll $t2,$t0,2` | R | `000000 00000 01000 01010 00010 000000` | `0x00085080` |\n| 20 | `addu $t2,$a0,$t2` | R | `000000 00100 01010 01010 00000 100001` | `0x008A5021` |\n| 24 | `lw $t3,0($t2)` | I | `100011 01010 01011 0000000000000000` | `0x8D4B0000` |\n| 28 | `addu $v0,$v0,$t3` | R | `000000 00010 01011 00010 00000 100001` | `0x004B1021` |\n| 32 | `addi $t0,$t0,1` | I | `001000 01000 01000 0000000000000001` | `0x21080001` |\n| 36 | `j loop` | J | `000010 00000000000000000000000010` | `0x08000002` |\n| 40 | `jr $ra` | R | `000000 11111 00000 00000 00000 001000` | `0x03E00008` |\n\nField layout: I-format = `opcode(6) rs(5) rt(5) imm(16)`; R-format = `opcode(6) rs(5) rt(5) rd(5) shamt(5) funct(6)`; J-format = `opcode(6) target(26)`.",
     "markingScheme": [
-      { "criterion": "Writes a correct C/C++ program (e.g. sequential array sum) that clearly exhibits locality.", "marks": 5 },
-      { "criterion": "Explains locality with reference to the program: spatial locality (contiguous elements/cache-line reuse) and temporal locality (reused variables/data), and how it improves performance.", "marks": 5 },
-      { "criterion": "Correct R2000 assembly translation: loop structure, index scaling by 4, load, accumulation, branch/jump labels and correct return.", "marks": 5 },
-      { "criterion": "Correct machine-code translation of the instructions with fields separated (opcode/rs/rt/imm, R-type funct fields, branch offset and jump target) and correct hex values.", "marks": 5 }
+      {
+        "criterion": "Writes a correct C/C++ program (e.g. sequential array sum) that clearly exhibits locality.",
+        "marks": 5
+      },
+      {
+        "criterion": "Explains locality with reference to the program: spatial locality (contiguous elements/cache-line reuse) and temporal locality (reused variables/data), and how it improves performance.",
+        "marks": 5
+      },
+      {
+        "criterion": "Correct R2000 assembly translation: loop structure, index scaling by 4, load, accumulation, branch/jump labels and correct return.",
+        "marks": 5
+      },
+      {
+        "criterion": "Correct machine-code translation of the instructions with fields separated (opcode/rs/rt/imm, R-type funct fields, branch offset and jump target) and correct hex values.",
+        "marks": 5
+      }
     ],
     "commonMistakes": [
       "Advancing the array pointer by 1 byte instead of 4 bytes (`addi $t2,$t2,1`), or forgetting the `sll` by 2 before adding to the base address.",
@@ -467,7 +720,14 @@
       "examRef": "final-2016",
       "examQuestion": "Q3"
     },
-    "concepts": ["spatial locality", "temporal locality", "array traversal", "MIPS assembly", "R-type/I-type/J-type encoding", "branch offset"],
+    "concepts": [
+      "spatial locality",
+      "temporal locality",
+      "array traversal",
+      "MIPS assembly",
+      "R-type/I-type/J-type encoding",
+      "branch offset"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -478,7 +738,9 @@
     "chapterId": "ch4",
     "lectureId": "lec-07",
     "sectionId": "4.4",
-    "topics": ["datapath-control"],
+    "topics": [
+      "datapath-control"
+    ],
     "difficulty": "medium",
     "marks": 8,
     "type": "essay",
@@ -486,9 +748,18 @@
     "explanation": "Explain the branch target computation: PC holds a byte address, PC+4 is the byte address of the next instruction, and the 16-bit branch immediate encodes a word offset (instruction count). MIPS memory is byte-addressed with 4-byte instructions, so the immediate must be multiplied by 4 (shift left 2) before adding. Then discuss necessity: the ×4 scaling is functionally required but can be done by hard-wired bit routing (place the sign-extended immediate in bits 2..17 with low bits 00), by encoding byte offsets in the instruction (smaller range), or by making PC/memory word-addressed.",
     "modelAnswer": "**(a) Why the shift-left-2 is there [8 marks]**\n\nIn the MIPS branch datapath, the branch target is:\n\n$$\\text{Branch target} = (PC + 4) + \\big(\\text{SignExtend}(\\text{imm16}) \\times 4\\big) = (PC+4) + \\big(\\text{SignExtend}(\\text{imm16}) \\ll 2\\big)$$\n\n- **MIPS memory is byte-addressed:** every byte has its own address, and the PC holds the **byte address** of the current instruction. Adding the constant 4 gives `PC+4`, the byte address of the next instruction.\n- **Instructions are 4 bytes long (word-aligned):** all branch targets are word-aligned, so the last two bits of a target byte address are always `00`. There is no need to store those two zero bits in the instruction.\n- **The 16-bit branch immediate therefore encodes a word offset** (a signed number of instructions relative to the delay-slot instruction at `PC+4`), giving a range of `−2¹⁵ … +2¹⁵−1` words, i.e. ±32K words = **±128 KB** of code. For example, an immediate of `+3` means 'branch 3 instructions ahead' = 12 bytes ahead, not 3 bytes.\n- **The ALU/adder adds byte addresses:** the adder connected to the PC combines `PC+4` (a byte address) with the offset, so the word offset must first be converted to a byte offset by multiplying by 4. Shifting left 2 performs `× 4` in hardware at zero gate cost (just wiring).\n- **Sign extension comes first:** the 16-bit immediate is sign-extended to 32 bits and *then* shifted left by 2, so negative offsets (branch backwards, e.g. loops) remain correct: shifting a two's-complement sign-extended value left by 2 multiplies it by 4 and keeps the correct negative byte offset (`−1` word → `−4` bytes = `0xFFFFFFFC`).\n\n**(b) Is it necessary? Other solutions [8 marks]**\n\n**Functionally, the ×4 conversion is necessary** in the standard MIPS design: because the machine is byte-addressed with 4-byte instructions and the instruction field stores a word count, the word offset must become a byte offset before being added to `PC+4`. Without it, a branch with immediate `k` would jump to `PC+4+k` (misaligned by a factor of 4) and land in the middle of instructions.\n\nHowever, the **dedicated shifter block is not strictly necessary as separate hardware**, and there are several alternative solutions:\n\n1. **Hard-wire the shift (no shifter gates):** since shifting by a constant 2 is just wiring, connect the sign-extended 32-bit value to adder input bits `[17:2]` and hard-wire the two least-significant bits of that adder input to `00`. This removes the separate shifter component while keeping the exact same behaviour and range (zero hardware cost, only routing).\n2. **Encode the branch immediate as a byte offset:** let the assembler pre-multiply the offset by 4 before placing it in the 16-bit field; the datapath then adds the sign-extended immediate directly to `PC+4` with no shift. This removes the shifter but shrinks the branch range by a factor of 4 (16-bit byte offset → ±32 KB instead of ±128 KB) and still requires the low bits to be `00` (two wasted bits in the field).\n3. **Use word addresses for instructions/PC (word-addressed memory):** keep the PC as a word index (instruction number) while the rest of the machine addresses bytes, so `PC+1` is the next instruction and the word offset can be added directly. This removes the shift for branches but requires conversion (shift) when computing PC-relative data addresses or when the PC is used to fetch from byte-addressed memory — it moves the problem elsewhere.\n4. **Widen the adder/immediate handling (34-bit adder / shift-by-wiring at the adder):** equivalently, build the adder to operate directly on the shifted bit positions (e.g. a 34-bit or pre-aligned adder) — again the ×4 is absorbed into the adder wiring rather than a separate shift block.\n\n**Conclusion:** the component is necessary in the sense that the offset must be scaled by 4, but the shift-left-2 block can be eliminated/absorbed by hard-wired bit routing (preferred, no range loss), by storing pre-shifted byte offsets in the instruction (at the cost of branch range), or by changing the PC/memory addressing convention to word addresses.",
     "markingScheme": [
-      { "criterion": "(a) Explains that MIPS is byte-addressed with 4-byte instructions, PC holds a byte address, and the 16-bit immediate is a word (instruction) offset.", "marks": 4 },
-      { "criterion": "(a) Gives the branch target formula (PC+4) + (SignExtend(imm16) << 2), explains sign-extend-before-shift and the ±128 KB range.", "marks": 2 },
-      { "criterion": "(b) States that the ×4 conversion is functionally necessary, and proposes at least one valid alternative (hard-wired bit routing / pre-shifted byte offset in instruction with reduced range / word-addressed PC).", "marks": 2 }
+      {
+        "criterion": "(a) Explains that MIPS is byte-addressed with 4-byte instructions, PC holds a byte address, and the 16-bit immediate is a word (instruction) offset.",
+        "marks": 4
+      },
+      {
+        "criterion": "(a) Gives the branch target formula (PC+4) + (SignExtend(imm16) << 2), explains sign-extend-before-shift and the ±128 KB range.",
+        "marks": 2
+      },
+      {
+        "criterion": "(b) States that the ×4 conversion is functionally necessary, and proposes at least one valid alternative (hard-wired bit routing / pre-shifted byte offset in instruction with reduced range / word-addressed PC).",
+        "marks": 2
+      }
     ],
     "commonMistakes": [
       "Saying the shift converts a byte offset to a word offset (it is the opposite: word offset → byte offset).",
@@ -504,7 +775,14 @@
       "examQuestion": "Q1",
       "note": "The printed question header says [8 marks] while each sub-part is also labelled [8 marks]; marks recorded as 8 per the header (consistent with Total Marks: 60)."
     },
-    "concepts": ["branch target", "PC-relative addressing", "shift left 2", "sign extension", "byte addressing", "word alignment"],
+    "concepts": [
+      "branch target",
+      "PC-relative addressing",
+      "shift left 2",
+      "sign extension",
+      "byte addressing",
+      "word alignment"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -515,7 +793,10 @@
     "chapterId": "ch2",
     "lectureId": "lec-04",
     "sectionId": "2.14",
-    "topics": ["mips-assembly", "machine-code"],
+    "topics": [
+      "mips-assembly",
+      "machine-code"
+    ],
     "difficulty": "hard",
     "marks": 24,
     "type": "essay",
@@ -523,12 +804,30 @@
     "explanation": "Implement increment1 with an index loop (slt, beq, sll by 2, addu base, lw, addi, sw, addi, j) and increment2 with a pointer loop (compute end pointer once, sltu compare, lw/addi/sw, addi pointer by 4). Encode all instructions assuming $a0 = array, $a1 = size and text base 0. Compare: both are Θ(n) with identical memory traffic, but increment2 saves the per-iteration sll+addu address calculation (7 vs 9 instructions per iteration) at the cost of two setup instructions; modern compilers usually perform this strength reduction automatically.",
     "modelAnswer": "**Assumptions (both versions):** `$a0` = array (address of element 0), `$a1` = size (positive). `$t0=$8`, `$t1=$9`, `$t2=$10`, `$t3=$11`. Both are leaf functions (`jr $ra`).\n\n---\n\n**(a) Assembly code for the MIPS R2000 [8 marks]**\n\n**increment1 — index loop**\n\n```mips\n# void increment1(int array[], int size)\n# $a0 = array, $a1 = size\nincrement1:\n        addi $t0, $0, 0         # i = 0\nloop1:\n        slt  $t1, $t0, $a1      # $t1 = (i < size)\n        beq  $t1, $0, done1     # if i >= size, exit\n        sll  $t2, $t0, 2        # $t2 = i * 4 (byte offset)\n        addu $t2, $a0, $t2      # $t2 = &array[i]\n        lw   $t3, 0($t2)        # $t3 = array[i]\n        addi $t3, $t3, 1        # $t3 = array[i] + 1\n        sw   $t3, 0($t2)        # array[i] = $t3\n        addi $t0, $t0, 1        # i++\n        j    loop1\ndone1:\n        jr   $ra\n```\n\n**increment2 — pointer loop**\n\n```mips\n# void increment2(int *array, int size)\n# $a0 = array, $a1 = size\nincrement2:\n        sll  $t0, $a1, 2        # $t0 = size * 4\n        addu $t0, $a0, $t0      # $t0 = &array[size] (end pointer)\n        add  $t1, $a0, $0       # $t1 = i = &array[0]\nloop2:\n        sltu $t2, $t1, $t0      # $t2 = (i < &array[size]), unsigned pointer compare\n        beq  $t2, $0, done2     # if i >= end, exit\n        lw   $t3, 0($t1)        # $t3 = *i\n        addi $t3, $t3, 1        # $t3 = *i + 1\n        sw   $t3, 0($t1)        # *i = $t3\n        addi $t1, $t1, 4        # i++ (next word)\n        j    loop2\ndone2:\n        jr   $ra\n```\n\n---\n\n**(b) Machine code with fields separated [8 marks]**\n\nAssumption: each function is assembled starting at byte address `0x00000000` (relocation base 0); instruction addresses are shown in the Addr column. With the standard SPIM `.text` base `0x00400000`, branch offsets are unchanged and only the jump target fields change as noted.\n\n**increment1** (`loop1 = 4`, `done1 = 40`; `beq` offset = (40 − 12)/4 = 7; `j` field = 4/4 = 1)\n\n| Addr | Instruction | Format | Fields (binary) | Hex |\n|---|---|---|---|---|\n| 0 | `addi $t0,$0,0` | I | `001000 00000 01000 0000000000000000` | `0x20080000` |\n| 4 | `slt $t1,$t0,$a1` | R | `000000 01000 00101 01001 00000 101010` | `0x0105482A` |\n| 8 | `beq $t1,$0,done1` | I | `000100 01001 00000 0000000000000111` | `0x11200007` |\n| 12 | `sll $t2,$t0,2` | R | `000000 00000 01000 01010 00010 000000` | `0x00085080` |\n| 16 | `addu $t2,$a0,$t2` | R | `000000 00100 01010 01010 00000 100001` | `0x008A5021` |\n| 20 | `lw $t3,0($t2)` | I | `100011 01010 01011 0000000000000000` | `0x8D4B0000` |\n| 24 | `addi $t3,$t3,1` | I | `001000 01011 01011 0000000000000001` | `0x216B0001` |\n| 28 | `sw $t3,0($t2)` | I | `101011 01010 01011 0000000000000000` | `0xAD4B0000` |\n| 32 | `addi $t0,$t0,1` | I | `001000 01000 01000 0000000000000001` | `0x21080001` |\n| 36 | `j loop1` | J | `000010 00000000000000000000000001` | `0x08000001` |\n| 40 | `jr $ra` | R | `000000 11111 00000 00000 00000 001000` | `0x03E00008` |\n\n*(At `.text` base `0x00400000`: `j loop1` = `0x08100001`.)*\n\n**increment2** (`loop2 = 8`, `done2 = 36`; `beq` offset = (36 − 16)/4 = 5; `j` field = 8/4 = 2)\n\n| Addr | Instruction | Format | Fields (binary) | Hex |\n|---|---|---|---|---|\n| 0 | `sll $t0,$a1,2` | R | `000000 00000 00101 01000 00010 000000` | `0x00054080` |\n| 4 | `addu $t0,$a0,$t0` | R | `000000 00100 01000 01000 00000 100001` | `0x00884021` |\n| 8 | `sltu $t2,$t1,$t0` | R | `000000 01001 01000 01010 00000 101011` | `0x0128502B` |\n| 12 | `beq $t2,$0,done2` | I | `000100 01010 00000 0000000000000101` | `0x11400005` |\n| 16 | `lw $t3,0($t1)` | I | `100011 01001 01011 0000000000000000` | `0x8D2B0000` |\n| 20 | `addi $t3,$t3,1` | I | `001000 01011 01011 0000000000000001` | `0x216B0001` |\n| 24 | `sw $t3,0($t1)` | I | `101011 01001 01011 0000000000000000` | `0xAD2B0000` |\n| 28 | `addi $t1,$t1,4` | I | `001000 01001 01001 0000000000000100` | `0x21290004` |\n| 32 | `j loop2` | J | `000010 00000000000000000000000010` | `0x08000002` |\n| 36 | `jr $ra` | R | `000000 11111 00000 00000 00000 001000` | `0x03E00008` |\n\n*(At `.text` base `0x00400000`: `j loop2` = `0x08100002`.)*\n\n---\n\n**(c) Performance comparison [8 marks]**\n\n**Expected difference: yes, increment2 is typically somewhat faster, but the difference is modest and asymptotically both are identical.**\n\n- **Same asymptotic complexity and memory traffic:** both loop exactly `size` times and perform one `lw` and one `sw` per element (2 memory operations/element). Both are Θ(n) and both use the same number of branches per iteration. Memory traffic and cache miss behaviour therefore dominate and are identical.\n- **Instruction count per iteration:**\n  - `increment1` loop body: `slt, beq, sll, addu, lw, addi, sw, addi, j` = **9 instructions/iteration**; it recomputes `i*4` (`sll`) and `array + i*4` (`addu`) every iteration.\n  - `increment2` loop body: `sltu, beq, lw, addi, sw, addi, j` = **7 instructions/iteration**; the end pointer is computed once in the 2-instruction prologue (`sll`, `addu`), and the current pointer is advanced by a constant 4 (`addi $t1,$t1,4`) instead of recomputing the address from the index. That saves **2 instructions per element** (≈22% fewer instructions in the loop), so for large n `increment2` executes roughly `9n + 2` vs `7n + 4` instructions (including prologue/return), reducing dynamic instruction count and loop overhead.\n- **What limits the gain:** the loop is memory-bound when the array is large (cache misses / memory latency for `lw` and `sw`), so the saved ALU instructions may be hidden behind memory stalls; when the array fits in cache, the instruction-count saving shows up more clearly. Pipeline hazards/stalls are similar in both versions (the pointer addi feeds the next address computation with forwarding; increment1 has a slightly longer dependency chain through `sll` → `addu` → `lw`).\n- **Compiler caveat:** modern optimizing compilers automatically apply **strength reduction / induction-variable optimization**, converting the indexed loop of `increment1` into pointer-style code equivalent to `increment2`. Thus with an optimizing compiler both versions may generate nearly identical assembly and show no measurable performance difference; the advantage of explicit pointer code is largest on simple/non-optimizing compilers (like a basic R2000 toolchain).\n\n**Conclusion:** increment2 avoids two address-calculation instructions per iteration (index × 4 and base + offset), so it has fewer instructions and typically runs slightly faster; both remain O(n) with identical memory traffic, and compilers often produce the same optimized code for both.",
     "markingScheme": [
-      { "criterion": "(a) increment1 assembly: correct index loop (i = 0; i < size), index scaling by 4, load/add 1/store, i++ and proper loop exit/return.", "marks": 4 },
-      { "criterion": "(a) increment2 assembly: end-pointer computation, pointer comparison with end (sltu), pointer increment by 4, load/add 1/store, correct exit/return.", "marks": 4 },
-      { "criterion": "(b) increment1 machine code: correct field decomposition and opcodes (R/I/J formats, branch offset, jump target) and correct hex for the instructions.", "marks": 4 },
-      { "criterion": "(b) increment2 machine code: correct field decomposition and opcodes (including sltu funct 101011, sll shamt, beq offset, jump target) and correct hex.", "marks": 4 },
-      { "criterion": "(c) Explains that both are Θ(n) with identical 1 load + 1 store per element, so asymptotic performance/memory traffic are the same; mentions memory/cache dominance.", "marks": 4 },
-      { "criterion": "(c) Quantifies per-iteration instruction difference (increment1 recomputes i*4 + base = 2 extra instructions/iteration; pointer version increments pointer by 4) and notes compilers can optimize both to equivalent code.", "marks": 4 }
+      {
+        "criterion": "(a) increment1 assembly: correct index loop (i = 0; i < size), index scaling by 4, load/add 1/store, i++ and proper loop exit/return.",
+        "marks": 4
+      },
+      {
+        "criterion": "(a) increment2 assembly: end-pointer computation, pointer comparison with end (sltu), pointer increment by 4, load/add 1/store, correct exit/return.",
+        "marks": 4
+      },
+      {
+        "criterion": "(b) increment1 machine code: correct field decomposition and opcodes (R/I/J formats, branch offset, jump target) and correct hex for the instructions.",
+        "marks": 4
+      },
+      {
+        "criterion": "(b) increment2 machine code: correct field decomposition and opcodes (including sltu funct 101011, sll shamt, beq offset, jump target) and correct hex.",
+        "marks": 4
+      },
+      {
+        "criterion": "(c) Explains that both are Θ(n) with identical 1 load + 1 store per element, so asymptotic performance/memory traffic are the same; mentions memory/cache dominance.",
+        "marks": 4
+      },
+      {
+        "criterion": "(c) Quantifies per-iteration instruction difference (increment1 recomputes i*4 + base = 2 extra instructions/iteration; pointer version increments pointer by 4) and notes compilers can optimize both to equivalent code.",
+        "marks": 4
+      }
     ],
     "commonMistakes": [
       "increment2: comparing the pointer against `array + size` (bytes) instead of `array + size*4`, or advancing the pointer by 1 instead of 4 bytes.",
@@ -543,7 +842,15 @@
       "examRef": "final-2017",
       "examQuestion": "Q2"
     },
-    "concepts": ["arrays vs pointers", "index loop", "pointer induction variable", "strength reduction", "sltu", "MIPS encoding", "performance comparison"],
+    "concepts": [
+      "arrays vs pointers",
+      "index loop",
+      "pointer induction variable",
+      "strength reduction",
+      "sltu",
+      "MIPS encoding",
+      "performance comparison"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -554,7 +861,9 @@
     "chapterId": "ch1",
     "lectureId": "lec-02",
     "sectionId": "1.6",
-    "topics": ["performance"],
+    "topics": [
+      "performance"
+    ],
     "difficulty": "medium",
     "marks": 24,
     "type": "essay",
@@ -562,10 +871,22 @@
     "explanation": "Use Ps = clock rate / CPI for (a). For (b), cycles = clock rate × time and instructions = cycles / CPI. For (c), T = I × CPI / f; keeping I fixed and requiring T_new = 0.7T with CPI_new = 1.2 CPI gives f_new = f × 1.2/0.7 = (12/7) f ≈ 1.714 f; apply to each processor.",
     "modelAnswer": "Given:\n\n| Processor | Clock rate `f` | CPI |\n|---|---|---|\n| P1 | 3 GHz = 3 × 10⁹ Hz | 1.5 |\n| P2 | 2.5 GHz = 2.5 × 10⁹ Hz | 1.0 |\n| P3 | 4 GHz = 4 × 10⁹ Hz | 2.2 |\n\n**(a) Instructions per second (throughput) [8 marks]**\n\nInstructions per second = (cycles per second) / (cycles per instruction):\n\n$$P_s = \\frac{f}{CPI}$$\n\n- **P1:** `3 × 10⁹ / 1.5 = 2.0 × 10⁹` instructions/s = **2.0 GIPS**\n- **P2:** `2.5 × 10⁹ / 1.0 = 2.5 × 10⁹` instructions/s = **2.5 GIPS**\n- **P3:** `4 × 10⁹ / 2.2 = 1.818 × 10⁹` instructions/s = **1.818 GIPS** (4/2.2 = 1.8181…)\n\nRanking: **P2 (2.5 GIPS) > P1 (2.0 GIPS) > P3 (1.818 GIPS)**.\n\n- **Fastest: P2** (highest instruction rate). **Slowest: P3** (lowest instruction rate).\n- **How we know:** throughput is `clock rate / average CPI`, not clock rate alone. P3 has the highest clock (4 GHz) but its large CPI (2.2) more than cancels that advantage, while P2 combines a high clock with CPI = 1 and therefore completes the most instructions per second.\n\n**(b) Cycles and instructions for a 10-second execution [8 marks]**\n\n- Number of cycles = `clock rate × time` = `f × 10 s`\n- Number of instructions = `cycles / CPI` (equivalently `P_s × 10 s`)\n\n| Processor | Cycles in 10 s | Instructions in 10 s |\n|---|---|---|\n| P1 | `3 × 10⁹ × 10 = 30 × 10⁹` = **30 billion cycles** | `30 × 10⁹ / 1.5` = **20 × 10⁹ = 20 billion instructions** |\n| P2 | `2.5 × 10⁹ × 10 = 25 × 10⁹` = **25 billion cycles** | `25 × 10⁹ / 1.0` = **25 × 10⁹ = 25 billion instructions** |\n| P3 | `4 × 10⁹ × 10 = 40 × 10⁹` = **40 billion cycles** | `40 × 10⁹ / 2.2` = **18.18 × 10⁹ ≈ 18.18 billion instructions** |\n\nCheck: P1 30e9/1.5 = 20e9; P2 25e9/1 = 25e9; P3 40e9/2.2 = 18.1818e9. (These equal GIPS × 10 s.)\n\n**(c) New clock rate to cut execution time by 30% while CPI increases 20% [8 marks]**\n\nCPU time is:\n\n$$T = \\frac{I \\times CPI}{f} \\quad\\Rightarrow\\quad f = \\frac{I \\times CPI}{T}$$\n\nWe want `T_new = T − 0.30T = 0.70T` and `CPI_new = 1.20 CPI`, with the same instruction count `I`:\n\n$$f_{\\text{new}} = \\frac{I \\times (1.2\\,CPI)}{0.7\\,T} = \\frac{1.2}{0.7}\\times\\frac{I \\times CPI}{T} = \\frac{1.2}{0.7}\\,f_{\\text{old}} = \\frac{12}{7}\\,f_{\\text{old}} \\approx 1.7143\\,f_{\\text{old}}$$\n\nSo each processor needs a clock rate about **1.714× (≈71.4%) higher**:\n\n- **P1:** `3 GHz × 12/7 = 36/7 ≈ 5.143 GHz`\n- **P2:** `2.5 GHz × 12/7 = 30/7 ≈ 4.286 GHz`\n- **P3:** `4 GHz × 12/7 = 48/7 ≈ 6.857 GHz`\n\nCheck for P1: new CPI = 1.5 × 1.2 = 1.8; I = 20e9; new cycles = 36e9; at 5.1429 GHz, T = 36e9 / 5.1429e9 = 7 s = 0.7 × 10 s. ✓ (P2: 25e9 × 1.2 = 30e9 cycles; 30e9 / 4.2857e9 = 7 s. P3: 18.18e9 × 2.64 = 48e9 cycles; 48e9 / 6.857e9 = 7 s.)\n\n**Answer:** (a) fastest P2 (2.5 GIPS), slowest P3 (1.818 GIPS); (b) P1 30e9 cycles/20e9 instructions, P2 25e9/25e9, P3 40e9/18.18e9; (c) multiply the clock by 12/7 ≈ 1.714 → P1 ≈ 5.143 GHz, P2 ≈ 4.286 GHz, P3 ≈ 6.857 GHz.",
     "markingScheme": [
-      { "criterion": "(a) Correctly computes instructions/s = clock/CPI for P1 = 2.0e9, P2 = 2.5e9, P3 = 1.818e9, and identifies P2 as fastest and P3 as slowest with justification.", "marks": 8 },
-      { "criterion": "(b) Correct cycles (P1 30e9, P2 25e9, P3 40e9) and instructions (P1 20e9, P2 25e9, P3 18.18e9) for 10 s execution.", "marks": 8 },
-      { "criterion": "(c) Derives f_new = f_old × (1.2/0.7) = (12/7) f_old ≈ 1.714 f_old from T = I × CPI / f.", "marks": 4 },
-      { "criterion": "(c) Computes the new clock rates: P1 ≈ 5.143 GHz, P2 ≈ 4.286 GHz, P3 ≈ 6.857 GHz.", "marks": 4 }
+      {
+        "criterion": "(a) Correctly computes instructions/s = clock/CPI for P1 = 2.0e9, P2 = 2.5e9, P3 = 1.818e9, and identifies P2 as fastest and P3 as slowest with justification.",
+        "marks": 8
+      },
+      {
+        "criterion": "(b) Correct cycles (P1 30e9, P2 25e9, P3 40e9) and instructions (P1 20e9, P2 25e9, P3 18.18e9) for 10 s execution.",
+        "marks": 8
+      },
+      {
+        "criterion": "(c) Derives f_new = f_old × (1.2/0.7) = (12/7) f_old ≈ 1.714 f_old from T = I × CPI / f.",
+        "marks": 4
+      },
+      {
+        "criterion": "(c) Computes the new clock rates: P1 ≈ 5.143 GHz, P2 ≈ 4.286 GHz, P3 ≈ 6.857 GHz.",
+        "marks": 4
+      }
     ],
     "commonMistakes": [
       "Choosing P3 as fastest because it has the highest clock rate, ignoring CPI; performance rate is clock/CPI.",
@@ -580,7 +901,14 @@
       "examRef": "final-2017",
       "examQuestion": "Q3"
     },
-    "concepts": ["instructions per second", "CPI", "clock rate", "CPU time equation", "cycles", "throughput"],
+    "concepts": [
+      "instructions per second",
+      "CPI",
+      "clock rate",
+      "CPU time equation",
+      "cycles",
+      "throughput"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"
@@ -590,7 +918,10 @@
     "subjectId": "coa",
     "chapterId": "ch5",
     "sectionId": "5.1",
-    "topics": ["locality", "concepts"],
+    "topics": [
+      "locality",
+      "concepts"
+    ],
     "difficulty": "medium",
     "marks": 8,
     "type": "essay",
@@ -598,10 +929,22 @@
     "explanation": "Present two C versions of the same matrix-sum task: Version 1 walks the matrix column by column (poor spatial locality), Version 2 walks rows/uses cache-friendly access (good spatial locality) and optionally blocking/pointer traversal. Explain spatial and temporal locality, cache lines and row-major layout, and how reducing misses reduces stall cycles and improves performance.",
     "modelAnswer": "**Two C versions (same matrix, different locality behaviour)**\n\n```c\n#define N 1024\nstatic int a[N][N];\n\n/* Version 1 — cache-unfriendly: walk down columns (stride N ints) */\nlong sum_bad(void) {\n    long s = 0;\n    for (int j = 0; j < N; j++)          /* outer loop over columns */\n        for (int i = 0; i < N; i++)      /* inner loop over rows */\n            s += a[i][j];                /* stride = N*4 = 4096 bytes */\n    return s;\n}\n\n/* Version 2 — cache-friendly: walk along rows (stride 1 int) */\nlong sum_good(void) {\n    long s = 0;\n    for (int i = 0; i < N; i++)          /* outer loop over rows */\n        for (int j = 0; j < N; j++)      /* inner loop over columns */\n            s += a[i][j];                /* stride = 4 bytes, contiguous */\n    return s;\n}\n```\n\n**Concept(s) used: memory hierarchy locality (spatial and temporal)**\n\n- **Spatial locality:** C stores a 2D array in **row-major order**, so `a[i][0], a[i][1], ...` are consecutive 4-byte words. In **Version 2**, the inner loop accesses memory sequentially; a 64-byte cache block (16 `int`s) fetched on a miss serves the next 15 accesses, so the miss rate is about 1/16 and sequential access also triggers hardware prefetching. In **Version 1**, consecutive accesses are `N × 4 = 4096` bytes apart: every access is likely to miss in a new cache block, and because 4096 is a power of two, many addresses also map to the same cache set (conflict misses). Even though both versions perform exactly `N²` additions, Version 1 pays a cache miss on almost every iteration.\n- **Temporal locality:** the accumulator `s` and loop indices are reused every iteration (kept in registers by the compiler); a further optimization is **loop blocking/tiling**, which processes small sub-blocks that stay cached and are reused before eviction, exploiting temporal locality as well. Pointer-based traversal (`int *p = &a[0][0]; ... *p++`) applies the same sequential-access idea with simpler address arithmetic (strength reduction).\n- **Effect on the program:** Version 2 avoids most memory-stall cycles, so despite identical instruction-level work it typically runs several times faster (often 5–15× on large matrices). The course concept — designing data access patterns to match the cache (locality, row-major layout, blocking) — directly improves performance without changing the algorithm's asymptotic complexity.\n\n**Summary:** Version 1 (column traversal) has poor spatial locality → high miss rate and many stall cycles; Version 2 (row traversal / tiled pointer traversal) exploits spatial (and temporal) locality → high hit rate, prefetching, and much lower execution time.",
     "markingScheme": [
-      { "criterion": "Version 1 program is correct C/C++ and demonstrates a cache-unfriendly pattern (e.g. column-major/stride traversal).", "marks": 2 },
-      { "criterion": "Version 2 program is correct C/C++ performing the same work with a cache-friendly pattern (e.g. row-major traversal, blocking, or pointer/loop optimization).", "marks": 2 },
-      { "criterion": "Explains the course concept(s) accurately with reference to the code (spatial/temporal locality, cache block reuse, row-major layout, stride).", "marks": 2 },
-      { "criterion": "Explains how the concept affects the program (fewer cache misses / memory stall cycles, faster execution, same asymptotic work).", "marks": 2 }
+      {
+        "criterion": "Version 1 program is correct C/C++ and demonstrates a cache-unfriendly pattern (e.g. column-major/stride traversal).",
+        "marks": 2
+      },
+      {
+        "criterion": "Version 2 program is correct C/C++ performing the same work with a cache-friendly pattern (e.g. row-major traversal, blocking, or pointer/loop optimization).",
+        "marks": 2
+      },
+      {
+        "criterion": "Explains the course concept(s) accurately with reference to the code (spatial/temporal locality, cache block reuse, row-major layout, stride).",
+        "marks": 2
+      },
+      {
+        "criterion": "Explains how the concept affects the program (fewer cache misses / memory stall cycles, faster execution, same asymptotic work).",
+        "marks": 2
+      }
     ],
     "commonMistakes": [
       "Writing two versions that do different work or differ only cosmetically (e.g. variable renaming) without changing memory-access pattern.",
@@ -616,7 +959,15 @@
       "examRef": "final-2017",
       "examQuestion": "Q4"
     },
-    "concepts": ["spatial locality", "temporal locality", "cache line", "row-major layout", "loop interchange", "loop blocking", "pointer traversal"],
+    "concepts": [
+      "spatial locality",
+      "temporal locality",
+      "cache line",
+      "row-major layout",
+      "loop interchange",
+      "loop blocking",
+      "pointer traversal"
+    ],
     "status": "verified",
     "createdAt": "2026-12-28T00:00:00Z",
     "updatedAt": "2026-12-28T00:00:00Z"

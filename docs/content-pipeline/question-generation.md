@@ -112,12 +112,19 @@ Implemented in `web/src/lib/mocks.ts` (+ `web/src/lib/seed.ts`):
 2. **Deterministic PRNG:** `mulberry32(hashSeed("<seed>|<templateId>|<scopeKind>|<scopeId>"))`
    where `hashSeed` is FNV-1a 32-bit. Same seed + template + scope + bank version → identical
    paper and order.
-3. **Per-slot tiers** (first non-empty tier wins, uniform pick from it; used ids excluded):
-   1. essay, marks ≥ 5, topic overlap with slot topics;
-   2. essay, topic overlap;
-   3. any question, topic overlap;
-   4. any essay ≥ 5 marks;
-   5. remaining pool sorted by marks desc, id asc.
+3. **Per-slot selection** (used ids excluded; deterministic seeded shuffle):
+   - **Objective slots** (`kind: "mcq" | "true_false"`, `count: N`): pick N type-matched
+     questions overlapping the slot topics. The OS template uses two such slots
+     (20 T/F + 20 MCQ/complete = 20 objective marks, matching the syllabus's 15–20).
+   - **Essay slots** (default, one question each), first non-empty tier wins:
+     1. essay, marks ≥ 5, topic overlap with slot topics;
+     2. essay, topic overlap;
+     3. any question, topic overlap;
+     4. any essay ≥ 5 marks;
+     5. remaining pool sorted by marks desc, id asc.
+   The CAO template is six essay-only theme slots (its real finals are all-essay); the OS
+   template is 2 objective slots + 6 essay theme slots (its real finals mix objectives and
+   written problems). The per-subject `exam-structure.json` records the paper each mirrors.
 4. **Output:** `MockPaper { templateId, seed, slots[{label, topics, questionId, fallback}],
    questionIds, totalMarks, missingSlots }`. Slots filled below tier 1 are marked
    `fallback` and the UI/preview warns.

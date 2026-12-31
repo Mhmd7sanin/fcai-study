@@ -269,7 +269,7 @@
     "correctOptionIds": [
       "a"
     ],
-    "explanation": "All R-format instructions have opcode 0; with rs = 9 ($t1), rt = 10 ($t2), rd = 8 ($t0), shamt = 0, and funct = 32 for add, the fields concatenate to 000000 01001 01010 01000 00000 100000 = 0x012A4020. Option (d) swaps rs and rt, (c) uses funct = 0, and (b) sets shamt = 1.",
+    "explanation": "All R-format instructions have opcode 0; with rs = 9 ($t1), rt = 10 ($t2), rd = 8 ($t0), shamt = 0, and funct = 32 for add, the fields concatenate to 000000 01001 01010 01000 00000 100000 = 0x012A4020. Option (d) swaps rs and rt, (c) uses funct = 0, and (b) sets shamt = 1.\n\n```bits\ntitle: add $t0,$t1,$t2 = 0x012A4020\nop:6:000000|rs:5:01001|rt:5:01010|rd:5:01000|shamt:5:00000|funct:6:100000\n```\n",
     "source": {
       "type": "textbook",
       "section": "§2.5",
@@ -317,7 +317,7 @@
     "correctOptionIds": [
       "a"
     ],
-    "explanation": "`lw` is I-format with opcode 35 (100011), rs = 9 for $t1, rt = 8 for $t0, and immediate 4. Concatenating these fields gives 100011 01001 01000 0000000000000100 = 0x8D280004. Opcode 43 (0xAD) is `sw`, and 0x8D280040 encodes an offset of 64.",
+    "explanation": "`lw` is I-format with opcode 35 (100011), rs = 9 for $t1, rt = 8 for $t0, and immediate 4. Concatenating these fields gives 100011 01001 01000 0000000000000100 = 0x8D280004. Opcode 43 (0xAD) is `sw`, and 0x8D280040 encodes an offset of 64.\n\n```bits\ntitle: lw $t0, 4($t1) = 0x8D280004\nop:6:100011|rs:5:01001|rt:5:01000|immediate:16:0000000000000100\n```\n",
     "source": {
       "type": "textbook",
       "section": "§2.5",
@@ -379,7 +379,7 @@
       "d": "Incorrect. rd is the destination register, while rs and rt are the two source registers of an R-format operation.",
       "e": "Incorrect. beq is I-format: opcode, rs, rt, and a 16-bit PC-relative offset; it has no rd, shamt, or funct fields."
     },
-    "explanation": "MIPS instructions are fixed at 32 bits. R-format encodes three registers (rs, rt, rd), a shift amount, and a function code; I-format replaces rd/shamt/funct with a single 16-bit immediate and is used by addi, loads, stores, and conditional branches.",
+    "explanation": "MIPS instructions are fixed at 32 bits. R-format encodes three registers (rs, rt, rd), a shift amount, and a function code; I-format replaces rd/shamt/funct with a single 16-bit immediate and is used by addi, loads, stores, and conditional branches.\n\n```visual\ncoa-mips-formats\n```\n",
     "source": {
       "type": "textbook",
       "section": "§2.5",
@@ -440,7 +440,7 @@
       "Counting the branch displacement in bytes and placing -8 in the immediate field instead of dividing by 4 to get words.",
       "Swapping the rs and rt fields when assembling the I-format instructions."
     ],
-    "explanation": "I-format instructions combine a 6-bit opcode, two 5-bit register fields, and a 16-bit immediate. For addi the immediate is -1 (0xFFFF), while for bne it is a PC-relative word offset computed from the next instruction's address.",
+    "explanation": "I-format instructions combine a 6-bit opcode, two 5-bit register fields, and a 16-bit immediate. For addi the immediate is -1 (0xFFFF), while for bne it is a PC-relative word offset computed from the next instruction's address.\n\n```visual\ncoa-mips-formats\n```\n",
     "source": {
       "type": "textbook",
       "section": "§2.5",

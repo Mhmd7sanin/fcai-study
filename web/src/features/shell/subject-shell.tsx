@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -23,6 +23,9 @@ export function SubjectShell({
   const pathname = usePathname();
   const path = normalizePath(pathname);
   const [open, setOpen] = useState(false);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setOpen(false);
@@ -30,14 +33,44 @@ export function SubjectShell({
 
   useEffect(() => {
     if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    closeButtonRef.current?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+
+      const panel = drawerRef.current;
+      if (!panel) return;
+      const focusable = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => element.getClientRects().length > 0);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (!first || !last) {
+        e.preventDefault();
+        panel.focus();
+      } else if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
+      if (openerRef.current?.isConnected) openerRef.current.focus();
     };
   }, [open]);
 
@@ -59,7 +92,10 @@ export function SubjectShell({
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
               type="button"
-              onClick={() => setOpen(true)}
+              onClick={(event) => {
+                openerRef.current = event.currentTarget;
+                setOpen(true);
+              }}
               aria-label="Open subject navigation"
               aria-expanded={open}
               aria-controls="subject-drawer"
@@ -103,8 +139,13 @@ export function SubjectShell({
             className="absolute inset-0 cursor-default bg-ink/40"
             onClick={() => setOpen(false)}
           />
-          <div className="sidebar-scroll absolute inset-y-0 left-0 w-[300px] max-w-[86vw] overflow-y-auto border-r border-sidebar-border bg-sidebar shadow-lg">
+          <div
+            ref={drawerRef}
+            tabIndex={-1}
+            className="sidebar-scroll absolute inset-y-0 left-0 w-[300px] max-w-[86vw] overflow-y-auto border-r border-sidebar-border bg-sidebar shadow-lg"
+          >
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close navigation"

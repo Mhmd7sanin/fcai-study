@@ -1,0 +1,382 @@
+{
+  "subjectId": "os",
+  "categories": [
+    {
+      "id": "textbook",
+      "title": "Textbook",
+      "description": "The primary knowledge source for the course."
+    },
+    {
+      "id": "lecture",
+      "title": "Lecture slides",
+      "description": "Prof. Khaled Wassif's chapter slides (Operating System Concepts, 9th ed.)."
+    },
+    {
+      "id": "lab",
+      "title": "Labs",
+      "description": "Practical Linux, thread, synchronization, scheduling and memory labs."
+    },
+    {
+      "id": "past-exam",
+      "title": "Past exams",
+      "description": "Original midterm and final papers, model solutions, untouched."
+    },
+    {
+      "id": "schedule",
+      "title": "Exam schedule",
+      "description": "The official faculty schedule."
+    },
+    {
+      "id": "syllabus",
+      "title": "Syllabus",
+      "description": "The announced exam scope and exam format."
+    }
+  ],
+  "materials": [
+    {
+      "id": "textbook",
+      "title": "Operating System Concepts",
+      "subtitle": "Silberschatz, Galvin & Gagne · 9th edition (2012)",
+      "category": "textbook",
+      "kind": "pdf",
+      "code": "BOOK",
+      "sourceFile": "Book/Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "url": "/content/os/originals/textbook.pdf",
+      "pageCount": 944,
+      "description": "Primary knowledge source. Syllabus chapters: 1, 2 (except 2.8–2.9), 3, 5 (to 5.7), 6 (6.1–6.3, 6.5, 6.8), 8 (to 8.6), 9 (to 9.6).",
+      "chapterIds": [
+        "ch1",
+        "ch2",
+        "ch3",
+        "ch5",
+        "ch6",
+        "ch8",
+        "ch9"
+      ]
+    },
+    {
+      "id": "lec-01",
+      "title": "Chapter 1 — Introduction",
+      "category": "lecture",
+      "kind": "pdf",
+      "code": "LEC 01",
+      "sourceFile": "chapters/Chapter 1 - Introduction (1).pdf",
+      "url": "/content/os/originals/lectures/lecture-01.pdf",
+      "pageCount": 58,
+      "lectureId": "lec-01",
+      "chapterId": "ch1",
+      "description": "What operating systems do, computer-system organization and architecture, OS operations, resource management, protection and security, computing environments, open-source OSes.",
+      "instructor": "Prof. Khaled Wassif"
+    },
+    {
+      "id": "lec-02",
+      "title": "Chapter 2 — Operating-System Structures",
+      "category": "lecture",
+      "kind": "pdf",
+      "code": "LEC 02",
+      "sourceFile": "chapters/Chapter 2 - OS Structures (1).pdf",
+      "url": "/content/os/originals/lectures/lecture-02.pdf",
+      "pageCount": 51,
+      "lectureId": "lec-02",
+      "chapterId": "ch2",
+      "description": "OS services, user interfaces (CLI/GUI), system calls and their types, system programs, OS design and implementation, structures (monolithic, layered, microkernel, modules), system boot.",
+      "instructor": "Prof. Khaled Wassif"
+    },
+    {
+      "id": "lec-03",
+      "title": "Chapter 3 — Processes",
+      "category": "lecture",
+      "kind": "pdf",
+      "code": "LEC 03",
+      "sourceFile": "chapters/Chapter 3 - Processes (1).pdf",
+      "url": "/content/os/originals/lectures/lecture-03.pdf",
+      "pageCount": 51,
+      "lectureId": "lec-03",
+      "chapterId": "ch3",
+      "description": "Process concept and states, PCB, scheduling queues and schedulers, context switch, operations on processes (fork/exec/wait/exit), IPC (shared memory, message passing, pipes, sockets, RPC).",
+      "instructor": "Prof. Khaled Wassif"
+    },
+    {
+      "id": "lec-04",
+      "title": "Chapter 5 — Process Synchronization",
+      "category": "lecture",
+      "kind": "pdf",
+      "code": "LEC 04",
+      "sourceFile": "chapters/Chapter 5 - Process Synchronization (1).pdf",
+      "url": "/content/os/originals/lectures/lecture-04.pdf",
+      "pageCount": 39,
+      "lectureId": "lec-04",
+      "chapterId": "ch5",
+      "description": "Race conditions and the critical-section problem, Peterson's solution, hardware synchronization, mutex locks, semaphores, classic problems (bounded buffer, readers-writers, dining philosophers).",
+      "instructor": "Prof. Khaled Wassif"
+    },
+    {
+      "id": "lec-05",
+      "title": "Chapter 6 — CPU Scheduling",
+      "category": "lecture",
+      "kind": "pdf",
+      "code": "LEC 05",
+      "sourceFile": "chapters/Chapter 6 - CPU Scheduling (1).pdf",
+      "url": "/content/os/originals/lectures/lecture-05.pdf",
+      "pageCount": 45,
+      "lectureId": "lec-05",
+      "chapterId": "ch6",
+      "description": "CPU–I/O burst cycle, CPU scheduler and dispatcher, scheduling criteria, FCFS, SJF/SRTF, priority, round robin, multilevel queues, multi-processor scheduling and algorithm evaluation.",
+      "instructor": "Prof. Khaled Wassif"
+    },
+    {
+      "id": "lec-06",
+      "title": "Chapter 8 — Main Memory",
+      "category": "lecture",
+      "kind": "pdf",
+      "code": "LEC 06",
+      "sourceFile": "chapters/Chapter 8 - Main Memory.pdf",
+      "url": "/content/os/originals/lectures/lecture-06.pdf",
+      "pageCount": 62,
+      "lectureId": "lec-06",
+      "chapterId": "ch8",
+      "description": "Address binding, logical vs physical addresses, MMU, base/limit registers, swapping, contiguous allocation (first/best/worst-fit), fragmentation, segmentation, paging, TLB and page-table structures.",
+      "instructor": "Prof. Khaled Wassif"
+    },
+    {
+      "id": "lec-07",
+      "title": "Chapter 9 — Virtual Memory",
+      "category": "lecture",
+      "kind": "pdf",
+      "code": "LEC 07",
+      "sourceFile": "chapters/Chapter 9 - Virtual Memory.pdf",
+      "url": "/content/os/originals/lectures/lecture-07.pdf",
+      "pageCount": 57,
+      "lectureId": "lec-07",
+      "chapterId": "ch9",
+      "description": "Demand paging and page faults, copy-on-write, page replacement (FIFO, optimal, LRU, second chance, LFU/MFU, buffering), frame allocation, thrashing and the working-set model.",
+      "instructor": "Prof. Khaled Wassif"
+    },
+    {
+      "id": "lab-1",
+      "title": "Lab 1 — Intro to OS & Linux Commands",
+      "category": "lab",
+      "kind": "pdf",
+      "code": "LAB 01",
+      "sourceFile": "labs/Lab 1 - Intro to OS & Linux Commands (1).pdf",
+      "url": "/content/os/originals/labs/lab-1.pdf",
+      "pageCount": 6,
+      "description": "What an operating system is, Linux file system and the essential command-line commands."
+    },
+    {
+      "id": "lab-2",
+      "title": "Lab 2 — Threads",
+      "category": "lab",
+      "kind": "pdf",
+      "code": "LAB 02",
+      "sourceFile": "labs/Lab 2 - Threads (1).pdf",
+      "url": "/content/os/originals/labs/lab-2.pdf",
+      "pageCount": 7,
+      "description": "Processes vs threads, POSIX threads (pthreads): create, join, shared data and multithreaded C programs."
+    },
+    {
+      "id": "lab-3",
+      "title": "Lab 3 — Synchronization",
+      "category": "lab",
+      "kind": "pdf",
+      "code": "LAB 03",
+      "sourceFile": "labs/Lab 3 - Synchronization (1).pdf",
+      "url": "/content/os/originals/labs/lab-3.pdf",
+      "pageCount": 9,
+      "description": "Critical sections, race conditions, mutex locks and semaphores with pthreads lab exercises."
+    },
+    {
+      "id": "lab-4",
+      "title": "Lab 4 — CPU Scheduling",
+      "category": "lab",
+      "kind": "pdf",
+      "code": "LAB 04",
+      "sourceFile": "labs/Lab 4 - CPU Scheduling (1).pdf",
+      "url": "/content/os/originals/labs/lab-4.pdf",
+      "pageCount": 7,
+      "description": "Process scheduling basics and worked FCFS/SJF/RR calculations."
+    },
+    {
+      "id": "lab-5",
+      "title": "Lab 5 — Memory Management",
+      "category": "lab",
+      "kind": "pdf",
+      "code": "LAB 05",
+      "sourceFile": "labs/Lab 5 - Memory Management.pdf",
+      "url": "/content/os/originals/labs/lab-5.pdf",
+      "pageCount": 13,
+      "description": "Memory management: contiguous allocation, first-fit/best-fit/worst-fit and paging worked exercises."
+    },
+    {
+      "id": "lab-6",
+      "title": "Lab 6 — Memory Management (Paging)",
+      "category": "lab",
+      "kind": "pdf",
+      "code": "LAB 06",
+      "sourceFile": "labs/Lab 6 - Memory Management.pdf",
+      "url": "/content/os/originals/labs/lab-6.pdf",
+      "pageCount": 61,
+      "description": "Paging, page-table translation and page replacement practice (61 slides)."
+    },
+    {
+      "id": "midterm-2019",
+      "title": "Midterm 2019",
+      "subtitle": "24 March 2019 · BCS241 · 60 minutes",
+      "category": "past-exam",
+      "kind": "pdf",
+      "code": "MT 2019",
+      "sourceFile": "exams/midterm/Midterm 2019.pdf",
+      "url": "/content/os/originals/exams/midterm-2019.pdf",
+      "pageCount": 1,
+      "examRef": "midterm-2019",
+      "description": "True/False (10), three parameter-passing methods, multiprocessor types and advantages, semaphore code and readers-writers."
+    },
+    {
+      "id": "midterm-2019-solution",
+      "title": "Midterm 2019 — Model Answers",
+      "subtitle": "Official answers (CAI, 24 March 2019)",
+      "category": "past-exam",
+      "kind": "pdf",
+      "code": "MT 2019 · SOL",
+      "sourceFile": "exams/midterm/solutions/6- Midterm 2019 - Answers.pdf",
+      "url": "/content/os/originals/exams/midterm-2019-solution.pdf",
+      "pageCount": 3,
+      "description": "Official answer key for Midterm 2019 (T/F grades and model answers for Q2–Q4)."
+    },
+    {
+      "id": "midterm-2019b",
+      "title": "Midterm 2019 — Second Version",
+      "subtitle": "19 November 2019 · 60 minutes",
+      "category": "past-exam",
+      "kind": "pdf",
+      "code": "MT 2019 · V2",
+      "sourceFile": "exams/midterm/Midterm 2019 (Second Version).pdf",
+      "url": "/content/os/originals/exams/midterm-2019-second-version.pdf",
+      "pageCount": 2,
+      "examRef": "midterm-2019b",
+      "description": "Storage hierarchy completion, True/False (6), parameter passing, mechanism vs policy, process states, zombie/orphan, critical-section requirements, fork tree."
+    },
+    {
+      "id": "midterm-2019b-solution",
+      "title": "Midterm 2019 Second Version — Model Answers",
+      "subtitle": "Official answers (19 November 2019)",
+      "category": "past-exam",
+      "kind": "pdf",
+      "code": "MT 2019 V2 · SOL",
+      "sourceFile": "exams/midterm/solutions/7- Midterm 2019 (Second Version) - Answers.pdf",
+      "url": "/content/os/originals/exams/midterm-2019b-solution.pdf",
+      "pageCount": 2,
+      "description": "Official answer key for the second Midterm 2019 version."
+    },
+    {
+      "id": "midterm-2021",
+      "title": "Midterm 2021",
+      "category": "past-exam",
+      "kind": "pdf",
+      "code": "MT 2021",
+      "sourceFile": "exams/midterm/Midterm 2021.pdf",
+      "url": "/content/os/originals/exams/midterm-2021.pdf",
+      "pageCount": 3,
+      "examRef": "midterm-2021",
+      "description": "Fourteen MCQs plus term-pair differences, parameter passing and semaphore/readers-writers questions."
+    },
+    {
+      "id": "midterm-2021-solution",
+      "title": "Midterm 2021 — Model Answers",
+      "subtitle": "Official answers",
+      "category": "past-exam",
+      "kind": "pdf",
+      "code": "MT 2021 · SOL",
+      "sourceFile": "exams/midterm/solutions/8- Midterm 2021 - Answers.pdf",
+      "url": "/content/os/originals/exams/midterm-2021-solution.pdf",
+      "pageCount": 3,
+      "description": "Official answer key for Midterm 2021."
+    },
+    {
+      "id": "midterm-2022",
+      "title": "Midterm 2022",
+      "category": "past-exam",
+      "kind": "pdf",
+      "code": "MT 2022",
+      "sourceFile": "exams/midterm/Midterm 2022.pdf",
+      "url": "/content/os/originals/exams/midterm-2022.pdf",
+      "pageCount": 2,
+      "examRef": "midterm-2022",
+      "description": "True/False (8), complete-the-statement (4), definitions, IPC models, and a multi-part readers-writers problem with shared code."
+    },
+    {
+      "id": "midterm-2022-solution",
+      "title": "Midterm 2022 — Model Answers",
+      "subtitle": "Official answers (scanned)",
+      "category": "past-exam",
+      "kind": "pdf",
+      "code": "MT 2022 · SOL",
+      "sourceFile": "exams/midterm/solutions/9- Midterm 2022 - Answers.pdf",
+      "url": "/content/os/originals/exams/midterm-2022-solution.pdf",
+      "pageCount": 7,
+      "description": "Official answer key for Midterm 2022 (scanned pages)."
+    },
+    {
+      "id": "midterm-2026",
+      "title": "Midterm 2026",
+      "subtitle": "Fall 2026 · our midterm",
+      "category": "past-exam",
+      "kind": "pdf",
+      "code": "MT 2026",
+      "sourceFile": "exams/midterm/Midterm 2026.pdf",
+      "url": "/content/os/originals/exams/midterm-2026.pdf",
+      "pageCount": 2,
+      "examRef": "midterm-2026",
+      "description": "True/False (10), process states, Peterson's solution, and an SRTF average turnaround/waiting-time problem."
+    },
+    {
+      "id": "final-2023",
+      "title": "Final 2023",
+      "subtitle": "8 January 2024 · 60 marks · 2 hours",
+      "category": "past-exam",
+      "kind": "pdf",
+      "code": "FINAL 2023",
+      "sourceFile": "exams/final/9- Final 2023.pdf",
+      "url": "/content/os/originals/exams/final-2023.pdf",
+      "pageCount": 8,
+      "examRef": "final-2023",
+      "description": "30 True/False (15 marks), 30 MCQs (15 marks), 10 problem MCQs on scheduling/paging/page replacement (15 marks), system-call essay (6), address-translation drawings (9)."
+    },
+    {
+      "id": "final-2024",
+      "title": "Final 2024",
+      "subtitle": "9 January 2025 · 60 marks · 2 hours",
+      "category": "past-exam",
+      "kind": "pdf",
+      "code": "FINAL 2024",
+      "sourceFile": "exams/final/10- Final 2024 (1).pdf",
+      "url": "/content/os/originals/exams/final-2024.pdf",
+      "pageCount": 10,
+      "examRef": "final-2024",
+      "description": "60 MCQs (30 marks) and four essay problems (30 marks): algorithm-evaluation methods, address-translation drawings, RR calculation, page-replacement reference string."
+    },
+    {
+      "id": "exam-schedule",
+      "title": "Final Exams Schedule — Fall 2026/2027",
+      "subtitle": "General Programs · V1",
+      "category": "schedule",
+      "kind": "pdf",
+      "code": "SCHEDULE",
+      "sourceFile": "Final Exams Schedule General Programs - Fall 2026-2027 - V1.pdf",
+      "url": "/content/os/originals/exam-schedule.pdf",
+      "pageCount": 1,
+      "description": "CS341 Operating Systems — Saturday 2/Jan/27, 9:00–11:00 slot."
+    },
+    {
+      "id": "syllabus",
+      "title": "Exam syllabus",
+      "subtitle": "Exam syllabus.txt",
+      "category": "syllabus",
+      "kind": "text",
+      "code": "SCOPE",
+      "sourceFile": "Exam syllabus.txt",
+      "text": "Chapter 1 (Introduction): what is an Operating System, Computer System structure, what operating systems do, interrupts, interrupt handling, storage structure, caching, i/o, computer system architecture, multiprogramming, multitasking, operating system operations, process management, memory management, storage management, protection and security, computing environment, open source\n\nChapter 2 (Operating System Structures): Operating system services, cli, GUI, system calls, types of system calls, system programs, os design and implementation, os system structure, modules, system boot\n\nChapter 3 (Processes): process concept, process state, pcb, process scheduling, schedulers, context switch, process operations, interprocess communication, producer-consumer problem, bounded buffer, synchronization, buffering, sockets, remote procedure calls, pipes\n\nChapter 5 (Process Synchronization): Producer, consumer, race condition, critical section problem, Peterson's solution, synchronization hardware, mutex locks, semaphores, deadlock and starvation, bounded-buffer problem, readers-writers problem, dining-philosophers problem\n\nChapter 6 (CPU Scheduling): basic concepts, cpu scheduler, dispatcher, scheduling criteria, fcfs scheduling, sjf scheduling, srtf, priority scheduling, rr, multilevel queue, multiple processor scheduling, algorithm evaluation, queueing models, simulations\n\nChapter 8 (Main Memory): Base and Limit Registers, Address Binding, logical vs physical address space, memory management unit, dynamic relocation, dynamic linking, swapping, contiguous allocation, dynamic storage-allocation problem: first-fit, best-fit, worst-fit, fragmentation, segmentation, paging, effective access time, memory protection, shared pages, hashed page tables, inverted page tables\n\nChapter 9 (Virtual Memory): demand paging, page fault, copy on write, page replacement, fifo algorithm, optimal algorithm, lru algorithm, second chance algorithm, lfu and mfu algorithms, page buffering algorithms, allocation of frames: fixed, priority, global vs local, thrashing, working set model, page fault frequency\n\nExam format: The exam follows the same type of questions as the midterm (2026, our midterm). Question types may include complete, MCQ, problems, and pseudocode for Chapter 5. MCQ, True/False, and complete questions are worth 15 to 20 degrees.",
+      "description": "The announced exam scope and format, verbatim from the course file."
+    }
+  ]
+}

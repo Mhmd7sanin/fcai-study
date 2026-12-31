@@ -333,7 +333,7 @@ export function TakeSession({ sessionId }: { sessionId: string }) {
   return (
     <div className="min-h-dvh bg-paper">
       <header className="sticky top-0 z-30 border-b border-rule bg-surface/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2 sm:gap-3 sm:px-5">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-3 py-2 sm:flex-nowrap sm:gap-3 sm:px-5">
           <Link
             href={`/subjects/${session.subjectId}/`}
             onClick={(e) => {
@@ -357,54 +357,56 @@ export function TakeSession({ sessionId }: { sessionId: string }) {
             </p>
           </div>
 
-          <div
-            className={cn(
-              "flex shrink-0 items-center gap-2 rounded-lg border px-2.5 py-1",
-              lowTime ? "border-rust/40 bg-rust-wash" : "border-rule bg-paper/70"
-            )}
-          >
-            <Clock
-              className={cn("h-3.5 w-3.5", lowTime ? "text-rust" : "text-muted-foreground")}
-              aria-hidden="true"
-            />
-            <div className="leading-none">
-              <p
-                role="timer"
-                aria-label={
-                  isSimulation
+          <div className="ml-auto flex shrink-0 items-center gap-2 max-[360px]:basis-full max-[360px]:justify-end">
+            <div
+              className={cn(
+                "flex shrink-0 items-center gap-2 rounded-lg border px-2.5 py-1",
+                lowTime ? "border-rust/40 bg-rust-wash" : "border-rule bg-paper/70"
+              )}
+            >
+              <Clock
+                className={cn("h-3.5 w-3.5", lowTime ? "text-rust" : "text-muted-foreground")}
+                aria-hidden="true"
+              />
+              <div className="leading-none">
+                <p
+                  role="timer"
+                  aria-label={
+                    isSimulation
+                      ? remaining != null
+                        ? `${formatClock(remaining)} remaining`
+                        : "Countdown timer"
+                      : "Elapsed time"
+                  }
+                  className={cn(
+                    "font-mono text-[15px] font-semibold tabular-nums",
+                    lowTime ? "text-rust" : "text-ink"
+                  )}
+                >
+                  {isSimulation
                     ? remaining != null
-                      ? `${formatClock(remaining)} remaining`
-                      : "Countdown timer"
-                    : "Elapsed time"
-                }
-                className={cn(
-                  "font-mono text-[15px] font-semibold tabular-nums",
-                  lowTime ? "text-rust" : "text-ink"
-                )}
-              >
-                {isSimulation
-                  ? remaining != null
-                    ? formatClock(remaining)
-                    : "--:--"
-                  : formatClock(elapsed)}
-              </p>
-              <p className="mt-0.5 text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
-                {isSimulation ? "remaining" : "elapsed"}
-              </p>
+                      ? formatClock(remaining)
+                      : "--:--"
+                    : formatClock(elapsed)}
+                </p>
+                <p className="mt-0.5 text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+                  {isSimulation ? "remaining" : "elapsed"}
+                </p>
+              </div>
             </div>
-          </div>
 
-          {isSimulation && (
-            <Button variant="secondary" size="sm" onClick={handlePause} aria-label="Pause attempt">
-              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden md:inline">Pause</span>
+            {isSimulation && (
+              <Button variant="secondary" size="sm" onClick={handlePause} aria-label="Pause attempt">
+                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden md:inline">Pause</span>
+              </Button>
+            )}
+            <Button size="sm" onClick={() => setConfirmSubmit(true)} disabled={submitting}>
+              <Send className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">{submitting ? "Submitting…" : "Submit"}</span>
+              <span className="sr-only sm:hidden">Submit attempt</span>
             </Button>
-          )}
-          <Button size="sm" onClick={() => setConfirmSubmit(true)} disabled={submitting}>
-            <Send className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">{submitting ? "Submitting…" : "Submit"}</span>
-            <span className="sr-only sm:hidden">Submit attempt</span>
-          </Button>
+          </div>
         </div>
       </header>
 
