@@ -11,6 +11,7 @@ import { Markdown } from "@/components/ui/markdown";
 import { cn, formatClock } from "@/lib/utils";
 import { OptionList } from "./option-list";
 import { EssayResponse } from "./essay-response";
+import { ReportIssueControl } from "@/components/report/report-issue-control";
 
 export interface QuestionCardProps {
   question: Question;
@@ -58,7 +59,7 @@ export function QuestionCard({
             <Badge tone="gold">suggested ~{question.timeLimitMinutes} min</Badge>
           ) : null}
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-end gap-2">
           {timeOnQuestionMs != null && timeOnQuestionMs > 0 && (
             <span
               className="font-mono text-[11px] tabular-nums text-muted-foreground"
@@ -67,6 +68,7 @@ export function QuestionCard({
               {formatClock(timeOnQuestionMs)}
             </span>
           )}
+          <ReportIssueControl question={question} variant="button" />
           {onToggleFlag && (
             <button
               type="button"

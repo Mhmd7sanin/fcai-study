@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Markdown } from "@/components/ui/markdown";
 import { cn, formatClock } from "@/lib/utils";
 import { Explanation } from "@/features/engine/option-list";
+import { ReportIssueControl } from "@/components/report/report-issue-control";
 
 const STATUS_LABEL: Record<AnswerStatus, string> = {
   correct: "Correct",
@@ -120,6 +121,7 @@ export function QuestionReview({
         >
           <Bookmark className={cn("h-3.5 w-3.5", saved && "fill-current")} aria-hidden="true" />
         </button>
+        <ReportIssueControl question={question} />
       </div>
 
       <div className="px-4 py-4 sm:px-5 sm:py-5">
