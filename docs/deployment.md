@@ -69,6 +69,32 @@ uploads `./out`.
   `wrangler deploy` had no assets directory. Set the Build command as above;
   the committed `wrangler.json` fixes the assets path.
 
+## Path D — Cloudflare Pages (clean free URL: `fcai-study.pages.dev`)
+
+Workers URLs look like `fcai-study.<account-subdomain>.workers.dev` (the account
+subdomain cannot be removed per-Worker). For a static export, **Pages** gives a
+clean project-only domain.
+
+Dashboard → **Workers & Pages → Create → Pages → Connect to Git** → this repo:
+
+| Setting | Value |
+|---|---|
+| Root directory | `web` |
+| Framework preset | None |
+| Build command | `npm run build` |
+| Build output directory | `out` |
+| Environment variable | `NODE_VERSION` = `22` (or rely on `web/.nvmrc`) |
+
+Deploy → the site is live at `https://<project-name>.pages.dev` (use
+`fcai-study` as the project name; if taken, try `fcai-study-eg`, `fcai-study-app`).
+`web/public/_headers` is applied automatically. The same Google-Form report
+flow works on the Pages domain. The Workers project can be deleted once Pages
+is verified.
+
+A custom domain (`fcai-study.eu.org`, a student-pack `.me`, or a paid
+`fcai-study.dev`) is attached in **Pages → Custom domains** (or the Worker
+**Domains** tab) after the domain's DNS is in a Cloudflare zone.
+
 ## Path A — Like the reference: Dokploy on a VPS + Cloudflare (recommended)
 
 1. **Prepare a VPS** (any provider; Ubuntu 22.04/24.04, ports 22/80/443 open).
