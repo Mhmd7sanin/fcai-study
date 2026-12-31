@@ -1,0 +1,7 @@
+# Cloudflare static-asset redirects (copied to out/_redirects).
+# The OS process-states and paging/TLB players were removed 2026-12-31;
+# send any old links to the OS visualizer gallery.
+/subjects/os/visualizers/os-paging /subjects/os/visualizers/ 301
+/subjects/os/visualizers/os-paging/ /subjects/os/visualizers/ 301
+/subjects/os/visualizers/os-process-states /subjects/os/visualizers/ 301
+/subjects/os/visualizers/os-process-states/ /subjects/os/visualizers/ 301

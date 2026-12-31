@@ -9,6 +9,10 @@ export function generateStaticParams() {
   return VISUALIZERS.map((v) => ({ id: v.subjectId, vizId: v.id }));
 }
 
+// Static export: any vizId not in the registry (e.g. a removed visualizer's
+// old URL) must render the 404 instead of a dev-only missing-param error.
+export const dynamicParams = false;
+
 export default async function VisualizerPage({
   params,
 }: {
