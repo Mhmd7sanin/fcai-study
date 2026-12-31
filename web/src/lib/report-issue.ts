@@ -37,6 +37,13 @@ export const REPORT_FORM_ENTRIES = {
   mockExamDetails: "2133391675",
   deviceInfo: "2028731541",
   timestamp: "1290251978",
+  /**
+   * Dedicated visualizer context field ("Pre-filled: Visualizer details
+   * (Optional)"). Entry id verified against the live form with
+   * scripts/report-form/inspect-form.mjs on 2026-12-31 (form updated with
+   * the two visualizer issue types + this field).
+   */
+  visualizerDetails: "871241119",
 } as const;
 
 /** Must match the form's "Issue Type" dropdown options exactly. */
@@ -55,6 +62,19 @@ export const ISSUE_TYPES = [
 
 export type IssueType = (typeof ISSUE_TYPES)[number];
 
+/**
+ * Extra dropdown options offered only from visualizer pages. They must be
+ * added to the live form's Issue Type list by
+ * scripts/google-forms/update-form-for-visualizers.gs before deployment.
+ */
+export const VISUALIZER_ISSUE_TYPES = [
+  "Visualizer Bug (Playback/Controls/Input)",
+  "Visualizer Content Issue (Wrong Step or Explanation)",
+] as const;
+
+export type VisualizerIssueType = (typeof VISUALIZER_ISSUE_TYPES)[number];
+export const VISUALIZER_CONTENT_TYPE: VisualizerIssueType = VISUALIZER_ISSUE_TYPES[1];
+
 export const WRONG_ANSWER_TYPE: IssueType = ISSUE_TYPES[0];
 
 export const BUG_ISSUE_TYPES: ReadonlySet<string> = new Set([
@@ -63,6 +83,7 @@ export const BUG_ISSUE_TYPES: ReadonlySet<string> = new Set([
   "Other Technical Bug or Feedback",
   "Code Example Preview/Run Issue",
   "Mock Exam Generation Issue",
+  "Visualizer Bug (Playback/Controls/Input)",
 ]);
 
 export interface ReportFormConfig {
@@ -89,6 +110,21 @@ export function getReportForm(subjectId?: string): ReportFormConfig {
   return (subjectId && REPORT_FORMS[subjectId]) || DEFAULT_REPORT_FORM;
 }
 
+/** Auto-attached visualizer snapshot captured when the report button is clicked. */
+export interface VisualizerReportContext {
+  /** Registry id, e.g. "os-cpu-scheduling" (or "visualizers-gallery"). */
+  id: string;
+  title?: string;
+  chapterId?: string;
+  /** 0-based current step index at click time. */
+  stepIndex?: number;
+  stepCount?: number;
+  stepKind?: string;
+  stepTitle?: string;
+  speed?: number;
+  status?: string;
+}
+
 export interface ReportTarget {
   subjectId: string;
   subjectName?: string;
@@ -97,6 +133,8 @@ export interface ReportTarget {
   pageUrl?: string;
   /** Optional generated-mock provenance. */
   mock?: { templateId?: string; seed?: number | string };
+  /** Set for reports filed from a visualizer page/gallery. */
+  visualizer?: VisualizerReportContext;
 }
 
 export interface ReportFormValues {
@@ -128,6 +166,7 @@ export function deriveReportContext(pathname: string, subjectId?: string): strin
     if (rest[0] === "materials") return `material:${sid}${rest[1] ? `:${rest[1]}` : ""}`;
     if (rest[0] === "guides") return `guide:${sid}`;
     if (rest[0] === "mocks") return `mocks:${sid}`;
+    if (rest[0] === "visualizers") return rest[1] ? `visualizer:${sid}:${rest[1]}` : `visualizers:${sid}`;
     return `workspace:${sid}`;
   }
   if (seg[0] === "take") return `take${subjectId ? `:${subjectId}` : ""}`;
@@ -173,7 +212,36 @@ function appendContext(description: string, target: ReportTarget): string {
   if (target.mock?.templateId || target.mock?.seed != null) {
     lines.push(`Mock: template=${target.mock.templateId ?? "?"}, seed=${target.mock.seed ?? "?"}`);
   }
+  const viz = target.visualizer;
+  if (viz) {
+    lines.push(`Visualizer: ${viz.title ? `${viz.title} (${viz.id})` : viz.id}`);
+    if (viz.chapterId) lines.push(`Visualizer chapter: ${viz.chapterId}`);
+    if (viz.stepIndex != null) {
+      const at = `step ${viz.stepIndex + 1}${viz.stepCount ? `/${viz.stepCount}` : ""}`;
+      const what = [viz.stepKind, viz.stepTitle].filter(Boolean).join(" — ");
+      lines.push(`Current step: ${at}${what ? ` (${what})` : ""}`);
+    }
+    if (viz.speed != null || viz.status) {
+      lines.push(`Playback: speed=${viz.speed != null ? `${viz.speed}x` : "?"}, status=${viz.status ?? "?"}`);
+    }
+  }
   return `${description.trim()}\n${lines.join("\n")}`;
+}
+
+/** One-line visualizer context for the dedicated form field (once its entry id is wired). */
+export function formatVisualizerDetails(target: ReportTarget): string {
+  const viz = target.visualizer;
+  if (!viz) return "";
+  const parts = [viz.id];
+  if (viz.chapterId) parts.push(viz.chapterId);
+  if (viz.stepIndex != null) {
+    const step = `step ${viz.stepIndex + 1}${viz.stepCount ? `/${viz.stepCount}` : ""}`;
+    const what = [viz.stepKind, viz.stepTitle].filter(Boolean).join(" — ");
+    parts.push(what ? `${step} (${what})` : step);
+  }
+  if (viz.speed != null) parts.push(`speed ${viz.speed}x`);
+  if (viz.status) parts.push(viz.status);
+  return parts.join(" | ");
 }
 
 export interface BuiltReport {
@@ -204,13 +272,15 @@ export function buildReport(target: ReportTarget, values: ReportFormValues): Bui
     [e.expectedAnswer]: values.expectedAnswer?.trim() ?? "",
     [e.steps]: values.steps?.trim() ?? "",
     [e.pageUrl]: pageUrl,
-    [e.issueScope]: q ? "specific" : "general",
+    [e.issueScope]: q || target.visualizer ? "specific" : "general",
     [e.reportContext]: deriveReportContext(pathname, target.subjectId),
-    [e.questionKey]: q?.id ?? "",
+    [e.questionKey]: q?.id ?? target.visualizer?.id ?? "",
     [e.examYear]: (q?.source as { examRef?: string } | undefined)?.examRef ?? "",
     [e.lectureSlug]: q
       ? `${target.subjectId}/${q.chapterId}${q.sectionId ? `#${q.sectionId}` : ""}`
-      : target.subjectId,
+      : target.visualizer
+        ? `${target.subjectId}/${target.visualizer.chapterId ?? "visualizers"}#${target.visualizer.id}`
+        : target.subjectId,
     [e.subject]: target.subjectName ?? target.subjectId,
     [e.mockExamDetails]:
       target.mock?.templateId || target.mock?.seed != null
@@ -219,6 +289,10 @@ export function buildReport(target: ReportTarget, values: ReportFormValues): Bui
     [e.deviceInfo]: collectDeviceInfo(),
     [e.timestamp]: new Date().toISOString(),
   };
+  // Dedicated field only once its entry id exists on the live form.
+  if (e.visualizerDetails) {
+    fields[e.visualizerDetails] = formatVisualizerDetails(target);
+  }
 
   return { form, fields, prefillUrl: buildPrefillUrl(form, fields) };
 }

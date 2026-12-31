@@ -91,9 +91,51 @@ Paste the printed map into `DEFAULT_REPORT_FORM.entries` (or a
 `REPORT_FORMS[subject]` override), keeping `ISSUE_TYPES` in sync with the
 dropdown choices.
 
+## Visualizer reports (same form)
+
+Every visualizer page has a **Report visualizer issue** button (and the
+visualizers gallery has one in its header). It reuses this exact dialog/form:
+
+- `<VisualizerReportControl>` (`components/report/visualizer-report-control.tsx`)
+  snapshots the target at click time: `visualizer.id`, title, `chapterId`,
+  current step (`stepIndex`/`stepCount`, step kind + title), playback `speed`
+  and `status`, plus subject name and the page URL (added by `buildReport`).
+- `ReportTarget.visualizer` (`lib/report-issue.ts`) carries that snapshot;
+  `deriveReportContext` emits `visualizer:<subject>:<viz-id>` (gallery:
+  `visualizers:<subject>`); `Issue Scope = specific`; Lecture Slug =
+  `<subject>/<chapter>#<viz-id>`; the description gets a visualizer context
+  block; `formatVisualizerDetails()` produces the one-line dedicated-field value.
+- The dialog offers the two visualizer issue types first:
+  `Visualizer Bug (Playback/Controls/Input)` (shows Steps to reproduce) and
+  `Visualizer Content Issue (Wrong Step or Explanation)` (shows Expected…).
+
+**Live form status (updated 2026-12-31):** the owner added the two visualizer
+issue types and the details field to the existing form
+(`1FAIpQLSdMB2A_…xeoA`, edit id `1EVepPmtyZ2ak_osY0edTyl_ey_a1kEZPDZH0A50Zq8k`).
+Inspector verification: all 15 prior entry ids unchanged; Issue Type now has
+12 choices; **`Pre-filled: Visualizer details (Optional)` = entry `871241119`**,
+already wired into `REPORT_FORM_ENTRIES.visualizerDetails`.
+
+For a *future* form, the same update is scripted:
+
+1. Form owner opens <https://script.google.com>, pastes
+   [`scripts/google-forms/update-form-for-visualizers.gs`](../../scripts/google-forms/update-form-for-visualizers.gs),
+   sets `FORM_REF` to the form's **edit** URL/id, and runs
+   `updateFormForVisualizers` (idempotent: updates the Issue Type choices to
+   10 + 2, adds `Pre-filled: Visualizer details (Optional)` if missing).
+2. Maintainer runs from the repo root:
+   `node scripts/report-form/inspect-form.mjs "<published-url-from-logs>"`
+3. Paste the printed `visualizerDetails` entry id into `REPORT_FORM_ENTRIES`
+   in `web/src/lib/report-issue.ts`; verify the other entry ids too.
+
+New forms created from `create-report-form.gs` / `populate-existing-form.gs`
+already include both visualizer types and the details field.
+
 ## Testing
 
 - `web/src/tests/report-issue.test.ts` — field mapping, context derivation,
-  prefill URL, per-subject override (pure logic; no network).
+  prefill URL, per-subject override, visualizer target mapping (pure logic).
+- `web/src/tests/visualizer-report-control.test.tsx` — button opens the shared
+  dialog with the visualizer/step chips and visualizer-first issue types.
 - The dialog's direct POST should be verified once in a browser with the
   `formResponse` request intercepted or against a test form.

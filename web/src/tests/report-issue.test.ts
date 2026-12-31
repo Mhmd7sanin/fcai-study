@@ -4,10 +4,12 @@ import {
   DEFAULT_REPORT_FORM,
   ISSUE_TYPES,
   REPORT_FORMS,
+  VISUALIZER_ISSUE_TYPES,
   WRONG_ANSWER_TYPE,
   buildPrefillUrl,
   buildReport,
   deriveReportContext,
+  formatVisualizerDetails,
   getReportForm,
   type ReportTarget,
 } from "@/lib/report-issue";
@@ -92,6 +94,53 @@ describe("report form mapping", () => {
     expect(built.fields[DEFAULT_REPORT_FORM.entries.reportContext]).toBe("home");
     expect(built.fields[DEFAULT_REPORT_FORM.entries.questionKey]).toBe("");
     expect(built.fields[DEFAULT_REPORT_FORM.entries.lectureSlug]).toBe("coa");
+  });
+
+  it("maps a visualizer report with step snapshot onto the same form", () => {
+    const vizTarget: ReportTarget = {
+      subjectId: "os",
+      subjectName: "Operating Systems",
+      pageUrl: "https://study.local/subjects/os/visualizers/os-cpu-scheduling/",
+      visualizer: {
+        id: "os-cpu-scheduling",
+        title: "CPU Scheduling Player",
+        chapterId: "ch6",
+        stepIndex: 7,
+        stepCount: 31,
+        stepKind: "sched.context-switch",
+        stepTitle: "Context switch t=4 → 5",
+        speed: 3,
+        status: "playing",
+      },
+    };
+    const built = buildReport(vizTarget, {
+      issueType: VISUALIZER_ISSUE_TYPES[0],
+      description: "The CS segment overlaps the next dispatch narration.",
+      steps: "Open CPU Scheduling → Lab 4 preset → step to the first context switch.",
+    });
+    const e = DEFAULT_REPORT_FORM.entries;
+    expect(built.fields[e.issueScope]).toBe("specific");
+    expect(built.fields[e.reportContext]).toBe("visualizer:os:os-cpu-scheduling");
+    expect(built.fields[e.questionKey]).toBe("os-cpu-scheduling");
+    expect(built.fields[e.lectureSlug]).toBe("os/ch6#os-cpu-scheduling");
+    const desc = built.fields[e.description];
+    expect(desc).toContain("Visualizer: CPU Scheduling Player (os-cpu-scheduling)");
+    expect(desc).toContain("Current step: step 8/31 (sched.context-switch — Context switch t=4 → 5)");
+    expect(desc).toContain("speed=3x, status=playing");
+    expect(formatVisualizerDetails(vizTarget)).toBe(
+      "os-cpu-scheduling | ch6 | step 8/31 (sched.context-switch — Context switch t=4 → 5) | speed 3x | playing",
+    );
+    // Dedicated field is only emitted once its entry id is wired from the live form.
+    if (e.visualizerDetails) {
+      expect(built.fields[e.visualizerDetails]).toContain("os-cpu-scheduling");
+    } else {
+      expect(Object.keys(built.fields)).not.toContain("");
+    }
+  });
+
+  it("derives visualizer gallery/detail route contexts", () => {
+    expect(deriveReportContext("/subjects/os/visualizers/", "os")).toBe("visualizers:os");
+    expect(deriveReportContext("/subjects/coa/visualizers/coa-cache/", "coa")).toBe("visualizer:coa:coa-cache");
   });
 
   it("derives route context for take, results, exams and materials", () => {

@@ -14,6 +14,8 @@ import { Button } from "@/components/ui/button";
 import {
   BUG_ISSUE_TYPES,
   ISSUE_TYPES,
+  VISUALIZER_CONTENT_TYPE,
+  VISUALIZER_ISSUE_TYPES,
   WRONG_ANSWER_TYPE,
   buildReport,
   submitReportDirect,
@@ -41,10 +43,17 @@ export function ReportIssueDialog({
   const [prefillUrl, setPrefillUrl] = useState("");
   const [error, setError] = useState("");
 
+  const viz = target?.visualizer;
+  const isVisualizer = Boolean(viz);
+  // Visualizer reports are differentiated: only visualizer-related types.
+  const issueTypeOptions: readonly string[] = isVisualizer
+    ? [...VISUALIZER_ISSUE_TYPES]
+    : [...ISSUE_TYPES];
+
   // Reset the form every time the dialog opens.
   useEffect(() => {
     if (open) {
-      setIssueType(ISSUE_TYPES[0]);
+      setIssueType(isVisualizer ? VISUALIZER_ISSUE_TYPES[0] : ISSUE_TYPES[0]);
       setDescription("");
       setExpectedAnswer("");
       setSteps("");
@@ -56,7 +65,7 @@ export function ReportIssueDialog({
   }, [open, target]);
 
   const q = target?.question;
-  const showExpected = issueType === WRONG_ANSWER_TYPE;
+  const showExpected = issueType === WRONG_ANSWER_TYPE || issueType === VISUALIZER_CONTENT_TYPE;
   const showSteps = BUG_ISSUE_TYPES.has(issueType);
   const canSubmit = description.trim().length >= 10 && status !== "sending";
 
@@ -69,8 +78,18 @@ export function ReportIssueDialog({
       const examRef = (q.source as { examRef?: string } | undefined)?.examRef;
       if (examRef) chips.push(examRef);
     }
+    if (viz) {
+      chips.push(viz.id);
+      if (viz.chapterId) chips.push(viz.chapterId);
+      if (viz.stepIndex != null) {
+        chips.push(
+          `step ${viz.stepIndex + 1}${viz.stepCount ? `/${viz.stepCount}` : ""}` +
+            (viz.stepKind ? ` · ${viz.stepKind}` : ""),
+        );
+      }
+    }
     return chips;
-  }, [target, q]);
+  }, [target, q, viz]);
 
   function handleSubmit() {
     if (!target || description.trim().length < 10) {
@@ -95,7 +114,11 @@ export function ReportIssueDialog({
       open={open}
       onClose={onClose}
       title="Report an issue"
-      description="Found a wrong answer, typo, broken link or bug? The question details are attached automatically."
+      description={
+        isVisualizer
+          ? "Found a wrong step, confusing explanation, playback bug or layout issue in this visualizer? The visualizer and current step are attached automatically."
+          : "Found a wrong answer, typo, broken link or bug? The question details are attached automatically."
+      }
       size="md"
     >
       {status === "sent" ? (
@@ -105,8 +128,8 @@ export function ReportIssueDialog({
           </span>
           <h3 className="mt-3 text-base font-bold text-ink">Report sent — thank you</h3>
           <p className="mx-auto mt-1.5 max-w-sm text-[13px] leading-relaxed text-ink-soft">
-            Your report was submitted directly to the content team with the question context
-            attached. We review reports before each content update.
+            Your report was submitted directly to the content team with the attached context.
+            We review reports before each content update.
           </p>
           <div className="mt-5 flex flex-col items-center justify-center gap-2.5">
             <Button onClick={onClose} className="w-full sm:w-auto">
@@ -146,6 +169,11 @@ export function ReportIssueDialog({
                   {q.questionText.replace(/[*_#`]/g, "").slice(0, 220)}
                 </p>
               )}
+              {viz?.stepTitle && (
+                <p className="mt-1.5 line-clamp-2 text-[11.5px] leading-snug text-ink-soft">
+                  At step: {viz.stepTitle}
+                </p>
+              )}
             </div>
           )}
 
@@ -159,7 +187,7 @@ export function ReportIssueDialog({
               onChange={(e) => setIssueType(e.target.value)}
               className={inputClass}
             >
-              {ISSUE_TYPES.map((t) => (
+              {issueTypeOptions.map((t) => (
                 <option key={t} value={t}>
                   {t}
                 </option>
@@ -176,7 +204,11 @@ export function ReportIssueDialog({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={4}
-              placeholder="What is wrong? For example: the marked answer contradicts the explanation, a formula is missing, a link is broken…"
+              placeholder={
+                isVisualizer
+                  ? "What is wrong? e.g. at the current step the explanation or diagram state does not match the lecture, playback controls misbehave…"
+                  : "What is wrong? For example: the marked answer contradicts the explanation, a formula is missing, a link is broken…"
+              }
               className={inputClass}
             />
             <p className="mt-1 text-[11px] text-muted-foreground">
@@ -189,14 +221,18 @@ export function ReportIssueDialog({
           {showExpected && (
             <div>
               <label htmlFor="report-expected" className="mb-1.5 block text-[12.5px] font-semibold text-ink">
-                Expected correct answer / result
+                {isVisualizer ? "Expected correct step / result" : "Expected correct answer / result"}
               </label>
               <textarea
                 id="report-expected"
                 value={expectedAnswer}
                 onChange={(e) => setExpectedAnswer(e.target.value)}
                 rows={2}
-                placeholder="Which option/value do you believe is correct, and why?"
+                placeholder={
+                  isVisualizer
+                    ? "What should this step show or say instead, and why?"
+                    : "Which option/value do you believe is correct, and why?"
+                }
                 className={inputClass}
               />
             </div>

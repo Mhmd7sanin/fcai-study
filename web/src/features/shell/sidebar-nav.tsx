@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
-import { BookOpen, Bookmark, ChevronRight, Compass, Library, Shuffle } from "lucide-react";
+import { BookOpen, Bookmark, ChevronRight, Clapperboard, Compass, Library, Shuffle } from "lucide-react";
 import type { ExamDef, Subject } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -115,6 +115,9 @@ export function SidebarNav({ subject, path, exams, onNavigate }: NavProps) {
         </Link>
         <Link href={`${base}/guides/`} onClick={onNavigate} aria-current={isActive(`${base}/guides`) ? "page" : undefined} className={linkClass(isActive(`${base}/guides`))}>
           <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" /> Visual Study Guides
+        </Link>
+        <Link href={`${base}/visualizers/`} onClick={onNavigate} aria-current={isActive(`${base}/visualizers`) ? "page" : undefined} className={linkClass(isActive(`${base}/visualizers`))}>
+          <Clapperboard className="h-4 w-4 shrink-0" aria-hidden="true" /> Visualizers
         </Link>
       </div>
 

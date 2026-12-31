@@ -39,6 +39,8 @@ function createReportForm() {
     "Incorrect Code Example Explanation",
     "Code Example Preview/Run Issue",
     "Mock Exam Generation Issue",
+    "Visualizer Bug (Playback/Controls/Input)",
+    "Visualizer Content Issue (Wrong Step or Explanation)",
   ];
 
   // createChoice() is a method on the ListItem, not on Form.
@@ -61,6 +63,7 @@ function createReportForm() {
   form.addTextItem().setTitle("Pre-filled: Mock exam details (Optional)");
   form.addTextItem().setTitle("Pre-filled: Device Information");
   form.addTextItem().setTitle("Pre-filled: Timestamp");
+  form.addTextItem().setTitle("Pre-filled: Visualizer details (Optional)");
 
   const formId = form.getId();
   // getPublishedUrl() returns the public /d/e/... link when available; otherwise

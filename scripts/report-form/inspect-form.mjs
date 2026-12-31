@@ -11,7 +11,9 @@
  * (DEFAULT_REPORT_FORM.entries or REPORT_FORMS[subject].entries).
  */
 
-const arg = process.argv[2] ?? "1FAIpQLSc_xJ6zuD2eGeWSraN0TCq4WYBRJAVsaseA9e_DtfQOod8QaA";
+// Defaults to the team-owned FCAI Study report form (same id as
+// REPORT_FORM_ID in web/src/lib/report-issue.ts).
+const arg = process.argv[2] ?? "1FAIpQLSdMB2A_CXWjCAEWCrMbpbtmwC0mjXWqf-c0VHSCtJ7IZJxeoA";
 function extractFormId(input) {
   const published = input.match(/\/d\/e\/([A-Za-z0-9_-]+)/);
   if (published) return { id: published[1], url: input.split("?")[0] };

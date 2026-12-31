@@ -4,7 +4,11 @@
 
 # --- Local-only agent resources (NEVER committed) ---
 .agent/
+.agents/
 .opencode/
+# Agent planning/brain state and the skills-CLI lockfile (tooling-local)
+/state/
+/skills-lock.json
 
 # --- Node / Next.js ---
 node_modules/

@@ -46,6 +46,8 @@ const ISSUE_TYPES = [
   "Incorrect Code Example Explanation",
   "Code Example Preview/Run Issue",
   "Mock Exam Generation Issue",
+  "Visualizer Bug (Playback/Controls/Input)",
+  "Visualizer Content Issue (Wrong Step or Explanation)",
 ];
 
 function populateReportForm() {
@@ -91,6 +93,7 @@ function populateReportForm() {
   form.addTextItem().setTitle("Pre-filled: Mock exam details (Optional)");
   form.addTextItem().setTitle("Pre-filled: Device Information");
   form.addTextItem().setTitle("Pre-filled: Timestamp");
+  form.addTextItem().setTitle("Pre-filled: Visualizer details (Optional)");
 
   Logger.log("DONE — populated " + form.getItems().length + " fields.");
   Logger.log("EDIT_URL: " + form.getEditUrl());
