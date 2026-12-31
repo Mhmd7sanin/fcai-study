@@ -208,7 +208,7 @@ A subject is **configuration + datasets only** — no new pages or subject-speci
 | Content pipeline | [`ingestion-process.md`](docs/content-pipeline/ingestion-process.md), [`question-generation.md`](docs/content-pipeline/question-generation.md), [`study-guide-generation.md`](docs/content-pipeline/study-guide-generation.md), [`validation-rules.md`](docs/content-pipeline/validation-rules.md) |
 | Decisions | [`architecture-decisions.md`](docs/decisions/architecture-decisions.md) |
 | Implementation | [`roadmap.md`](docs/implementation/roadmap.md), [`testing-strategy.md`](docs/implementation/testing-strategy.md), [`progress.md`](docs/implementation/progress.md), [`risk-register.md`](docs/implementation/risk-register.md) |
-| Visualizers | [`docs/visualizers/`](docs/visualizers/README.md) — interactive step-player engine (`web/src/features/visualizers/`, subjects/<subject>/<visualizer>/): OS process states, CPU scheduling, paging/TLB, CAO cache mapping, pipeline & hazards implemented + tested; architecture, stack decision and remaining chapter maps in the linked docs |
+| Visualizers | [`docs/visualizers/`](docs/visualizers/README.md) — interactive step-player engine (`web/src/features/visualizers/`, subjects/<subject>/<visualizer>/): OS CPU scheduling (with Lab-4 context-switch cost), CAO cache mapping and pipeline/hazards implemented + tested; architecture, stack decision and remaining chapter maps in the linked docs |
 
 `summary.md` at the repository root preserves the original Phase 0 architecture plan; where
 it differs from the shipped code, the documents above and the ADR log are authoritative.

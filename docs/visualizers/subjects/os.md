@@ -39,8 +39,7 @@
   RR tie rule: a job arriving at quantum expiry queues *before* the
   preempted job. Lab comparison metrics: #context switches, total time,
   CPU utilization, avg waiting, avg turnaround.
-  (Shipped: CS segments + count/utilization in the scheduling player;
-  context-switch step (PCB save/load) in the process-states player.)
+  (Shipped: CS segments + count/utilization in the scheduling player.)
 - Process triggers (Fig. 3.2): Admitted · Scheduler dispatch · Interrupt ·
   I/O or event wait · I/O or event completion · Exit.
 - Paging: (p, d) split; TLB hit/miss + EAT = α(t_TLB + t_mem) + (1−α)(t_TLB + 2·t_mem),
@@ -50,5 +49,13 @@
 
 ## Shipped visualizers
 
-`subjects/os/process-states/` · `subjects/os/cpu-scheduling/` · `subjects/os/paging/`
-(under `web/src/features/visualizers/subjects/os/`).
+- `subjects/os/cpu-scheduling/` (under `web/src/features/visualizers/subjects/os/`).
+
+**Removed from the product at owner request (2026-12-31):** the interactive
+`process-states` and `paging` players were deleted (folders, registry rows,
+loader entries, routes and E2E specs). Their chapter specs and the
+source-fidelity anchors above are retained here and in
+[`../04-os-visualization-map.md`](../04-os-visualization-map.md) so they can be
+rebuilt later without re-research. The **static** `os-process-states` and
+`os-paging` fence diagrams in `web/src/components/ui/diagram/os-diagrams.tsx`
+are unrelated and remain in use by question explanations.

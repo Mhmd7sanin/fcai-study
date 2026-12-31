@@ -19,7 +19,7 @@
 FCAI Study today teaches with **static posters** (study-guide PDFs,
 sidebar materials) and **static diagrams** embedded in question
 explanations (`web/src/components/ui/diagram/fence.tsx`: `coa-pipeline`,
-`os-paging`, `os-process-states`, …). A visualizer is the next layer:
+`os-cpu-scheduling`, `coa-cache`, …). A visualizer is the next layer:
 the student performs an operation ("insert 42", "delete the root",
 "run FCFS on these processes"), and the app plays the process back
 **like a small video** — slowly, one meaningful step at a time —

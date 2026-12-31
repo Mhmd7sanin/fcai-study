@@ -19,28 +19,12 @@ export interface VizDefinition {
 
 export const VISUALIZERS: readonly VizDefinition[] = [
   {
-    id: "os-process-states",
-    subjectId: "os",
-    chapterId: "ch3",
-    title: "Process State Machine",
-    blurb: "Fire lifecycle events (admit, dispatch, I/O wait…) and watch P1–P3 glide through New → Ready → Running → Waiting → Terminated — illegal moves are refused with a reason.",
-    renderer: "fsm",
-  },
-  {
     id: "os-cpu-scheduling",
     subjectId: "os",
     chapterId: "ch6",
     title: "CPU Scheduling Player",
-    blurb: "FCFS, SJF, SRTF, Round-Robin and Priority on your own process table: a narrated Gantt chart with ready queue and waiting/turnaround metrics.",
+    blurb: "FCFS, SJF, SRTF, Round-Robin and Priority on your own process table: a narrated Gantt chart with ready queue, Lab-4 context-switch cost and waiting/turnaround metrics.",
     renderer: "timeline",
-  },
-  {
-    id: "os-paging",
-    subjectId: "os",
-    chapterId: "ch8",
-    title: "Paging & TLB Translator",
-    blurb: "Split a logical address into page + offset, walk the page table (or hit the TLB), and watch the physical address form — page faults included.",
-    renderer: "grid",
   },
   {
     id: "coa-pipeline",

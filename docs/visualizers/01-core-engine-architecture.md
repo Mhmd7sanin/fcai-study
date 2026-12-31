@@ -319,16 +319,16 @@ web/src/features/visualizers/
 ├── renderers are under core/renderers/ (tree renderer + tidy-layout adapter included)
 └── subjects/                      # ONE folder per subject, one per visualizer inside it
     ├── os/
-    │   ├── process-states/        # machine + controls + page + __tests__
-    │   ├── cpu-scheduling/        # machine, types, text, editor, page, tests
-    │   └── paging/                # machine, geometry, controls, stage, page, tests
+    │   └── cpu-scheduling/        # machine, types, text, editor, presets, page, tests
+    │       # (process-states/ and paging/ players were removed 2026-12-31;
+    │       #  their specs remain in docs/visualizers/04 + subjects/os.md)
     ├── coa/
-    │   ├── cache/                 # machine, geometry, controls, page, tests
-    │   └── pipeline/              # machine, lanes, presets, page, tests
+    │   ├── cache/                 # machine, geometry, controls, presets, page, tests
+    │   └── pipeline/              # machine, lanes, presets, text, page, tests
     └── algorithms/                # future subject — same shape, e.g.
         └── red-black-tree/        #   doc 03 stays its spec until built
                                    #   (NOT built yet: example only, per owner)
-└── index-page.tsx                 # gallery: subjects/[id]/visualizers/
+# gallery route: app/subjects/[id]/visualizers/page.tsx + visualizer-gallery.tsx
 ```
 
 Routes (mirroring existing app-router conventions,
@@ -441,8 +441,10 @@ The mapping discipline:
   visual language (same blocks, labels, palette) so students see one
   coherent picture — static in explanations, animated in the player.
 - Question explanations gain, later, an optional deep link
-  `…/visualizers/os-paging/?ops=translate:0x…` (one-line fence
+  `…/visualizers/os-cpu-scheduling/?ops=…` (one-line fence
   extension; **separate later sprint**, not in the engine spine).
+  Note: the `os-paging`/`os-process-states` *players* were removed at owner
+  request; the static `os-paging`/`os-process-states` fence diagrams remain.
 - Conversely every visualizer page links back to its chapter's
   study guide (`/subjects/[id]/guides/[guideId]/`) — "read the
   chapter, then watch it move".

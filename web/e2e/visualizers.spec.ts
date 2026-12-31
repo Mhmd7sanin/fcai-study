@@ -1,9 +1,13 @@
 import { test, expect } from "@playwright/test";
 
-test("OS gallery lists visualizers and opens the scheduling player", async ({ page }) => {
+test("OS gallery lists only the CPU scheduling visualizer", async ({ page }) => {
   await page.goto("/subjects/os/visualizers/");
   await expect(page.getByRole("heading", { name: "Visualizers" })).toBeVisible();
   await expect(page.getByRole("link", { name: /CPU Scheduling Player/ })).toBeVisible();
+  // Process-states and paging players were removed (their static fence
+  // diagrams in question explanations remain, but no /visualizers routes).
+  await expect(page.getByRole("link", { name: /Process State Machine/ })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Paging & TLB/ })).toHaveCount(0);
   await page.getByRole("link", { name: /CPU Scheduling Player/ }).click();
   await expect(page).toHaveURL(/\/subjects\/os\/visualizers\/os-cpu-scheduling\/$/);
   await expect(page.getByTestId("viz-stage")).toBeVisible();
@@ -36,21 +40,6 @@ test("visualizer report dialog attaches the current step context", async ({ page
   await page.getByLabel("Issue type").selectOption("Visualizer Bug (Playback/Controls/Input)");
   await expect(page.getByLabel("Steps to reproduce")).toBeVisible();
   await page.getByRole("button", { name: "Cancel" }).click();
-});
-
-test("paging translator walks the table and forms physical address 102", async ({ page }) => {
-  await page.goto("/subjects/os/visualizers/os-paging/");
-  await page.getByRole("button", { name: "Translate" }).click();
-  await expect(page.getByText("physical 102")).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByTestId("viz-narration")).toContainText("Physical address 102");
-});
-
-test("process states: admit then dispatch moves P1 New → Ready → Running", async ({ page }) => {
-  await page.goto("/subjects/os/visualizers/os-process-states/");
-  await page.getByRole("button", { name: "Admitted", exact: true }).click();
-  await expect(page.getByTestId("viz-narration")).toContainText("P1: New → Ready");
-  await page.getByRole("button", { name: "Scheduler dispatch", exact: true }).click();
-  await expect(page.getByTestId("viz-narration")).toContainText("P1: Ready → Running");
 });
 
 test("coa cache: access misses then hits inside the same block", async ({ page }) => {
