@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(process.cwd()),
   },
+  // Allow the dev HMR websocket when the app is opened via 127.0.0.1 or the LAN IP.
+  allowedDevOrigins: ["127.0.0.1", "localhost"],
   // Static export for static hosting (no runtime backend)
   output: "export",
   // Emit folder/index.html URLs so static hosts and relative links behave predictably

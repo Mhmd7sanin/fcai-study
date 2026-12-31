@@ -26,7 +26,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${bricolageGrotesque.variable} antialiased`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${bricolageGrotesque.variable} antialiased`}
+    >
       <body className="min-h-dvh font-sans">{children}</body>
     </html>
   );
