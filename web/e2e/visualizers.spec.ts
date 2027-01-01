@@ -29,6 +29,28 @@ test("scheduling player runs FCFS to completion with metrics", async ({ page }) 
   await expect(page.getByTestId("sched-metrics")).toContainText("6.80");
 });
 
+test("scheduling chart distinguishes six processes and context-switch overhead", async ({ page }) => {
+  await page.goto("/subjects/os/visualizers/os-cpu-scheduling/");
+  await page.getByLabel("Playback speed").selectOption("3");
+  await page.getByRole("button", { name: /Lab 4 example/ }).click();
+  await page.getByRole("button", { name: "Add process" }).click();
+  await page.getByRole("button", { name: "Run FCFS", exact: true }).click();
+
+  await expect(page.getByTestId("sched-cs")).toContainText("Context switches 5", { timeout: 20_000 });
+  const legend = page.getByRole("list", { name: "Gantt chart legend" });
+  await expect(legend.getByRole("listitem")).toHaveCount(7);
+  await expect(legend).toContainText("CS · context-switch overhead");
+  await expect(legend.getByRole("listitem").nth(5).locator("span")).toHaveCSS(
+    "background-color",
+    "rgb(112, 66, 160)",
+  );
+
+  const switchBlock = page.locator('[data-segment-variant="context-switch"]').first();
+  await expect(switchBlock).toHaveClass(/bg-zinc-900/);
+  await expect(switchBlock).toHaveText("CS");
+  await expect(switchBlock).toHaveAttribute("style", /repeating-linear-gradient/);
+});
+
 test("visualizer report dialog attaches the current step context", async ({ page }) => {
   await page.goto("/subjects/os/visualizers/os-cpu-scheduling/");
   await page.getByLabel("Playback speed").selectOption("3");

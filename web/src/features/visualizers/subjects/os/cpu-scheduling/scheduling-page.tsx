@@ -7,7 +7,7 @@ import { VisualizerReportControl } from "../../../../../components/report/visual
 import { useVizPlayer } from "../../../core/use-viz-player";
 import { TimelineRenderer } from "../../../core/renderers/timeline-renderer";
 import { ArrayRenderer } from "../../../core/renderers/array-renderer";
-import { toneFor } from "../../../core/color-roles";
+import { toneClasses, toneFor } from "../../../core/color-roles";
 import type { TimelineSnapshot } from "../../../core/renderers/renderer.types";
 import type { PseudocodeListing } from "../../../core/pseudocode-pane";
 import { schedulingMachine } from "./scheduling-machine";
@@ -47,12 +47,13 @@ export function SchedulingPage() {
     axisMax,
     cursor: state.currentTime,
     lanes: [{
-      id: "cpu", label: "CPU",
-      segments: state.segments.map((s) => ({
-        id: s.id, start: s.start, end: s.end, label: s.label,
-        tone: s.processId === null ? "plain" : toneFor(s.toneIndex),
-      })),
-    }],
+        id: "cpu", label: "CPU",
+        segments: state.segments.map((s) => ({
+          id: s.id, start: s.start, end: s.end, label: s.label,
+          tone: s.processId === null ? "plain" : toneFor(s.toneIndex),
+          variant: s.variant,
+        })),
+      }],
   }), [axisMax, state]);
 
   const run = () => {
@@ -125,6 +126,26 @@ export function SchedulingPage() {
       sidePanel={sidePanel}
     >
       <TimelineRenderer snapshot={snapshot} highlight={player.current?.highlight ?? []} pivotId={player.current?.pivotId} />
+      {state.processes.length > 0 ? (
+        <div aria-label="Gantt chart legend" role="list" className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-muted-foreground">
+          {state.processes.map((process) => (
+            <span key={process.id} role="listitem" className="inline-flex items-center gap-1.5">
+              <span aria-hidden="true" className={`size-3 shrink-0 rounded-sm ${toneClasses(toneFor(process.toneIndex))}`} />
+              {process.label}
+            </span>
+          ))}
+          {state.contextSwitchCost > 0 ? (
+            <span role="listitem" className="inline-flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                className="size-3 shrink-0 rounded-sm border border-zinc-700 bg-zinc-900"
+                style={{ backgroundImage: "repeating-linear-gradient(135deg, rgba(255,255,255,.26) 0 2px, transparent 2px 8px)" }}
+              />
+              CS · context-switch overhead
+            </span>
+          ) : null}
+        </div>
+      ) : null}
       <div className="mt-3">
         <p className="mb-1 text-[11px] font-bold tracking-[0.12em] text-muted-foreground uppercase">
           Ready queue{state.runningId ? ` · running: ${lookup(state.runningId)?.label ?? ""}` : ""}

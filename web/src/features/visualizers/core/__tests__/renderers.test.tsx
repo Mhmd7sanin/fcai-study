@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { TreeRenderer } from "../renderers/tree-renderer";
 import { DagRenderer } from "../renderers/dag-renderer";
+import { TimelineRenderer } from "../renderers/timeline-renderer";
 import { layoutTree } from "../renderers/tidy-layout";
 import type { TreeViewNode } from "../renderers/renderer.types";
 
@@ -88,5 +89,34 @@ describe("DagRenderer", () => {
     expect(screen.getByText("Instr. Memory")).toBeInTheDocument();
     expect(screen.getByText("read data")).toBeInTheDocument();
     expect(document.querySelector('[data-dag-node="mux"]')).not.toBeNull();
+  });
+});
+
+describe("TimelineRenderer", () => {
+  it("marks context-switch overhead with a dedicated striped treatment", () => {
+    render(
+      <TimelineRenderer
+        snapshot={{
+          axisMax: 4,
+          lanes: [{
+            id: "cpu",
+            label: "CPU",
+            segments: [
+              { id: "p1", start: 0, end: 2, label: "P1", tone: "navy" },
+              { id: "cs", start: 2, end: 3, label: "CS", tone: "plain", variant: "context-switch" },
+              { id: "p2", start: 3, end: 4, label: "P2", tone: "rust" },
+            ],
+          }],
+        }}
+        highlight={[]}
+        instant
+      />,
+    );
+
+    const contextSwitch = document.querySelector('[data-segment-id="cs"]');
+    expect(contextSwitch).toHaveAttribute("data-segment-variant", "context-switch");
+    expect(contextSwitch).toHaveClass("bg-zinc-900", "border-2");
+    expect(contextSwitch?.getAttribute("style")).toContain("repeating-linear-gradient");
+    expect(contextSwitch).toHaveAttribute("title", "Context switch overhead (2–3)");
   });
 });

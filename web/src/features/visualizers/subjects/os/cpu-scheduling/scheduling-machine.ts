@@ -82,7 +82,10 @@ export const schedulingMachine: VizMachine<SchedState, CpuRunOp> = {
         const prev = state.processes.find((p) => p.id === lastRunnerId)!;
         const csId = `seg-${segSeq++}`;
         const csStart = state.currentTime;
-        state.segments.push({ id: csId, processId: null, start: csStart, end: csStart + csCost, label: "CS", toneIndex: -1 });
+        state.segments.push({
+          id: csId, processId: null, start: csStart, end: csStart + csCost,
+          label: "CS", toneIndex: -1, variant: "context-switch",
+        });
         state.currentTime = csStart + csCost;
         state.contextSwitchCount += 1;
         emit("sched.context-switch", contextSwitchText(prev.label, proc.label, csStart, state.currentTime, csCost), 1.2, [csId]);

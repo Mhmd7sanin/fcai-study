@@ -17,7 +17,15 @@ export interface SchedProc extends CpuProcessInput {
   completion: number | null;
   toneIndex: number;
 }
-export interface CpuSegment { id: string; processId: string | null; start: number; end: number; label: string; toneIndex: number }
+export interface CpuSegment {
+  id: string;
+  processId: string | null;
+  start: number;
+  end: number;
+  label: string;
+  toneIndex: number;
+  variant?: "context-switch";
+}
 export interface CpuMetric { id: string; label: string; waiting: number; turnaround: number; response: number }
 export interface SchedState {
   algorithm: CpuAlgorithm | null;

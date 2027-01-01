@@ -79,6 +79,7 @@ describe("scheduling machine — golden traces", () => {
     const chart = endState.segments.map((s) => `${s.label}:${s.start}-${s.end}`).join(" ");
     expect(chart).toBe("J1:0-4 CS:4-5 J2:5-13 CS:13-14 J3:14-16 CS:16-17 J4:17-23 CS:23-24 J5:24-29");
     expect(endState.contextSwitchCount).toBe(4);
+    expect(endState.segments.filter((segment) => segment.variant === "context-switch")).toHaveLength(4);
     expect(endState.avgWaiting).toBeCloseTo(6.8);
     expect(endState.avgTurnaround).toBeCloseTo(11.8);
     expect(endState.cpuUtilization).toBeCloseTo(25 / 29);

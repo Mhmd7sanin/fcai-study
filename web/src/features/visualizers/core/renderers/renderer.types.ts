@@ -13,6 +13,8 @@ export interface TimelineSegment {
   end: number;
   label: string;
   tone: VizTone;
+  /** Non-process time with a dedicated visual treatment, such as switch overhead. */
+  variant?: "context-switch";
 }
 export interface TimelineLane {
   id: string;

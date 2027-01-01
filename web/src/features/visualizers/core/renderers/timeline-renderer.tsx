@@ -48,22 +48,31 @@ export function TimelineRenderer({ snapshot, highlight, pivotId, instant, tickSt
               {lane.segments.map((seg) => {
                 const isActive = hl.has(seg.id);
                 const isPivot = pivotId === seg.id;
+                const isContextSwitch = seg.variant === "context-switch";
                 return (
                   <motion.div
                     key={seg.id}
                     data-segment-id={seg.id}
+                    data-segment-variant={seg.variant}
                     initial={{ opacity: 0 }}
                     animate={{ left: pct(seg.start), width: pct(Math.max(seg.end - seg.start, 0)), opacity: 1 }}
+                    style={isContextSwitch ? {
+                      backgroundImage: "repeating-linear-gradient(135deg, rgba(255,255,255,.26) 0 2px, transparent 2px 8px)",
+                    } : undefined}
                     transition={trans}
                     className={cn(
-                      "absolute inset-y-0.5 flex items-center justify-center overflow-hidden rounded text-[11px] font-semibold whitespace-nowrap",
-                      toneClasses(seg.tone),
+                      "absolute inset-y-0.5 flex items-center justify-center overflow-hidden rounded whitespace-nowrap",
+                      isContextSwitch
+                        ? "border-2 border-white/90 bg-zinc-900 text-[8px] font-black tracking-[-0.04em] text-white shadow-inner"
+                        : cn("text-[11px] font-semibold", toneClasses(seg.tone)),
                       isActive && "ring-2 ring-white ring-inset brightness-110",
                       isPivot && "-outline-offset-2 outline-2 outline-dashed outline-rust",
                     )}
-                    title={`${seg.label} (${seg.start}–${seg.end})`}
+                    title={isContextSwitch
+                      ? `Context switch overhead (${seg.start}–${seg.end})`
+                      : `${seg.label} (${seg.start}–${seg.end})`}
                   >
-                    <span className="px-1 truncate">{seg.label}</span>
+                    <span className={isContextSwitch ? "truncate" : "px-1 truncate"}>{seg.label}</span>
                   </motion.div>
                 );
               })}

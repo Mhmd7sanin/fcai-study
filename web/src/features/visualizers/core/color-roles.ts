@@ -5,9 +5,9 @@
  * every role with a ring, badge, label or shape change.
  */
 
-export type VizTone = "navy" | "rust" | "moss" | "gold" | "plain";
+export type VizTone = "navy" | "rust" | "moss" | "gold" | "cobalt" | "violet" | "plain";
 
-export const TONE_ORDER: readonly VizTone[] = ["navy", "rust", "moss", "gold", "navy", "rust", "moss", "gold"];
+export const TONE_ORDER: readonly VizTone[] = ["navy", "rust", "moss", "gold", "cobalt", "violet"];
 
 export function toneFor(index: number): VizTone {
   return TONE_ORDER[Math.abs(index) % TONE_ORDER.length];
@@ -18,6 +18,8 @@ const TONE_BG: Record<VizTone, string> = {
   rust: "bg-rust text-white",
   moss: "bg-moss text-white",
   gold: "bg-gold text-white",
+  cobalt: "bg-[#245aa6] text-white",
+  violet: "bg-[#7042a0] text-white",
   plain: "bg-muted text-foreground",
 };
 
@@ -26,6 +28,8 @@ const TONE_WASH: Record<VizTone, string> = {
   rust: "bg-rust-wash text-rust border-rust/40",
   moss: "bg-moss-wash text-moss border-moss/40",
   gold: "bg-gold-wash text-foreground border-gold/60",
+  cobalt: "bg-[#eaf0f8] text-[#173d70] border-[#245aa6]/40",
+  violet: "bg-[#f0ebf7] text-[#4b2b70] border-[#7042a0]/40",
   plain: "bg-surface text-foreground border-rule",
 };
 
