@@ -3,7 +3,9 @@
 **Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
 **Last updated:** 2027-01-01
 **Overall status:** Computer Architecture & Organization (`coa`) and Operating Systems (`os`)
-**implemented and verified**. Repository pushed to `https://github.com/Mhmd7sanin/fcai-study` (`main`).
+are implemented and verified. OS Final 2025 is integrated across its bank, exam/material
+catalogs, chapter practice, and seven rebuilt guides. This integration has not been committed
+or pushed.
 
 ---
 
@@ -16,7 +18,7 @@
       5 labs, real exam schedule (Tue 5 Jan 2027, 09:00–11:00 Africa/Cairo, from the schedule
       PDF), question bank version 2.
 - [x] `data/subjects/os.subject.json` — `available`, 7 chapters, 7 lectures, 6 labs, real
-      schedule (Sat 2 Jan 2027, 09:00–11:00, from the schedule PDF), question bank version 2.
+      schedule (Sat 2 Jan 2027, 09:00–11:00, from the schedule PDF), question bank version 3.
 - [x] `data/materials/coa/index.json` — 28 materials in 6 categories (textbook 1, lectures
       11, labs 5, past exams 9, schedule 1, syllabus text 1), page counts verified.
 - [x] `data/exams/coa/index.json` — 9 historical entries (2 midterm parts + 7 finals, with
@@ -33,20 +35,21 @@
       `data/extraction/coa/guides/*-coverage.md`.
 
 ### Content (OS)
-- [x] Real sources inventoried: 27 files under `subjects/os/` (textbook 944 pp, 7 lectures,
-      6 labs, 5 midterms + 3 answer keys, 2 finals, schedule, syllabus).
-- [x] `data/materials/os/index.json` — 27 materials in 6 categories (textbook 1, lectures 7,
-      labs 6, past exams 11, schedule 1, syllabus text 1), page counts verified.
-- [x] `data/exams/os/index.json` — 7 historical exams (5 midterms, 2 finals; Final 2025
-      excluded by the owner), 5 predefined mocks (seeds 2001–2005), template `final`
-      (20 T/F + 20 MCQ/complete + 6 written slots, 120 min).
-- [x] `data/questions/os/` — 326 questions (161 mcq, 83 true_false, 71 essay, 11 msq;
-      ch1 42 / ch2 35 / ch3 66 / ch5 40 / ch6 42 / ch8 48 / ch9 53; historical_exam 210,
-      textbook 51, lecture 42, lab 13, reframed 10), authored in 10 part files, assembled
-      to `bank.json` (v2), `coverage-matrix.json` generated (every non-exempt section
+- [x] Real sources inventoried: 28 files under `subjects/os/` (textbook 944 pp, 7 lectures,
+      6 labs, 5 midterms + 3 answer keys, 3 finals, schedule, syllabus).
+- [x] `data/materials/os/index.json` — 28 materials in 6 categories (textbook 1, lectures 7,
+      labs 6, past exams 12, schedule 1, syllabus text 1), page counts verified.
+- [x] `data/exams/os/index.json` — 8 historical exams (5 midterms, 3 finals), 5 predefined
+      mocks (seeds 2001–2005), template `final` (20 T/F + 20 MCQ/complete + 6 written slots,
+      120 min). Final 2025 is included; its paper does not print a duration, so the record
+      uses 120 minutes to match the other OS finals.
+- [x] `data/questions/os/` — 371 questions (181 mcq, 103 true_false, 76 essay, 11 msq;
+      ch1 47 / ch2 36 / ch3 72 / ch5 47 / ch6 51 / ch8 58 / ch9 60; historical_exam 255,
+      textbook 52, lecture 41, lab 13, reframed 10), authored in 11 part files, assembled
+      to `bank.json` (v3), `coverage-matrix.json` generated (every non-exempt section
       covered, no gaps).
-- [x] 2027-01-01 full answer/explanation audit of all 326 OS questions against Wassif's
-      lecture slides, labs, the seven past papers and Silberschatz/Galvin/Gagne 9e.
+- [x] 2027-01-01 full answer/explanation audit of the original 326 OS questions against
+      Wassif's lecture slides, labs, the seven earlier past papers and Silberschatz/Galvin/Gagne 9e.
       Every scheduling/page-replacement/allocation trace was re-simulated; key corrections
       include the Final-2023 RR average (9.75 under the Lab 4 arrival-first tie rule; the
       printed 10.25 is absent from the options), Final-2023 Q69 (12 evictions vs 15 faults),
@@ -56,9 +59,15 @@
       Essay diagrams were moved into `modelAnswer` (the surface the app renders), and the
       shared OS diagram presets were corrected (TLB-miss vs page-fault, clock trace,
       fragmentation labels, process-state preemption wording).
-- [x] 7 Typst study guides (20 / 22 / 22 / 22 / 21 / 22 / 20 pages = 149 pages) in
-      `data/study-guides/os/` with per-chapter coverage notes and shared `lib/os.typ`.
-- [x] Extraction notes: `data/extraction/os/exam-transcriptions.md` (352 lines, verbatim),
+- [x] Final 2025's 45 items were independently solved and checked. The TLB EAT (130 ns),
+      page-fault totals (LRU 12, FIFO 15), and all six scheduling averages were cross-checked;
+      printed numbering and wording ambiguities are documented rather than silently normalized.
+- [x] 7 Typst study guides (20 / 22 / 22 / 23 / 23 / 23 / 21 pages = 154 pages) in
+      `data/study-guides/os/` with per-chapter coverage notes and shared `lib/os.typ`; Final
+      2025 topic maps and worked TLB/page-replacement material have been added across all
+      seven source guides.
+- [x] Extraction notes: `data/extraction/os/exam-transcriptions.md` (updated verbatim
+      transcription plus the separate historical note about the older duplicate scan),
       `data/extraction/os/guides/*-coverage.md`.
 
 ### Tooling
@@ -100,11 +109,13 @@
       47 OS + 21 COA diagram blocks across explanations and model answers (28 visual,
       16 Gantt, 3 bit-layout for OS); covered by `markdown-diagrams.test.tsx` and
       visually QA'd in the browser.
-- [x] `npm run validate:questions` → 126 (coa) + 326 (os) validated, 0 errors, 0 warnings.
+- [x] `npm run validate:questions` → 126 (coa) + 371 (os) validated, 0 errors, 0 warnings.
 - [x] `npm run validate:content` → 0 errors, 0 warnings (both subjects available).
 - [x] `web`: ESLint 0 warnings, `tsc --noEmit` clean, **132 Vitest tests pass** (22 files),
-      `next build` exports 146 static pages to `web/out/`, **4 Playwright E2E tests pass**
+      `next build` exports 148 static pages to `web/out/`, and **13 Playwright E2E tests pass**
       against the static export.
+- [x] One intervening Vitest run had two 5-second timeouts; the subsequent identical run
+      passed all 132 tests. Keep an eye on those timing-sensitive tests in future runs.
 - [x] `npm audit` (web): 0 vulnerabilities after upgrading Next.js to 16.5.3.
 - [x] CI workflow: content validation job + web job (lint, typecheck, test, build, E2E,
       artifact upload). Both lockfiles verified with `npm ci`.
@@ -112,6 +123,10 @@
 ### Documentation
 - [x] Full `docs/` set per prompt §19 (see `docs/architecture/folder-structure.md` §4),
       `README.md`, `NOTICE.md`, `summary.md` (Phase 0 plan, marked historical).
+- [x] Added a universal no-orphan-material impact sweep to the update playbook,
+      ingestion workflow, new-subject checklist, and README. It applies to all
+      current and future subjects and requires every dependent surface to be
+      updated or explicitly marked unaffected.
 
 ---
 
@@ -119,14 +134,14 @@
 
 | Metric | CAO | OS |
 |---|---|---|
-| Questions | 126 (50 mcq / 11 msq / 11 true_false / 54 essay) | 326 (161 mcq / 11 msq / 83 true_false / 71 essay) |
-| Historical exams | 9 entries (2 midterm parts + 7 finals; 2012 duplicates 2011) | 7 (5 midterms, 2 finals) |
+| Questions | 126 (50 mcq / 11 msq / 11 true_false / 54 essay) | 371 (181 mcq / 11 msq / 103 true_false / 76 essay) |
+| Historical exams | 9 entries (2 midterm parts + 7 finals; 2012 duplicates 2011) | 8 (5 midterms, 3 finals) |
 | Predefined mocks / templates | 5 (seeds 1001–1005) / 1 (`final`, 6 essay slots) | 5 (seeds 2001–2005) / 1 (`final`, 20 T/F + 20 MCQ + 6 essays) |
-| Study guides | 4 PDFs (89 pages total) | 7 PDFs (149 pages total) |
-| Original materials | 28 entries (27 source files) | 27 entries (27 source files) |
+| Study guides | 4 PDFs (89 pages total) | 7 PDFs (154 pages total) |
+| Original materials | 28 entries (27 source files) | 28 entries (28 source files) |
 | Screens | 18 (shared by both subjects) | — |
 | Unit/integration tests | 132 (22 files) | — |
-| E2E tests | 4 | — |
+| E2E tests | 13 | — |
 
 ---
 

@@ -6,7 +6,7 @@
   range: "Sections 5.1–5.7",
   description: "Why concurrent access to shared data goes wrong, how Peterson's solution, hardware atomics, mutex locks and semaphores put it right, and how the three classic synchronization problems are solved — with exam-ready pseudocode throughout.",
   lectures: "Lecture 04",
-  exam-matters: "Pseudocode is explicitly examinable for this chapter (syllabus: MCQ, T/F, complete, problems and “pseudocode for Chapter 5”). Midterm 2026 Q3 (6 marks) asks Peterson's solution, the three critical-section requirements and its restriction; Midterms 2019 and 2021 (Q4) pair the no-busy-waiting semaphore implementation with the readers–writers solution; Midterm 2022 Q5 (6 marks) sets four readers–writers sub-questions. Objective items test definitions: race condition, the three requirements, atomic instructions, busy waiting and incorrect semaphore usage.",
+  exam-matters: "Pseudocode is explicitly examinable for this chapter (syllabus: MCQ, T/F, complete, problems and “pseudocode for Chapter 5”). Midterm 2026 Q3 (6 marks) asks Peterson's solution, the three critical-section requirements and its restriction; Midterms 2019 and 2021 (Q4) pair the no-busy-waiting semaphore implementation with the readers–writers solution; Midterm 2022 Q5 (6 marks) sets four readers–writers sub-questions. Final 2025 maps Q1 #1/#20, Q2 #30–32, and essays Q6/Q7 to readers–writers, critical sections, race conditions, mutex ownership and the bounded buffer.",
 )
 
 // ---- local helpers ----------------------------------------------------------
@@ -243,6 +243,10 @@ A solution to the critical-section problem must satisfy *all three* of the follo
 
 #pitfall[
   *The three requirements are not a menu.* Midterm 2019 T/F #10 claims that satisfying just one of the three requirements suffices — *false* — a valid solution must satisfy *all three*. Final 2024 Q1.48 asks which item is *not* a requirement: *Priority Inversion* (a scheduling phenomenon from §5.6.4) is the odd one out; the correct three are mutual exclusion, progress and bounded waiting.
+]
+
+#exam-note[
+  *Final 2025 Q1 \#20 (p. 1) and Q6 (p. 7).* The T/F statement tests the meaning of the critical-section problem; the 5-mark essay asks for its definition and all three requirements. Use the textbook definitions, not the shorthand “allow concurrent execution.” Sources: *OS Final 2025.pdf*, pp. 1, 7 · Silberschatz 9e §5.2, pp. 206–207 · Lecture 04 slides 8–10.
 ]
 
 === Race conditions inside the kernel
@@ -533,6 +537,8 @@ The hardware-based solutions of §5.4 are complicated and generally inaccessible
   A mutex lock has a boolean variable `available` whose value indicates whether the lock is available. If the lock is available, a call to `acquire()` succeeds and the lock then becomes unavailable. A process that attempts to acquire an unavailable lock is blocked until the lock is released. `release()` makes the lock available again.
 ]
 
+Unlike a binary semaphore, an ownership-based *mutex* records who acquired it: only its owner may release it. A binary semaphore tracks permits, not an owner, so a process other than the one that called `wait()` may call `signal()`.
+
 #code-block("
 /* Shared: boolean available = true; */
 acquire() {
@@ -596,6 +602,10 @@ Spinlocks do have an advantage, however: *no context switch is required* when a 
 
 #pitfall[
   *Busy waiting is a trade-off, not a rule.* Midterm 2026 Q1.7 tests the claim that busy waiting is preferable because it avoids context-switch overhead. As a blanket statement this is misleading: spinning avoids a context switch, but it is only sensible when the lock is held for a very short time (and typically on a multiprocessor). Final 2024 Q1.60 makes the standard textbook verdict explicit: the primary disadvantage of busy waiting is that it *wastes CPU cycles while waiting for a resource*. Remember both halves: *advantage = no context switch; disadvantage = wasted cycles*.
+]
+
+#exam-note[
+  *Final 2025 Q2 \#32 (p. 3)* asks what distinguishes a mutex from a binary semaphore: mutex ownership. A semaphore's binary value does not record which process acquired it. Sources: *OS Final 2025.pdf*, p. 3 · Silberschatz 9e §§5.5–5.6, pp. 212–214 · Lecture 04 slides 19–22.
 ]
 
 #source-note[Sources: Silberschatz 9e §5.5 pp. 212–213 (Figure 5.8, acquire/release, spinlock discussion) · Lecture 04 slides 19–20 (deck labels 5.19–5.20) · Midterm 2026 Q1.7, Final 2024 Q1.60.]
@@ -912,6 +922,10 @@ Suppose a *producer* process produces items and inserts them into a buffer that 
   *Final 2023 Q2.39* asks which semaphores let a producer and consumer coordinate through a bounded buffer: the counting semaphores *`empty` and `full`* (with the binary `mutex` protecting the buffer itself). For a written answer, write the three declarations, the producer loop, the consumer loop, and the ordering rule above — this is also a ready-made "pseudocode for Chapter 5" question.
 ]
 
+#exam-note[
+  *Final 2025 Q2 \#30–31 (p. 3) and Q7 (p. 7).* The objective items test race conditions and bounded-buffer coordination; the essay asks why `mutex` is still needed with `empty` and `full`: the counts reserve slots/items, while `mutex` protects shared buffer state and indices. Sources: *OS Final 2025.pdf*, pp. 3, 7 · Silberschatz 9e §§5.1, 5.7.1, pp. 203–206, 219–220 · Lecture 04 slides 4–7, 28–30.
+]
+
 #source-note[Sources: Silberschatz 9e §5.7.1 pp. 219–220 · Lecture 04 slides 28–30 (deck labels 5.28–5.30) · Lab 3 — Synchronization (1).pdf, Technical problem 2 (Java `spaces` / `elements` producer–consumer) · Final 2023 Q2.39.]
 
 === 5.7.2 Readers–writers problem
@@ -1002,6 +1016,10 @@ The key asymmetry is that a writer always acquires `rw_mutex`, but a reader acqu
 
 #exam-note[
   *Midterm 2019 Q4 (7 marks)* and *Midterm 2021 Q4* pair the no-busy-waiting semaphore code with readers–writers. *Midterm 2022 Q5 (6 marks)* gives the code and asks four things: initial values (`readCount = 0`, `mutex = 1`, `writeBlock = 1`); writer updating + 3 readers (reader 1 blocks on `writeBlock` while holding `mutex`, readers 2–3 on `mutex`); writer arriving during reading (waits on `writeBlock`; new readers still enter); and writer starvation (yes — `readCount` never reaches 0). Answer each with the semaphore value and queue state.]
+
+#exam-note[
+  *Final 2025 Q1 \#1 (p. 1)* is about §5.7.2: readers may share access, but a writer must be exclusive. The statement that multiple writers may access the resource simultaneously is false. Sources: *OS Final 2025.pdf*, p. 1 · Silberschatz 9e §5.7.2, pp. 220–222 · Lecture 04 slides 31–34.
+]
 
 #source-note[Sources: Silberschatz 9e §5.7.2 pp. 220–222 (first and second variations, reader–writer locks) · Lecture 04 slides 31–34 (deck labels 5.31–5.34) · Midterm 2019 Q4, Midterm 2021 Q4, Midterm 2022 Q5 · Final 2024 Q1.59.]
 
@@ -1123,6 +1141,7 @@ The Chapter 5 syllabus explicitly lists *pseudocode* among the question types (w
 - *Semaphores without busy waiting + readers–writers — Midterm 2019 Q4 (7 marks), Midterm 2021 Q4.* Write the `typedef struct` and both functions, state that `block()` puts the caller in the waiting state and `wakeup()` moves it to the ready queue, then give the shared declarations, writer code and reader code. The only busy waiting left is inside the short `wait()`/`signal()` sections.
 - *Readers–writers trace — Midterm 2022 Q5 (6 marks).* Initial values: `readCount = 0`, `mutex = 1`, `writeBlock = 1`. Writer updating + 3 readers: reader 1 holds `mutex` and blocks on `writeBlock`; readers 2 and 3 block on `mutex` (1 on `writeBlock`, 2 on `mutex`). Readers reading + writer arrives: writer blocks on `writeBlock`; new readers may still enter. Writers can starve because `readCount` never reaches 0. Final 2024 Q1.59 tests the same first variation.
 - *Objective definitions and consequences.* Race condition (Final 2024 Q1.38), data inconsistency (Midterm 2021 Q1.12), atomic = non-interruptible (Midterm 2026 Q1.1; Midterm 2019b Q2.6; Final 2023 T/F on compare-and-swap), entry section requests permission (Final 2023 T/F), incorrect `signal`/`wait` order lets several processes into the CS (Final 2024 Q1.57) or deadlocks (Q1.58), busy waiting wastes CPU cycles (Q1.60), incorrect semaphore use can deadlock (Final 2023 T/F), and `empty`/`full` are the bounded-buffer counting semaphores (Final 2023 Q2.39).
+- *Final 2025 map (120-minute duration assumed).* Q1 \#1 (p. 1): readers–writers; Q1 \#20 and Q6 (pp. 1, 7): critical-section definition and all three requirements; Q2 \#30–32 (p. 3): race condition, bounded-buffer synchronization and mutex ownership; Q7 (p. 7): why the buffer mutex complements `empty`/`full`. Sources: *OS Final 2025.pdf*, pp. 1, 3, 7 · Silberschatz 9e §§5.1–5.2, 5.5–5.7.1, pp. 203–207, 212–220 · Lecture 04 slides 4–10, 19–22, 28–34.
 - *Trap wording to slow down for.* Busy waiting avoids the cost of a context switch, but that does *not* make it the better choice in general (Midterm 2026 Q1.7): it is acceptable only for short critical sections / multiprocessor spinning, and its disadvantage is wasted CPU cycles. A solution must satisfy *all* requirements, not one. A semaphore implementation with a queue allows negative values; the busy-waiting version never does.
 
 #keypoint[

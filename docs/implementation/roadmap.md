@@ -135,24 +135,27 @@ in what order, with the concrete artefacts of each slice. Where the original pla
 
 ---
 
-## Phase 6 — Operating Systems (`os`) — Complete (2026-12-31)
+## Phase 6 — Operating Systems (`os`) — Complete (2026-12-31; Final 2025 update 2027-01-01)
 
 Delivered with the same pipeline and schemas as CAO:
 
-- [x] Ingested `subjects/os/` (textbook 944 pp, 7 lectures, 6 labs, 5 midterms, 2 finals,
-      schedule, syllabus) → `data/materials/os/index.json` (27 entries).
-- [x] Authored `data/exams/os/index.json` — 7 historical exams (Final 2025 excluded by the
-      owner) + template `final` (20 T/F + 20 MCQ/complete + 6 written slots, 120 min) +
+- [x] Ingested `subjects/os/` (textbook 944 pp, 7 lectures, 6 labs, 5 midterms, 3 finals,
+      schedule, syllabus) → `data/materials/os/index.json` (28 entries).
+- [x] Authored `data/exams/os/index.json` — 8 historical exams (5 midterms + Final 2023,
+      2024 and 2025) + template `final` (20 T/F + 20 MCQ/complete + 6 written slots, 120 min) +
       5 seeded mocks (2001–2005).
-- [x] Authored `data/questions/os/` — 326 questions in 10 part files (161 mcq, 83 true_false,
-      71 essay, 11 msq), assembled to `bank.json` v1 with `coverage-matrix.json`
+- [x] Authored `data/questions/os/` — 371 questions in 11 part files (181 mcq, 103 true_false,
+      76 essay, 11 msq), assembled to `bank.json` v3 with `coverage-matrix.json`
       (every non-exempt section covered).
-- [x] Compiled 7 Typst study guides (149 pages) in `data/study-guides/os/` using the shared
+- [x] Compiled 7 Typst study guides (154 pages) in `data/study-guides/os/` using the shared
       template + `lib/os.typ` helpers, with per-chapter coverage notes.
 - [x] Flipped `data/subjects/os.subject.json` `status` to `"available"` — no page code
       changes were needed.
-- [x] Updated web tests (`content.test.ts`, `e2e/app.spec.ts`) for the two available
-      subjects; `validate:questions`, `validate:content`, lint, typecheck and unit tests pass.
+- [x] Updated web content tests for Final 2025 (371 OS questions, 8 historical papers,
+      28 materials, all 45 exam IDs mapped across all 7 chapters). Full verification passes:
+      content validators, lint, typecheck, 132 Vitest tests, 148-page static build, and
+      13 Playwright E2E tests. One earlier unit-test run hit two transient timeouts; its
+      identical rerun passed.
 
 ---
 

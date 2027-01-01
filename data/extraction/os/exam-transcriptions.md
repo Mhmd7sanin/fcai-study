@@ -2,9 +2,11 @@
 
 > Source PDFs live in `subjects/os/exams/midterm/` and `subjects/os/exams/final/`; the four
 > midterm answer keys are in `subjects/os/exams/midterm/solutions/`. Transcribed for the
-> question bank. **Total: 8 papers — 5 midterms (2019, 2019 Second Version, 2021, 2022, 2026)
-> + 3 finals (Final 2023 and Final 2024 published; Final 2025 excluded by the owner and kept
-> only as a derivation summary below).** Scanned papers were read page-by-page and the scan
+> question bank. **The site now includes 8 papers — 5 midterms (2019, 2019 Second Version,
+> 2021, 2022, 2026) + 3 finals (Final 2023, Final 2024, and the separately supplied
+> `OS Final 2025.pdf`).** A prior, different file named `11- Final 2025.pdf` was excluded
+> because it duplicated Final 2023; that historical comparison remains below and does not
+> describe the newly supplied paper. Scanned papers were read page-by-page and the scan
 > was preferred wherever OCR and image disagreed. Typographical errors printed on the paper
 > are marked `[sic]`; unrecoverable text is `[illegible]`; student annotations are
 > `[student note: ...]`. Marks are printed only where stated; for Midterm 2021 and Midterm
@@ -343,10 +345,90 @@
       b. Giving the reference string 7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1 with 3 frames: calculate the number of page faults in case of i) LRU II)FIFO III)Optimal page replacement algorithms **[5 Marks]**
    - Closing line: "Good Luck".
 
-## Final 2025 — NOT PUBLISHED (excluded by owner; used for question derivation only)
+## Historical duplicate scan — old `final/11- Final 2025.pdf` (excluded; not the new OS Final 2025)
 
-- File: `final/11- Final 2025.pdf` (7 pages, scan `f2025-1..7.png`). **Excluded from the site by the owner; never cite it as a published exam source.**
+- This section concerns the prior tracked file `final/11- Final 2025.pdf` (7 pages, scan `f2025-1..7.png`), which is no longer in the working tree. It was excluded from the site because it duplicated Final 2023. **It is not the separately supplied `final/OS Final 2025.pdf` transcribed below.**
 - This file is **not usable as a stand-alone paper**: it has no cover page and its 7 pages are numbered "Page 2 of 8" through "Page 8 of 8" — i.e. it is the question portion of an 8-page paper in the same layout as Final 2023's pages 2–8. No institution, course code, semester, instructors, date or duration are present in the file.
 - Page-by-page comparison against Final 2023 (`f2023-2..8.png`): **every printed item is word-for-word, number-for-number identical to Final 2023** — Q1 T/F statements 1–30; Q2 MCQs 31–60 with the same stems and options (including the duplicated options b/c at 50); Q3 problems 61–70 with the same process table (P1 0/5/2, P2 1/3/1, P3 2/8/4, P4 3/6/3), the same 64 KB / 16 frames paging data (65–67), and **the same reference string 7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1 with 3 frames** (68–70); Q4 [6 Marks] and Q5 [9 Marks] identical. Marks headers unchanged: Q1 [15 Marks], Q2 [15 Marks], Q3 [15 Marks], Q4 [6 Marks], Q5 [9 Marks].
 - **Differences vs Final 2023 (the complete list):** (a) no cover page; (b) student handwritten annotations only — T/F letters beside Q1 statements (1 T, 2 F, 3 T, 4 F, 5 T, 6 T, 7 T, 8 T, 9 T, 10 T, 11 F, 12 F, 13 T, 14 F, 15 F, 16 T, 17 T, 18 T, 19 T, 20 T, 21 T, 22 F, 23 T, 24 F, 25 T, 26 F, 27 T, 28 F, 29 F, 30 F), circled MCQ choices (31 c, 32 d, 33 c, 34 c, 35 c, 37 b, 38 a, 39 d, 40 c, 41 a, 42 d, 43 b, 44 a, 45 a, 46 a, 47 a, 48 b, 49 b, 50 b/c, 51 c, 52 c, 53 c, 54 d, 55 b, 56 d, 57 a, 58 b, 59 b, 60 c, 61 a, 62 c, 63 d, 64 a, 65 c, 66 b, 67 d, 68 c, 69 c/d, 70 b), a boxed note "9.75 is The correct answer" beside Q3 item 63, a handwritten Q4 answer (system calls provide a programming interface for services; system programs provide a convenient environment for program development and execution; the three parameter-passing methods), and "Solved in Final 2024" written under Q5.
-- **Changed items: none.** In particular the reference string was **not** changed between Final 2023 and this file (both print the same 22-value string above; Final 2024 repeats it too). Any 2025 variants used for the bank are therefore adaptations/reframings, not printed 2025 questions.
+- **Changed items in the old duplicate scan: none.** In particular the reference string was **not** changed between Final 2023 and this file (both print the same 22-value string above; Final 2024 repeats it too). This historical duplicate is not a source for the newly supplied 2025 question bank; see the separate transcription below.
+
+## OS Final 2025 — `final/OS Final 2025.pdf` (7 pages; included)
+
+- The supplied paper begins “Attempt ALL Questions” and has no printed institution, course code, semester, date, duration, or instructors. The filename identifies it as OS Final 2025. The duration is not printed; the site record uses 120 minutes to match the other OS finals.
+- No official answer key accompanied this paper. Independently worked, course-based explanations are stored with the question-bank items; they are not represented as an official key.
+- Printed marks sum to 60: Q1 10, Q2 10, first printed Q3 5, second printed Q3 10, Q5 15, Q6 5, Q7 5. The paper prints two different questions as Q3 and contains no Q4 label.
+
+1. **Q1 [10 Marks]** — Mark each statement with T or F on the Bubble Sheet:
+   1. The reader-writer locks problem allows multiple writers to access a shared resource simultaneously.
+   2. Demand Paging requires that the entire process be loaded into physical memory before execution can begin.
+   3. Belady's Anomaly (the phenomenon where increasing the number of available frames increases the page-fault rate) is typically observed in the LRU page replacement algorithm.
+   4. Load balancing is not necessary in systems with processor affinity.
+   5. Base and Limit registers are primarily used to protect the memory space of one process from being illegally accessed by another process.
+   6. Paging eliminates all forms of memory fragmentation.
+   7. Round-Robin (RR) scheduling is a non-preemptive algorithm.
+   8. Segmentation is primarily designed to eliminate external fragmentation.
+   9. The Working Set Model is a strategy used to prevent thrashing.
+   10. If the time quantum in RR is extremely large, the RR algorithm effectively becomes Shortest-Job-First (SJF).
+   11. An OS performs two main functions: resource allocation and application development.
+   12. The primary goal of a multilevel feedback queue is to separate processes according to their CPU burst characteristics.
+   13. Preemptive SJF is also known as Shortest-Remaining-Time-First (SRTF).
+   14. The Ready queue holds processes that are waiting for an I/O event to complete.
+   15. Shared memory is generally a faster mechanism for Interprocess Communication (IPC) than message passing.
+   16. The operating system's kernel is the only program running in privileged mode.
+   17. Cascading termination means that when a parent process terminates, all its child processes must also terminate.
+   18. The distinction between user mode and kernel mode is enforced by software alone.
+   19. The trap instruction is used to switch the CPU from kernel mode to user mode.
+   20. The critical section problem is the issue of allowing multiple processes to execute a shared code segment concurrently.
+
+2. **Q2 [10 Marks]** — Select an appropriate choice for each of the following sentences on the Bubble Sheet:
+   21. What is an interrupt? a. A user-generated command. b. A signal from a process to the OS. c. A hardware-generated signal that changes the flow of execution. d. A software error condition.
+   22. What is the phenomenon where a process spends more time paging than executing? a. Multitasking. b. Thrashing. c. Context switching. d. Fragmentation.
+   23. Which of the following is a mechanism that allows a process to request a service from the operating system kernel? a. System call. b. API call. c. System boot. d. Hardware interrupt.
+   24. What is the purpose of a pipe in IPC? a. To allow two processes to share a region of memory. b. To broadcast a message to multiple processes. c. To synchronize two processes. d. To allow two processes to communicate in a producer-consumer fashion.
+   25. A program in execution is called a: a. Program counter. b. Job. c. Process. d. Thread.
+   26. The portion of the operating system that selects a process from the Ready queue and assigns the CPU to it is the: a. Dispatcher. b. Medium-term scheduler. c. Long-term scheduler. d. Process creator.
+   27. In a preemptive scheduling environment, a process can be interrupted in the middle of its execution if: a. Its time slice expires. b. A higher-priority process arrives. c. It moves from running to waiting. d. All of the above (A and B are causes for preemption; C is a voluntary switch).
+   28. Which technique can be used to prevent starvation in a priority-based scheduling system? a. Preemption. b. Time quantum. c. Aging. d. Context switching.
+   29. The algorithm that estimates the length of the next CPU burst using exponential averaging is used to approximate the next burst in which scheduler? a. Shortest-Job-First (SJF). b. Round Robin. c. FCFS. d. Priority.
+   30. What is a race condition? a. Two processes trying to access the CPU at the same time. b. A situation where the outcome of execution depends on the order of access to shared data. c. A deadlock situation between two or more processes. d. A starvation issue in the Ready queue.
+   31. The Bounded-Buffer (Producer-Consumer) problem requires synchronization primitives to ensure: a. Only one producer and one consumer are running. b. The buffer size is always equal to the number of processes. c. That the producer is always faster than the consumer. d. Mutual exclusion when accessing the buffer and correct count management.
+   32. What is the fundamental difference between a mutex lock and a binary semaphore? a. A binary semaphore is more efficient. b. A mutex can be used to count resources. c. A mutex has an ownership concept (only the locker can unlock it), while a binary semaphore does not. d. A binary semaphore only supports busy waiting.
+   33. What memory management technique allows the physical address space of a process to be non-contiguous? a. Contiguous allocation. b. Paging. c. Swapping. d. Compaction.
+   34. Which of the following is a drawback of the Best Fit memory allocation strategy? a. Produces the smallest leftover hole, contributing to greater external fragmentation. b. Always allocates a large block, leading to internal fragmentation. c. Slow search time as it checks all holes. d. Suffers from the convoy effect.
+   35. Which of the following is an advantage of using a small page size? a. Smaller page table size. b. Reduced internal fragmentation. c. Faster address translation. d. Better TLB hit rate.
+   36. The memory allocation strategy that allocates the largest available hole is: a. First Fit. b. Best Fit. c. Worst Fit. d. Next Fit.
+   37. A Reentrant Code (or pure code) segment in a segmented system can be: a. Shared by multiple processes concurrently. b. Executed in user mode only. c. Shared only between the parent and child process. d. Modified by any process.
+   38. If a process requires N pages and the frame size is F, the maximum internal fragmentation for the process is: a. N × F. b. F. c. F − 1 (the size of the page frame minus one byte). d. N × (F − 1).
+   39. What is the main advantage of Virtual Memory? a. Elimination of all fragmentation. b. Faster CPU scheduling. c. Reduced number of system calls. d. Allows processes to execute even if they are only partially in main memory, enabling larger programs and more processes.
+   40. What is the primary purpose of the Dirty Bit (or modified bit) in a page table entry? a. To indicate if the page has been referenced. b. To avoid writing an unmodified page back to the swap space during replacement. c. To check for memory protection violations. d. To indicate if the page is currently in memory.
+
+3. **Q3 [5 Marks]** — A paging system uses a Translation Lookaside Buffer (TLB). Given: TLB hit ratio H = 90%, Time taken to access the TLB = 20 ns, Time taken to access main memory = 100 ns. Calculate the Effective Access Time (EAT) for a memory reference.
+
+3. **Q3 [10 Marks]** — A process has access to 3 physical frames. The page reference string is:
+
+   `7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1`
+
+   Fill in the table and calculate the total number of page faults using both the Least Recently Used (LRU) and First-In, First-Out (FIFO) page replacement algorithms. The paper provides rows for Frame 1, Frame 2, Frame 3 and “Fault?” under each algorithm, then asks for total LRU and FIFO page faults.
+
+5. **Q5 [15 marks]** — Consider the following set of processes, the arrival time and the length of the CPU burst time given in milliseconds:
+
+   | Process | Arrival Time (AT) | Burst Time (BT) | Priority |
+   |---|---:|---:|---:|
+   | P₁ | 0 | 8 | 4 |
+   | P₂ | 1 | 4 | 1 |
+   | P₃ | 2 | 2 | 3 |
+   | P₄ | 3 | 1 | 2 |
+
+   1. Write the four Gantt charts that illustrate the execution of these processes using the following scheduling algorithms: FCFS, preemptive SJF, non-preemptive priority (a smallest priority number implies a higher priority), and RR (quantum = 3). The Gantt chart (execution sequence) should follow this format example: P1(0-2) → P2(2-4) → P3(4-6).
+   2. What is the Turnaround Time (TAT) of each process for each of the scheduling algorithms in part a?
+   3. What is the Waiting Time (WT) of each process for each of the scheduling algorithms in part a?
+   4. What are the average Turnaround Time and Waiting Time of each algorithm? Circle the algorithm results in the minimum average Turnaround Time and Waiting Time.
+
+   The paper then prints answer lines for FCFS, “SJF (Non-preemptive),” “SRTF (preemptive SJF),” “Priority (Non-preemptive),” “Priority (preemptive),” and “Round Robin q=3),” followed by TAT and WT tables with those six algorithm columns. Thus the prose lists four, but the answer tables request six variants.
+
+6. **Q6 [5 marks]** — Define the Critical-Section Problem and discuss the three essential requirements that any solution to this problem must satisfy to be considered valid.
+
+7. **Q7 [5 marks]** — In the Bounded-Buffer problem, why is a binary semaphore (mutex) necessary even if we are already using counting semaphores to track empty and full slots?
+
+- Closing line: “With Our Best Wishes”.

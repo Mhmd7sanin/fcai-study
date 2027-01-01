@@ -84,11 +84,42 @@ Most students use phones/tablets. Before shipping a subject or UI change:
   768×1024: assert `scrollWidth <= innerWidth` per route and screenshot the
   take/results screens).
 
-## 6. Then sync and validate
+## 6. No orphan materials — required integration sweep
+
+The workflow above applies to every subject, and the same rule applies after
+that subject is published: a source is not integrated merely because its file
+is visible in Original Materials. Review each source against the subject's
+configuration, material catalog, questions and coverage, exams/mock
+provenance, guides, routes, tests, and count documentation. Update every
+dependent surface; explicitly record “reviewed — no change” for areas that
+are not affected.
+
+- New exams need transcription/provenance, canonical questions with worked
+  answers and chapter/lecture tags, exam-index membership, relevant guide
+  updates, and a check of exam-format/generation metadata.
+- New lectures, labs, or textbook sections need correct chapter/lecture
+  associations and descriptions, review of assessed concepts and practice,
+  and updates to the affected guides.
+- Schedule or syllabus changes need matching subject configuration, scope,
+  coverage, and tests.
+- New or changed guides need rebuilt PDFs and matching index metadata/page
+  counts.
+
+Use the full [subject-content update playbook](updating-subject-content.md)
+for each change. Do not create duplicate questions just to mirror a source in
+every chapter; make the source discoverable through the relevant learning
+flows and record deliberate exclusions.
+
+## 7. Then sync and validate
 
 1. `npm run sync` (in `web/`) — regenerates `web/src/content/*` and
    `web/public/content/*`. Never edit synced output by hand.
-2. Root: `npm test` (question + content validators, 0 errors).
-3. Web: `npm run lint && npm run typecheck && npm test && npm run build`.
-4. Update counts mentioned in `README.md` / `docs/implementation/progress.md`
-   if the subject changes them.
+2. Root: `npm run inventory -- <id>` when raw sources change, then `npm run
+   coverage`, `npm run validate:questions`, and `npm run validate:content`.
+3. Rebuild every changed Typst guide and verify the page count in the guide
+   index against the resulting PDF.
+4. Web: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, and
+   `npm run test:e2e`.
+5. Verify the built materials, exam, guide, and relevant practice routes.
+   Update counts in `README.md` and `docs/implementation/progress.md` if they
+   changed.

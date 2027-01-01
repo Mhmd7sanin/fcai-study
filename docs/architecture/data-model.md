@@ -128,9 +128,9 @@ interface ExamsIndex { subjectId: string; bankVersion: number; exams: ExamDef[];
 
 CAO: 9 historical entries (2 midterm parts + 7 finals, with final-2012 a duplicate of
 final-2011) + 5 predefined mocks (seeds 1001–1005); one `final` template (6 essay theme
-slots / 120 min). OS: 7 historical papers (5 midterms + Final 2023/2024; Final 2025
-excluded) + 5 mocks (2001–2005); its `final` template has 20 T/F + 20 MCQ/complete +
-6 essay slots. Each subject also has `exam-structure.json` describing its real paper format.
+slots / 120 min). OS: 8 historical papers (5 midterms + Final 2023, 2024 and 2025) + 5
+mocks (2001–2005); its `final` template has 20 T/F + 20 MCQ/complete + 6 essay slots.
+Each subject also has `exam-structure.json` describing its real paper format.
 
 ### Study guides (`data/study-guides/<id>/index.json`)
 

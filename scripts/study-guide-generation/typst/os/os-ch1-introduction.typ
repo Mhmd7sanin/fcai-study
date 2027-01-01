@@ -893,11 +893,11 @@ Chapter 1 is tested mainly as short objective items plus one or two short-answer
 ]
 
 #exam-note[
-  *Final 2023*: T/F on kernel/modules and OS concepts, MCQs on multiprogramming environment, multiprogramming vs time sharing, bootstrap and OS layers. *Final 2024*: MCQs on the objective of multiprogramming, degree of multiprogramming, round-robin time sharing and policy/mechanism separation. Final 2025 is not treated as a published source here; expect the same objective style plus at most one comparison question.
+  *Final 2023*: T/F on kernel/modules and OS concepts, MCQs on multiprogramming environment, multiprogramming vs time sharing, bootstrap and OS layers. *Final 2024*: MCQs on the objective of multiprogramming, degree of multiprogramming, round-robin time sharing and policy/mechanism separation. *Final 2025* (PDF pp. 1–2): Q1 #11, #16, #18–19 and Q2 #21 revisit OS functions, privileged-mode enforcement, trap direction and interrupts. For Q1 #11, use the textbook pair *resource allocator and control program*, not application development (§1.1, pp. 3–7; Lecture 01 slides 3–10). Review interrupts in §§1.2, 1.5 (pp. 7–13, 21–24; Lecture 01 slides 11–24, 33–34).
 ]
 
 #pitfall[
   Read each T/F statement for its *one wrong word*: "all controllers" vs "each controller", "non-privileged" vs "privileged", "user" vs "kernel", "space" vs "time", "decreases" vs "increases", "one" vs "one per thread", "stored completely outside memory". Mark the word, then decide.
 ]
 
-#source-note[Source: all facts above are drawn from §1.1–§1.12 of the textbook and Lecture 01; exam patterns paraphrased from Midterm 2019, 2019b, 2021, 2022, 2026 and Final 2023, 2024 (no question text copied verbatim).]
+#source-note[Source: all facts above are drawn from §1.1–§1.12 of Silberschatz 9e and Lecture 01; exam patterns paraphrased from Midterm 2019, 2019b, 2021, 2022, 2026 and Finals 2023–2025 (no question text copied verbatim). Final 2025 Q1 #11, #16, #18–19 and Q2 #21: `OS Final 2025.pdf`, pp. 1–2.]

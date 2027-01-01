@@ -6,7 +6,7 @@
   range: "Sections 8.1–8.6",
   description: "How the operating system gives each process its own address space: address binding and the MMU, swapping, contiguous allocation with first-fit, best-fit and worst-fit, segmentation, paging with the TLB and effective access time, and the page-table structures that keep large address spaces manageable.",
   lectures: "Lecture 06",
-  exam-matters: "Chapter 8 carries the big drawing question on both published finals — draw only the logical-to-physical address translation for contiguous allocation, paging and segmentation (Final 2023 Q5, 9 marks; Final 2024 Q2.2, 10 marks). It also appears as paging arithmetic in multiple choice (Final 2023 Q3.65–67: page size, offset bits and maximum pages with a 12 KB kernel) and as conceptual MCQ / true-false items on logical vs physical addresses, base/limit and relocation registers, dynamic loading and dynamic linking, fragmentation, segmentation vs paging, TLB and effective access time, and hierarchical / hashed / inverted page tables. The labs practise first-fit, best-fit, worst-fit and paging translation with the same recipe as the exam.",
+  exam-matters: "Chapter 8 carries the big drawing question on both published finals — draw only the logical-to-physical address translation for contiguous allocation, paging and segmentation (Final 2023 Q5, 9 marks; Final 2024 Q2.2, 10 marks). Final 2025 adds objective items (Q1 #5–6, #8; Q2 #33–38) and a TLB effective-access-time calculation in printed Q3. Other coverage includes Final 2023 paging arithmetic (Q3.65–67: page size, offset bits and maximum pages with a 12 KB kernel) and conceptual MCQ / true-false items on logical vs physical addresses, base/limit and relocation registers, dynamic loading and dynamic linking, fragmentation, segmentation vs paging, TLB and effective access time, and hierarchical / hashed / inverted page tables. The labs practise first-fit, best-fit, worst-fit and paging translation with the same recipe as the exam.",
 )
 
 // ---- local helpers ----------------------------------------------------------
@@ -768,6 +768,10 @@ The page table lives in main memory. The *page-table base register (PTBR)* point
   ),
 )
 
+#exam-note[
+  *Final 2025 Q3 (PDF p. 4; Silberschatz 9e §8.5.1; Lecture 06 slides 44–47).* With hit ratio $H = 0.90$, TLB lookup 20 ns and memory access 100 ns: hit = 120 ns, miss = 220 ns, so EAT = $0.90(120) + 0.10(220) = 130$ ns. Count the TLB lookup on *both* paths.
+]
+
 *TLB facts worth remembering.* The TLB is a small associative memory, typically *32 to 1,024 entries*, searched in parallel as part of the instruction pipeline; some CPUs have separate instruction and data TLBs. Each entry holds a page number (tag) and its frame number, plus housekeeping bits. A miss either loads the entry (if the TLB is full, a victim is chosen by LRU, round-robin or random policy) — some entries can be *wired down* so they are never evicted, typically for kernel code. The TLB also stores *address-space identifiers (ASIDs)* so that entries from several processes can coexist; without ASIDs the TLB must be *flushed on every context switch* or it would translate with stale entries from the old process. Modern example: the Intel Core i7 has a 128-entry L1 instruction TLB, a 64-entry L1 data TLB and a 512-entry L2 TLB; an L2 miss means a hardware page-table walk or an interrupt to the OS.
 
 === 8.5.2 Memory protection and shared pages
@@ -1147,4 +1151,19 @@ Chapter 8 is examined on both published finals in the same two ways. The big ite
     ([Paging arithmetic], [Page size = $2^"offset bits"$; frames = memory ÷ frame size; physical = frame × page size + offset; page-number bits = address bits − offset bits.]),
   ),
 )
+
+== Final 2025 exam map
+
+#dtable(
+  caption: [Final 2025 Chapter 8 alignment. The question descriptions are paraphrased; the paper has no official answer key.],
+  columns: (1.1fr, 2.15fr, 1.65fr),
+  header: ("Exam item", "What to know", "Source / revision"),
+  rows: (
+    ([Q1 #5–6, #8 (PDF p. 1)], [Base/limit protection; paging still has internal fragmentation; segmentation does not eliminate external fragmentation.], [§§8.1.1, 8.3.3, 8.4 · Lecture 06 slides 5–6, 26, 28–34]),
+    ([Q2 #33–38 (PDF pp. 3–4)], [Paging permits non-contiguous physical memory; best-fit selects the smallest sufficient hole (often leaving a tiny remainder); small pages reduce internal waste; worst-fit takes the largest hole; reentrant segments can be shared; maximum internal waste is one frame minus one byte.], [§§8.3.2–8.5 · Lecture 06 slides 25–26, 28–34, 35–51]),
+    ([Q3 TLB EAT (PDF p. 4)], [At H = 90%, TLB = 20 ns and memory = 100 ns, EAT = 130 ns (120 ns hit, 220 ns miss).], [§8.5.1 · Lecture 06 slides 44–47]),
+  ),
+)
+
+#source-note[Source: OS Final 2025.pdf pp. 1, 3–4 (120-minute duration assumed; no official key supplied) · Silberschatz 9e §§8.1.1, 8.3.2–8.5 · Lecture 06 slides 5–6, 25–51.]
 

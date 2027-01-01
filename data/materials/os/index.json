@@ -356,6 +356,19 @@
       "description": "60 MCQs (30 marks) and four essay problems (30 marks): algorithm-evaluation methods, address-translation drawings, RR calculation, page-replacement reference string."
     },
     {
+      "id": "final-2025",
+      "title": "Final 2025",
+      "subtitle": "2025 · 60 marks · 2 hours",
+      "category": "past-exam",
+      "kind": "pdf",
+      "code": "FINAL 2025",
+      "sourceFile": "exams/final/OS Final 2025.pdf",
+      "url": "/content/os/originals/exams/final-2025.pdf",
+      "pageCount": 7,
+      "examRef": "final-2025",
+      "description": "20 True/False and 20 MCQs, followed by TLB effective-access-time and LRU/FIFO calculations, CPU scheduling, and two synchronization questions."
+    },
+    {
       "id": "exam-schedule",
       "title": "Final Exams Schedule — Fall 2026/2027",
       "subtitle": "General Programs · V1",

@@ -1,36 +1,37 @@
 {
   "subjectId": "os",
-  "bankVersion": 2,
-  "generatedAt": "2027-01-01T11:31:32.420Z",
-  "totalQuestions": 326,
+  "bankVersion": 3,
+  "generatedAt": "2027-01-01T19:20:37.332Z",
+  "totalQuestions": 371,
   "byType": {
-    "essay": 71,
+    "essay": 76,
     "msq": 11,
-    "true_false": 83,
-    "mcq": 161
+    "true_false": 103,
+    "mcq": 181
   },
   "bySourceType": {
     "textbook": 52,
     "lab": 13,
     "lecture": 41,
     "reframed": 10,
-    "historical_exam": 210
+    "historical_exam": 255
   },
   "chapters": [
     {
       "chapterId": "ch1",
       "title": "Introduction",
       "range": "1.1–1.12",
-      "questionCount": 42,
+      "questionCount": 47,
       "sections": [
         {
           "id": "1.1",
           "title": "What Operating Systems Do",
           "status": "covered",
-          "questionCount": 4,
+          "questionCount": 5,
           "questionIds": [
             "os-ch1-006",
             "os-f23-q2-01",
+            "os-f25-q1-11",
             "os-m22-q2-01",
             "os-m22-q3"
           ],
@@ -41,6 +42,9 @@
             "kernel",
             "bootstrap",
             "loadable-modules",
+            "operating-system-functions",
+            "resource-allocation",
+            "user-services",
             "os-definition",
             "operating-system",
             "process-definition",
@@ -52,10 +56,11 @@
           "id": "1.2",
           "title": "Computer-System Organization",
           "status": "covered",
-          "questionCount": 10,
+          "questionCount": 11,
           "questionIds": [
             "os-ch1-007",
             "os-ch1-008",
+            "os-f25-q2-01",
             "os-m19-q1-01",
             "os-m19-q1-02",
             "os-m19b-q1-1",
@@ -73,6 +78,9 @@
             "interrupt-vector",
             "interrupt-service-routine",
             "interrupt-handling",
+            "interrupt",
+            "interrupt-handler",
+            "hardware",
             "device-driver",
             "device-controller",
             "io-structure",
@@ -145,11 +153,14 @@
           "id": "1.5",
           "title": "Operating-System Operations",
           "status": "covered",
-          "questionCount": 7,
+          "questionCount": 10,
           "questionIds": [
             "os-ch1-003",
             "os-ch1-010",
             "os-f23-q1-30",
+            "os-f25-q1-16",
+            "os-f25-q1-18",
+            "os-f25-q1-19",
             "os-m19-q1-03",
             "os-m22-q1-01",
             "os-m22-q1-02",
@@ -164,8 +175,10 @@
             "system-call",
             "user-mode",
             "kernel-mode",
-            "privileged-instruction",
+            "privileged-mode",
+            "hardware-protection",
             "mode-switch",
+            "privileged-instruction",
             "interrupt-driven",
             "os-operations"
           ]
@@ -292,7 +305,7 @@
       "chapterId": "ch2",
       "title": "Operating-System Structures",
       "range": "2.1–2.7, 2.10",
-      "questionCount": 35,
+      "questionCount": 36,
       "sections": [
         {
           "id": "2.1",
@@ -340,12 +353,13 @@
           "id": "2.3",
           "title": "System Calls",
           "status": "covered",
-          "questionCount": 8,
+          "questionCount": 9,
           "questionIds": [
             "os-ch2-005",
             "os-ch2-006",
             "os-ch2-007",
             "os-f23-q4",
+            "os-f25-q2-03",
             "os-m19-q2",
             "os-m19b-q3",
             "os-m21-q1-08",
@@ -362,6 +376,7 @@
             "table-method",
             "kernel-mode",
             "system-call",
+            "kernel-service",
             "registers",
             "stack",
             "os-interface"
@@ -485,13 +500,13 @@
       "chapterId": "ch3",
       "title": "Processes",
       "range": "3.1–3.6",
-      "questionCount": 66,
+      "questionCount": 72,
       "sections": [
         {
           "id": "3.1",
           "title": "Process Concept",
           "status": "covered",
-          "questionCount": 14,
+          "questionCount": 15,
           "questionIds": [
             "os-ch3-001",
             "os-ch3-002",
@@ -500,6 +515,7 @@
             "os-f23-q2-05",
             "os-f24-q1-41",
             "os-f24-q1-42",
+            "os-f25-q2-05",
             "os-m19b-q5",
             "os-m21-q1-01",
             "os-m21-q1-07",
@@ -531,6 +547,8 @@
             "stack-frame",
             "local-variables",
             "data-segment",
+            "process",
+            "program-execution",
             "process-structure",
             "stack-section",
             "program-vs-process",
@@ -543,7 +561,7 @@
           "id": "3.2",
           "title": "Process Scheduling",
           "status": "covered",
-          "questionCount": 18,
+          "questionCount": 20,
           "questionIds": [
             "os-ch3-005",
             "os-ch3-006",
@@ -555,6 +573,8 @@
             "os-f24-q1-45",
             "os-f24-q1-46",
             "os-f24-q1-47",
+            "os-f25-q1-14",
+            "os-f25-q2-06",
             "os-m19-q1-08",
             "os-m19-q1-09",
             "os-m19b-q2-1",
@@ -589,11 +609,12 @@
             "program-counter",
             "cpu-registers",
             "processes-in-memory",
+            "waiting-state",
+            "dispatcher",
             "job-queue",
             "job-scheduler",
             "overhead",
             "io-device",
-            "dispatcher",
             "cpu-scheduler"
           ]
         },
@@ -601,7 +622,7 @@
           "id": "3.3",
           "title": "Operations on Processes",
           "status": "covered",
-          "questionCount": 11,
+          "questionCount": 12,
           "questionIds": [
             "os-ch3-008",
             "os-ch3-009",
@@ -609,6 +630,7 @@
             "os-f23-q2-02",
             "os-f23-q2-07",
             "os-f24-q1-39",
+            "os-f25-q1-17",
             "os-m19b-q2-3",
             "os-m19b-q6",
             "os-m19b-q8",
@@ -632,6 +654,7 @@
             "fork",
             "exit",
             "child-process",
+            "parent-child-process",
             "abort",
             "zombie-process",
             "orphan-process",
@@ -644,7 +667,7 @@
           "id": "3.4",
           "title": "Interprocess Communication",
           "status": "covered",
-          "questionCount": 15,
+          "questionCount": 16,
           "questionIds": [
             "os-ch3-011",
             "os-ch3-012",
@@ -655,6 +678,7 @@
             "os-f24-q1-49",
             "os-f24-q1-50",
             "os-f24-q1-51",
+            "os-f25-q1-15",
             "os-m19-q1-05",
             "os-m19b-q2-4",
             "os-m21-q1-09",
@@ -683,6 +707,7 @@
             "receive",
             "blocking-send",
             "rendezvous",
+            "ipc-performance",
             "blocking-receive",
             "communication-link"
           ]
@@ -691,10 +716,11 @@
           "id": "3.5",
           "title": "Examples of IPC Systems",
           "status": "covered",
-          "questionCount": 2,
+          "questionCount": 3,
           "questionIds": [
             "os-ch3-014",
-            "os-ch3-015"
+            "os-ch3-015",
+            "os-f25-q2-04"
           ],
           "concepts": [
             "posix-shared-memory",
@@ -702,7 +728,10 @@
             "mmap",
             "mach-ports",
             "windows-alpc",
-            "ipc-examples"
+            "ipc-examples",
+            "pipe",
+            "producer-consumer",
+            "ipc"
           ]
         },
         {
@@ -745,17 +774,18 @@
       "chapterId": "ch5",
       "title": "Process Synchronization",
       "range": "5.1–5.7",
-      "questionCount": 40,
+      "questionCount": 47,
       "sections": [
         {
           "id": "5.1",
           "title": "Background",
           "status": "covered",
-          "questionCount": 4,
+          "questionCount": 5,
           "questionIds": [
             "os-ch5-001",
             "os-ch5-002",
             "os-f24-q1-38",
+            "os-f25-q2-10",
             "os-m21-q1-12"
           ],
           "concepts": [
@@ -773,13 +803,15 @@
           "id": "5.2",
           "title": "The Critical-Section Problem",
           "status": "covered",
-          "questionCount": 7,
+          "questionCount": 9,
           "questionIds": [
             "os-ch5-003",
             "os-ch5-004",
             "os-f23-q1-23",
             "os-f23-q1-24",
             "os-f24-q1-48",
+            "os-f25-critical-section",
+            "os-f25-q1-20",
             "os-m19-q1-10",
             "os-m19b-q7"
           ],
@@ -793,7 +825,8 @@
             "smp",
             "entry-section",
             "exit-section",
-            "priority-inversion"
+            "priority-inversion",
+            "race-condition"
           ]
         },
         {
@@ -844,10 +877,11 @@
           "id": "5.5",
           "title": "Mutex Locks",
           "status": "covered",
-          "questionCount": 3,
+          "questionCount": 4,
           "questionIds": [
             "os-ch5-009",
             "os-ch5-010",
+            "os-f25-q2-12",
             "os-m26-q1-07"
           ],
           "concepts": [
@@ -858,6 +892,8 @@
             "synchronized-methods",
             "java-lock",
             "interleaving",
+            "binary-semaphore",
+            "lock-ownership",
             "busy-waiting",
             "context-switch"
           ]
@@ -907,7 +943,7 @@
           "id": "5.7",
           "title": "Classic Problems of Synchronization",
           "status": "covered",
-          "questionCount": 8,
+          "questionCount": 11,
           "questionIds": [
             "os-ch5-014",
             "os-ch5-015",
@@ -916,6 +952,9 @@
             "os-ch5-018",
             "os-f23-q2-09",
             "os-f24-q1-59",
+            "os-f25-bounded-buffer",
+            "os-f25-q1-01",
+            "os-f25-q2-11",
             "os-m22-q5"
           ],
           "concepts": [
@@ -935,7 +974,10 @@
             "blocking",
             "semaphore",
             "reader-priority",
-            "synchronization"
+            "synchronization",
+            "race-condition",
+            "writer-exclusion",
+            "mutual-exclusion"
           ]
         }
       ]
@@ -944,7 +986,7 @@
       "chapterId": "ch6",
       "title": "CPU Scheduling",
       "range": "6.1–6.3, 6.5, 6.8",
-      "questionCount": 42,
+      "questionCount": 51,
       "sections": [
         {
           "id": "6.1",
@@ -1006,7 +1048,7 @@
           "id": "6.3",
           "title": "Scheduling Algorithms",
           "status": "covered",
-          "questionCount": 25,
+          "questionCount": 33,
           "questionIds": [
             "os-ch6-006",
             "os-ch6-007",
@@ -1031,6 +1073,14 @@
             "os-f24-q1-07",
             "os-f24-q1-08",
             "os-f24-q2-3",
+            "os-f25-q1-07",
+            "os-f25-q1-10",
+            "os-f25-q1-12",
+            "os-f25-q1-13",
+            "os-f25-q2-07",
+            "os-f25-q2-08",
+            "os-f25-q2-09",
+            "os-f25-scheduling",
             "os-m26-q1-09",
             "os-m26-q4"
           ],
@@ -1067,6 +1117,10 @@
             "priority",
             "response-time",
             "interactive-systems",
+            "cpu-burst-characteristics",
+            "remaining-time",
+            "preemptive-scheduling",
+            "blocking",
             "shortest-remaining-time-first",
             "average-turnaround-time"
           ]
@@ -1075,11 +1129,12 @@
           "id": "6.5",
           "title": "Multiple-Processor Scheduling",
           "status": "covered",
-          "questionCount": 3,
+          "questionCount": 4,
           "questionIds": [
             "os-ch6-013",
             "os-ch6-014",
-            "os-f23-q2-15"
+            "os-f23-q2-15",
+            "os-f25-q1-04"
           ],
           "concepts": [
             "multiprocessor-scheduling",
@@ -1117,7 +1172,7 @@
       "chapterId": "ch8",
       "title": "Main Memory",
       "range": "8.1–8.6",
-      "questionCount": 48,
+      "questionCount": 58,
       "sections": [
         {
           "id": "8.1",
@@ -1183,7 +1238,7 @@
           "id": "8.3",
           "title": "Contiguous Memory Allocation",
           "status": "covered",
-          "questionCount": 12,
+          "questionCount": 15,
           "questionIds": [
             "os-ch8-006",
             "os-ch8-007",
@@ -1196,7 +1251,10 @@
             "os-f24-q1-09",
             "os-f24-q1-12",
             "os-f24-q1-14",
-            "os-f24-q1-21"
+            "os-f24-q1-21",
+            "os-f25-q1-05",
+            "os-f25-q2-14",
+            "os-f25-q2-16"
           ],
           "concepts": [
             "first-fit",
@@ -1223,21 +1281,24 @@
             "dynamic-storage-allocation",
             "hole",
             "free-memory",
-            "fragmentation-overhead"
+            "fragmentation-overhead",
+            "holes"
           ]
         },
         {
           "id": "8.4",
           "title": "Segmentation",
           "status": "covered",
-          "questionCount": 6,
+          "questionCount": 8,
           "questionIds": [
             "os-ch8-009",
             "os-ch8-010",
             "os-f23-q1-14",
             "os-f23-q1-15",
             "os-f23-q1-16",
-            "os-f24-q1-22"
+            "os-f24-q1-22",
+            "os-f25-q1-08",
+            "os-f25-q2-17"
           ],
           "concepts": [
             "address-translation",
@@ -1252,14 +1313,17 @@
             "stbr",
             "user-view",
             "system-view",
-            "segment-table-length-register"
+            "segment-table-length-register",
+            "logical-address-space",
+            "reentrant-code",
+            "shared-pages"
           ]
         },
         {
           "id": "8.5",
           "title": "Paging",
           "status": "covered",
-          "questionCount": 15,
+          "questionCount": 20,
           "questionIds": [
             "os-ch8-011",
             "os-ch8-012",
@@ -1275,7 +1339,12 @@
             "os-f24-q1-13",
             "os-f24-q1-15",
             "os-f24-q1-17",
-            "os-f24-q2-2"
+            "os-f24-q2-2",
+            "os-f25-q1-06",
+            "os-f25-q2-13",
+            "os-f25-q2-15",
+            "os-f25-q2-18",
+            "os-f25-tlb"
           ],
           "concepts": [
             "paging",
@@ -1308,7 +1377,10 @@
             "paging-performance",
             "relocation-register",
             "segment-table",
-            "limit-register"
+            "limit-register",
+            "noncontiguous-allocation",
+            "physical-address-space",
+            "page-frame"
           ]
         },
         {
@@ -1339,18 +1411,19 @@
       "chapterId": "ch9",
       "title": "Virtual Memory",
       "range": "9.1–9.6",
-      "questionCount": 53,
+      "questionCount": 60,
       "sections": [
         {
           "id": "9.1",
           "title": "Background",
           "status": "covered",
-          "questionCount": 5,
+          "questionCount": 6,
           "questionIds": [
             "os-ch9-001",
             "os-ch9-002",
             "os-f23-q1-01",
             "os-f23-q2-23",
+            "os-f25-q2-19",
             "os-m22-q1-05"
           ],
           "concepts": [
@@ -1364,6 +1437,8 @@
             "cpu-utilization",
             "logical-address-space",
             "physical-memory",
+            "partial-residency",
+            "memory-utilization",
             "partial-in-memory",
             "logical-memory"
           ]
@@ -1372,7 +1447,7 @@
           "id": "9.2",
           "title": "Demand Paging",
           "status": "covered",
-          "questionCount": 12,
+          "questionCount": 13,
           "questionIds": [
             "os-ch9-003",
             "os-ch9-004",
@@ -1385,7 +1460,8 @@
             "os-f24-q1-24",
             "os-f24-q1-29",
             "os-f24-q1-30",
-            "os-f24-q1-32"
+            "os-f24-q1-32",
+            "os-f25-q1-02"
           ],
           "concepts": [
             "demand-paging",
@@ -1410,7 +1486,8 @@
             "virtual-memory",
             "pager",
             "page-fault-rate",
-            "eat"
+            "eat",
+            "lazy-pager"
           ]
         },
         {
@@ -1440,7 +1517,7 @@
           "id": "9.4",
           "title": "Page Replacement",
           "status": "covered",
-          "questionCount": 18,
+          "questionCount": 21,
           "questionIds": [
             "os-ch9-006",
             "os-ch9-007",
@@ -1459,7 +1536,10 @@
             "os-f24-q1-28",
             "os-f24-q1-34",
             "os-f24-q1-35",
-            "os-f24-q2-4"
+            "os-f24-q2-4",
+            "os-f25-page-replacement",
+            "os-f25-q1-03",
+            "os-f25-q2-20"
           ],
           "concepts": [
             "page-replacement",
@@ -1490,7 +1570,8 @@
             "page-replacements",
             "optimal",
             "clock-algorithm",
-            "circular-buffer"
+            "circular-buffer",
+            "writeback"
           ]
         },
         {
@@ -1528,7 +1609,7 @@
           "id": "9.6",
           "title": "Thrashing",
           "status": "covered",
-          "questionCount": 7,
+          "questionCount": 9,
           "questionIds": [
             "os-ch9-015",
             "os-ch9-016",
@@ -1536,7 +1617,9 @@
             "os-f23-q2-22",
             "os-f23-q2-27",
             "os-f24-q1-27",
-            "os-f24-q1-31"
+            "os-f24-q1-31",
+            "os-f25-q1-09",
+            "os-f25-q2-02"
           ],
           "concepts": [
             "thrashing",

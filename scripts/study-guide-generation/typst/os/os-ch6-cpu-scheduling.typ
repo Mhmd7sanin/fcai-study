@@ -6,7 +6,7 @@
   range: "Sections 6.1–6.3, 6.5, 6.8",
   description: "How the operating system keeps the CPU busy: the CPU–I/O burst cycle, the scheduler and dispatcher path, FCFS, SJF/SRTF, priority and round-robin worked on one process set, multilevel queues, multiprocessor scheduling, and how to evaluate scheduling algorithms.",
   lectures: "Lecture 05",
-  exam-matters: "Chapter 6 appears on every paper as a numeric scheduling problem — average waiting or turnaround for FCFS, SJF/SRTF, priority and round-robin (Final 2023 Q3.61–64; Final 2024 Q2.3; Midterm 2026 Q4) — plus T/F and MCQ items on definitions. Final 2024 Q2.1 is a 10-mark essay on the four algorithm-evaluation methods and their pros and cons. Practise drawing the Gantt chart and reading turnaround, waiting and response time off it.",
+  exam-matters: "Chapter 6 appears on every paper as a numeric scheduling problem — average waiting or turnaround for FCFS, SJF/SRTF, priority and round-robin (Final 2023 Q3.61–64; Final 2024 Q2.3; Midterm 2026 Q4) — plus T/F and MCQ items on definitions. Final 2025 maps Q1 #4, #7, #10, #12–13; Q2 #26–29; and six scheduling variants in Q5. Final 2024 Q2.1 is a 10-mark essay on the four algorithm-evaluation methods and their pros and cons. Practise drawing the Gantt chart and reading turnaround, waiting and response time off it.",
 )
 
 // ---- local helpers ----------------------------------------------------------
@@ -204,6 +204,10 @@ Different algorithms have different properties, so we need a common set of measu
 
 #source-note[Sources: Silberschatz 9e §6.2 pp. 265–266 · Lecture 05 slides 8–9 (deck labels 6.8–6.9).]
 
+#exam-note[
+  *Final 2025 Q2 \#26–29 (p. 2).* Q2 \#26 conflates scheduler selection with the dispatcher's handoff, while its options omit the short-term scheduler; Q2 \#27's “all of the above” conflicts with its note that a running → waiting transition is voluntary. Keep the textbook distinctions clear. The remaining items test aging for priority starvation and exponential averaging for SJF burst prediction. Sources: *OS Final 2025.pdf*, p. 2 · Silberschatz 9e §§6.1–6.3, pp. 261–273 · Lecture 05 slides 4–28.
+]
+
 // =============================================================================
 == 6.3 Scheduling Algorithms
 
@@ -382,6 +386,10 @@ Average turnaround = $(19 + 5 + 1 + 10 + 5) slash 5 = 40 slash 5 = 8.00$ ms; ave
   When drawing an SRTF Gantt chart, compare remaining times *at every arrival*, not just at completion times. A running process can be preempted and then stay off the CPU for a long time: P1 is preempted at t = 1 and does not resume until t = 13, and P2 is preempted at t = 2 and resumes at t = 3. Waiting time is still completion − arrival − burst; do *not* count its own execution intervals as waiting. SRTF also inherits SJF's starvation risk: a long process can be pushed back indefinitely by a steady stream of shorter arrivals.
 ]
 
+#exam-note[
+  *Final 2025 Q1 \#13 (p. 1).* “Preemptive SJF” is another name for SRTF. Sources: *OS Final 2025.pdf*, p. 1 · Silberschatz 9e §6.3.2, pp. 269–271 · Lecture 05 slides 13–17.
+]
+
 === 6.3.3 Priority Scheduling
 
 A *priority* is associated with every process, and the CPU is allocated to the process with the highest priority. In the textbook (and in this guide) *a smaller priority number means a higher priority*: priority 1 beats priority 4. Ties are broken by FCFS. Priority scheduling comes in two flavours:
@@ -550,6 +558,10 @@ A single 10-ms process needs *1 context switch* with q = 6, *0* with q = 12, and
   *Quantum too large* → RR behaves like FCFS (response time becomes as bad as FCFS). *Quantum too small* → context-switch overhead dominates and actual throughput falls. The quantum must be large relative to the context-switch time, but small enough to give good response. In the Gantt chart, remember that the *last* completion determines turnaround and waiting, not the first slice; and apply the same-instant arrival rule consistently (state your rule in the answer if the question does not specify one).
 ]
 
+#exam-note[
+  *Final 2025 Q1 \#7 and \#10 (p. 1).* RR is preemptive; with an extremely large quantum it approaches FCFS, not SJF. Sources: *OS Final 2025.pdf*, p. 1 · Silberschatz 9e §6.3.4, pp. 271–273 · Lecture 05 slides 23–28.
+]
+
 #source-note[Sources: Silberschatz 9e §6.3.1–6.3.4 pp. 266–273 (SRTF is the preemptive part of §6.3.2) · Lecture 05 slides 11–28 (deck labels 6.11–6.28: FCFS, SJF/SRTF, priority and RR examples) · Lab 4 — CPU Scheduling, Round-Robin rule and context-switch simulation.]
 
 === 6.3.5 Multilevel Queue Scheduling
@@ -665,6 +677,10 @@ A new process enters Q0 (RR, q = 8 ms); if it finishes within 8 ms it leaves, ot
 
 #keypoint[
   *Multilevel queue vs multilevel feedback queue.* Multilevel queue: fixed partition, processes *cannot* move, low complexity, possible starvation under fixed priority. Multilevel feedback queue: processes *can* move up or down, provides aging and approximates shortest-job behaviour, but has many tunable parameters and is the most complex algorithm in the chapter.
+]
+
+#exam-note[
+  *Final 2025 Q1 \#12 (p. 1).* The MLFQ objective concerns grouping by CPU-burst behavior; distinguish this adaptive feedback policy from a fixed multilevel queue. Sources: *OS Final 2025.pdf*, p. 1 · Silberschatz 9e §6.3.6, pp. 275–276 · Lecture 05 slides 29–33.
 ]
 
 === Side-by-side comparison on the five-process set
@@ -811,6 +827,10 @@ Push and pull migration are not mutually exclusive; an OS may use both (Linux do
 
 #pitfall[
   *Load balancing ≠ affinity.* Balancing improves utilisation by moving processes; affinity improves speed by *not* moving them. Hard affinity is a restriction the process requests (a mask of allowed CPUs); soft affinity is only a preference the OS may override. With a *common ready queue*, load balancing is largely automatic because whichever CPU is free takes the next process, but affinity still matters for cache performance.
+]
+
+#exam-note[
+  *Final 2025 Q1 \#4 (p. 1).* Processor affinity does not make load balancing unnecessary: a scheduler may migrate a task to reduce queue imbalance, trading some cache/TLB locality. Sources: *OS Final 2025.pdf*, p. 1 · Silberschatz 9e §6.5, pp. 278–281 · Lecture 05 slides 34–36.
 ]
 
 === Multicore processors and multithreaded cores
@@ -1033,6 +1053,26 @@ Chapter 6 is examined as *numerical scheduling problems* (Gantt chart → averag
   *Seven common lost marks:* (1) calling completion − arrival "waiting" (it is turnaround) or adding the burst; (2) forgetting to preempt at an arrival in SRTF; (3) reversing the priority direction; (4) in RR, finishing a process early only when burst < quantum, or mishandling an arrival at quantum expiry; (5) reading response time from completion instead of first run; (6) dividing by the wrong number of processes; (7) drawing a Gantt chart without time labels.
 ]
 
+#exam-note[
+  *Final 2025 Q5 (pp. 6–7).* The prompt prose says four algorithms, but the results grid lists six variants; calculate all six. The PDF has no answer key; the values below are recalculated from its process table. For RR, arrivals exactly at quantum expiry enter the queue before the expired process is re-enqueued. For SRTF, keep the running process on an equal-remaining-time tie. Nonpreemptive SJF order: P1 (0–8) → P4 (8–9) → P3 (9–11) → P2 (11–15). Use 120 minutes as the assumed duration for pacing the full paper.
+]
+
+#dtable(
+  caption: [Recomputed Final 2025 Q5 averages from the four-process table (times in ms).],
+  columns: (1.45fr, 1fr, 1fr),
+  header: ("Scheduling variant", "Average TAT", "Average WT"),
+  rows: (
+    ([FCFS], [10.75], [7.00]),
+    ([SJF, nonpreemptive], [9.25], [5.50]),
+    ([SRTF], [6.50], [2.75]),
+    ([Priority, nonpreemptive], [10.50], [6.75]),
+    ([Priority, preemptive], [7.00], [3.25]),
+    ([RR, q = 3], [9.75], [6.00]),
+  ),
+)
+
+#source-note[Sources: *OS Final 2025.pdf*, pp. 6–7 · Silberschatz 9e §§6.2–6.3, pp. 265–273 · Lecture 05 slides 11–28 · Lab 4 — CPU Scheduling, same-time RR arrival rule.]
+
 === Exam question map
 
 #dtable(
@@ -1043,6 +1083,8 @@ Chapter 6 is examined as *numerical scheduling problems* (Gantt chart → averag
     ([Final 2023 Q3.61–64], [Four 1.5-mark parts on one four-process table: average waiting under FCFS, SRTF, RR (q = 2) and nonpreemptive priority (lower value = higher priority).], [§6.3.1–6.3.4. Practise all four Gantt charts on one table; write the average-waiting sum.]),
     ([Final 2024 Q2.3], [5-mark RR with q = 3 on four processes: average waiting and turnaround.], [§6.3.4. Completion is the end of the last slice; TAT = completion − arrival.]),
     ([Midterm 2026 Q4], [4-mark SRTF on four processes: average turnaround and waiting.], [§6.3.2 (SRTF). Compare remaining times at every arrival; draw Gantt + table.]),
+    ([Final 2025 Q1 \#4, \#7, \#10, \#12–13 (p. 1); Q2 \#26–29 (p. 2)], [T/F and MCQ on processor affinity/load balancing, RR, large quantum, MLFQ, SRTF, scheduler vs dispatcher, preemption, aging and SJF burst prediction.], [§6.1, §6.3.2–6.3.4, §6.3.6 and §6.5. See the nearby Final 2025 callouts for the distinction tested by each item.]),
+    ([Final 2025 Q5 (pp. 6–7)], [Four-process scheduling table; the grid requests six variants despite prose saying four.], [§6.2–6.3. Use the six-result table above, record tie rules, then compute each TAT and WT before averaging.]),
     ([Final 2024 Q2.1], [10-mark essay: evaluation methods for choosing a CPU scheduling algorithm, with advantages and disadvantages of each.], [§6.8 and its essay plan: all four methods with pros/cons, Little's law, trade-off conclusion.]),
     ([Final 2023 Q2 #42–46; Final 2024 Q1 #1–8], [MCQs: objectives; convoy effect (FCFS); SJF advantage; RR for time-sharing; dispatch latency; aging; large quantum → FCFS; response time → RR; multiprocessor challenges; preemptive vs nonpreemptive.], [§6.1–6.3 pitfalls and algorithm properties; §6.5 for multiprocessor challenges.]),
     ([Final 2023 T/F #19–22], [T/F: dispatch-latency definition; SJF minimizes average waiting; FCFS = RR with infinite quantum; multilevel queue starvation (false under fixed priority).], [§6.1; §6.3.2; §6.3.4; §6.3.5.]),

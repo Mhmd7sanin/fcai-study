@@ -1,0 +1,225 @@
+[
+  {
+    "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+    "relativePath": "Book\\Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+    "size": 6402057,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 944
+  },
+  {
+    "filename": "Chapter 1 - Introduction (1).pdf",
+    "relativePath": "chapters\\Chapter 1 - Introduction (1).pdf",
+    "size": 3353819,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 58
+  },
+  {
+    "filename": "Chapter 2 - OS Structures (1).pdf",
+    "relativePath": "chapters\\Chapter 2 - OS Structures (1).pdf",
+    "size": 3190320,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 51
+  },
+  {
+    "filename": "Chapter 3 - Processes (1).pdf",
+    "relativePath": "chapters\\Chapter 3 - Processes (1).pdf",
+    "size": 2980272,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 51
+  },
+  {
+    "filename": "Chapter 5 - Process Synchronization (1).pdf",
+    "relativePath": "chapters\\Chapter 5 - Process Synchronization (1).pdf",
+    "size": 1987353,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 39
+  },
+  {
+    "filename": "Chapter 6 - CPU Scheduling (1).pdf",
+    "relativePath": "chapters\\Chapter 6 - CPU Scheduling (1).pdf",
+    "size": 3806684,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 45
+  },
+  {
+    "filename": "Chapter 8 - Main Memory.pdf",
+    "relativePath": "chapters\\Chapter 8 - Main Memory.pdf",
+    "size": 3285376,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 62
+  },
+  {
+    "filename": "Chapter 9 - Virtual Memory.pdf",
+    "relativePath": "chapters\\Chapter 9 - Virtual Memory.pdf",
+    "size": 3082085,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 57
+  },
+  {
+    "filename": "Exam syllabus.txt",
+    "relativePath": "Exam syllabus.txt",
+    "size": 2269,
+    "mimeType": "text/plain",
+    "type": "text"
+  },
+  {
+    "filename": "10- Final 2024 (1).pdf",
+    "relativePath": "exams\\final\\10- Final 2024 (1).pdf",
+    "size": 7233346,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 10
+  },
+  {
+    "filename": "9- Final 2023.pdf",
+    "relativePath": "exams\\final\\9- Final 2023.pdf",
+    "size": 4694880,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 8
+  },
+  {
+    "filename": "OS Final 2025.pdf",
+    "relativePath": "exams\\final\\OS Final 2025.pdf",
+    "size": 53720,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 7
+  },
+  {
+    "filename": "Midterm 2019 (Second Version).pdf",
+    "relativePath": "exams\\midterm\\Midterm 2019 (Second Version).pdf",
+    "size": 61613,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 2
+  },
+  {
+    "filename": "Midterm 2019.pdf",
+    "relativePath": "exams\\midterm\\Midterm 2019.pdf",
+    "size": 59069,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 1
+  },
+  {
+    "filename": "Midterm 2021.pdf",
+    "relativePath": "exams\\midterm\\Midterm 2021.pdf",
+    "size": 73204,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 3
+  },
+  {
+    "filename": "Midterm 2022.pdf",
+    "relativePath": "exams\\midterm\\Midterm 2022.pdf",
+    "size": 72495,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 2
+  },
+  {
+    "filename": "Midterm 2026.pdf",
+    "relativePath": "exams\\midterm\\Midterm 2026.pdf",
+    "size": 122858,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 2
+  },
+  {
+    "filename": "6- Midterm 2019 - Answers.pdf",
+    "relativePath": "exams\\midterm\\solutions\\6- Midterm 2019 - Answers.pdf",
+    "size": 2718695,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 3
+  },
+  {
+    "filename": "7- Midterm 2019 (Second Version) - Answers.pdf",
+    "relativePath": "exams\\midterm\\solutions\\7- Midterm 2019 (Second Version) - Answers.pdf",
+    "size": 2717989,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 2
+  },
+  {
+    "filename": "8- Midterm 2021 - Answers.pdf",
+    "relativePath": "exams\\midterm\\solutions\\8- Midterm 2021 - Answers.pdf",
+    "size": 815349,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 3
+  },
+  {
+    "filename": "9- Midterm 2022 - Answers.pdf",
+    "relativePath": "exams\\midterm\\solutions\\9- Midterm 2022 - Answers.pdf",
+    "size": 941513,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 7
+  },
+  {
+    "filename": "Final Exams Schedule General Programs - Fall 2026-2027 - V1.pdf",
+    "relativePath": "Final Exams Schedule General Programs - Fall 2026-2027 - V1.pdf",
+    "size": 225344,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 1
+  },
+  {
+    "filename": "Lab 1 - Intro to OS & Linux Commands (1).pdf",
+    "relativePath": "labs\\Lab 1 - Intro to OS & Linux Commands (1).pdf",
+    "size": 222453,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 6
+  },
+  {
+    "filename": "Lab 2 - Threads (1).pdf",
+    "relativePath": "labs\\Lab 2 - Threads (1).pdf",
+    "size": 552836,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 7
+  },
+  {
+    "filename": "Lab 3 - Synchronization (1).pdf",
+    "relativePath": "labs\\Lab 3 - Synchronization (1).pdf",
+    "size": 301495,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 9
+  },
+  {
+    "filename": "Lab 4 - CPU Scheduling (1).pdf",
+    "relativePath": "labs\\Lab 4 - CPU Scheduling (1).pdf",
+    "size": 865484,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 7
+  },
+  {
+    "filename": "Lab 5 - Memory Management.pdf",
+    "relativePath": "labs\\Lab 5 - Memory Management.pdf",
+    "size": 707935,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 13
+  },
+  {
+    "filename": "Lab 6 - Memory Management.pdf",
+    "relativePath": "labs\\Lab 6 - Memory Management.pdf",
+    "size": 649790,
+    "mimeType": "application/pdf",
+    "type": "pdf",
+    "pageCount": 61
+  }
+]

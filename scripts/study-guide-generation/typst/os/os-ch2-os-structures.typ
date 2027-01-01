@@ -965,6 +965,7 @@ Chapter 2 appears in two forms. In the *midterms* it supplies 3-mark essay quest
     ([Final 2024 Q1], [MCQ: layered approach — which layer is which], [*Topmost layer N is the user interface*; layer 0 is hardware]),
     ([Final 2024 Q1], [MCQ: primary benefit of separating policy from mechanism], [*Maximum flexibility if policy decisions change later*]),
     ([Final 2024 Q1], [MCQ: which is a hybrid system], [*All of the above* — Mac OS, Linux, Windows]),
+    ([Final 2025 Q2 #23 (PDF p. 2)], [MCQ: mechanism for a process to request an OS-kernel service], [*System call* — §2.3]),
     ),
   )],
 )
@@ -1065,4 +1066,4 @@ Chapter 2 appears in two forms. In the *midterms* it supplies 3-mark essay quest
   The three traps that cost the most marks: (1) misclassifying *resource allocation* as a user-oriented service; (2) describing the *module* structure as "layered" or saying modules cannot be loaded at run time; (3) confusing *booting* (loading the kernel) with *system generation* (building a system-specific kernel), or saying bootstrap is part of the kernel. Also keep `fork()` vs `exec()` vs `exit()` straight for process-control items: `fork()` creates a process, `exec()` loads a program, `exit()` terminates.
 ]
 
-#source-note[Exam map compiled from Midterm 2019, Midterm 2019 (second version), Midterm 2021, Midterm 2022, Final 2023 and Final 2024; all statements are paraphrased rather than quoted verbatim.]
+#source-note[Exam map compiled from Midterm 2019, Midterm 2019 (second version), Midterm 2021, Midterm 2022, and Finals 2023–2025; all statements are paraphrased rather than quoted verbatim. Final 2025 Q2 #23: `OS Final 2025.pdf`, p. 2; Silberschatz 9e §2.3, pp. 62–66; Lecture 02 slides 13–19.]

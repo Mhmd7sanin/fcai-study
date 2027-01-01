@@ -31,6 +31,9 @@ plus original visual study guides written around them — instead of generic sum
 Content is data-driven: subjects, syllabus, exam formats and questions live under
 `data/` + `subjects/` and sync into the web app. To change a subject later, follow
 [`docs/content-pipeline/updating-subject-content.md`](docs/content-pipeline/updating-subject-content.md).
+Every new or changed source gets a subject-wide impact sweep so relevant
+materials, practice questions, guides, exam metadata, routes, tests, and counts
+stay in sync; it must not stop at a standalone file listing.
 
 ## Status
 
@@ -38,8 +41,8 @@ Content is data-driven: subjects, syllabus, exam formats and questions live unde
   materials, 4 visual study guides, 9 historical papers, 5 seeded mocks, 126-question bank,
   practice, simulations, results/review and saved questions.
 - **Operating Systems** (`os`, CS341) — **implemented**: original materials (textbook, 7
-  lectures, 6 labs, 7 historical papers, schedule, syllabus), 7 visual study guides, 5
-  generated mocks, 326-question bank, practice, simulations, results/review and saved
+  lectures, 6 labs, 8 historical papers, schedule, syllabus), 7 visual study guides, 5
+  generated mocks, 371-question bank, practice, simulations, results/review and saved
   questions.
 - See [`docs/implementation/progress.md`](docs/implementation/progress.md) for the detailed
   state, known limitations and verification steps.

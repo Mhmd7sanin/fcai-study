@@ -79,7 +79,7 @@ Motion in the Phase 0 plan to a project-owned UI kit) are recorded with their fi
   question ids `<id>-…`.
   Adding a subject means adding `data/subjects/<id>.subject.json` plus datasets — no code.
   **Update (2026-12-31):** `os` graduated from the coming-soon placeholder to a fully shipped
-  second subject (7 chapters, 7 Typst guides, 326 questions, 7 historical papers, mixed
+   second subject (7 chapters, 7 Typst guides, 371 questions, 8 historical papers, mixed
   objective+written mock template); the same config-driven flow required no page-code changes,
   confirming the decision. Per-subject `exam-structure.json` files were added to record each
   subject's real paper format.

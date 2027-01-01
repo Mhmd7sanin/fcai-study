@@ -896,6 +896,7 @@ The chapter is examined in two formats: *conceptual definitions and diagrams* (s
     ([Midterm 2022 Q3–Q4], [Define process; two IPC models and direct vs indirect communication (4 marks)], [§3.1, §3.4; use a diagram and examples]),
     ([Midterm 2022 T/F #6–#8], [Threads share one program counter? Process creation/deletion? Ready state definition?], [§3.1.4, §3.3, §3.1.2]),
     ([Final 2023 / Final 2024], [MCQs/T-F: PCB purpose, fork/exit, IPC models, waiting state, stack vs globals, scheduler frequency, multiprogramming goal, context switch saves registers + PC, degree of multiprogramming, zero-capacity buffering, client stub, indirect=mailbox], [Whole chapter; recap table below]),
+    ([Final 2025 Q1 #14–15, #17 (PDF p. 1); Q2 #24–25 (PDF p. 2)], [T/F and MCQ: ready vs waiting, shared-memory vs message-passing IPC, cascading termination, pipes, and the process definition], [§3.1–3.4, 3.6; Lecture 03 slides 4–50]),
   ),
 )
 
@@ -923,4 +924,4 @@ The chapter is examined in two formats: *conceptual definitions and diagrams* (s
   + A pipe is created with `pipe(fd)` and used between a parent and its child. Which descriptor is read and which is written? *(Answer: `fd[0]` read, `fd[1]` write.)*
 ]
 
-#source-note[Sources: all Chapter 3 lecture and textbook sections above; past-paper map from Midterm 2019, 2019b, 2021, 2022, 2026, Final 2023 and Final 2024 items listed in `data/extraction/os/`. Final 2025 is not cited as a published paper.]
+#source-note[Sources: Silberschatz 9e §§3.1–3.4, 3.6 and Lecture 03 slides 4–50; past-paper map from Midterm 2019, 2019b, 2021, 2022, 2026 and Finals 2023–2025. Final 2025 items: `OS Final 2025.pdf`, pp. 1–2; the question map paraphrases the paper.]

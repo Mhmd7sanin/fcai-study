@@ -157,7 +157,7 @@ describe("os content", () => {
   const index = getExamsIndex("os")!;
 
   it("contains a unique, well-formed question bank covering every chapter", () => {
-    expect(bank.questions).toHaveLength(326);
+    expect(bank.questions).toHaveLength(371);
     const ids = new Set(bank.questions.map((q) => q.id));
     expect(ids.size).toBe(bank.questions.length);
     const chapterIds = new Set(subject.chapters.map((c) => c.id));
@@ -180,15 +180,25 @@ describe("os content", () => {
     }
   });
 
-  it("references only existing questions in the seven historical papers", () => {
+  it("references existing questions in all eight historical papers, including Final 2025", () => {
     const ids = new Set(bank.questions.map((q) => q.id));
     const historical = index.exams.filter((e) => e.group !== "mock");
-    expect(historical).toHaveLength(7);
-    expect(historical.map((e) => e.id)).not.toContain("final-2025");
+    expect(historical).toHaveLength(8);
+    expect(historical.map((e) => e.id)).toContain("final-2025");
     for (const exam of historical) {
       expect(exam.questionIds.length).toBeGreaterThan(0);
       for (const qid of exam.questionIds) expect(ids.has(qid)).toBe(true);
     }
+
+    const final2025 = historical.find((exam) => exam.id === "final-2025")!;
+    expect(final2025.durationMinutes).toBe(120);
+    expect(new Set(final2025.questionIds).size).toBe(45);
+    const finalQuestions = bank.questions.filter((q) => final2025.questionIds.includes(q.id));
+    expect(finalQuestions).toHaveLength(45);
+    expect(finalQuestions.reduce((total, q) => total + q.marks, 0)).toBe(60);
+    expect(new Set(finalQuestions.map((q) => q.chapterId))).toEqual(
+      new Set(subject.chapters.map((chapter) => chapter.id))
+    );
   });
 
   it("defines the final mock template with five seeded mocks", () => {
@@ -214,7 +224,10 @@ describe("os content", () => {
   it("publishes OS materials with valid categories and files", () => {
     const materials = getMaterialsIndex("os")!;
     const categoryIds = new Set(materials.categories.map((c) => c.id));
-    expect(materials.materials).toHaveLength(27);
+    expect(materials.materials).toHaveLength(28);
+    const final2025 = materials.materials.find((material) => material.id === "final-2025");
+    expect(final2025?.sourceFile).toBe("exams/final/OS Final 2025.pdf");
+    expect(final2025?.pageCount).toBe(7);
     for (const m of materials.materials) {
       expect(categoryIds.has(m.category)).toBe(true);
       if (m.kind === "text") {

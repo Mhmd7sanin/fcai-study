@@ -1,9 +1,9 @@
 # Content Ingestion Pipeline
 
 **Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
-**Subjects:** Computer Architecture and Organization (`coa`, CS331) and Operating Systems (`os`, CS341)
-**Date:** 2026-12-31
-**Status:** Implemented for both CAO and OS (OS Phase 6 completed 2026-12-31)
+**Current subjects:** Computer Architecture and Organization (`coa`, CS331) and Operating Systems (`os`, CS341). The workflow below applies to future subject IDs too.
+**Date:** 2027-01-01
+**Status:** Implemented for CAO and OS; OS Final 2025 integrated and verified 2027-01-01
 
 ---
 
@@ -39,7 +39,7 @@ IDs used for coverage.
 | 5. Materials catalog | Author `data/materials/coa/index.json` | 28 material entries in 6 categories (textbook 1, lecture 11, lab 5, past-exam 9, schedule 1, syllabus 1), real `sourceFile` paths, real page counts |
 | 6. Study guide coverage notes | Chapter-by-chapter coverage check | `data/extraction/coa/guides/ch{1,2,4,5}-*-coverage.md` |
 | 7. Study guides | Typst sources in `scripts/study-guide-generation/typst/` | `data/study-guides/coa/pdfs/*.pdf` + `data/study-guides/coa/index.json` |
-| 8. Exam index | Author `data/exams/<subject>/index.json` + `exam-structure.json` | CAO: 9 historical + 5 mocks + 1 essay template; OS: 7 historical + 5 mocks + 1 mixed template |
+| 8. Exam index | Author `data/exams/<subject>/index.json` + `exam-structure.json` | CAO: 9 historical + 5 mocks + 1 essay template; OS: 8 historical + 5 mocks + 1 mixed template |
 | 9. Question authoring | Parts written against the textbook/exams | `data/questions/coa/parts/*.json` (7 files: authored ch1/ch2/ch4/ch5 + historical a/b/c) |
 | 10. Assemble | `npx tsx scripts/question-processing/assemble.ts` | Merges parts → `bank.json` (sorted, unique ids), runs validator with `--coverage` |
 | 11. Validate | `npm run validate:questions`, `npm run validate:content`, `npm run coverage` | 0 errors, 0 warnings; `coverage-matrix.json` regenerated |
@@ -65,9 +65,30 @@ IDs used for coverage.
 
 ## 3. Source Preservation Rules
 
+### Mandatory propagation rule for every subject
+
+This pipeline is not complete when a new source file is only inventoried or
+catalogued. For `coa`, `os`, and every future subject, apply the
+[subject-content update playbook](updating-subject-content.md) and check all
+dependent layers together:
+
+```text
+raw source → inventory → material catalog → subject scope and mappings
+           → questions/coverage and exam metadata → affected study guides
+           → synced routes, tests, and counts in project documentation
+```
+
+The material type determines which downstream surfaces change. A lab does not
+automatically change the final-exam blueprint; a new final usually does
+require a transcription, historical question part, exam entry, chapter
+practice tags, guide review, and a check of generation provenance. For every
+surface, either update it or record why it is unaffected. This prevents a
+new subject or source from becoming an isolated file with no connection to
+the learning flow.
+
 | Rule | How it is enforced |
 |---|---|
-| Raw originals are never modified | `subjects/coa/` is read-only; sync copies files byte-for-byte |
+| Raw originals are never modified | `subjects/<id>/` is read-only; sync copies files byte-for-byte |
 | Raw ≠ processed ≠ published | `subjects/` (raw) → `data/` (authored/validated) → `web/src/content` + `web/public/content` (generated, gitignored) |
 | Published files are regenerated | `web/scripts/sync-content.mjs` wipes and rebuilds its outputs on every run |
 | Source references kept | Every question has `source`; validator rejects questions without a locator and pages beyond the file's page count |
@@ -84,7 +105,7 @@ IDs used for coverage.
 | `scripts/question-processing/assemble.ts` | `npx tsx scripts/question-processing/assemble.ts` | Merge `parts/*.json` → `bank.json`, then validate with coverage |
 | `scripts/question-processing/validate.ts` | `npm run validate:questions [file] [--coverage]` | Schema + semantic + bank-level rules |
 | `scripts/validation/validate-content.ts` | `npm run validate:content` | Cross-dataset validation (subjects, materials, exams, guides, coverage) |
-| `scripts/pdf-generation/typst-pipeline.ts` | `npm run build:guides -- <guide-id>` | Compile a Typst guide into `data/study-guides/coa/pdfs/` |
+| `scripts/pdf-generation/typst-pipeline.ts` | `npm run build:guides -- <guide-id>` | Compile a Typst guide into its owning subject's `data/study-guides/<subject>/pdfs/` |
 | `web/scripts/sync-content.mjs` | `npm run sync` | Copy datasets/files into the web app + write typed registry |
 | `web/scripts/copy-pdf-worker.mjs` | `npm run copy-pdf-worker` (from `web/`) | Copy `pdfium.wasm` to `public/` |
 
@@ -101,20 +122,20 @@ data/
 ├── subjects/coa.subject.json             # available
 ├── subjects/os.subject.json              # available
 ├── materials/coa/index.json              # 28 materials
-├── materials/os/index.json               # 27 materials
+├── materials/os/index.json               # 28 materials
 ├── exams/coa/index.json                  # 9 historical entries + 5 mocks + 1 final template
-├── exams/os/index.json                   # 7 historical + 5 mocks + 1 mixed template
+├── exams/os/index.json                   # 8 historical + 5 mocks + 1 mixed template
 ├── exams/<subject>/exam-structure.json   # real paper/section/mark structure
 ├── study-guides/coa/index.json + pdfs/   # 4 guides
 ├── study-guides/os/index.json + pdfs/    # 7 guides
 ├── questions/coa/bank.json               # 126 questions, version 2
-├── questions/os/bank.json                # 326 questions, version 2
+├── questions/os/bank.json                # 371 questions, version 3
 ├── questions/<subject>/coverage-matrix.json
 ├── questions/<subject>/parts/*.json
 ├── extraction/coa/exam-transcriptions.md
 ├── extraction/os/exam-transcriptions.md
 └── extraction/<subject>/guides/*-coverage.md
-└── manifests/inventory-coa.json
+└── manifests/inventory-<subject>.json
 ```
 
 Everything under `data/` is tracked; everything the web app generates from it is not.
