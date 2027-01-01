@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/ensure-static-rsc-flat.mjs",
     "start": "next start",
     "lint": "eslint src --max-warnings 0",
     "test": "vitest run",

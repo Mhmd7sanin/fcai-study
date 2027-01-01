@@ -30,7 +30,7 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True. With virtual memory, only part of a program needs to be in physical memory to execute, so each program takes less memory while running and more programs can run at the same time. The Chapter 9 lecture (Background) states that this gives \"increased CPU utilization and throughput with no increase in response time or turnaround time\".",
+    "explanation": "True in the usual case described by the lecture. With only the needed parts of each program in RAM, more processes can be kept runnable and the CPU can complete more work per unit time. This is a potential benefit, not a guarantee: excessive page faults can reduce throughput. See Wassif slide 9.4 and Silberschatz 9e §§9.1, 9.6.",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -40,7 +40,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-02",
@@ -73,7 +73,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False. During MMU address translation the page table entry's valid-invalid bit is checked: a page fault occurs only when the bit is invalid (i), meaning the page is not in memory. If the page is memory resident (valid bit v), the frame number is used directly and no page-fault routine runs.",
+    "explanation": "False. In the lecture's demand-paging model, a permitted reference to a resident page can use its frame number directly. An invalid entry triggers a fault; the handler checks whether the reference is illegal or the page is simply not resident. See Wassif slides 9.14–9.16 and Silberschatz 9e §9.2.1.",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -83,7 +83,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-03",
@@ -102,7 +102,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "The operating system executes the page fault routine through a software interrupt.",
+    "questionText": "Using the course's terminology for traps, the operating system executes the page fault routine through a software interrupt.",
     "options": [
       {
         "id": "true",
@@ -116,17 +116,18 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True. A page fault traps to the operating system: the lecture (Page Fault) states that the first reference to a page that is not in memory \"will trap to operating system: page fault\", and the first stage of demand paging is \"Trap to the operating system\". A trap (exception) is a software-generated interrupt used by the OS to enter its page-fault handling routine.",
+    "explanation": "True in the course's terminology. Wassif slide 1.13 calls a trap or exception a software-generated interrupt, and slides 9.15–9.16 show the trap entering the page-fault handler. More precisely, hardware detects the fault during a memory access and raises a synchronous exception; the process does not explicitly request the handler as it would a system call (Silberschatz 9e §§1.2.1, 9.2.1; [Linux kernel documentation, “MMU, TLB, and Page Faults”](https://docs.kernel.org/mm/page_tables.html)).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 2,
       "examRef": "final-2023",
-      "examQuestion": "Q1(3)"
+      "examQuestion": "Q1(3)",
+      "note": "The printed item says “page fault routing” and “software interrupt.” The bank reads “routing” as “routine” and specifies the course's use of software-generated interrupt for a synchronous trap."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-04",
@@ -159,7 +160,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False. In the demand-paging page-fault routine the OS saves the user registers and process state, and while the page is being read from disk it allocates the CPU to another user process (stage 6 of the lecture's \"Stages in Demand Paging\"), then later switches back and restores the state. This switching of the CPU to another process is a context switch, so the statement that demand paging needs no context switch is false.",
+    "explanation": "False. If servicing a page fault blocks the process for disk I/O, the OS can give the CPU to another ready process while it waits. Switching between the processes is a context switch. The trap into kernel mode alone does not mean another process runs, and not every fault needs disk I/O. See Wassif's “Stages in Demand Paging,” step 6, and Silberschatz 9e §9.2.2.",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -169,7 +170,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-05",
@@ -202,7 +203,7 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True. The lecture (Performance of Demand Paging) defines EAT = (1 - p) x memory access + p x (page fault overhead + swap page out + swap page in), where p is the page-fault rate. Effective access time is the standard measure used to evaluate the performance of a demand-paging implementation.",
+    "explanation": "True. Effective access time is the average time per memory reference. If p is the fraction of references that fault, weight the normal access time by (1 − p) and the average time for a faulting access by p. A faulting access can include disk I/O, so even a small fault rate matters (Wassif, “Performance of Demand Paging”; Silberschatz 9e §9.2.2).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -212,7 +213,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-06",
@@ -374,7 +375,7 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True. The lecture presents the second-chance (clock) algorithm under \"LRU Approximation Algorithms\": when a page is to be replaced, if its reference bit is 0 it is replaced; if its reference bit is 1 it is given a second chance - the reference bit is set to 0 and the page is left in memory, and the next page is examined by the same rule.",
+    "explanation": "True for second chance, a FIFO-based approximation of LRU. The clock hand checks a candidate's reference bit: if it is 1, the algorithm clears it to 0, leaves the page in memory for this pass, and moves on. A candidate with bit 0 can be evicted (Wassif, “Second-Chance Algorithm”; Silberschatz 9e §9.4.5.2).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -384,7 +385,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-10",
@@ -403,7 +404,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "If there are 100 frames and 5 processes, a fixed frame allocation algorithm will allocate 20 frames for each process.",
+    "questionText": "If there are 100 available frames and 5 processes, a fixed frame allocation algorithm using equal allocation will allocate 20 frames for each process.",
     "options": [
       {
         "id": "true",
@@ -417,17 +418,18 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True. The lecture (Fixed Allocation - Equal allocation) gives exactly this example: if there are 100 frames and 5 processes, equal allocation gives each process 100 / 5 = 20 frames.",
+    "explanation": "True for **equal** fixed allocation, the example used in Wassif's “Fixed Allocation” slide: 100 available frames ÷ 5 processes = **20 per process**. Fixed allocation can also be proportional to process size, in which case the five shares need not be equal (Silberschatz 9e §9.5.2).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 2,
       "examRef": "final-2023",
-      "examQuestion": "Q1(10)"
+      "examQuestion": "Q1(10)",
+      "note": "The printed item says only “fixed frame allocation.” The bank specifies equal allocation to distinguish the exact lecture example from fixed proportional allocation."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-11",
@@ -460,7 +462,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False. Thrashing occurs when a process does not have \"enough\" frames (too few frames): its page-fault rate becomes very high, it keeps replacing pages and quickly needing them back, and it is busy swapping pages in and out. Having more frames than it needs does not cause thrashing.",
+    "explanation": "False. Thrashing occurs when processes have too few frames for the pages they are actively using. A process repeatedly evicts pages it will need again soon and spends more time paging than executing (Wassif slide 9.52; Silberschatz 9e §9.6).\n\n```visual\nos-thrashing\n```",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -470,7 +472,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-12",
@@ -503,7 +505,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False. With contiguous allocation using relocation (base) and limit registers, the MMU first checks the logical address against the limit register: the address must be strictly less than the limit (otherwise an addressing-error trap occurs). Only if this check passes is the value in the relocation (base) register added to form the physical address. The base register holds the smallest physical address, not a threshold for triggering the limit check, so the described procedure is wrong.",
+    "explanation": "False. In contiguous allocation, the MMU checks every user logical address against the limit: for a valid offset, `0 ≤ address < limit`. It then adds the relocation (base) register to form the physical address. An out-of-range address traps to the OS. The base is the start of the process's physical allocation; it does not decide whether the check is needed (Wassif slides 8.21–8.22; Silberschatz 9e §8.3.1, Fig. 8.6).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -513,7 +515,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-13",
@@ -589,7 +591,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False. The lecture (Segmentation Architecture) states that a segment table is used to map the two-dimensional logical addresses <segment-number, offset> of each process into one-dimensional physical addresses. A page table instead maps a one-dimensional page number to a frame number; it is not the structure for two-dimensional logical addresses.",
+    "explanation": "False. The two dimensions are a logical segment and a position within that segment. A **segment table** supplies the segment's base and limit; after checking the offset, the MMU adds it to the base. A page table instead maps the page number field of a linear logical address to a frame number and keeps the offset unchanged (Wassif slides 8.31–8.32; Silberschatz 9e §§8.4–8.5).\n\n```visual\nos-segmentation\n```",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -599,7 +601,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-15",
@@ -719,7 +721,7 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True. When the page table is kept in main memory, every data/instruction access requires two memory accesses (one for the page-table entry and one for the data). The lecture states that \"the two memory access problem can be solved using a special fast lookup memory cache called translation look-aside buffer (TLB)\", which caches page-number to frame-number translations.",
+    "explanation": "True. In the simple paging model with a memory-resident page table, an uncached reference needs one memory access to get the frame number and another for the data or instruction. A translation look-aside buffer (TLB) caches page-to-frame translations. A hit avoids the page-table access; a miss still needs it (Wassif slides 8.43–8.45; Silberschatz 9e §8.5.2).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -729,7 +731,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-18",
@@ -848,7 +850,7 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True. The lecture (Shortest-Job-First Scheduling) states: \"SJF is optimal - gives minimum average waiting time for a given set of processes.\" It associates with each process the length of its next CPU burst and runs the process with the shortest time.",
+    "explanation": "True in the standard textbook setting: when the jobs are ready together and their CPU bursts are known, putting the shortest bursts first minimizes average waiting time. If jobs arrive at different times and preemption is allowed, the corresponding policy is shortest remaining time first (SRTF). See Wassif slides 6.13 and 6.18 and Silberschatz 9e §6.3.2.",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -858,7 +860,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-21",
@@ -1065,7 +1067,7 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True. Peterson's solution is a software solution to the critical-section problem for two processes that satisfies all three requirements: mutual exclusion, progress, and bounded waiting (Chapter 5 lecture, Peterson's Solution).",
+    "explanation": "True for Peterson's two-process solution under its textbook assumptions. The shared flags and `turn` variable give mutual exclusion, progress, and bounded waiting when shared reads and writes are atomic and observed in program order. The plain textbook code does not guarantee this on a machine that can reorder those accesses (Wassif slides 5.11–5.12; Silberschatz 9e §5.3).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -1075,7 +1077,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-26",
@@ -1108,7 +1110,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False. Synchronization hardware instructions such as compare_and_swap() and test_and_set() are executed atomically - as one uninterruptible unit. The lecture describes compare-and-swap as operating atomically on its operands, which is precisely why it can be used to implement locks without interruption.",
+    "explanation": "False. Hardware compare-and-swap is atomic: no competing operation can observe or interleave with the comparison and conditional write as separate steps. Interrupts can occur before or after the instruction; the operation itself is indivisible (Wassif slides 5.13 and 5.16; Silberschatz 9e §5.4).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -1118,7 +1120,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-27",
@@ -1151,7 +1153,7 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True. The lecture (Semaphores) warns that incorrect use of semaphore operations can lead to deadlock - for example two processes each waiting on a semaphore the other should signal (or both calling wait() on a mutex). The textbook illustrates deadlock caused by wait/signal in the wrong order.",
+    "explanation": "True. Suppose two binary semaphores start at 1. One process acquires S and then waits for Q while another acquires Q and then waits for S. Neither can get to its `signal` call, so both stay blocked. A process can also block itself by calling `wait` twice on the same binary semaphore without releasing it (Wassif slides 5.26 and 5.38; Silberschatz 9e §§5.6.3, 5.8).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -1161,7 +1163,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-28",
@@ -1195,7 +1197,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False. Sending to and receiving from mailboxes (ports) is indirect inter-process communication. With direct IPC the processes name each other explicitly: send(P, message) sends to process P and receive(Q, message) receives from process Q. No mailbox is used.",
+    "explanation": "False. A mailbox or port identifies the destination in **indirect** communication. In **direct** communication the sender names the destination process, as in `send(P, message)`. The receiver may name the sender in the symmetric form, or learn the sender's identity on receipt in the asymmetric form (Wassif, “Direct Communication” and “Indirect Communication”; Silberschatz 9e §3.4.2.1).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -1205,7 +1207,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q1-29",
@@ -1281,7 +1283,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False. Dual-mode operation provides two modes: user mode and kernel mode (kernel mode is also called system mode). The mode bit provided by the hardware distinguishes user code from kernel code; there are not three distinct modes.",
+    "explanation": "False. In the textbook's dual-mode model, the two modes are **user mode** and **kernel mode**; *system mode* is another name for kernel mode. Some processors offer extra privilege levels, but the names listed in the question do not denote three distinct modes (Wassif slide 1.33; Silberschatz 9e §1.5.1).\n\n```visual\nos-dual-mode\n```",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -1291,7 +1293,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-01",
@@ -1434,7 +1436,7 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "The long-term scheduler (job scheduler) selects processes from the job pool and loads them into memory; it is invoked relatively infrequently (new processes may take seconds or minutes to arrive). The short-term scheduler (CPU scheduler) selects from the ready queue and dispatches a process to the CPU; it must select a new process very frequently (every few milliseconds). Thus the primary distinction is the frequency of their execution (§3.2 Process Scheduling).",
+    "explanation": "**C. Execution frequency.** The long-term scheduler admits jobs from the job pool and runs relatively infrequently. The short-term scheduler selects the next ready process and runs much more often, so its decision must be fast. It is the dispatcher that hands the CPU to the selected process (Wassif slides 3.17–3.18 and 6.7; Silberschatz 9e §§3.2.2, 6.1.4).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -1444,7 +1446,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-04",
@@ -1485,7 +1487,7 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "Multiprogramming keeps several jobs (processes) in memory simultaneously, so that when one job has to wait (e.g., for I/O) the operating system can switch to and execute another job, keeping the CPU busy (§1.4). Only one process actually executes on the CPU at any instant, so (a) is wrong; (b) is unrelated, and (d) is not the definition of multiprogramming.",
+    "explanation": "**C.** A multiprogrammed system keeps several jobs in memory so the OS can run another when the current job waits for I/O. In the single-CPU example, the jobs share the CPU over time; they do not execute in parallel. This keeps the CPU busy and is independent of how many users or programmers are involved (Wassif slide 1.30; Silberschatz 9e §1.4).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -1495,7 +1497,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-05",
@@ -1565,7 +1567,7 @@
     ],
     "difficulty": "medium",
     "marks": 0.5,
-    "questionText": "What is the difference between multiprogramming and time-sharing?",
+    "questionText": "What is the difference between multiprogramming and time-sharing in how they switch between processes on one CPU?",
     "options": [
       {
         "id": "a",
@@ -1587,17 +1589,18 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Multiprogramming increases CPU utilization by organizing several jobs in memory so that the CPU always has one to execute; the OS switches among them when a job has to wait (e.g., for I/O). Time sharing (multitasking) is a logical extension of multiprogramming in which the CPU executes multiple jobs by switching among them so frequently - driven by a timer interrupt - that users can interact with each program while it runs (§1.4). Option (d) reverses the two; (a) wrongly reduces time-sharing to multiple users only; (c) wrongly says multiprogramming runs on multiple CPUs.",
+    "explanation": "**B is the best distinction.** Basic multiprogramming keeps several jobs in memory and switches when a job blocks, to keep the CPU busy. Time-sharing adds frequent switching for interactive response; a timer can end a process's time slice even when it does not block. Time-sharing can support multiple users as A says, but it can also keep one user's applications responsive (Wassif slides 1.30, 1.32; Silberschatz 9e §§1.4, 6.3.4).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 3,
       "examRef": "final-2023",
-      "examQuestion": "Q2(36)"
+      "examQuestion": "Q2(36)",
+      "note": "The printed stem asks for the general difference. The bank specifies the switching mechanism since supporting multiple users is also a traditional use of time-sharing. The options continue onto page 4."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-07",
@@ -1616,7 +1619,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "What are the system calls used to create and terminate a process in UNIX?",
+    "questionText": "In the course's UNIX process-control example, which pair of operations creates a child process and lets a process terminate itself?",
     "options": [
       {
         "id": "a",
@@ -1638,17 +1641,18 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "In UNIX/Linux a new process is created by fork(), which makes a copy of the calling process, and a process terminates itself with exit() (§3.3 Operations on Processes). exec() replaces the process image with a new program, and wait() makes a parent wait for a child to finish. create()/terminate()/spawn() are not the UNIX creation/termination pair.",
+    "explanation": "**B. `fork()` and `exit()`.** In the course's UNIX model, `fork()` creates a child and `exit()` ends the calling process. `exec()` replaces the current program image; `wait()` collects a child's status. At the POSIX interface, `exit()` performs library cleanup before termination, and `_Exit()`/`_exit()` terminate without that cleanup (Wassif, “Process Creation” and “Process Termination”; Silberschatz 9e §3.3; [POSIX `_Exit()` and `_exit()`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/_exit.html)).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 4,
       "examRef": "final-2023",
-      "examQuestion": "Q2(37)"
+      "examQuestion": "Q2(37)",
+      "note": "The printed item asks for UNIX system calls. The bank specifies the course example and refers to operations because the POSIX exit() interface can perform library cleanup before invoking termination."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-08",
@@ -1689,7 +1693,7 @@
     "correctOptionIds": [
       "a"
     ],
-    "explanation": "The textbook (§3.4 Interprocess Communication) defines two models of IPC: shared memory, in which processes share a region of memory that each reads/writes, and message passing, in which processes exchange messages via send()/receive(). Message queues, pipes, signals, and sockets are mechanisms built on these models; semaphores and mutexes are synchronization tools, not the two IPC models.",
+    "explanation": "**A.** With shared memory, processes communicate by reading and writing a region mapped into their address spaces. With message passing, they communicate through send and receive operations. These are the two broad IPC models in Silberschatz 9e §3.4; a pipe or queue is a particular mechanism, and a semaphore or mutex synchronizes access.\n\n```visual\nos-ipc\n```",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -1699,7 +1703,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-09",
@@ -1718,7 +1722,7 @@
     ],
     "difficulty": "medium",
     "marks": 0.5,
-    "questionText": "How can a semaphore be used to solve the producer-consumer problem?",
+    "questionText": "In the standard bounded-buffer solution to the producer-consumer problem, which counting semaphores track available slots and items?",
     "options": [
       {
         "id": "a",
@@ -1740,17 +1744,18 @@
     "correctOptionIds": [
       "d"
     ],
-    "explanation": "In the classic bounded-buffer solution (§5.7) the producer and consumer coordinate through two counting semaphores: empty (initialized to n, the number of empty slots) and full (initialized to 0, the number of filled slots), plus a binary mutex for exclusive access. The producer waits on empty, writes, then signals full; the consumer waits on full, reads, then signals empty. Option (d) names the two slot-counting semaphores. A single semaphore cannot track both the number of filled and empty slots (so b and c are wrong), and 'locking the buffer for writing/reading' (a) describes a mutex-like use, not the empty/full counting mechanism.",
+    "explanation": "**D gives the two counting semaphores** in the standard bounded-buffer solution. The complete solution also uses a binary `mutex` (initially 1) to protect buffer updates. Each side waits for a slot or item before locking the buffer, so it can block without holding the lock (Wassif slides 5.28–5.30; Silberschatz 9e §5.7.1).\n\n| Side | Count to wait on | With `mutex` held | Count to signal after unlocking |\n|---|---|---|---|\n| Producer | `empty` (initially `n`) | Insert an item | `full` |\n| Consumer | `full` (initially `0`) | Remove an item | `empty` |",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 4,
       "examRef": "final-2023",
-      "examQuestion": "Q2(39)"
+      "examQuestion": "Q2(39)",
+      "note": "The printed stem asks about solving producer-consumer with a semaphore. The bank asks about the two counting semaphores because the complete lecture solution also uses a binary mutex, which none of the choices lists."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-10",
@@ -1791,7 +1796,7 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "A GUI provides a visual interface with windows, icons, menus, and a mouse/pointer; users generally choose it because it is more intuitive and user-friendly (especially for beginners) than a CLI (§2.2 User and Operating-System Interface). A CLI is typically more efficient/faster for expert users and scripting, and is not less portable or powerful, so a, b, d are not the main advantage.",
+    "explanation": "**C.** A GUI makes commands and objects visible through controls such as icons and menus. This can make common tasks easier to discover without memorizing command names or syntax. Portability, performance, and flexibility depend on the task and the tools (Silberschatz 9e §2.2).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -1801,7 +1806,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-11",
@@ -1842,7 +1847,7 @@
     "correctOptionIds": [
       "a"
     ],
-    "explanation": "System boot (§2.10) is the process of bringing the computer up: a small bootstrap loader stored in ROM/firmware initializes the system and then loads the operating system kernel into memory and starts its execution. System generation/initialization is the configuration of an OS for a particular machine configuration; system termination is shutting the system down.",
+    "explanation": "**A. System boot.** Firmware starts the boot sequence; a bootstrap loader then loads the kernel into main memory and transfers control to it. System generation configures an OS for a machine, whereas initialization is a general term for setting things up and can be part of boot (Wassif slide 2.54; Silberschatz 9e §§2.9–2.10).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -1852,7 +1857,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-12",
@@ -1973,7 +1978,7 @@
     ],
     "difficulty": "medium",
     "marks": 0.5,
-    "questionText": "What is one reason to use a multilevel queue over a single queue for CPU scheduling?",
+    "questionText": "What is one reason to use a multilevel queue over a single queue for CPU scheduling?\n\nFor this version, select the option that describes how processes are assigned to queues.",
     "options": [
       {
         "id": "a",
@@ -1995,17 +2000,18 @@
     "correctOptionIds": [
       "a"
     ],
-    "explanation": "Multilevel queue scheduling partitions the ready queue into several separate queues and processes are permanently assigned to one queue, generally based on some property of the process such as memory size, process priority, or process type - e.g., foreground (interactive) and background (batch) queues in the lecture (§6.3.5). Option (b) describes the multilevel feedback queue, where processes may move between queues; (c) and (d) are features of the scheme, but grouping processes by attributes is the reason for using separate queues.",
+    "explanation": "**A answers the clarified question.** A basic multilevel queue assigns processes to queues by attributes such as process type. For example, foreground jobs go in one queue and background jobs in another. The paper's broader wording also allows D: the queues may use different algorithms (e.g., RR and FCFS), and C is possible if several queues use RR with different quanta. Moving between queues (B) is the distinguishing feature of multilevel *feedback* queues (Wassif slide 6.29; Silberschatz 9e §§6.3.5–6.3.6; [UIC CPU scheduling notes, §6.3.5](https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/6_CPU_Scheduling.html)).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 4,
       "examRef": "final-2023",
-      "examQuestion": "Q2(44)"
+      "examQuestion": "Q2(44)",
+      "note": "The printed question does not limit the reason to process assignment. The single-choice version adds that clarification because A and D are both defensible as printed. The options continue onto page 5."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-15",
@@ -2024,7 +2030,7 @@
     ],
     "difficulty": "medium",
     "marks": 0.5,
-    "questionText": "What is one challenge of scheduling processes in a multiprocessor system?",
+    "questionText": "What is one challenge of scheduling processes in a multiprocessor system?\n\nFor this version, select the challenge of preventing some processors from sitting idle while others have a backlog.",
     "options": [
       {
         "id": "a",
@@ -2046,17 +2052,18 @@
     "correctOptionIds": [
       "a"
     ],
-    "explanation": "With multiple CPUs, scheduling must keep the workload evenly distributed across all processors to fully utilize the multiprocessors: the lecture (§6.5 Multiple-Processor Scheduling - Load Balancing) presents load balancing as the challenge, with push migration and pull migration mechanisms (§6.5.2). Processor affinity and cache coherence are related considerations (keeping a process on its processor and keeping caches consistent) discussed alongside, but the challenge emphasized for scheduling the workload is load balancing.",
+    "explanation": "**A. Load balancing** distributes runnable work across processors, for example by pushing work from an overloaded processor or letting an idle processor pull it. The paper's wording is broad: processor affinity (keeping work on the same CPU to reuse its cache) and synchronizing a shared ready queue are also real scheduling concerns. See Wassif slides 6.34–6.36, Silberschatz 9e §§6.5.1–6.5.3 and the [Linux kernel's scheduler domains documentation](https://docs.kernel.org/scheduler/sched-domains.html).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 5,
       "examRef": "final-2023",
-      "examQuestion": "Q2(45)"
+      "examQuestion": "Q2(45)",
+      "note": "The printed stem asks about any scheduling challenge. The single-choice version specifies uneven load because processor affinity and scheduler synchronization are also legitimate concerns."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-16",
@@ -2075,7 +2082,7 @@
     ],
     "difficulty": "medium",
     "marks": 0.5,
-    "questionText": "What is the difference between preemptive and non-preemptive scheduling?",
+    "questionText": "What is the defining difference between preemptive and non-preemptive scheduling?",
     "options": [
       {
         "id": "a",
@@ -2095,19 +2102,20 @@
       }
     ],
     "correctOptionIds": [
-      "d"
+      "a"
     ],
-    "explanation": "All three statements are true. Under preemptive scheduling the CPU can be taken away from a running process (e.g., when its time quantum expires via a timer interrupt, or a higher-priority process arrives), while non-preemptive scheduling lets a process run until it terminates or blocks (a). Preemption relies on a timer interrupt (b), and preemption is more responsive for interactive users while non-preemptive scheduling is more predictable with fewer context-switch concerns (c). Hence (d) All of the above.",
+    "explanation": "**A is the definition.** A preemptive scheduler can take the CPU away from a process that could continue running. A nonpreemptive scheduler waits for the process to block, finish, or yield. The timer mentioned in Silberschatz 9e §6.1.3 is an example of support for preemption; it is needed to enforce a round-robin quantum, but I/O completion can also make a higher-priority process ready and trigger preemption without a timer tick (Wassif slide 6.6; [Linux `sched(7)`, `SCHED_FIFO`](https://man7.org/linux/man-pages/man7/sched.7.html)). Responsiveness and predictability depend on the scheduler and workload, so C is not universal and D does not follow.",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 5,
       "examRef": "final-2023",
-      "examQuestion": "Q2(46)"
+      "examQuestion": "Q2(46)",
+      "note": "The printed stem asks for the difference and includes an “All of the above” choice. The bank specifies the defining difference; §6.1.3 treats a timer as an example of hardware support, not the required trigger for every preemption."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-17",
@@ -2177,7 +2185,7 @@
     ],
     "difficulty": "medium",
     "marks": 0.5,
-    "questionText": "What is the benefit of dynamic loading?",
+    "questionText": "What is the direct benefit of dynamic loading, without an additional mechanism to unload routines?",
     "options": [
       {
         "id": "a",
@@ -2199,17 +2207,18 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "With dynamic loading, a routine is not loaded until it is called; all routines are kept on disk in a relocatable load format, and an unused routine is never loaded. This gives better memory-space utilization and allows a program to be executed without being completely loaded in memory (§8.1.3). Letting a program be larger than physical memory (a) is the job of virtual memory/demand paging (and overlays), not dynamic loading, and internal fragmentation (c) is unrelated; therefore (d) is wrong.",
+    "explanation": "**B.** The program can begin executing with some routines still on disk. An unused routine need never be loaded. Delaying loads by itself does not free memory occupied by previously loaded routines, so it does not guarantee execution when the needed code and data exceed RAM. The course treats support for larger logical address spaces as a benefit of virtual memory; explicitly arranged overlays can also reuse a memory region (Wassif, “Dynamic Loading”; Silberschatz 9e §§8.1.4, 9.1; [GNU linker overlay documentation](https://sourceware.org/binutils/docs/ld/Overlay-Description.html)).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 5,
       "examRef": "final-2023",
-      "examQuestion": "Q2(48)"
+      "examQuestion": "Q2(48)",
+      "note": "Printed stem: “What is the benefit of dynamic loading?” This version asks for the direct consequence of delaying loads; it assumes no additional unloading or overlay mechanism."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-19",
@@ -2228,7 +2237,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "What is the disadvantage of contiguous memory allocation?",
+    "questionText": "What is the disadvantage of contiguous memory allocation when the total free space is sufficient but split into holes too small for the request?",
     "options": [
       {
         "id": "a",
@@ -2250,17 +2259,18 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Contiguous allocation with variable-size partitions suffers from external fragmentation (§8.3.3): total free memory may be sufficient for a request but is scattered in non-contiguous holes. Internal fragmentation (a) is typical of fixed partitions/paging (memory allocated slightly larger than requested), and contiguous allocation cannot allow a program larger than physical memory (c) - that requires virtual memory. Hence only (b).",
+    "explanation": "**B. External fragmentation.** A contiguous allocation needs one sufficiently large hole, even if the sum of the holes is large enough. The condition in the revised stem matters: an allocation can also suffer **internal** fragmentation when a fixed partition or rounded-up block is larger than the request (Wassif slide 8.26; Silberschatz 9e §8.3.3, pp. 363–364).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 5,
       "examRef": "final-2023",
-      "examQuestion": "Q2(49)"
+      "examQuestion": "Q2(49)",
+      "note": "The printed stem asks generally for a disadvantage. The single-choice version specifies scattered holes because contiguous fixed-size blocks can also have internal fragmentation."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-20",
@@ -2291,7 +2301,7 @@
       },
       {
         "id": "c",
-        "text": "Global policy selects a victim frame from the set of all frames, local policy selects a victim frame from the set of frames allocated to the process that caused the page fault"
+        "text": "Both policies restrict victim selection to frames allocated to the process that caused the page fault"
       },
       {
         "id": "d",
@@ -2301,17 +2311,18 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Global replacement lets a process select a victim frame from the set of all frames (so one process can take a frame from another; it gives greater throughput and is more common). Local replacement restricts each process to selecting a victim frame only from its own set of allocated frames (more consistent per-process performance, but memory may be underutilized) - Chapter 9 lecture, Global vs. Local Allocation (§9.5). Option (a) reverses the definitions and (d) is invented. Note: on the original paper option (c) is printed with the exact same text as option (b) (a typographical duplication); the keyed/intended option is (b).",
+    "explanation": "**B.** Global replacement can choose a victim frame allocated to another process; local replacement only considers frames allocated to the faulting process (Wassif, “Global vs. Local Allocation”; Silberschatz 9e §9.5.3). The paper prints that correct definition twice, as B and C. This single-choice version replaces C with a distractor. No official key establishes a preferred letter on the original paper.",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 5,
       "examRef": "final-2023",
-      "examQuestion": "Q2(50)"
+      "examQuestion": "Q2(50)",
+      "note": "The scan prints B and C word for word the same. The bank retains B as printed and replaces C with a distractor so the duplicated correct definition appears only once."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-21",
@@ -2352,7 +2363,7 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "The TLB is a special fast associative lookup cache that stores page-number to frame-number translations, i.e., it caches the translation of logical addresses to physical addresses (§8.5 Implementation of Page Table). On a TLB hit the frame number is obtained without accessing the page table in memory, solving the two-memory-access problem. Options (a), (b), and (d) misstate the direction or the types of the cached translation.",
+    "explanation": "**C.** A TLB caches page-to-frame translations. On a hit, the MMU gets the frame number without reading the page table from memory, then keeps the original offset to form the physical address (Wassif slides 8.43–8.45; Silberschatz 9e §8.5.2).\n\n```visual\nos-paging\n```",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -2362,7 +2373,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-22",
@@ -2409,11 +2420,12 @@
       "filename": "9- Final 2023.pdf",
       "page": 5,
       "examRef": "final-2023",
-      "examQuestion": "Q2(52)"
+      "examQuestion": "Q2(52)",
+      "note": "The stem is on page 5; all four options appear on page 6."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-23",
@@ -2505,7 +2517,7 @@
     "correctOptionIds": [
       "d"
     ],
-    "explanation": "The valid-invalid bit in each page-table entry indicates whether the page is in memory (v = memory resident) or not (i = not in memory, causes a page fault) - Chapter 9 lecture, Valid-Invalid Bit. The dirty (modify) bit indicates whether the page has been modified since it was brought into memory, so that only modified pages need to be written back to disk when replaced. Options (a) and (b) confuse these bits with protection/access-permission bits, and (c) reverses the two definitions.",
+    "explanation": "**D in the demand-paging model.** The valid-invalid bit distinguishes a usable resident mapping from an entry that faults; the OS then checks whether the reference was legal but nonresident. The dirty bit records whether the in-memory copy has been modified since it was loaded or last written back. Read/write permission is a separate property (Wassif, “Valid-Invalid Bit” and “Page Replacement”; Silberschatz 9e §§9.2.1, 9.4.1).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -2515,7 +2527,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-25",
@@ -2556,7 +2568,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Demand paging is the technique of bringing a page into memory only when it is needed (referenced): \"Or bring a page into memory only when it is needed\" - Chapter 9 lecture, Demand Paging - so that less I/O is needed, less memory is used, and response is faster. Page replacement (a), frame allocation (c), and dividing the address space into pages (d) are different concepts.",
+    "explanation": "**B.** Demand paging brings a page into memory when a reference needs it. If that reference is legal but the page is absent, the page fault handler loads it, updates the mapping, and restarts the instruction. Pages never needed may never be loaded (Wassif slides 9.12–9.16; Silberschatz 9e §9.2.1).\n\n```visual\nos-page-fault\n```",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -2566,7 +2578,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-26",
@@ -2585,7 +2597,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "Which of the following page-replacement algorithms suffers from Belady's anomaly?",
+    "questionText": "Which of the following page-replacement algorithms is used in the Chapter 9 lecture to illustrate Belady's anomaly?",
     "options": [
       {
         "id": "a",
@@ -2607,17 +2619,18 @@
     "correctOptionIds": [
       "d"
     ],
-    "explanation": "Belady's anomaly is the situation in which increasing the number of frames increases the number of page faults. It is exhibited by the FIFO page-replacement algorithm - the lecture shows the classic reference string 1,2,3,4,1,2,5,1,2,3,4,5 producing more faults with 4 frames than with 3 frames (FIFO Illustrating Belady's Anomaly). LRU and OPT are stack algorithms and do not suffer from the anomaly.",
+    "explanation": "**D. FIFO.** Belady's anomaly means that adding frames can *increase* the number of faults. The lecture's FIFO example, `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5`, gives 9 faults with 3 frames and 10 with 4. LRU and OPT are stack algorithms and cannot show the anomaly. The revised stem asks about the lecture's example because LFU has variants for counting and breaking ties, some of which can also show the anomaly (Wassif slides 9.35–9.36; Silberschatz 9e §§9.4.2, 9.4.4, 9.4.6).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 6,
       "examRef": "final-2023",
-      "examQuestion": "Q2(56)"
+      "examQuestion": "Q2(56)",
+      "note": "Printed stem asks which policy suffers from the anomaly. The bank asks for the lecture's illustration to avoid implying all LFU variants are immune: with cumulative counts and FIFO ties, 0,1,1,2,2,0,3,0,3 incurs 5 faults with 2 frames and 6 with 3."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-27",
@@ -2658,7 +2671,7 @@
     "correctOptionIds": [
       "a"
     ],
-    "explanation": "The working set is the set of pages that a process is actively referencing - an approximation of its current locality, e.g., the pages referenced in the most recent delta page references (§9.6 Working-Set Model). It is \"the set of pages that the process is currently using\" (if a page is in active use it will be in the working set; after delta time units from its last reference it drops out). It is not the future set (b), all past pages ever used (c), or all pages it may ever use (d).",
+    "explanation": "**A.** The working set approximates the pages a process is using now. With a window of Δ page references, it contains each distinct page referenced in the most recent Δ references. A page drops out when its last reference falls outside that window (Wassif, “Working-Set Model”; Silberschatz 9e §9.6.2).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -2668,7 +2681,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-28",
@@ -2726,7 +2739,7 @@
     "subjectId": "os",
     "chapterId": "ch3",
     "lectureId": "lec-03",
-    "sectionId": "3.6",
+    "sectionId": "3.4",
     "type": "mcq",
     "topics": [
       "ipc"
@@ -2760,7 +2773,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "In message passing (§3.6 Communication in Client-Server Systems) a zero-capacity queue has maximum length 0, so the link cannot have any messages waiting in it: the sender must block until the recipient receives the message (synchronous rendezvous). Option (a) describes a bounded queue with capacity >= 1, and (c) describes an unbounded queue; therefore (b).",
+    "explanation": "**B.** A zero-capacity queue cannot store a message. If the receiver is not yet ready, the sender blocks until the receiver receives it. This synchronized handoff is a **rendezvous** (Wassif slide 3.44; Silberschatz 9e §3.4.2.3, “Buffering”).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -2770,7 +2783,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q2-30",
@@ -2811,7 +2824,7 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "The short-term scheduler (CPU scheduler) selects a process from the ready queue and dispatches it to the CPU for execution (§3.2 Process Scheduling). The long-term scheduler selects processes from the job pool (new processes waiting on disk) and loads them into memory; blocked/wait queues hold processes waiting for an event, not processes chosen to execute.",
+    "explanation": "**C. Ready queue; short-term scheduler.** Ready processes are waiting for CPU time. The short-term scheduler selects one, and the dispatcher hands it the CPU. The long-term scheduler admits jobs into the system, while blocked processes wait for an event such as I/O completion (Wassif slides 3.17 and 6.7; Silberschatz 9e §§3.2.2, 6.1.4).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -2821,7 +2834,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q3-01",
@@ -2862,7 +2875,7 @@
     "correctOptionIds": [
       "a"
     ],
-    "explanation": "FCFS runs processes in arrival order: P1 (arrives 0), P2 (1), P3 (2), P4 (3).\n\n**Gantt chart:**\n```\n| P1 | P2 | P3 | P4 |\n0    5    8    16   22\n```\n| Process | Arrival | Burst | Start | Completion | Waiting = Start - Arrival |\n|---|---|---|---|---|---|\n| P1 | 0 | 5 | 0 | 5 | 0 |\n| P2 | 1 | 3 | 5 | 8 | 4 |\n| P3 | 2 | 8 | 8 | 16 | 6 |\n| P4 | 3 | 6 | 16 | 22 | 13 |\n\nSum of waiting times = 0 + 4 + 6 + 13 = 23. Average waiting time = 23 / 4 = **5.75** -> option (a).\n\n```gantt\ntitle: Final 2023 Q61 — FCFS (avg waiting 5.75)\nP1:0-5\nP2:5-8\nP3:8-16\nP4:16-22\n```\n",
+    "explanation": "FCFS runs each process to completion in arrival order (Silberschatz 9e §6.3.1). For these single CPU bursts, each process waits from arrival until its first start.\n\n```gantt\ntitle: FCFS schedule\nP1:0-5\nP2:5-8\nP3:8-16\nP4:16-22\n```\n\n| Process | Arrival | Start | Wait = Start − Arrival |\n|---|---:|---:|---:|\n| P1 | 0 | 0 | 0 |\n| P2 | 1 | 5 | 4 |\n| P3 | 2 | 8 | 6 |\n| P4 | 3 | 16 | 13 |\n\nAverage waiting time = (0 + 4 + 6 + 13) ÷ 4 = **5.75 (A)**.",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -2872,7 +2885,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q3-02",
@@ -2913,7 +2926,7 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "Preemptive SJF (Shortest-Remaining-Time-First) always runs the ready process with the smallest remaining burst.\n\n**Timeline:**\n- t = 0: only P1 is ready -> P1 runs (remaining 5).\n- t = 1: P2 arrives with burst 3 < P1's remaining 4 -> P2 preempts P1 and runs 1-4 to completion (at t = 3 P4 arrives with 6, but P2 has remaining 2, still the shortest).\n- t = 4: ready P1 (remaining 4), P3 (8), P4 (6) -> P1 runs 4-8 to completion.\n- t = 8: P4 (6) < P3 (8) -> P4 runs 8-14 to completion.\n- t = 14: P3 runs 14-22 to completion.\n\n**Gantt chart:**\n```\n| P1 | P2  | P1  | P4  | P3  |\n0    1     4     8     14    22\n```\n| Process | Arrival | Burst | Completion | Waiting = Completion - Arrival - Burst |\n|---|---|---|---|---|\n| P1 | 0 | 5 | 8 | 8 - 0 - 5 = 3 |\n| P2 | 1 | 3 | 4 | 4 - 1 - 3 = 0 |\n| P3 | 2 | 8 | 22 | 22 - 2 - 8 = 12 |\n| P4 | 3 | 6 | 14 | 14 - 3 - 6 = 5 |\n\nSum = 3 + 0 + 12 + 5 = 20. Average waiting time = 20 / 4 = **5** -> option (c).\n\n```gantt\ntitle: Final 2023 Q62 — SRTF (avg waiting 5.0)\nP1:0-1\nP2:1-4\nP1:4-8\nP4:8-14\nP3:14-22\n```\n",
+    "explanation": "Preemptive SJF (SRTF) runs the ready process with the shortest **remaining** burst (Silberschatz 9e §6.3.2). P2 arrives at time 1 with a burst of 3, shorter than P1's remaining 4, so it preempts P1. P2 still has the shortest remaining burst when P3 arrives at 2 (2 units left) and P4 arrives at 3 (1 unit left). At time 4 the remaining bursts are P1 = 4, P4 = 6, P3 = 8, so they finish in that order.\n\n```gantt\ntitle: Preemptive SJF (SRTF)\nP1:0-1\nP2:1-4\nP1:4-8\nP4:8-14\nP3:14-22\n```\n\n| Process | Arrival | Burst | Completion | Wait = Completion − Arrival − Burst |\n|---|---:|---:|---:|---:|\n| P1 | 0 | 5 | 8 | 3 |\n| P2 | 1 | 3 | 4 | 0 |\n| P3 | 2 | 8 | 22 | 12 |\n| P4 | 3 | 6 | 14 | 5 |\n\nAverage waiting time = (3 + 0 + 12 + 5) ÷ 4 = **5 (C)**.",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -2923,7 +2936,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q3-03",
@@ -2942,7 +2955,7 @@
     ],
     "difficulty": "hard",
     "marks": 1.5,
-    "questionText": "**Consider the following set of processes:**\n\n| Process | Arrival Time | Burst Time | Priority |\n|---|---|---|---|\n| P1 | 0 | 5 | 2 |\n| P2 | 1 | 3 | 1 |\n| P3 | 2 | 8 | 4 |\n| P4 | 3 | 6 | 3 |\n\nWhat is the average waiting time for the process set if the round-robin (RR) scheduling algorithm is used with a time quantum of 2?",
+    "questionText": "**Consider the following set of processes:**\n\n| Process | Arrival Time | Burst Time | Priority |\n|---|---|---|---|\n| P1 | 0 | 5 | 2 |\n| P2 | 1 | 3 | 1 |\n| P3 | 2 | 8 | 4 |\n| P4 | 3 | 6 | 3 |\n\nWhat is the average waiting time for the process set if the round-robin (RR) scheduling algorithm is used with a time quantum of 2?\n\nIf a process arrives as a time slice expires, enqueue the arrival before requeuing the unfinished process.",
     "options": [
       {
         "id": "a",
@@ -2958,24 +2971,24 @@
       },
       {
         "id": "d",
-        "text": "10.25"
+        "text": "9.75"
       }
     ],
     "correctOptionIds": [
       "d"
     ],
-    "explanation": "Round robin with quantum q = 2: each process runs for at most 2 time units, then is preempted and placed at the tail of the ready queue; new arrivals enter the queue in arrival order.\n\n**Queue trace (ready queue after each slice):**\n- t=0-2: P1 runs (remaining 3). P2 arrives at 1, P3 at 2 -> queue [P2, P3, P1].\n- t=2-4: P2 runs (remaining 1). P4 arrives at 3 -> queue [P3, P1, P4, P2].\n- t=4-6: P3 runs (remaining 6) -> queue [P1, P4, P2, P3].\n- t=6-8: P1 runs (remaining 1) -> queue [P4, P2, P3, P1].\n- t=8-10: P4 runs (remaining 4) -> queue [P2, P3, P1, P4].\n- t=10-11: P2 runs its last unit -> P2 completes at 11. Queue [P3, P1, P4].\n- t=11-13: P3 runs (remaining 4) -> queue [P1, P4, P3].\n- t=13-14: P1 runs its last unit -> P1 completes at 14. Queue [P4, P3].\n- t=14-16: P4 runs (remaining 2) -> queue [P3, P4].\n- t=16-18: P3 runs (remaining 2) -> queue [P4, P3].\n- t=18-20: P4 runs its last 2 units -> P4 completes at 20.\n- t=20-22: P3 runs its last 2 units -> P3 completes at 22.\n\n**Gantt chart:**\n```\n| P1 | P2 | P3 | P1 | P4 | P2 | P3 | P1 | P4 | P3 | P4 | P3 |\n0    2    4    6    8    10   11   13   14   16   18   20   22\n```\n| Process | Arrival | Burst | Completion | Waiting = Completion - Arrival - Burst |\n|---|---|---|---|---|\n| P1 | 0 | 5 | 14 | 14 - 0 - 5 = 9 |\n| P2 | 1 | 3 | 11 | 11 - 1 - 3 = 7 |\n| P3 | 2 | 8 | 22 | 22 - 2 - 8 = 12 |\n| P4 | 3 | 6 | 20 | 20 - 3 - 6 = 11 |\n\nSum = 9 + 7 + 12 + 11 = 39 (total waiting time). Exact average waiting time = 39 / 4 = **9.75**.\n\nNote: 9.75 is not among the printed choices. The closest printed option (and the exam's keyed/intended answer) is **d. 10.25** (difference 0.5; the annotated paper itself notes \"9.75 is the correct answer - closest 10.25\"). Alternative queue-tie conventions (re-queueing the preempted process before/after a simultaneous arrival) give 9.25 or 9.75, never exactly 10.25, so option (d) is the expected answer.\n\n```gantt\ntitle: Final 2023 Q63 — Round Robin q = 2 (exact trace; avg waiting 9.75)\nP1:0-2\nP2:2-4\nP3:4-6\nP1:6-8\nP4:8-10\nP2:10-11\nP3:11-13\nP1:13-14\nP4:14-16\nP3:16-18\nP4:18-20\nP3:20-22\n```\n",
+    "explanation": "In RR, each process runs for at most 2 time units, then joins the tail of the ready queue if it has work left (Silberschatz 9e §6.3.4). At time 2 the queue is **P2, P3, P1**: P2 arrived at time 1; P3 arrived as P1's first slice expired and is enqueued before P1. At time 4 it is **P3, P1, P4, P2**.\n\n```gantt\ntitle: Round robin, quantum 2 (arrival first at time 2)\nP1:0-2\nP2:2-4\nP3:4-6\nP1:6-8\nP4:8-10\nP2:10-11\nP3:11-13\nP1:13-14\nP4:14-16\nP3:16-18\nP4:18-20\nP3:20-22\n```\n\n| Process | Arrival | Burst | Completion | Wait = Completion − Arrival − Burst |\n|---|---:|---:|---:|---:|\n| P1 | 0 | 5 | 14 | 9 |\n| P2 | 1 | 3 | 11 | 7 |\n| P3 | 2 | 8 | 22 | 12 |\n| P4 | 3 | 6 | 20 | 11 |\n\nAverage waiting time = (9 + 7 + 12 + 11) ÷ 4 = **9.75 (D in this version)**. Requeuing P1 before adding P3 at time 2 instead makes P1 finish at 12 and gives **9.25**. The original omitted the tie convention and printed **10.25** for D; neither exact result appears on the scan.",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 7,
       "examRef": "final-2023",
       "examQuestion": "Q3(63)",
-      "note": "Strict RR q=2 simulation yields an average waiting time of 9.75 (total wait 39), which is absent from the printed options; option d (10.25) is the closest printed choice and the keyed/intended answer."
+      "note": "The paper prints D = 10.25 and gives no rule for a simultaneous arrival and quantum expiry. The bank follows the arrival-first rule from Lab 4 (PDF pp. 5–6) and replaces D with 9.75 (total wait 39); requeue-first gives 9.25. Neither exact value is a printed choice."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q3-04",
@@ -3016,7 +3029,7 @@
     "correctOptionIds": [
       "a"
     ],
-    "explanation": "Non-preemptive priority: the CPU is given to the ready process with the highest priority (smallest priority number) and it runs until completion.\n\n**Trace:**\n- t = 0: only P1 is available -> P1 runs 0-5 (non-preemptive, so P2 arriving at 1 must wait).\n- t = 5: ready P2 (priority 1), P3 (priority 4), P4 (priority 3) -> P2 has the highest priority -> P2 runs 5-8.\n- t = 8: ready P4 (priority 3) and P3 (priority 4) -> P4 runs 8-14.\n- t = 14: P3 runs 14-22.\n\n**Gantt chart:**\n```\n| P1 | P2 | P4  | P3  |\n0    5    8     14    22\n```\n| Process | Arrival | Burst | Priority | Start | Completion | Waiting = Start - Arrival |\n|---|---|---|---|---|---|---|\n| P1 | 0 | 5 | 2 | 0 | 5 | 0 |\n| P2 | 1 | 3 | 1 | 5 | 8 | 4 |\n| P3 | 2 | 8 | 4 | 14 | 22 | 12 |\n| P4 | 3 | 6 | 3 | 8 | 14 | 5 |\n\nSum of waiting times = 0 + 4 + 12 + 5 = 21. Average waiting time = 21 / 4 = **5.25** -> option (a).\n\n```gantt\ntitle: Final 2023 Q64 — non-preemptive priority (avg waiting 5.25)\nP1:0-5\nP2:5-8\nP4:8-14\nP3:14-22\n```\n",
+    "explanation": "P1 is the only ready process at time 0 and runs its whole burst even though higher-priority P2 arrives at time 1. At time 5, the remaining jobs are all ready; their priority numbers are 1 for P2, 3 for P4, and 4 for P3, so they run in that order (Silberschatz 9e §6.3.3).\n\n```gantt\ntitle: Nonpreemptive priority schedule\nP1:0-5\nP2:5-8\nP4:8-14\nP3:14-22\n```\n\n| Process | Arrival | Start | Wait = Start − Arrival |\n|---|---:|---:|---:|\n| P1 | 0 | 0 | 0 |\n| P2 | 1 | 5 | 4 |\n| P3 | 2 | 14 | 12 |\n| P4 | 3 | 8 | 5 |\n\nAverage waiting time = (0 + 4 + 12 + 5) ÷ 4 = **5.25 (A)**.",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -3026,7 +3039,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q3-05",
@@ -3067,7 +3080,7 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "In paging, physical memory is divided into fixed-size frames and logical memory into pages of the same size. Page (frame) size = physical memory size / number of frames = 64 KB / 16 = **4 KB** -> option (c).\n\n```visual\nos-paging\n```\n",
+    "explanation": "Paging uses equal-sized logical pages and physical frames (Silberschatz 9e §8.5). Each frame is 64 KB ÷ 16 = 4 KB, so each page is also **4 KB (C)**.",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -3077,7 +3090,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q3-06",
@@ -3118,7 +3131,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "From Q65, the page size is 4 KB = 4096 bytes = 2^12 bytes. In a logical address the offset selects a byte within the page, so the offset field needs log2(4096) = **12 bits** (a page size of 2^n bytes uses an n-bit offset) -> option (b). (The page-number field takes the remaining bits of the logical address; with 16 frames the physical frame number is 4 bits.)",
+    "explanation": "Each page is 64 KB ÷ 16 = 4 KB = 4,096 bytes. The offset must select any byte from 0 to 4,095, so `2^12 = 4,096` requires **12 offset bits (B)**. The 16 physical frames determine the size of the physical frame field (4 bits), which is a separate question (Silberschatz 9e §8.5, Fig. 8.10).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
@@ -3128,7 +3141,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q3-07",
@@ -3147,7 +3160,7 @@
     ],
     "difficulty": "medium",
     "marks": 1.5,
-    "questionText": "**Consider a system applying paging memory allocation such that the physical memory size is 64 KB partitioned into 16 frames:**\n\nWhat is the maximum number of pages any process can take in that system (assuming the kernel size is 12 KB)?",
+    "questionText": "**Consider a system applying paging memory allocation such that the physical memory size is 64 KB partitioned into 16 frames:**\n\nWhat is the maximum number of pages of one process that can be resident in physical memory at once, assuming only the 12 KB kernel reserves frames?",
     "options": [
       {
         "id": "a",
@@ -3169,17 +3182,18 @@
     "correctOptionIds": [
       "d"
     ],
-    "explanation": "The system has 16 frames of 4 KB each. The kernel occupies 12 KB: 12 KB / 4 KB = 3 frames. The frames left for user processes are 16 - 3 = 13 frames, and each page needs one frame, so any process can take at most **13 pages** -> option (d).",
+    "explanation": "Each frame holds 64 KB ÷ 16 = 4 KB. The kernel occupies 12 KB ÷ 4 KB = 3 frames. With no other reservations, one process can use the remaining 16 − 3 = **13 frames**, so it can have **13 resident pages (D)** at most. This is a RAM limit, not the limit on the total number of pages in its virtual address space (Silberschatz 9e §§8.5, 9.1).",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 7,
       "examRef": "final-2023",
-      "examQuestion": "Q3(67)"
+      "examQuestion": "Q3(67)",
+      "note": "The printed question asks how many pages a process can “take”; the bank specifies simultaneously resident pages and assumes no other frames are reserved."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q3-08",
@@ -3198,7 +3212,7 @@
     ],
     "difficulty": "medium",
     "marks": 1.5,
-    "questionText": "**Giving the reference string 7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1 with 3 frames:**\n\nLRU page replacement algorithm will result in ______ page faults.",
+    "questionText": "**Giving the reference string 7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1 with 3 initially empty frames:**\n\nLRU page replacement algorithm will result in ______ page faults.",
     "options": [
       {
         "id": "a",
@@ -3220,17 +3234,18 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "LRU replaces the page that has not been used for the longest time; on every hit the referenced page becomes the most recently used.\n\n| Ref | Frames after reference | Result |\n|---|---|---|\n| 7 | [7] | Fault |\n| 0 | [7, 0] | Fault |\n| 1 | [7, 0, 1] | Fault |\n| 2 | [0, 1, 2] | Fault |\n| 0 | [1, 2, 0] | Hit |\n| 3 | [2, 0, 3] | Fault |\n| 0 | [2, 3, 0] | Hit |\n| 4 | [3, 0, 4] | Fault |\n| 2 | [0, 4, 2] | Fault |\n| 3 | [4, 2, 3] | Fault |\n| 0 | [2, 3, 0] | Fault |\n| 3 | [2, 0, 3] | Hit |\n| 0 | [2, 3, 0] | Hit |\n| 3 | [2, 0, 3] | Hit |\n| 2 | [0, 3, 2] | Hit |\n| 1 | [3, 2, 1] | Fault |\n| 2 | [3, 1, 2] | Hit |\n| 0 | [1, 2, 0] | Fault |\n| 1 | [2, 0, 1] | Hit |\n| 7 | [0, 1, 7] | Fault |\n| 0 | [1, 7, 0] | Hit |\n| 1 | [7, 0, 1] | Hit |\n\nCounting the Fault rows gives **12 page faults** -> option (c). (Check: the hits are at references 0, 0, 3, 0, 3, 2, 2, 1, 0, 1.)",
+    "explanation": "**12 page faults (C).** LRU updates a page's last-use time on every access, including hits. On a fault with no empty frame, it evicts the page whose last use is farthest in the past. At step 6, for example, page 0 was used at step 5, so page 1 is the oldest by last use. The table keeps frame positions fixed (Wassif, “LRU Algorithm”; Silberschatz 9e §9.4.4).\n\n| Step | Ref. | Frames after access | Result |\n|---:|---:|---|---|\n| 1 | 7 | 7, —, — | Fault: load |\n| 2 | 0 | 7, 0, — | Fault: load |\n| 3 | 1 | 7, 0, 1 | Fault: load |\n| 4 | 2 | 2, 0, 1 | Fault: evict 7 |\n| 5 | 0 | 2, 0, 1 | Hit |\n| 6 | 3 | 2, 0, 3 | Fault: evict 1 |\n| 7 | 0 | 2, 0, 3 | Hit |\n| 8 | 4 | 4, 0, 3 | Fault: evict 2 |\n| 9 | 2 | 4, 0, 2 | Fault: evict 3 |\n| 10 | 3 | 4, 3, 2 | Fault: evict 0 |\n| 11 | 0 | 0, 3, 2 | Fault: evict 4 |\n| 12 | 3 | 0, 3, 2 | Hit |\n| 13 | 0 | 0, 3, 2 | Hit |\n| 14 | 3 | 0, 3, 2 | Hit |\n| 15 | 2 | 0, 3, 2 | Hit |\n| 16 | 1 | 1, 3, 2 | Fault: evict 0 |\n| 17 | 2 | 1, 3, 2 | Hit |\n| 18 | 0 | 1, 0, 2 | Fault: evict 3 |\n| 19 | 1 | 1, 0, 2 | Hit |\n| 20 | 7 | 1, 0, 7 | Fault: evict 2 |\n| 21 | 0 | 1, 0, 7 | Hit |\n| 22 | 1 | 1, 0, 7 | Hit |\n\nThe 12 faults include 3 loads into empty frames and 9 evictions.",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 7,
       "examRef": "final-2023",
-      "examQuestion": "Q3(68)"
+      "examQuestion": "Q3(68)",
+      "note": "The original scan and Wassif slide 9.34 use 22 references, ending ..., 7, 0, 1. The bank specifies initially empty frames. Silberschatz 9e Fig. 9.15 uses 20 references without the additional 0, 3 after step 12; those are hits here, so the fault total agrees."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q3-09",
@@ -3249,7 +3264,7 @@
     ],
     "difficulty": "hard",
     "marks": 1.5,
-    "questionText": "**Giving the reference string 7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1 with 3 frames:**\n\nFIFO page replacement algorithm will result in ______ page replacements.",
+    "questionText": "**Giving the reference string 7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1 with 3 initially empty frames:**\n\nFIFO page replacement algorithm will result in ______ page replacements. Count only evictions of resident pages.",
     "options": [
       {
         "id": "a",
@@ -3269,20 +3284,20 @@
       }
     ],
     "correctOptionIds": [
-      "d"
+      "c"
     ],
-    "explanation": "FIFO keeps the frames in a queue (oldest first) and on a fault replaces the page that has been in memory the longest.\n\n| Ref | Frames after reference | Result |\n|---|---|---|\n| 7 | [7] | Fault |\n| 0 | [7, 0] | Fault |\n| 1 | [7, 0, 1] | Fault |\n| 2 | [2, 0, 1] | Fault |\n| 0 | [2, 0, 1] | Hit |\n| 3 | [2, 3, 1] | Fault |\n| 0 | [2, 3, 0] | Fault |\n| 4 | [4, 3, 0] | Fault |\n| 2 | [4, 2, 0] | Fault |\n| 3 | [4, 2, 3] | Fault |\n| 0 | [0, 2, 3] | Fault |\n| 3 | [0, 2, 3] | Hit |\n| 0 | [0, 2, 3] | Hit |\n| 3 | [0, 2, 3] | Hit |\n| 2 | [0, 2, 3] | Hit |\n| 1 | [0, 1, 3] | Fault |\n| 2 | [0, 1, 2] | Fault |\n| 0 | [0, 1, 2] | Hit |\n| 1 | [0, 1, 2] | Hit |\n| 7 | [7, 1, 2] | Fault |\n| 0 | [7, 0, 2] | Fault |\n| 1 | [7, 0, 1] | Fault |\n\nThe table shows **15 page faults / page replacements** -> the keyed answer is option (d) 15.\n\nTerminology note: every reference that misses causes a page to be brought into memory (a page fault, counted as a page replacement event); the first 3 faults (references 7, 0, 1) fill the initially empty frames and the remaining 12 faults evict an existing page. If 'page replacements' were read strictly as victim evictions only, the count would be 12 (option c); the exam's keyed/intended answer for this blank is **15 (option d)**, matching the page-fault counts asked in Q68 and Q70.",
+    "explanation": "**12 replacements (C).** The first three faults fill empty frames. Only a fault after those loads evicts a resident page. FIFO evicts the page loaded earliest among those still resident; a hit never changes the loading order (Wassif slide 9.34; Silberschatz 9e §§9.4.1–9.4.2).\n\n| Step | Ref. | Frames after access | Result |\n|---:|---:|---|---|\n| 1 | 7 | 7, —, — | Fault: load |\n| 2 | 0 | 7, 0, — | Fault: load |\n| 3 | 1 | 7, 0, 1 | Fault: load |\n| 4 | 2 | 2, 0, 1 | Fault: evict 7 |\n| 5 | 0 | 2, 0, 1 | Hit |\n| 6 | 3 | 2, 3, 1 | Fault: evict 0 |\n| 7 | 0 | 2, 3, 0 | Fault: evict 1 |\n| 8 | 4 | 4, 3, 0 | Fault: evict 2 |\n| 9 | 2 | 4, 2, 0 | Fault: evict 3 |\n| 10 | 3 | 4, 2, 3 | Fault: evict 0 |\n| 11 | 0 | 0, 2, 3 | Fault: evict 4 |\n| 12 | 3 | 0, 2, 3 | Hit |\n| 13 | 0 | 0, 2, 3 | Hit |\n| 14 | 3 | 0, 2, 3 | Hit |\n| 15 | 2 | 0, 2, 3 | Hit |\n| 16 | 1 | 0, 1, 3 | Fault: evict 2 |\n| 17 | 2 | 0, 1, 2 | Fault: evict 3 |\n| 18 | 0 | 0, 1, 2 | Hit |\n| 19 | 1 | 0, 1, 2 | Hit |\n| 20 | 7 | 7, 1, 2 | Fault: evict 0 |\n| 21 | 0 | 7, 0, 2 | Fault: evict 1 |\n| 22 | 1 | 7, 0, 1 | Fault: evict 2 |\n\nThere are **15 page faults** (D) if you count the three initial loads as well. The printed item says “page replacements,” although its neighbors ask for “page faults.” No official key resolves what the examiner intended; this version explicitly counts evictions.",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 7,
       "examRef": "final-2023",
       "examQuestion": "Q3(69)",
-      "note": "Reference string verified from the page image (ends ...,0,1); FIFO yields 15 page faults (option d keyed). Strictly 12 victim evictions occur after the 3 cold-start loads (option c)."
+      "note": "The scan prints “page replacements” and the full 22-reference string ending ..., 7, 0, 1. The bank specifies initially empty frames and counts 12 evictions (C); counting faults instead gives 15 (D). No official key is present."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q3-10",
@@ -3301,7 +3316,7 @@
     ],
     "difficulty": "medium",
     "marks": 1.5,
-    "questionText": "**Giving the reference string 7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1 with 3 frames:**\n\nOptimal page replacement algorithm will result in ______ page faults.",
+    "questionText": "**Giving the reference string 7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1 with 3 initially empty frames:**\n\nOptimal page replacement algorithm will result in ______ page faults.",
     "options": [
       {
         "id": "a",
@@ -3323,17 +3338,18 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Optimal (OPT) page replacement replaces the page that will not be used for the longest period of time (looks ahead in the reference string).\n\n| Ref | Frames after reference | Result |\n|---|---|---|\n| 7 | [7] | Fault |\n| 0 | [7, 0] | Fault |\n| 1 | [7, 0, 1] | Fault |\n| 2 | [2, 0, 1] | Fault |\n| 0 | [2, 0, 1] | Hit |\n| 3 | [2, 0, 3] | Fault |\n| 0 | [2, 0, 3] | Hit |\n| 4 | [2, 4, 3] | Fault |\n| 2 | [2, 4, 3] | Hit |\n| 3 | [2, 4, 3] | Hit |\n| 0 | [2, 0, 3] | Fault |\n| 3 | [2, 0, 3] | Hit |\n| 0 | [2, 0, 3] | Hit |\n| 3 | [2, 0, 3] | Hit |\n| 2 | [2, 0, 3] | Hit |\n| 1 | [2, 0, 1] | Fault |\n| 2 | [2, 0, 1] | Hit |\n| 0 | [2, 0, 1] | Hit |\n| 1 | [2, 0, 1] | Hit |\n| 7 | [7, 0, 1] | Fault |\n| 0 | [7, 0, 1] | Hit |\n| 1 | [7, 0, 1] | Hit |\n\nCounting the Fault rows gives **9 page faults** -> option (b). (Replacement decisions: at 2 replace 7; at 3 replace 1; at 4 replace 0; at 0 replace 4; at 1 replace 3; at 7 replace 2.)",
+    "explanation": "**9 page faults (B).** On a fault with full frames, OPT evicts the page whose next reference is farthest in the future. A page never used again is preferred. At step 8, the next uses of pages 2, 3, and 0 are at steps 9, 10, and 11, so OPT evicts 0. At step 11 it evicts 4, which is never used again (Wassif slide 9.37; Silberschatz 9e §9.4.3).\n\n| Step | Ref. | Frames after access | Result |\n|---:|---:|---|---|\n| 1 | 7 | 7, —, — | Fault: load |\n| 2 | 0 | 7, 0, — | Fault: load |\n| 3 | 1 | 7, 0, 1 | Fault: load |\n| 4 | 2 | 2, 0, 1 | Fault: evict 7 |\n| 5 | 0 | 2, 0, 1 | Hit |\n| 6 | 3 | 2, 0, 3 | Fault: evict 1 |\n| 7 | 0 | 2, 0, 3 | Hit |\n| 8 | 4 | 2, 4, 3 | Fault: evict 0 |\n| 9 | 2 | 2, 4, 3 | Hit |\n| 10 | 3 | 2, 4, 3 | Hit |\n| 11 | 0 | 2, 0, 3 | Fault: evict 4 |\n| 12 | 3 | 2, 0, 3 | Hit |\n| 13 | 0 | 2, 0, 3 | Hit |\n| 14 | 3 | 2, 0, 3 | Hit |\n| 15 | 2 | 2, 0, 3 | Hit |\n| 16 | 1 | 2, 0, 1 | Fault: evict 3 |\n| 17 | 2 | 2, 0, 1 | Hit |\n| 18 | 0 | 2, 0, 1 | Hit |\n| 19 | 1 | 2, 0, 1 | Hit |\n| 20 | 7 | 7, 0, 1 | Fault: evict 2 |\n| 21 | 0 | 7, 0, 1 | Hit |\n| 22 | 1 | 7, 0, 1 | Hit |\n\nThe 9 faults include 3 loads into empty frames and 6 evictions.",
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 7,
       "examRef": "final-2023",
-      "examQuestion": "Q3(70)"
+      "examQuestion": "Q3(70)",
+      "note": "The original scan uses the 22-reference lecture string, ending ..., 7, 0, 1. The bank specifies initially empty frames. Silberschatz 9e Fig. 9.14 uses 20 references without the additional 0, 3 after step 12; both extra references are hits in this trace."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q4",
@@ -3354,18 +3370,18 @@
     "difficulty": "medium",
     "marks": 6,
     "questionText": "What is the purpose of system calls? What is the purpose of system programs? Describe the three methods for passing parameters needed by system calls.",
-    "modelAnswer": "**(a) Purpose of system calls (2 marks)**\n\n- **System calls provide the programming interface to the services provided by the operating system.** They are the mechanism by which user programs ask the kernel to perform privileged operations (e.g., reading/writing files, creating and terminating processes, allocating memory, communicating over a network).\n- A system call is the controlled entry point from **user mode into kernel mode**: executing a system call changes the mode to kernel, and returning from it resets the mode to user. This protects the OS and other processes because user code cannot directly perform privileged operations.\n- In practice, programs usually invoke system calls indirectly through an **API** (e.g., Win32 API, POSIX API, Java API) rather than direct system-call calls. The system-call interface keeps a table indexed by system-call numbers, invokes the requested kernel routine, and returns the status and any results.\n- System calls are commonly grouped by purpose: process control, file management, device management, information maintenance, communications, and protection.\n\n**(b) Purpose of system programs (2 marks)**\n\n- **System programs provide a convenient environment for program development and execution.** They are the user-level programs that ship with the operating system.\n- Some of them are simply **user interfaces (wrappers) to system calls** (e.g., a command interpreter, file-copy utility); others are considerably more complex (e.g., compilers, editors, debuggers).\n- **Most users' view of the operating system is defined by system programs, not by the actual system calls.**\n- Categories include: file manipulation, file modification, status information, programming-language support, program loading and execution, communications, background services, and application programs.\n\n**(c) Three methods for passing parameters to system calls (2 marks)**\n\n1. **Pass the parameters in registers.**\n   - The parameters are placed directly in CPU registers.\n   - This is the simplest and fastest method, but it is limited because there may be more parameters than there are registers available.\n2. **Store the parameters in a block (table) in memory, and pass the address of the block as a parameter in a register.**\n   - The kernel reads the parameters from the memory block pointed to by the register.\n   - This approach is taken by Linux and Solaris, and it does not limit the number or length of the parameters.\n3. **Push the parameters onto the stack by the program, and pop them off the stack by the operating system.**\n   - The parameters are placed on the stack by the calling program and removed by the OS.\n   - Like the block method, it does not limit the number or length of parameters being passed.\n\n```\nMethod 1: registers           Method 2: block/table         Method 3: stack\n+------+------+------+        R1 = address of block        +--------+\n| R1   | R2   | R3   |        +------------------+  push   | param3 |\n+------+------+------+        | param1 | param2  |  ---->  | param2 |\n  (limited to #registers)     | param3 | ...     |  pop    | param1 |\n                              +------------------+  <----  +--------+\n                                                                SP\n```",
+    "modelAnswer": "**Purpose of system calls.** System calls provide a controlled programming interface to operating-system services. For example, a program typically calls a library/API function to read from a file; the system-call interface transfers control to the kernel to perform the operation and return a result or error.\n\n**Purpose of system programs.** System programs provide a convenient environment for program development and execution. A file-copy utility gives users a convenient way to use OS file services, while programs such as compilers and debuggers support more complex development work. These programs form much of the interface users work with.\n\n**Passing system-call parameters.** The following are three general conventions; the actual choice depends on the OS and the calling convention.\n\n| Method | What the caller does | Where the OS gets the arguments |\n|---|---|---|\n| Registers | Puts each argument directly into a designated CPU register | Reads those registers |\n| Memory block or table | Stores the arguments in a block in memory and puts the block's address in a register | Reads the block through that address |\n| Stack | Pushes the arguments onto the stack as specified by the convention | Reads or pops the arguments from the stack |\n\nA register-only convention can use only the designated argument registers. The block and stack methods are not limited by that register count; they still have memory and calling-convention limits.",
     "markingScheme": [
       {
-        "criterion": "Purpose of system calls: programming interface to OS services, controlled entry from user mode to kernel mode (via the system-call interface / API), and main categories of calls.",
+        "criterion": "Explain that system calls form the programming interface for requesting services from the kernel; illustrate the purpose with an example or a brief description of the controlled entry.",
         "marks": 2
       },
       {
-        "criterion": "Purpose of system programs: convenient environment for program development and execution; wrappers around system calls vs complex utilities; most of the user's view of the OS; categories.",
+        "criterion": "Explain that system programs offer a convenient environment for developing and running programs; illustrate this with a user-facing utility or a development tool.",
         "marks": 2
       },
       {
-        "criterion": "Three parameter-passing methods (registers; block/table address in a register; stack), each explained with its trade-off (registers limited in number; block and stack do not limit number or length).",
+        "criterion": "Describe all three methods: arguments directly in registers; arguments in a memory block whose address is passed in a register; and arguments pushed onto the stack and read by the OS.",
         "marks": 2
       }
     ],
@@ -3375,18 +3391,19 @@
       "Saying system programs are the same as system calls; system programs are user-level programs (some are simply interfaces to system calls), while system calls are the kernel's programming interface.",
       "Claiming the register method can pass an unlimited number of parameters (it is limited by the number of registers)."
     ],
-    "explanation": "Chapter 2 (§2.3 System Calls, §2.5 System Programs, and the lecture slide 'System Call Parameter Passing'): system calls are the programming interface to OS services, usually accessed through APIs; system programs provide a convenient environment for program development and execution and define most of the user's view of the OS; parameters are passed in registers, in a memory block whose address is in a register, or on the stack.",
+    "explanation": "Wassif slides 2.13, 2.18–2.19 and 2.26 describe the two purposes and the three parameter-passing conventions. See also Silberschatz 9e §2.3, pp. 64–66 and Figs. 2.6–2.7, and §2.5, pp. 74–75. The 2 + 2 + 2 split is a study rubric for the printed 6 marks.",
     "timeLimitMinutes": 8,
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 7,
       "examRef": "final-2023",
-      "examQuestion": "Q4"
+      "examQuestion": "Q4",
+      "note": "The original prints 6 marks for Q4, without a per-part breakdown. The bank uses a suggested 2 + 2 + 2 study rubric."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   },
   {
     "id": "os-f23-q5",
@@ -3408,39 +3425,40 @@
     "difficulty": "hard",
     "marks": 9,
     "questionText": "Illustrate by drawing only the process of logical to physical address translation in the case of:\n\na. Contiguous Allocation\nb. Paging\nc. Segmentation",
-    "modelAnswer": "The question asks for **drawing only** the logical-to-physical address translation process for each of the three schemes. Each diagram shows the hardware/translation path from the CPU's logical address to the physical address sent to memory.\n\n**(a) Contiguous Allocation - relocation (base) + limit registers (3 marks)**\n\nEach process occupies one contiguous block of physical memory. The MMU holds a **relocation (base) register** = smallest physical address of the process, and a **limit register** = size (range) of the logical address space.\n\n```\n CPU\n  |  logical address LA\n  v\n+-------------------+\n|  LA < limit ?     |---- no ----> trap: addressing error (out of bounds)\n+-------------------+\n          | yes\n          v\n+---------------------------+\n|  PA = LA + base register  |   (base = relocation register)\n+---------------------------+\n          |  physical address PA\n          v\n      +----------+\n      |  Memory  |   (process image stored contiguously)\n      +----------+\n```\nSteps: (1) CPU generates logical address LA; (2) hardware checks LA against the limit register - if LA >= limit, an addressing-error trap is raised; (3) otherwise the base (relocation) register value is added: PA = LA + base; (4) PA is sent to the memory unit.\n\n**(b) Paging (3 marks)**\n\nLogical memory is divided into equal-size **pages** and physical memory into equal-size **frames**. A **page table** maps each page number to its frame number.\n\n```\n logical address (generated by CPU)\n +----------------+----------------+\n | page number p  |  offset d      |\n +----------------+----------------+\n        |\n        | index into page table (page-table base register, PTBR)\n        v\n +-----------------------+        +-------------------+\n | page table            |        | frame # (f)       |\n |  p  ->  frame f       |------->| (valid bit = v)   |\n +-----------------------+        +-------------------+\n                                           |\n                 +-------------------------+ (offset d is copied unchanged)\n                 v\n physical address sent to memory\n +----------------+----------------+\n | frame number f |  offset d      |\n +----------------+----------------+\n        |\n        v\n     Memory (frame f at physical address f * page_size + d)\n```\nSteps: (1) the CPU generates a logical address split into page number **p** and offset **d** (page size = 2^n gives n offset bits); (2) p is used as an index into the page table to obtain the frame number **f** (if the valid bit is invalid -> page fault); (3) the physical address is formed by concatenating f with the same offset d: **PA = f * page_size + d** (equivalently `f | d`). A TLB may cache the p -> f translation.\n\n**(c) Segmentation (3 marks)**\n\nA logical address is two-dimensional: **< segment number s, offset d >**. A **segment table** holds, for each segment, a **base** (starting physical address) and a **limit** (length of the segment). **STBR** points to the segment table in memory and **STLR** gives the number of segments.\n\n```\n logical address (generated by CPU)\n +-------------------+----------------+\n | segment number s  |  offset d      |\n +-------------------+----------------+\n        |\n        |  check s < STLR, then index segment table via STBR\n        v\n +------------------------------+\n | segment table (at STBR)      |\n |  s  ->  | base | limit |     |\n +------------------------------+\n        |         |\n        |         +---- check d < limit ? ---- no ----> trap: addressing error\n        | yes\n        v\n +---------------------------+\n |  PA = base + d            |\n +---------------------------+\n        |  physical address PA\n        v\n     Memory (segment s occupies [base, base + limit))\n```\nSteps: (1) the CPU generates a two-dimensional logical address <s, d>; (2) the hardware checks **s < STLR** and locates the segment's entry in the segment table pointed to by **STBR**; (3) the entry supplies **base** and **limit**; check **d < limit** (otherwise addressing-error trap); (4) physical address = **base + d**.",
+    "modelAnswer": "**(a) Contiguous allocation**\n\n```text\nCPU → logical address LA\n            ↓\n[0 ≤ LA < limit?] ← limit register (length)\n   ├─ no  → addressing-error trap\n   └─ yes → [base + LA] ← relocation/base register\n                   ↓\n            physical address → memory\n```\n\n**(b) Paging**\n\n```text\n           CPU logical address\n       [ page p | offset d ]\n              │        │\n        ┌─────┘        └─────────────┐\n        ↓                            │\n Page table at PTBR                  │\n        │ entry p                    │ unchanged\n        ↓                            │\n     frame f ────────┐               │\n                     ↓               ↓\nPhysical address [ frame f  |  offset d ] → memory\n                 = f × page size + d\n```\n\n**(c) Segmentation**\n\n```text\nCPU → logical address (segment s, offset d)\n       ↓\n[0 ≤ s < STLR?] ── no → addressing-error trap\n       │ yes\n       ↓\nSegment table at STBR: entry s → (base, limit)\n       ↓\n[0 ≤ d < limit?] ── no → addressing-error trap\n       │ yes\n       ↓\nphysical address = base + d → memory\n```",
     "markingScheme": [
       {
         "criterion": "(a) Contiguous allocation: drawing shows the logical address checked against the limit register (trap on violation) and added to the relocation/base register to produce the physical address.",
         "marks": 3
       },
       {
-        "criterion": "(b) Paging: drawing shows the logical address split into page number p and offset d, p indexing the page table (PTBR) to get frame f, and the physical address formed as f + d (same offset).",
+        "criterion": "(b) Paging: split the logical address into page p and offset d; index the page table with p to get frame f; carry d unchanged into the physical address by concatenation, or show PA = f × page size + d.",
         "marks": 3
       },
       {
-        "criterion": "(c) Segmentation: drawing shows the two-dimensional logical address <segment s, offset d>, segment table at STBR with base and limit (s < STLR, d < limit check), and physical address = base + d.",
+        "criterion": "(c) Segmentation: split the logical address into segment s and offset d; use STLR to bound s and STBR to locate the segment table; check d against that entry's limit and add d to its base only if the checks pass.",
         "marks": 3
       }
     ],
     "commonMistakes": [
-      "Confusing the page table with the segment table: a page table maps a one-dimensional page number to a frame number, while a segment table holds base and limit for each segment and maps a two-dimensional address.",
-      "Omitting the bounds checks: LA < limit for contiguous allocation, valid-bit check for paging, s < STLR and d < limit for segmentation.",
-      "Adding the offset to the frame number (or multiplying the offset) in paging instead of keeping the offset unchanged and combining it with the frame number.",
+      "Using the segment-table base and limit in the paging path. In basic paging the page-table entry supplies a frame number.",
+      "Omitting the limit check in contiguous allocation, or either of the segment-number and offset checks in segmentation.",
+      "Writing f + d for the paging address. Frame f must first be scaled by page size, or concatenated with the unchanged offset bits.",
       "Swapping STBR and STLR: STBR points to the segment table's location, STLR gives the number of segments.",
       "For contiguous allocation, checking the limit after adding the base register, or comparing the request address with the base register."
     ],
-    "explanation": "Chapter 8 address translation: contiguous allocation uses base (relocation) and limit registers (PA = LA + base, with LA < limit); paging splits the logical address into page number p and offset d and uses the page table to get frame f (PA = f | d); segmentation splits the logical address into segment number s and offset d and uses the segment table (base + limit, STBR/STLR, d < limit) to compute PA = base + d.",
+    "explanation": "The question asks for translation drawings only. Use the relocation and limit-register path, the basic page-table path with the offset unchanged, and the segment-table path with both checks. A TLB or a demand-paging fault handler is not needed for the basic paging diagram. References: Wassif slides 8.21–8.22, 8.31–8.32 and 8.37–8.38; Silberschatz 9e Figs. 8.6, 8.8 and 8.10. The 3 + 3 + 3 split is a study rubric for the printed 9 marks.",
     "timeLimitMinutes": 12,
     "source": {
       "type": "historical_exam",
       "filename": "9- Final 2023.pdf",
       "page": 8,
       "examRef": "final-2023",
-      "examQuestion": "Q5"
+      "examQuestion": "Q5",
+      "note": "The original prints 9 marks for Q5, without a per-part breakdown. The bank uses a suggested 3 + 3 + 3 study rubric."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:23:38.419Z"
   }
 ]

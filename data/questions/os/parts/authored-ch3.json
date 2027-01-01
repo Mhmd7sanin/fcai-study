@@ -17,9 +17,9 @@
     "difficulty": "medium",
     "marks": 5,
     "timeLimitMinutes": 7,
-    "questionText": "A process changes state as it executes.\n(a) Draw the process-state transition diagram showing the five states: new, ready, running, waiting, and terminated. Label every arrow with the event that triggers the transition.\n(b) For a process currently in the running state, describe what happens when: (i) it issues an I/O request, (ii) its I/O request completes, (iii) its time slice expires because of an interrupt, (iv) the short-term scheduler selects it again, and (v) it finishes execution and calls exit().",
-    "modelAnswer": "(a) The five-state process diagram (§3.1.2, Figure 3.2):\n\n```\n                  admitted                scheduler dispatch             exit\n   new -----------------------> ready -------------------------> running ------------> terminated\n                                 ^  |                             |   |\n                                 |  |                             |   |\n        I/O or event completion |  | interrupt (time slice)      |   +-- I/O or event wait --> waiting\n                                 |  +-----------------------------+                              |\n                                 +--------------------------------------------------------------+\n```\n\nStates and transitions with their triggers:\n- new -> ready: admitted (the process is admitted to the set of processes in memory).\n- ready -> running: scheduler dispatch (the short-term / CPU scheduler selects the process and allocates the CPU to it).\n- running -> waiting: I/O or event wait (the process requests I/O or waits for an event such as a signal).\n- waiting -> ready: I/O or event completion (the awaited I/O or event has completed).\n- running -> ready: interrupt (for example, the process's time slice expires and it is preempted).\n- running -> terminated: exit (the process finishes execution).\n\nNotes: only one process can be running on a given processor at any instant, but many processes may be ready or waiting. There is no direct ready -> waiting or waiting -> running transition.\n\n(b) Starting from running:\n(i) It issues an I/O request: the process moves running -> waiting (it is placed in the device queue for that I/O device).\n(ii) Its I/O request completes: the process moves waiting -> ready and is put back in the ready queue, waiting for the CPU again.\n(iii) Its time slice expires (interrupt): the process moves running -> ready; it is preempted and rejoins the ready queue.\n(iv) The short-term scheduler selects it again: the process moves ready -> running and resumes execution on the CPU.\n(v) It finishes and calls exit(): the process moves running -> terminated; its resources are deallocated and its exit status is made available to the parent (via wait()).",
-    "explanation": "The five-state model and its six transitions are defined in §3.1.2 and shown on slides 7–8. The key distinction is that waiting means waiting for an event (such as I/O completion), whereas ready means waiting only for the CPU; an interrupt sends a running process back to ready, not to terminated.\n\n```visual\nos-process-states\n```\n",
+    "questionText": "(a) Draw the five-state process model: new, ready, running, waiting, and terminated. Label every arrow with its trigger.\n(b) Trace a process that starts running, issues a blocking disk read, becomes ready when the read completes, and is dispatched again. Its time slice then expires and it is preempted. It is dispatched one last time and calls `exit()`. State each transition and explain why I/O completion does not directly put the process in the running state.",
+    "modelAnswer": "(a) The five-state diagram has these six arrows (book §3.1.2, Figure 3.2):\n\n```text\nNew ──admitted──▶ Ready ──dispatch──▶ Running ──exit──▶ Terminated\n                       Ready ◀── preemption ── Running\n                       Ready ◀── event complete ── Waiting\n                       Running ── wait for event ──▶ Waiting\n```\n\n(b) Follow the process in order:\n1. The disk read blocks: **running → waiting**.\n2. The disk completes the read: **waiting → ready**. The process can now run, but it still needs the CPU scheduler to select it.\n3. The scheduler dispatches it: **ready → running**.\n4. The time slice expires and the process is preempted: **running → ready**. It remains able to run and reenters the ready queue.\n5. The scheduler dispatches it again: **ready → running**.\n6. It calls `exit()`: **running → terminated**. The OS releases its execution resources and normally retains the exit status for the parent to collect.\n\n```visual\nos-process-states\n```",
+    "explanation": "To choose between **ready** and **waiting**, ask whether the process can make progress if it gets the CPU right now. Before the disk read finishes, it is waiting for an event. After the read finishes, it is ready and waiting only for its turn on the CPU. Only an interrupt that leads to preemption moves the process from running to ready (book §3.1.2, Figure 3.2; Lecture 03, PDF pp. 7–8).",
     "markingScheme": [
       {
         "criterion": "Correctly lists or draws all five states (new, ready, running, waiting, terminated) and the transitions connecting them",
@@ -30,15 +30,15 @@
         "marks": 1
       },
       {
-        "criterion": "(b)(i)–(ii): an I/O request moves the process running -> waiting, and I/O completion moves it waiting -> ready",
+        "criterion": "(b): the blocking read moves the process running → waiting, and completion moves it waiting → ready because CPU dispatch is separate",
         "marks": 1
       },
       {
-        "criterion": "(b)(iii)–(iv): an interrupt/time-slice expiration moves the process running -> ready, and scheduler dispatch moves it ready -> running",
+        "criterion": "(b): shows both ready → running dispatches and the running → ready transition when the time slice expires and the process is preempted",
         "marks": 1
       },
       {
-        "criterion": "(b)(v): exit() moves the process running -> terminated (resources released, exit status collected by the parent via wait())",
+        "criterion": "(b): exit() moves the process running → terminated",
         "marks": 1
       }
     ],
@@ -55,7 +55,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch3-002",
@@ -74,7 +74,7 @@
     ],
     "difficulty": "easy",
     "marks": 1,
-    "questionText": "A C function `compute()` is called from `main()`. It receives two arguments, declares several local variables, and returns to its caller. In the process image in memory, where are `compute()`'s parameters, its local variables, and its return address stored?",
+    "questionText": "In the textbook's process-in-memory model, which region holds a call's temporary data, such as saved parameters, ordinary local variables, and the return address?",
     "options": [
       {
         "id": "a",
@@ -96,7 +96,7 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "Section 3.1.1 and slide 5 define the process stack as the part that holds temporary data — function parameters, return addresses, and local variables. The text section holds the executable code, the data section holds global variables, and the heap holds memory that is dynamically allocated during run time.",
+    "explanation": "The **stack** holds call frames. When `main()` calls `compute()`, the frame can store parameters, local variables, and the address at which `main()` should resume. A real calling convention may keep some of these values in registers. In the textbook model, the text section holds instructions, the data section holds globals, and the heap holds dynamically allocated memory (book §3.1.1, Figure 3.1; Lecture 03, PDF pp. 5–6).",
     "source": {
       "type": "lecture",
       "filename": "Chapter 3 - Processes (1).pdf",
@@ -105,7 +105,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch3-003",
@@ -187,7 +187,7 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "Lab 2 (page 6) explains that join() lets one thread wait for the completion of another, and page 7 adds that in the matrix exercise the parent thread must wait until the child threads finish their work. Without join(), the parent could print the shared output matrix while workers are still writing, producing partial or corrupt results. join() does not change priorities (setPriority does), does not merge stacks (threads already share the process's memory), and does not kill threads (interrupt only signals them).",
+    "explanation": "If the worker computing row 3 has not finished, the main thread could print that row before any results have been written. Calling `join()` on every worker lets the main thread wait until all rows are complete. Sharing the matrix makes it accessible to all threads; it does not tell the main thread when the results are ready (Lab 2, pp. 6–7; book §4.4).",
     "source": {
       "type": "lab",
       "filename": "Lab 2 - Threads (1).pdf",
@@ -195,7 +195,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch3-005",
@@ -217,15 +217,15 @@
     "marks": 7,
     "timeLimitMinutes": 10,
     "questionText": "(a) Describe the three scheduling queues (job queue, ready queue, and device queues) and explain how a process moves among them during its lifetime.\n(b) Compare the long-term, short-term, and medium-term schedulers: state what each selects, how frequently each is invoked, and which one controls the degree of multiprogramming. Explain why the long-term scheduler should choose a good mix of I/O-bound and CPU-bound processes.\n(c) List the main information stored in a process control block (PCB). Using the PCB state-save/state-restore mechanism, explain what happens during a context switch, and state why context-switch time is considered overhead and what factors affect its duration.",
-    "modelAnswer": "(a) Scheduling queues:\n- Job queue: the set of all processes in the system.\n- Ready queue: the set of all processes residing in main memory that are ready and waiting to execute. It is usually stored as a linked list whose header holds pointers to the first and last PCBs, and each PCB has a pointer to the next PCB.\n- Device queues: each device has its own queue containing the processes waiting for that particular I/O device.\n\nMovement: a new process is put in the ready queue. When it is dispatched, it runs on the CPU. From running it may: (1) issue an I/O request and be placed in an I/O/device queue (state waiting); (2) create a child process and wait for the child's termination (waiting); or (3) be removed from the CPU by an interrupt and put back in the ready queue. In the first two cases it later switches from waiting to ready and returns to the ready queue. The cycle repeats until the process terminates, when it is removed from all queues and its PCB and resources are deallocated. A medium-term scheduler may also swap a process out of memory and later swap it back in.\n\n(b) Schedulers:\n- Long-term scheduler (job scheduler): selects processes from the mass-storage pool and loads them into memory to be executed (brought into the ready queue). It is invoked very infrequently (seconds or minutes may pass), so it can afford to take more time to decide; it controls the degree of multiprogramming (the number of processes in memory).\n- Short-term scheduler (CPU scheduler): selects from among the processes that are ready to execute and allocates the CPU to one of them. It is invoked very frequently (at least once every ~100 ms; milliseconds) and must be fast. If it took 10 ms to decide to execute a process for 100 ms, 10/(100+10) ≈ 9% of the CPU would be wasted on scheduling. In time-sharing systems such as UNIX and Windows there is often no long-term scheduler; the short-term scheduler may be the only scheduler.\n- Medium-term scheduler: reduces the degree of multiprogramming by swapping a process out of memory to disk and later swapping it back in so it can continue where it left off. It is added when memory is overcommitted or the process mix should be improved (swapping, Chapter 8).\n\nI/O-bound vs CPU-bound mix: an I/O-bound process spends more of its time doing I/O than computing and has many short CPU bursts; a CPU-bound process spends more time computing and has few very long CPU bursts. If all processes are I/O-bound, the ready queue is almost always empty and the short-term scheduler has little to do. If all processes are CPU-bound, the I/O waiting queues are almost always empty and devices go unused. A balanced mix of both keeps the CPU and the I/O devices busy simultaneously and gives the best system performance.\n\n(c) PCB contents (§3.1.3, Figure 3.3) — the PCB serves as the repository for any information that varies from process to process:\n- Process state (new, ready, running, waiting, terminated, etc.).\n- Program counter (address of the next instruction to execute).\n- CPU registers (accumulators, index registers, stack pointers, general-purpose registers, condition codes).\n- CPU-scheduling information (process priority, pointers to scheduling queues, other scheduling parameters).\n- Memory-management information (base and limit registers, page tables or segment tables).\n- Accounting information (CPU and real time used, time limits, account numbers, job/process numbers).\n- I/O status information (I/O devices allocated, list of open files).\n\nContext switch: when the CPU switches to another process, the kernel saves the context of the old process in its PCB (state save: CPU registers, process state, memory-management information) and loads the saved context of the new process from its PCB (state restore). Context-switch time is pure overhead because the system does no useful work while switching. Its duration depends on memory speed, the number of registers that must be copied, the existence of special instructions (such as a single instruction to load/store all registers, or multiple register sets as on Sun UltraSPARC), the complexity of the OS and PCB (more complex OS/PCB -> longer switch), and the memory-management method (address-space switching). A typical speed is a few milliseconds.\n\nASCII sketch of a state save/restore:\n```\nP0 executing --interrupt/syscall--> OS saves P0 state into PCB0 --(idle)-- loads P1 state from PCB1 --> P1 executing\n```",
-    "explanation": "This question combines §3.1.3 (PCB) with §3.2 (queues, schedulers, and context switch) and slides 9–18. The long-term scheduler admits processes and controls the degree of multiprogramming, the short-term scheduler dispatches ready processes and must be extremely fast, and the medium-term scheduler swaps processes out and back in. A context switch is pure overhead because the CPU does no user work while the kernel saves one PCB and restores another.",
+    "modelAnswer": "**(a) Queues.** In the textbook model, the **job queue** is the set of all processes in the system, the **ready queue** holds resident processes waiting for the CPU, and a **device queue** holds processes waiting for a particular I/O device. For example, a process enters the ready queue after admission. Once dispatched, it can block on a disk read and move to the disk's queue. After the disk read completes, the process returns to the ready queue. If it is preempted while running, it returns directly to the ready queue. On termination it leaves the scheduling queues.\n\n**(b) Schedulers.**\n\n| Scheduler | What it selects | When it runs |\n|---|---|---|\n| Long-term (job) | Jobs to admit from the pool on backing storage, controlling the degree of multiprogramming. | Relatively infrequently, when admitting new work. |\n| Short-term (CPU) | A ready process to run on the CPU. | Frequently, for example after a process blocks or a time slice expires; it must decide quickly. |\n| Medium-term | Processes to suspend and swap out, or to swap back in and resume. Swapping out temporarily reduces the degree of multiprogramming. | As needed, for example when memory is under pressure. |\n\nA CPU-bound process spends much of its time computing, while an I/O-bound process often blocks after short CPU bursts. If all jobs are I/O-bound, the CPU can sit idle while they wait; if all are CPU-bound, I/O devices can sit idle. A mix allows the CPU to run one process while a device serves another.\n\n**(c) PCB and context switch.** Typical PCB fields are process state, program counter, saved CPU registers, scheduling information, memory-management information, accounting information, and I/O status (including open files). When switching from P0 to P1, the kernel saves P0's execution context, selects P1, and restores P1's context so it resumes at its saved instruction. The CPU is running kernel bookkeeping during that interval, so neither process advances its own work. Switch cost depends on the state to save and restore, hardware assistance, memory speed, and the work to change address spaces. See book §§3.1.3, 3.2.1–3.2.3 and Figures 3.3–3.5.",
+    "explanation": "If P0 blocks on disk I/O, it leaves the CPU and waits in the device queue. The kernel saves P0's program counter and registers, then restores P1's so P1 can pick up where it stopped. P0 returns to the ready queue after the read completes. The CPU is busy saving and restoring state during the switch itself, even though neither process is advancing (book §3.2, Lecture 03, PDF pp. 9–18).",
     "markingScheme": [
       {
         "criterion": "(a) Identifies the job, ready, and device queues and explains movement among them (new -> ready, running -> I/O queue/ready, waiting -> ready, termination)",
         "marks": 2
       },
       {
-        "criterion": "(b) Correctly describes all three schedulers: long-term (loads from disk pool, infrequent, controls the degree of multiprogramming), short-term (selects from ready queue, very frequent, must be fast), medium-term (swaps out/in to reduce the degree of multiprogramming)",
+        "criterion": "(b) Describes the selection and frequency of all three: long-term admission (infrequent, controls the degree), short-term CPU dispatch (frequent), and medium-term swap-out/in (as needed, changes the degree temporarily)",
         "marks": 2
       },
       {
@@ -243,7 +243,7 @@
     ],
     "commonMistakes": [
       "Confusing the job queue (all processes in the system) with the ready queue (processes in main memory waiting for the CPU).",
-      "Saying the short-term scheduler controls the degree of multiprogramming (it is the long-term scheduler).",
+      "Saying that choosing the next ready process changes how many processes are resident in main memory.",
       "Claiming the long-term scheduler runs every few milliseconds or the short-term scheduler may be slow.",
       "Describing the medium-term scheduler as selecting from the ready queue instead of swapping processes out of and back into memory.",
       "Forgetting that the old process's context is saved in its PCB before the new process's context is loaded.",
@@ -256,7 +256,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch3-006",
@@ -297,7 +297,7 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "Section 3.2.1 and slide 12 define a device queue as the list of processes waiting for a particular I/O device; each device has its own device queue. The job queue contains all processes in the system, and the ready queue holds processes that are in main memory and ready to execute. A mailbox is an IPC object, not a scheduling queue.\n\n```visual\nos-process-states\n```\n",
+    "explanation": "While this read is blocked, the process waits in that disk's **device queue**. Once the read completes, it moves to the **ready queue** and can be selected for the CPU again. The job queue describes the overall set of processes, and a mailbox is an IPC facility (book §3.2.1; Lecture 03, PDF pp. 12–14).",
     "source": {
       "type": "lecture",
       "filename": "Chapter 3 - Processes (1).pdf",
@@ -306,7 +306,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch3-007",
@@ -370,16 +370,16 @@
     "difficulty": "medium",
     "marks": 6,
     "timeLimitMinutes": 9,
-    "questionText": "UNIX provides `fork()`, `exec()`, `wait()`, and `exit()` for process creation and termination.\n(a) Explain what each of these system calls does. State what `fork()` returns in the parent and in the child, and explain why `exec()` normally does not return to the calling process.\n(b) Explain the relationships among a child's exit status, `wait()`, zombie processes, and orphan processes. How do Linux and UNIX handle orphan processes?\n(c) What is cascading termination?\n(d) State two ways in which the Windows `CreateProcess()` function differs from UNIX `fork()`.",
-    "modelAnswer": "(a) System calls:\n- fork(): creates a new process that consists of a copy of the parent's address space. Both parent and child continue execution at the instruction after fork(). The return code is 0 for the new (child) process, and the child's (nonzero) process identifier is returned to the parent; a negative value indicates an error.\n- exec(): loads a binary file into memory, replacing (destroying) the memory image / address space of the program that called exec(), and starts executing the new program. Because exec() overlays the process's address space with a new program, it does not return control unless an error occurs.\n- wait(): lets a parent wait for the termination of a child process; it is passed a parameter that allows the parent to obtain the child's exit status, and it returns the pid of the terminated child. The parent is moved off the ready queue until the child terminates.\n- exit(): called by a process that has finished executing its final statement (explicitly as exit(status), or implicitly by returning from main) to ask the OS to delete it. It may return a status value (typically an integer) to the parent via wait(); the OS deallocates the process's resources (physical/virtual memory, open files, I/O buffers).\n\n(b) When a process terminates, its resources are deallocated by the OS, but its entry in the process table must remain until the parent calls wait(), because that entry contains the process's exit status. A process that has terminated but whose parent has not yet called wait() is a zombie process. All processes pass through this state when they terminate, but usually only briefly; once the parent calls wait(), the pid of the zombie and its entry in the process table are released.\nIf the parent does not call wait() and instead terminates first, its children become orphan processes. Linux and UNIX handle this by assigning the init process (pid 1, root of the process hierarchy) as the new parent of the orphan processes. The init process periodically calls wait(), allowing the exit status of any orphaned process to be collected and releasing the orphan's pid and process-table entry.\n\n(c) Cascading termination: some systems do not allow a child process to exist if its parent has terminated. In such systems, if a process terminates (normally or abnormally), all of its children must also be terminated; this cascading termination is normally initiated by the operating system. A parent may also explicitly terminate a child (for example, TerminateProcess() in Windows) if the child exceeded its allocated resources, the child's task is no longer required, or the parent is exiting and the OS does not permit children to continue.\n\n(d) Differences of CreateProcess() from fork() (any two):\n- fork() duplicates the parent's address space; CreateProcess() requires loading a specified program into the address space of the new child process at creation time (so it does not simply copy the parent and wait for a separate exec()).\n- fork() takes no parameters, whereas CreateProcess() expects at least ten parameters (e.g., application name/command line, handle inheritance flags, creation flags, environment, directory, and pointers to STARTUPINFO and PROCESS_INFORMATION).\n- CreateProcess() returns handles and identifiers for the new process and its thread in a PROCESS_INFORMATION structure, and the parent waits with WaitForSingleObject() rather than wait().",
-    "explanation": "UNIX process operations are covered in §3.3.1–3.3.2. Remember the pairing: fork() duplicates, exec() replaces, wait() collects the child's exit status and reaps the zombie, and exit() terminates and releases resources but leaves the process-table entry until the parent waits. Orphans are adopted by init in UNIX/Linux, and Windows CreateProcess() loads the child program immediately and takes many parameters.",
+    "questionText": "(a) Explain what the UNIX interfaces `fork()`, `exec()`, `wait()`, and `exit()` do. State what a successful `fork()` returns to each process and why a successful `exec()` does not return.\n(b) Explain how a child's exit status and `wait()` relate to a zombie. What is an orphan, and what happens to it in the textbook's UNIX/Linux model?\n(c) What is cascading termination?\n(d) State two ways in which Windows `CreateProcess()` differs from UNIX `fork()`.",
+    "modelAnswer": "**(a)**\n\n| Interface | Effect |\n|---|---|\n| `fork()` | Creates a child with a copy of the caller's address space. Both continue from the call. The parent gets the child's positive PID; the child gets `0`. On failure the caller gets `-1` and no child is created. |\n| `exec()` family | Replaces the caller's program image and starts the new program within the same process. The old image no longer exists, so there is no return to the old program on success. |\n| `wait()` | Reaps an eligible child, returning its PID and optionally providing its exit status through an argument. If a child has already exited, this can happen immediately; if children exist but none is ready to reap, the caller can block. |\n| `exit()` | Terminates the calling process and supplies an exit status. The OS reclaims execution resources such as its address space and open file references. Under normal waiting behavior, it retains enough information for the child's parent to collect its status. |\n\n**(b)** A **zombie** is a child that has terminated but has not yet been reaped. For example, a child can exit with status 3 while its parent keeps running; the parent can later use `wait(&status)` to reap it and inspect the status. An **orphan** is a child whose parent exits first. The textbook explains adoption by `init` (PID 1), which can reap the child on termination. Linux can also reparent an orphan to the nearest designated subreaper. See book §3.3.2 and [Linux `wait(2)`, Notes](https://man7.org/linux/man-pages/man2/wait.2.html).\n\n**(c)** Cascading termination is an OS policy that terminates a parent's children, and recursively their descendants, when the parent terminates. Adoption of orphans is a different policy.\n\n**(d)** Windows `CreateProcess()` starts a new process running the specified executable, while `fork()` initially duplicates the caller's program image. `CreateProcess()` takes parameters such as the executable, command line, and startup options, while `fork()` takes none. `CreateProcess()` also returns handles and IDs for the new process and its initial thread through a `PROCESS_INFORMATION` output structure. See book §3.3.1, Figures 3.9–3.10.",
+    "explanation": "If the **child** exits first and the parent has not reaped it, the child can be a zombie. If the **parent** exits first while the child is still running, the child is an orphan and gets a new parent. The four process interfaces affect different things: `fork()` creates a process, `exec()` changes the program in a process, `exit()` ends it, and `wait()` reaps a child. See book §§3.3.1–3.3.2 and Lecture 03, PDF pp. 20–24.",
     "markingScheme": [
       {
         "criterion": "(a) Correct roles of fork(), exec(), wait(), exit(), fork() return values (0 in the child, child's pid > 0 in the parent), and why exec() does not return on success",
         "marks": 2
       },
       {
-        "criterion": "(b) Explains that the exit status is held until wait(); defines zombie (terminated but parent has not called wait()) and orphan (parent terminated first), and explains that init adopts orphans and periodically calls wait()",
+        "criterion": "(b) Defines a zombie as terminated but not yet reaped, explains how wait() can collect its status, defines an orphan, and describes adoption by init (or a designated subreaper on Linux)",
         "marks": 2
       },
       {
@@ -396,8 +396,8 @@
       "Claiming fork() loads a new program into the child (that is exec()).",
       "Saying a zombie still holds all its memory and open files (resources are deallocated; the process-table entry and exit status remain).",
       "Confusing a zombie (child terminated, parent has not called wait()) with an orphan (parent terminated first).",
-      "Saying the parent terminates a child with exit() (in UNIX exit() ends the calling process; child termination uses mechanisms such as TerminateProcess()).",
-      "Forgetting that Linux/UNIX assigns the init process (pid 1) as the new parent of orphans."
+      "Saying the parent terminates a child with exit(); exit() ends the calling process.",
+      "Assuming an orphan must terminate as soon as its parent exits."
     ],
     "source": {
       "type": "textbook",
@@ -406,7 +406,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch3-009",
@@ -426,13 +426,13 @@
     "difficulty": "medium",
     "marks": 5,
     "timeLimitMinutes": 7,
-    "questionText": "Including the initial parent process, how many processes are created by the executing program below? Draw the process tree showing which `fork()` creates each child, state how many new processes are created beyond the initial one, and explain which processes execute `wait(NULL)`.",
+    "questionText": "Assume all `fork()` calls succeed. Draw the process tree and label which line creates each child. How many processes are there in total, including the initial process, and how many are new? Identify each process that executes `wait(NULL)` and which of its children that call can reap.",
     "context": {
       "code": "#include <stdio.h>\n#include <unistd.h>\n#include <sys/wait.h>\n\nint main(void) {\n    fork();                       /* line 1 */\n    if (fork() == 0) {            /* line 2 */\n        fork();                   /* line 3 */\n    } else {\n        wait(NULL);\n    }\n    return 0;\n}\n",
       "codeLanguage": "c"
     },
-    "modelAnswer": "Let A be the initial process.\n\n- Line 1 `fork()` executes in A and creates child B. Now there are 2 processes (A and B), and both continue after line 1.\n- Line 2 `fork()` executes in both A and B. A creates child C_A, and B creates child C_B. Now there are 4 processes.\n  - In A and B (the parents of the line-2 fork), `fork()` returns the child's pid (> 0), so `fork() == 0` is false and each takes the `else` branch and executes `wait(NULL)`.\n  - In C_A and C_B (the children of line 2), `fork()` returns 0, so the condition is true and each enters the `if` body.\n- Line 3 `fork()` executes only in C_A and C_B. C_A creates G_A, and C_B creates G_B. Now there are 6 processes in total. The `fork()` on line 3 returns 0 in G_A and G_B, but its return value is not tested, so all four processes (C_A, G_A, C_B, G_B) simply leave the `if` block and return 0.\n\nProcess tree:\n```\nA (initial)\n├── B            (created by line 1 in A)\n│   ├── C_B      (created by line 2 in B)\n│   │   └── G_B  (created by line 3 in C_B)\n└── C_A          (created by line 2 in A)\n    └── G_A      (created by line 3 in C_A)\n```\n\nTotal processes = 6 including the initial process A, so 5 new processes are created (B, C_A, C_B, G_A, G_B).\n\n`wait(NULL)` is executed only by A and B: these are the two processes for which the line-2 `fork()` returned a positive pid. A waits for C_A to terminate, and B waits for C_B to terminate. The children C_A, C_B and grandchildren G_A, G_B never call `wait()`. Waiting collects the child's termination status and releases its process-table entry, so C_A and C_B are reaped instead of remaining zombies; the grandchildren are reaped when their parent (C_A or C_B) exits and they are adopted by init (which waits for them).",
-    "explanation": "This is a fork-tree counting problem in the style of the midterm papers but with a fresh program. The `if (fork() == 0)` branch is taken only by the newly created children, so only C_A and C_B execute the third fork(). The resulting tree has 6 nodes: A, B, C_A, G_A, C_B, G_B.",
+    "modelAnswer": "Let `A` be the initial process. Line 1 creates `B`. Both `A` and `B` reach line 2 and create `C_A` and `C_B`, respectively. The line-2 call returns `0` only in `C_A` and `C_B`, so only those processes run line 3. Their children `G_A` and `G_B` continue after line 3; they do not start the conditional over.\n\n```text\nA (initial)\n├── B (line 1)\n│   └── C_B (line 2)\n│       └── G_B (line 3)\n└── C_A (line 2)\n    └── G_A (line 3)\n```\n\nThis is a total of **6 processes**, of which **5 are newly created**. Only `A` and `B` enter the `else` branch and execute `wait(NULL)`. `B` can reap its only child, `C_B`. `A` has two direct children, `B` and `C_A`, so its single call can reap either; the code does not name a PID or wait for both. `NULL` means the caller discards the exit status. See book §§3.3.1–3.3.2 and [POSIX `wait()`, Description and Return Value](https://pubs.opengroup.org/onlinepubs/9799919799/functions/wait.html).",
+    "explanation": "Count the children created at each call: line 1 adds one, line 2 adds two, and line 3 adds two because only the line-2 children enter the `if` body. Add the original process for a total of six. For `wait(NULL)`, look at direct children in the tree: A's call is eligible to reap B or C_A, while B's is eligible to reap C_B (book §3.3.1; POSIX `wait()`).",
     "markingScheme": [
       {
         "criterion": "Correctly traces line 1 (A forks B) and line 2 (both A and B fork, producing C_A and C_B)",
@@ -451,7 +451,7 @@
         "marks": 1
       },
       {
-        "criterion": "States that only A and B execute wait(NULL), and explains that wait collects the child's termination status and reaps the child (avoiding a zombie)",
+        "criterion": "Identifies A and B as the only callers; B can reap C_B, while A can reap either B or C_A. NULL discards the status.",
         "marks": 1
       }
     ],
@@ -460,7 +460,7 @@
       "Forgetting that fork() returns 0 in the child, so the child enters the if body and the parent enters the else branch.",
       "Drawing 6 nodes but claiming 6 new processes instead of 5 new processes plus the initial one.",
       "Saying the wait(NULL) is executed by the children or grandchildren as well.",
-      "Assuming fork() returns an error (negative) to the child."
+      "Assuming A's single wait(NULL) must reap the child it created on line 2."
     ],
     "source": {
       "type": "reframed",
@@ -469,7 +469,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch3-010",
@@ -510,7 +510,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Section 3.3.1 states that fork() creates a copy of the caller's address space and both parent and child continue execution at the instruction after fork(); the return code is 0 for the new child and the child's nonzero process identifier for the parent. A negative return value indicates an error. The parent does not automatically wait — it must call wait() explicitly if it wants to block until the child terminates.",
+    "explanation": "If the new child's PID is `245`, the assignment gives the parent `pid = 245` and the child `pid = 0`. Both continue after `fork()`; a condition such as `pid == 0` selects only the child. The parent does not wait automatically, and if the call fails it returns `-1` without creating a child (book §3.3.1 and Figures 3.9–3.10; Lecture 03, PDF pp. 22–23).",
     "source": {
       "type": "lecture",
       "filename": "Chapter 3 - Processes (1).pdf",
@@ -519,7 +519,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch3-011",
@@ -540,8 +540,8 @@
     "marks": 5,
     "timeLimitMinutes": 8,
     "questionText": "(a) Distinguish between an independent process and a cooperating process, and list the four reasons for providing an environment that allows process cooperation.\n(b) Describe the two fundamental models of interprocess communication — shared memory and message passing — and explain the main trade-offs between them: speed and kernel involvement, suitable message/data size, suitability for distributed systems, and the cache-coherency issue on multicore systems.",
-    "modelAnswer": "(a) An independent process cannot affect or be affected by the other processes executing in the system; a process that does not share data with any other process is independent. A cooperating process can affect or be affected by other processes, including sharing data; any process that shares data with other processes is cooperating.\n\nFour reasons for providing an environment that allows process cooperation:\n1. Information sharing — several users may be interested in the same piece of information (for example, a shared file), so concurrent access must be allowed.\n2. Computation speedup — a task can be broken into subtasks that execute in parallel; this can only speed things up if the computer has multiple processing cores.\n3. Modularity — the system can be constructed in a modular fashion by dividing system functions into separate processes or threads.\n4. Convenience — even an individual user may work on many tasks at the same time (editing, listening to music, compiling in parallel).\n\n(b) Shared-memory model: a region of memory that is shared by cooperating processes is established. Processes exchange information by reading and writing data in the shared region. Normally the OS prevents one process from accessing another process's memory, so the communicating processes must agree to remove this restriction; typically the shared-memory region resides in the address space of the process creating the segment, and other processes attach it to their address space. The form and location of the data are determined by the processes, not by the OS, and the processes themselves are responsible for ensuring that they do not write to the same location simultaneously (synchronization, Chapter 5). System calls are required only to establish the shared-memory regions; once established, all accesses are routine memory accesses requiring no kernel assistance, so shared memory can be faster than message passing.\n\nMessage-passing model: processes communicate and synchronize their actions by exchanging messages between them without sharing variables or the same address space. The IPC facility provides at least two operations: send(message) and receive(message). Messages can be fixed or variable in size; a logical communication link must be established between the processes. Message passing is useful for exchanging smaller amounts of data, because no conflicts need to be avoided, and it is easier to implement in a distributed system than shared memory. However, message-passing systems are typically implemented using system calls, so each exchange requires kernel intervention and is more time-consuming than shared-memory access.\n\nTrade-off on multicore systems: recent research on systems with several processing cores indicates that message passing can provide better performance than shared memory, because shared memory suffers from cache-coherency issues as shared data migrate among the several caches.\n\nBoth models are common; many operating systems implement both.",
-    "explanation": "Section 3.4 defines cooperating processes and the two IPC models. Shared memory is faster once established because the kernel is involved only in setting up the shared region, but the processes must synchronize their accesses themselves. Message passing uses send()/receive() (system calls) and works across a network, which is why microkernels and distributed systems rely on it; on multicore systems cache-coherency problems can reverse the performance advantage.\n\n```visual\nos-ipc\n```\n",
+    "modelAnswer": "**(a)** In the IPC model, an **independent** process does not exchange data or coordinate actions with other processes. A **cooperating** process can affect another process or be affected by it, for example by sending data or changing shared state. The four reasons for supporting cooperation are:\n\n1. **Information sharing:** processes can access common data, such as a shared file.\n2. **Computation speedup:** subtasks can run in parallel on different cores.\n3. **Modularity:** separate processes can handle separate parts of a system.\n4. **Convenience:** users can run related or separate activities concurrently.\n\n**(b)** With **shared memory**, the OS maps a common region into each process's address space. After setup, ordinary reads and writes exchange data without a kernel call for every access. The processes must coordinate access, including a reader's access to a location another process is writing. This is useful for repeated access to large local data, such as video frames.\n\nWith **message passing**, processes exchange data using operations such as `send()` and `receive()` rather than reading one another's variables. It suits short requests and replies, and can work between machines with separate physical memories. OS-mediated message passing can cost extra system calls or copying. Shared memory is often faster for large local data, but frequent writes to shared cache lines can cause coherence traffic across cores; performance depends on the access pattern. See book §3.4 and Figure 3.12; Lecture 03, PDF pp. 25–31.\n\n```visual\nos-ipc\n```",
+    "explanation": "A producer and consumer on one machine can map a shared buffer and exchange large data without a kernel call for each memory access. They still need a way to signal when data is ready. If they run on separate machines, they can send messages without sharing a physical memory region. Shared memory can also incur cache-coherence costs when multiple cores repeatedly write to shared cache lines (book §3.4, Figure 3.12).",
     "markingScheme": [
       {
         "criterion": "(a) Correct definitions of independent vs cooperating processes",
@@ -560,7 +560,7 @@
         "marks": 1
       },
       {
-        "criterion": "(b) States the trade-offs: shared memory faster after setup due to no kernel intervention per access, message passing better for distributed systems and small data, and/or the cache-coherency issue on multicore systems",
+        "criterion": "(b) Compares suitable data sizes and explains how cache-coherence traffic can reduce the performance advantage of shared memory on multicore systems",
         "marks": 1
       }
     ],
@@ -569,7 +569,7 @@
       "Claiming message passing is always slower without noting the multicore/cache-coherency exception.",
       "Listing fewer than four reasons for cooperation or confusing 'modularity' with 'synchronization'.",
       "Thinking independent processes can share data.",
-      "Forgetting that in shared memory the processes themselves are responsible for synchronization (avoiding simultaneous writes)."
+      "Forgetting that shared-memory users must coordinate conflicting accesses, including reads while another process writes."
     ],
     "source": {
       "type": "reframed",
@@ -578,7 +578,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch3-012",
@@ -600,9 +600,9 @@
     "difficulty": "medium",
     "marks": 6,
     "timeLimitMinutes": 9,
-    "questionText": "(a) Compare direct and indirect interprocess communication. Give the form of the `send()` and `receive()` primitives in each case and state at least three properties of the communication link in each case.\n(b) With indirect communication, processes P1, P2, and P3 all share mailbox A; P1 sends a message to A while both P2 and P3 execute a receive from A. State the problem this raises and give three ways a system can resolve it.\n(c) Distinguish blocking from non-blocking `send()` and `receive()`, define rendezvous, and describe the three buffering capacities a link can have, stating when the sender must block in each case.",
-    "modelAnswer": "(a) Direct communication: processes must name each other explicitly. Primitives: send(P, message) sends a message to process P; receive(Q, message) receives a message from process Q. Properties of the link: (1) a link is established automatically between every pair of processes that want to communicate (they need to know only each other's identity); (2) a link is associated with exactly two processes; (3) between each pair of processes there exists exactly one link; (4) the link may be unidirectional but is usually bidirectional. This is symmetric addressing (both name the other); an asymmetric variant has only the sender name the recipient: send(P, message) / receive(id, message), where id is set to the sender's identity. Disadvantage: limited modularity — changing a process identifier may require examining and modifying all other process definitions.\n\nIndirect communication: messages are sent to and received from mailboxes (also called ports); each mailbox has a unique id. Primitives: send(A, message) sends a message to mailbox A; receive(A, message) receives a message from mailbox A. Properties: (1) a link is established between a pair of processes only if both have a shared mailbox; (2) a link may be associated with more than two processes; (3) between each pair of processes a number of different links may exist, each corresponding to one mailbox; (4) a link may be unidirectional or bidirectional. A mailbox may be owned by a process (part of its address space; only the owner receives; it disappears when the owner terminates) or by the OS (independent; create/send-receive/delete operations; ownership and receive rights can be passed to other processes).\n\n(b) Problem: P1 sends one message to A, but both P2 and P3 call receive(A); which process gets the message? Three possible resolutions: (1) allow a link to be associated with at most two processes; (2) allow at most one process at a time to execute a receive() operation; (3) allow the system to select arbitrarily which process will receive the message (for example, round robin), and let the system notify the sender which process received it.\n\n(c) Message passing may be blocking or non-blocking (also known as synchronous and asynchronous).\n- Blocking send: the sending process is blocked until the message is received by the receiving process or by the mailbox.\n- Non-blocking send: the sending process sends the message and resumes operation.\n- Blocking receive: the receiver blocks until a message is available.\n- Non-blocking receive: the receiver retrieves either a valid message or a null.\nRendezvous: when both send() and receive() are blocking. With blocking send/receive, the producer–consumer problem becomes trivial because the producer simply invokes blocking send() and the consumer invokes blocking receive().\n\nBuffering capacities (the queue of messages attached to the link):\n1. Zero capacity: maximum queue length 0; no message can wait in the link. The sender must block until the recipient receives the message. This is a message system with no buffering (rendezvous).\n2. Bounded capacity: queue has finite length n; at most n messages can reside in it. If the queue is not full, the sender places the message and continues execution; if the link is full, the sender must block until space becomes available.\n3. Unbounded capacity: queue length is potentially infinite; any number of messages can wait. The sender never blocks.\nBounded and unbounded capacities are referred to as systems with automatic buffering.",
-    "explanation": "Section 3.4.2 organizes message passing along three axes: naming (direct vs indirect via mailboxes), synchronization (blocking vs non-blocking, with blocking send + blocking receive called a rendezvous), and buffering (zero, bounded, unbounded capacity). The mailbox-sharing ambiguity is resolved by limiting a link to two processes, allowing only one receiver at a time, or letting the system pick the receiver.\n\n```visual\nos-ipc\n```\n",
+    "questionText": "(a) Compare direct and indirect message passing. Give the `send()` and `receive()` forms for symmetric direct addressing and for mailbox addressing. State three properties of each type of link.\n(b) Processes P1, P2, and P3 share mailbox A. P1 sends one message while P2 and P3 both try to receive from A. What question must the system resolve? Give three possible designs.\n(c) Distinguish blocking from non-blocking `send()` and `receive()`. Define rendezvous and state when a blocking sender must wait for each of the three link capacities.",
+    "modelAnswer": "**(a)** With symmetric **direct** addressing, `send(P, message)` names the receiver and `receive(Q, message)` names the sender. The link is established automatically once the processes want to communicate, it connects exactly two processes, and the pair has one link. With **indirect** addressing, `send(A, message)` and `receive(A, message)` name mailbox `A`. Both processes need access to the same mailbox, more than two processes can share it, and a pair of processes can have multiple links by sharing multiple mailboxes.\n\n**(b)** There is one message and two potential receivers. The OS can (1) limit a link to at most two processes, (2) permit only one receiver to execute a receive on that mailbox at a time, or (3) pick one receiver by a rule such as round robin. In the third design the OS may tell the sender which process received the message.\n\n**(c)** A **blocking send** waits until the receiver or mailbox accepts the message; a **non-blocking send** returns without waiting. A **blocking receive** waits until a message is available; a **non-blocking receive** returns immediately with a message or an indication that none is available. In a **rendezvous**, both primitives block as needed so sender and receiver can meet for the transfer; on a zero-capacity link the sender cannot complete before the receiver takes the message.\n\n| Link capacity | When a blocking sender waits |\n|---|---|\n| Zero | There is no queue; the sender waits for a matching receiver. |\n| Bounded | The sender waits for space if all queue slots are occupied. |\n| Unbounded (idealized) | Queue capacity cannot make the sender wait. |\n\nSee book §§3.4.2.1–3.4.2.3 and Lecture 03, PDF pp. 33–39.",
+    "explanation": "Keep three questions separate: **Who** is named (a process or a mailbox)? **When** does the operation return (blocking or non-blocking)? **Where** can a message wait (no queue, a finite queue, or an ideal unbounded queue)? For example, with a two-slot mailbox, the first two sends can finish without a receiver taking either message; a third blocking send must wait for a free slot. See book §3.4.2 and Lecture 03, PDF pp. 33–39.",
     "markingScheme": [
       {
         "criterion": "(a) Correct direct primitives send(P, message)/receive(Q, message) and at least three properties of a direct link",
@@ -613,7 +613,7 @@
         "marks": 1
       },
       {
-        "criterion": "(b) States the mailbox-sharing problem (which receiver gets the message) and gives three valid solutions (limit link to two processes; one receiver at a time; system chooses arbitrarily and notifies sender)",
+        "criterion": "(b) States the mailbox-sharing problem and gives three solutions: at most two participants, one receiver at a time, or system selection of one receiver (notification is optional)",
         "marks": 2
       },
       {
@@ -640,7 +640,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch3-013",
@@ -662,13 +662,13 @@
     "difficulty": "medium",
     "marks": 6,
     "timeLimitMinutes": 9,
-    "questionText": "The C code below is the shared-memory solution to the bounded-buffer producer–consumer problem with `BUFFER_SIZE = 8`.\n(a) Explain what the shared variables `in` and `out` represent, and the role of the local variables `next_produced` and `next_consumed`.\n(b) Why can this implementation hold at most `BUFFER_SIZE - 1` items at any time? State the conditions that detect an empty buffer and a full buffer.\n(c) Starting from `in = 0` and `out = 0`, the producer stores 3 items and then the consumer removes 2 items. Give the values of `in` and `out` and the number of items remaining in the buffer.\n(d) The code uses busy waiting (`;` loops) and does not protect the shared variables against concurrent access. Explain both problems.\n(e) Write the producer and consumer loops for the same problem using blocking message passing (`send`/`receive`), and explain why the `in`/`out` bookkeeping is no longer needed.",
+    "questionText": "The C-style pseudocode shows a circular buffer with one producer, one consumer, and `BUFFER_SIZE = 8`.\n(a) Explain what `in`, `out`, `next_produced`, and `next_consumed` represent.\n(b) Why can this scheme hold at most `BUFFER_SIZE - 1` items? State the conditions for an empty and a full buffer.\n(c) Starting from `in = 0` and `out = 0`, the producer stores 3 items and then the consumer removes 2. Give both indices and the number of items remaining.\n(d) Explain the cost of the busy-wait loops and why an implementation using ordinary shared C variables would require synchronization.\n(e) Write equivalent producer and consumer loops with blocking `send`/`receive` on a message queue, and explain why the `in`/`out` bookkeeping is no longer needed.",
     "context": {
       "code": "#define BUFFER_SIZE 8\ntypedef struct { int id; } item;\nitem buffer[BUFFER_SIZE];\nint in = 0, out = 0;\n\n/* Producer */\nitem next_produced;\nwhile (true) {\n    /* produce an item in next_produced */\n    while (((in + 1) % BUFFER_SIZE) == out)\n        ; /* do nothing -- no free buffers */\n    buffer[in] = next_produced;\n    in = (in + 1) % BUFFER_SIZE;\n}\n\n/* Consumer */\nitem next_consumed;\nwhile (true) {\n    while (in == out)\n        ; /* do nothing -- empty buffers */\n    next_consumed = buffer[out];\n    out = (out + 1) % BUFFER_SIZE;\n    /* consume the item in next_consumed */\n}\n",
       "codeLanguage": "c"
     },
-    "modelAnswer": "(a) `buffer` is a circular array of `BUFFER_SIZE = 8` slots. `in` points to the next free position in the buffer (the index where the producer will write the next item); `out` points to the first full position (the index from which the consumer will read the next item). `next_produced` is a local variable of the producer holding the newly produced item until it is stored in `buffer[in]`. `next_consumed` is a local variable of the consumer holding the item removed from `buffer[out]` before it is consumed.\n\n(b) The buffer is empty when `in == out`. It is considered full when `((in + 1) % BUFFER_SIZE) == out`. Because the full test is performed against the position after `in`, at least one slot must remain empty so that the full state can be distinguished from the empty state (otherwise both would satisfy `in == out`). Therefore this implementation can hold at most `BUFFER_SIZE - 1 = 7` items at the same time.\n\n(c) Start: in = 0, out = 0 (empty).\n- Producer stores 3 items: they are placed in buffer[0], buffer[1], buffer[2]; then in = (0 + 3) % 8 = 3, out = 0.\n- Consumer removes 2 items: it reads buffer[0] and buffer[1]; then out = (0 + 2) % 8 = 2, in = 3.\nResult: in = 3, out = 2, and the number of items remaining = 3 produced - 2 consumed = 1 (the item in buffer[2]). Since in != out the buffer is not empty; since ((3 + 1) % 8 = 4) != 2 it is not full.\n\n(d) Busy waiting: both `while` loops spin in place doing nothing (`;`) while the buffer is full or empty. The process keeps consuming CPU cycles that could be used by other processes; this wastes CPU time (it is inefficient unless the wait is very short or a dedicated core is available).\nConcurrent-access problem: the producer and consumer can access the shared buffer, `in`, and `out` concurrently, producing a race condition. For example, the consumer may test `in == out` while the producer is updating `in`, or both may update the shared state inconsistently. The code works only if the two processes do not access the shared state at the same time; synchronization is required (Chapter 5 solves this with counting semaphores full/empty plus a binary semaphore/mutex, or with mutex locks and condition variables).\n\n(e) Message-passing producer and consumer (Figure 3.15–3.16):\n```c\n/* Producer */\nmessage next_produced;\nwhile (true) {\n    /* produce an item in next_produced */\n    send(next_produced);\n}\n\n/* Consumer */\nmessage next_consumed;\nwhile (true) {\n    receive(next_consumed);\n    /* consume the item in next_consumed */\n}\n```\nWith blocking send() and blocking receive() (rendezvous), the producer blocks in send() until the receiver or mailbox accepts the message, and the consumer blocks in receive() until a message is available. The message-passing system handles the queue/buffer and synchronization internally, so the shared circular array, the `in`/`out` indices, the full/empty tests, and the busy-wait loops are no longer needed.",
-    "explanation": "This worked code problem uses the shared-memory bounded buffer of §3.4.1 with BUFFER_SIZE changed to 8. The circular buffer has in pointing to the next free slot and out to the first full slot; it holds at most BUFFER_SIZE - 1 items because the full test ((in + 1) % BUFFER_SIZE) == out keeps one slot empty so full and empty (in == out) can be told apart. Blocking message passing removes both busy waiting and explicit index bookkeeping.\n\n```visual\nos-bounded-buffer\n```\n",
+    "modelAnswer": "**(a)** `in` is the producer's next write index and `out` is the consumer's next read index. `next_produced` holds an item until the producer inserts it; `next_consumed` holds the item after the consumer removes it.\n\n**(b)** Empty means `in == out`. Full means `(in + 1) % BUFFER_SIZE == out`. Without reserving one slot, the writer could lap the reader, and a full buffer would have `in == out` as well. At most `8 − 1 = 7` items fit.\n\n**(c)**\n\n| Step | `in` | `out` | Occupied slots |\n|---|---:|---:|---|\n| Start | 0 | 0 | None |\n| Produce three items | 3 | 0 | 0, 1, 2 |\n| Consume two items | 3 | 2 | 2 |\n\nThe indices end at `in = 3` and `out = 2`, with **one item left**.\n\n**(d)** A busy wait repeatedly reads an index, consuming CPU time while no item or free slot is available. In this single-producer/single-consumer version each index has one writer but is also read by the other participant. An implementation cannot rely on ordinary unsynchronized reads and writes for this handoff: the producer must publish the item before the consumer sees the updated `in`, and the consumer must finish reading before the producer reuses the slot. Suitable synchronization, such as a mutex with condition variables, also lets a participant sleep while waiting.\n\n**(e)** Pseudocode using a blocking queue that can hold seven items:\n\n```text\nProducer:                         Consumer:\nrepeat:                           repeat:\n    item = produce()                 item = receive(queue)\n    send(queue, item)                consume(item)\n```\n\n`send` waits when the message queue is full; `receive` waits when it is empty. The IPC system manages queue slots, so neither process maintains `in` or `out`. See book §§3.4.1–3.4.2, Figures 3.13–3.16; Lecture 03, PDF pp. 28–30 and 37–39.",
+    "explanation": "Try a wraparound case: if `in = 7` and `out = 0`, advancing the writer would make `in` equal `out`, the state used for an empty buffer. The full test stops the writer one slot early. In the trace for part (c), producing fills slots 0–2, consuming frees 0–1, and slot 2 still holds one item (book §3.4.1; Lecture 03, PDF pp. 28–30).",
     "markingScheme": [
       {
         "criterion": "(a) Correct meaning of in (next free position) and out (first full position), plus the roles of next_produced and next_consumed",
@@ -683,7 +683,7 @@
         "marks": 1
       },
       {
-        "criterion": "(d) Explains busy waiting (wastes CPU cycles spinning) and the concurrent-access/race problem on the shared buffer and variables (synchronization needed)",
+        "criterion": "(d) Explains the CPU cost of spinning and the need to synchronize publication and reuse of slots even though each index has only one writer",
         "marks": 1
       },
       {
@@ -705,11 +705,11 @@
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
-      "section": "§3.4.1"
+      "section": "§§3.4.1–3.4.2; Figures 3.13–3.16"
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch3-014",
@@ -750,7 +750,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Section 3.5.1 explains that POSIX shared memory is organized using memory-mapped files: `shm_open()` creates/opens a shared-memory object and returns a file descriptor; `ftruncate()` sets its size in bytes; `mmap()` maps it into the address space and returns a pointer used to read/write the object (with MAP_SHARED making changes visible to all sharing processes); `shm_unlink()` removes the object. Option a is an ordinary pipe, option c is socket communication, and option d is the Mach message-passing API.",
+    "explanation": "The creator calls `shm_open()` and `ftruncate(fd, 4096)`, then maps the object with `mmap()` and `MAP_SHARED`. The other process opens the **same name** and maps it too; their virtual addresses can differ, but the mappings refer to the same object. Each process closes or unmaps its own references when done. `shm_unlink()` removes the name; existing references can still use the object until they are released. See book §3.5.1, Figures 3.17–3.18, and [POSIX `shm_unlink()`, Description](https://pubs.opengroup.org/onlinepubs/9799919799/functions/shm_unlink.html).",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -758,7 +758,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch3-015",
@@ -778,7 +778,7 @@
     ],
     "difficulty": "medium",
     "marks": 2,
-    "questionText": "Which of the following statements about the example IPC systems in §3.5 (POSIX shared memory, Mach, and Windows) are correct? Select all that apply.",
+    "questionText": "Which statements describe the IPC examples as presented in §3.5 of the textbook (POSIX shared memory, the Mach example, and the Windows ALPC example)? Select all that apply.",
     "options": [
       {
         "id": "a",
@@ -794,11 +794,11 @@
       },
       {
         "id": "d",
-        "text": "The port-creation call `port_allocate()` creates a mailbox whose message queue holds eight messages by default."
+        "text": "In the textbook's Mach example, `port_allocate()` creates a mailbox with a default queue limit of eight messages."
       },
       {
         "id": "e",
-        "text": "Windows ALPC copies messages up to 256 bytes through the port's message queue, uses a section object (shared memory) for larger messages, and can read/write directly into the other process's address space for transfers too large for a section object."
+        "text": "The Windows ALPC example uses a port queue for small messages, shared section objects for larger messages, and a direct transfer mechanism for data too large for the section."
       },
       {
         "id": "f",
@@ -813,13 +813,13 @@
     ],
     "optionExplanations": {
       "a": "Correct. §3.5.1: shm_open() creates/opens the shared-memory object and returns a file descriptor; ftruncate() configures its size in bytes; mmap() maps the object and returns the pointer used to access the shared memory.",
-      "b": "Correct. §3.5.2: Mach carries all intertask communication by messages sent to and received from mailboxes called ports; the three message-transfer calls are msg_send(), msg_receive(), and msg_rpc(), where msg_rpc() sends a message and waits for exactly one return message from the sender.",
+      "b": "Correct. In §3.5.2, a Mach mailbox is a port. The sending task uses `msg_rpc()` to send a request and wait for one reply.",
       "c": "Incorrect. Mach guarantees FIFO ordering only for multiple messages from the same sender; it does not guarantee an absolute ordering between messages sent by different senders.",
-      "d": "Correct. §3.5.2: port_allocate() creates a new mailbox and allocates space for its message queue; the maximum queue size defaults to eight messages.",
+      "d": "Correct for the historical example in §3.5.2, p. 133. The limit is implementation-specific: Apple's [XNU `mach/port.h`](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/port.h) defines its default as five (`MACH_PORT_QLIMIT_DEFAULT`).",
       "e": "Correct. §3.5.3: in Windows ALPC, small messages (up to 256 bytes) use the port's message queue as intermediate storage and are copied between processes; larger messages pass through a section object (a shared-memory region associated with the channel); when data is too large for a section object, an API lets server processes read and write directly into the client's address space.",
       "f": "Incorrect. §3.5.3 states that ALPC is not part of the Windows API and is not visible to the application programmer; applications use standard RPCs, and a same-system RPC is handled indirectly through an ALPC."
     },
-    "explanation": "Section 3.5 presents three concrete IPC systems: POSIX shared memory built on memory-mapped files (shm_open, ftruncate, mmap, shm_unlink), Mach message passing through ports (msg_send, msg_receive, msg_rpc, port_allocate with an eight-message default queue and FIFO ordering only per sender), and Windows ALPC, which uses port message queues for tiny messages, shared section objects for larger ones, direct address-space access for very large transfers, and is hidden beneath standard RPCs.",
+    "explanation": "The examples illustrate different ways to move data: POSIX maps the same object into both processes; Mach queues messages on ports and preserves order per sender; and the Windows ALPC example chooses among a message queue, shared sections, and direct transfer. Queue defaults and message-size thresholds are implementation details of the examples (book §§3.5.1–3.5.3, Figures 3.17–3.19).",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -827,7 +827,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch3-016",
@@ -848,47 +848,48 @@
     "difficulty": "medium",
     "marks": 5,
     "timeLimitMinutes": 8,
-    "questionText": "Pipes are a simple IPC facility for two processes to communicate.\n(a) List the four design issues that must be considered when implementing a pipe.\n(b) Compare ordinary (anonymous) pipes with named pipes in terms of direction of communication, whether a parent–child relationship is required, how many processes can use the pipe, and how long the pipe lasts.\n(c) On UNIX, an ordinary pipe is created with `pipe(int fd[])`. State what `fd[0]` and `fd[1]` represent, how the parent and child use the descriptors after a `fork()`, and why each process closes the end it does not use.\n(d) How does a UNIX named pipe (FIFO) differ from a Windows named pipe in duplex mode, and can each be used between processes on different machines?",
-    "modelAnswer": "(a) The four issues to consider when implementing a pipe:\n1. Is communication unidirectional or bidirectional?\n2. If two-way communication is allowed, is it half-duplex (data travels only one way at a time) or full-duplex (data travels both ways at the same time)?\n3. Must a relationship (such as parent–child) exist between the communicating processes?\n4. Can the pipe be used over a network, or must the communicating processes reside on the same machine?\n\n(b) Ordinary pipes: allow communication in standard producer–consumer style — the producer writes to the write-end and the consumer reads from the read-end — so they are unidirectional (two pipes are needed for two-way communication). They require a parent–child relationship between the communicating processes (typically a parent creates the pipe and uses it with its child); an ordinary pipe cannot be accessed from outside the process that created it. The pipe exists only while the communicating processes exist; when they finish and terminate, the ordinary pipe ceases to exist.\nNamed pipes: more powerful — communication can be bidirectional, no parent–child relationship is required, and once established several processes can use the pipe (typically several writers). Named pipes continue to exist after the communicating processes have finished (until explicitly deleted).\n\n(c) `fd[0]` is the read-end of the pipe and `fd[1]` is the write-end. UNIX treats a pipe as a special type of file accessed with read()/write(); the parent creates the pipe and then forks; the child inherits the parent's open files, including the pipe descriptors. The parent closes its unused read-end (fd[0]), writes to fd[1], and closes fd[1]; the child closes its unused write-end (fd[1]), reads from fd[0], and closes fd[0]. Closing the unused end is important so that a process reading from the pipe can detect end-of-file (read() returns 0) when the writer has closed its end of the pipe.\n\n(d) UNIX named pipes (FIFOs): created with mkfifo(), they appear as typical files in the file system and are manipulated with open()/read()/write()/close(). Although FIFOs allow bidirectional communication, only half-duplex transmission is permitted (two FIFOs are typically used for two-way traffic), only byte-oriented data may be transmitted, and the communicating processes must reside on the same machine (sockets are needed for intermachine communication). Windows named pipes are richer: full-duplex communication is allowed, communicating processes may reside on the same or different machines, and either byte- or message-oriented data may be transmitted. They are created with CreateNamedPipe() and a client connects with ConnectNamedPipe().\n\nExtra comparison for ordinary pipes on Windows: Windows calls them anonymous pipes; they are unidirectional, half-duplex, require a parent–child relationship, work only on the same machine, are created with CreatePipe(), and the parent must explicitly let the child inherit the pipe handles via the STARTUPINFO/SECURITY_ATTRIBUTES structures.",
-    "explanation": "Section 3.6.3 and slides 46–48 cover the four pipe design questions and the two pipe types. Ordinary pipes are unidirectional, tied to a parent–child relationship, and vanish when the processes end; named pipes are bidirectional, unrelated processes can share them, and they persist (FIFO on UNIX, CreateNamedPipe on Windows). Closing the unused end of an ordinary pipe is what lets the reader detect EOF.",
+    "questionText": "(a) List the four pipe design issues discussed in §3.6.3.\n(b) Compare a UNIX anonymous pipe with a UNIX named pipe (FIFO): how do processes gain access, can more than two processes share it, and what determines its lifetime?\n(c) A parent calls `pipe(fd)` and `fork()`, then sends data to its child. State what `fd[0]` and `fd[1]` represent, which end each process closes first, and when the child can read end-of-file.\n(d) Compare a UNIX FIFO with a Windows named pipe in duplex mode. Can each communicate across a network?",
+    "modelAnswer": "**(a)** The four design issues are (1) one-way versus two-way communication, (2) half-duplex versus full-duplex if two-way communication is supported, (3) whether the participating processes need a relationship such as parent and child, and (4) same-machine versus network communication.\n\n**(b)**\n\n| | UNIX anonymous pipe | UNIX named pipe (FIFO) |\n|---|---|---|\n| Access | Processes need descriptors for the pipe ends. In the textbook's basic UNIX example, a parent creates the pipe and the child inherits the descriptors through `fork()`; the textbook summarizes ordinary pipes as requiring a parent–child relationship. On Linux, a descriptor can also be passed to an unrelated process through a UNIX-domain socket using `SCM_RIGHTS`. | Processes with permission can use the FIFO's file-system name to open it, even if unrelated. |\n| Participants | Several processes can hold descriptors to the same ends, for example when several siblings inherit them. | Several readers or writers can open the same FIFO. |\n| Lifetime | Has no permanent name; it is reclaimed after the last references to both ends are closed. | The name can remain after all readers and writers close it, until the name is removed. Unread data does not persist as regular file contents. |\n\n**(c)** `fd[0]` is the read end; `fd[1]` is the write end. The parent closes its copy of `fd[0]`, writes on `fd[1]`, and closes it when done. The child closes its copy of `fd[1]` and reads on `fd[0]`. After all write descriptors are closed and the buffered data has been read, `read()` returns `0` for EOF. If the child leaves its own write end open, it can keep waiting for data even after the parent closes its copy.\n\n**(d)** A UNIX FIFO is a local byte stream; use two FIFOs for separate request and reply streams rather than assuming one FIFO provides full-duplex communication. Windows named pipes can be configured for full-duplex transfer and can connect processes on different machines. See book §3.6.3, Lecture 03, PDF pp. 46–48, [Linux `pipe(7)`, I/O on pipes and FIFOs](https://man7.org/linux/man-pages/man7/pipe.7.html), [Linux `unix(7)`, SCM_RIGHTS](https://man7.org/linux/man-pages/man7/unix.7.html), and [Microsoft, Named Pipes](https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipes).",
+    "explanation": "After a `fork()`, both processes have copies of both descriptors. If the child closes its unused write descriptor, then when the parent closes its own write descriptor and the child drains the buffer, the child sees EOF. A UNIX FIFO adds a file-system name so unrelated processes can open it. A Windows named-pipe instance has a different lifetime: it is deleted when its last handle closes (book §3.6.3; [Microsoft `CreateNamedPipe`, Remarks](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createnamedpipea)).",
     "markingScheme": [
       {
         "criterion": "(a) Lists all four pipe design issues (unidirectional/bidirectional, half/full duplex, parent–child requirement, same machine vs network)",
         "marks": 1
       },
       {
-        "criterion": "(b) Correct ordinary-pipe properties (unidirectional producer–consumer, parent–child required, limited to the creating process/descendants, temporary lifetime while processes exist)",
+        "criterion": "(b) Explains descriptor access and the textbook's parent/child `fork()` inheritance model (with descriptor passing as a modern extension), notes that multiple processes can hold descriptors, and states that the pipe is reclaimed when all references close",
         "marks": 1
       },
       {
-        "criterion": "(b) Correct named-pipe properties (bidirectional, no parent–child requirement, several processes can use it, persists until explicitly deleted)",
+        "criterion": "(b) Explains that unrelated processes can open a UNIX FIFO by name with proper permissions, multiple processes can use it, and its name persists until removed",
         "marks": 1
       },
       {
-        "criterion": "(c) Correct fd[0] read-end / fd[1] write-end, parent writes and child reads after fork inheritance, and closing the unused end enables EOF (read returns 0) detection",
+        "criterion": "(c) Identifies both descriptor ends and which each process closes; explains that EOF occurs after the buffer is drained and all write ends are closed",
         "marks": 1
       },
       {
-        "criterion": "(d) Correctly states UNIX FIFO is half-duplex and same-machine only while Windows named pipes are full-duplex and can span machines",
+        "criterion": "(d) Contrasts the local UNIX FIFO stream (two FIFOs for separate directions) with Windows named pipes that support full-duplex and remote communication",
         "marks": 1
       }
     ],
     "commonMistakes": [
       "Saying ordinary pipes are bidirectional (they are unidirectional; two pipes are needed for two-way communication).",
-      "Claiming named pipes still require a parent–child relationship.",
+      "Ignoring the textbook's standard parent/child `fork()` inheritance model for ordinary pipes, or treating inheritance as the only way to share a pipe descriptor on a modern UNIX system; also, assuming named pipes require descriptor inheritance.",
       "Reversing fd[0] and fd[1] (fd[0] is the read-end, fd[1] is the write-end).",
-      "Thinking a UNIX FIFO can be full-duplex or used across a network (it is half-duplex and same-machine only; Windows named pipes support full-duplex and remote machines).",
-      "Saying ordinary pipes persist after the communicating processes exit.",
-      "Forgetting why the unused end is closed (so the reader detects end-of-file when the writer closes)."
+      "Treating one UNIX FIFO as a full-duplex channel or assuming it transports data between machines.",
+      "Assuming that a UNIX FIFO stores its data persistently because its name remains on disk.",
+      "Expecting EOF while any descriptor still refers to the write end, including a copy held open by the reader."
     ],
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
-      "section": "§3.6.3"
+      "section": "§3.6.3",
+      "note": "Textbook/lecture present parent-child fork inheritance as the standard ordinary-pipe model; Linux also permits pipe-descriptor passing via SCM_RIGHTS, so the answer distinguishes the course model from that extension."
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch3-017",
@@ -910,9 +911,9 @@
     "difficulty": "medium",
     "marks": 6,
     "timeLimitMinutes": 9,
-    "questionText": "(a) Define a socket and explain how a pair of communicating processes is identified on a network. What are well-known ports, what is the loopback address, and which three socket types does Java provide?\n(b) Explain how a remote procedure call (RPC) makes a call to a procedure on another machine look like an ordinary local call. Your answer must mention client and server stubs, parameter marshalling, and external data representation (XDR).\n(c) How does a client find out which port number to use for a server? Describe the fixed-port and the dynamic (matchmaker/rendezvous daemon) approaches.\n(d) Explain the difference between at-most-once and exactly-once RPC semantics, and how each is implemented.",
-    "modelAnswer": "(a) A socket is an endpoint for communication. A pair of processes communicating over a network employs a pair of sockets, one for each process. A socket is identified by an IP address concatenated with a port number; for example, the socket 161.25.19.8:1625 refers to port 1625 on host 161.25.19.8. The server waits for incoming client requests by listening to a specified port; when a client initiates a connection its host assigns it a port number greater than 1024, so the connection consists of a unique pair of sockets. Ports below 1024 are well known and are used for standard services (for example, telnet on port 23, FTP on port 21, HTTP/web on port 80). The loopback address 127.0.0.1 is a special IP address that refers to the host itself, letting a client and server on the same host communicate using TCP/IP. Java provides three socket types: connection-oriented TCP sockets (Socket class), connectionless UDP sockets (DatagramSocket class), and multicast sockets (MulticastSocket class, a subclass of DatagramSocket that can send data to multiple recipients).\n\n(b) RPC abstracts the procedure-call mechanism for use between systems with network connections and is built on message-based communication; unlike plain IPC messages, RPC messages are well structured, addressed to an RPC daemon listening on a port on the remote system, and contain an identifier specifying the function to execute plus the parameters to pass. The RPC system hides the communication details through stubs. When a client invokes a remote procedure, the RPC system calls the appropriate client-side stub, passing it the parameters. The client stub locates the port on the server and marshals (packages) the parameters into a form that can be transmitted over a network, then sends a message to the server using message passing. A corresponding server-side stub receives the message, unpacks (unmarshals) the parameters, and performs/invokes the procedure on the server; return values are passed back to the client in the same way.\nBecause different machines may represent data differently (for example, big-endian vs little-endian byte order for 32-bit integers), many RPC systems define a machine-independent representation of data called external data representation (XDR). On the client side, marshalling converts machine-dependent data into XDR before sending; on the server side, the XDR data are unmarshalled and converted to the server's machine-dependent representation. On Windows systems, stub code is compiled from a specification written in the Microsoft Interface Definition Language (MIDL).\n\n(c) The client must know the server's port number. Two approaches are common:\n1. Fixed (predetermined) port addresses: at compile time an RPC call has a fixed port number associated with it; once the program is compiled, the server cannot change the port number of the requested service.\n2. Dynamic binding via a rendezvous mechanism: the OS provides a rendezvous (also called a matchmaker) daemon on a fixed RPC port. The client sends a message containing the name of the RPC to the rendezvous daemon, requesting the port address of the RPC it needs to execute; the daemon replies with the port number, and the client sends its RPC messages to that port until the process terminates or the server crashes. This adds the overhead of the initial request but is more flexible than fixed ports.\n\n(d) RPCs can fail, or be duplicated and executed more than once, because of common network errors.\n- At-most-once semantics: attach a timestamp to each message. The server keeps a history of the timestamps of messages it has already processed (large enough to ensure repeated messages are detected). Incoming messages whose timestamp is already in the history are ignored. The client can send a message one or more times and be assured that it executes only once.\n- Exactly-once semantics: starts from the at-most-once protocol but also removes the risk that the server never receives the request. The server must acknowledge (ACK) to the client that the RPC call was received and executed, and the client must resend each RPC call periodically until it receives the ACK for that call. Exactly-once is more difficult to implement; most local procedure calls have exactly-once functionality.",
-    "explanation": "Sections 3.6.1–3.6.2 and slides 41–45 describe sockets and RPC. A socket is an IP address plus a port; servers listen on well-known ports below 1024 and the loopback 127.0.0.1 lets same-host processes communicate over TCP/IP. RPC hides network details behind client/server stubs, marshals parameters with a machine-independent representation such as XDR, finds ports via fixed binding or a matchmaker daemon, and must handle reliability with at-most-once or exactly-once semantics.",
+    "questionText": "(a) Define a socket and explain how a TCP connection is identified. What are well-known ports, what is the IPv4 loopback address in the lecture's example, and which three Java socket classes does the lecture discuss?\n(b) Explain how RPC makes a procedure on another machine look like a local call. Include both stubs, parameter marshalling, and external data representation (XDR).\n(c) Describe fixed-port and dynamic (matchmaker or rendezvous daemon) binding.\n(d) Distinguish at-most-once from exactly-once execution. Describe how request IDs, duplicate detection, retries, and acknowledgements contribute under the textbook's delivery assumptions.",
+    "modelAnswer": "**(a)** A socket is a communication endpoint. A TCP connection is identified by its local IP address and port and its remote IP address and port. The well-known, or system, port range is 0–1023, with some values reserved; for example, HTTP conventionally uses port 80. A client typically gets a temporary local port for its connection. IPv4 address `127.0.0.1` refers to the local host. The Java examples are `Socket` for TCP, `DatagramSocket` for UDP, and `MulticastSocket` for UDP multicast. See book §3.6.1, Lecture 03, PDF pp. 41–43, and [RFC 6335 §6](https://www.rfc-editor.org/rfc/rfc6335.html#section-6).\n\n**(b)** The client calls a local **stub**. The stub marshals the procedure's arguments into a network message and sends it to the server. The server stub unmarshals the arguments, invokes the procedure, and sends the result back. **XDR** is a machine-independent representation that lets machines with differing native formats, such as byte order, decode the same values.\n\n**(c)** With fixed binding, the client already knows the service port. With dynamic binding, the client asks a matchmaker at a known port for the port currently associated with the requested service, then sends the call to that port.\n\n**(d)** **At-most-once** means zero or one execution. A server can use a request ID (the textbook illustrates a timestamp) and keep a record of requests already executed so a retry with the same ID does not run the procedure again. **Exactly-once** means one execution. In the simplified textbook model, the client retries using the same ID until it receives confirmation, and the server returns the saved reply or acknowledgement for duplicates. This relies on eventual delivery and on the server retaining enough information to recognize duplicates. With permanent failure or a crash that loses that record, retries and acknowledgements alone cannot guarantee exactly-once effects. See book §3.6.2, pp. 140–141, and [RFC 5531 §5](https://www.rfc-editor.org/rfc/rfc5531.html#section-5).",
+    "explanation": "Suppose an RPC increments a counter and the server's reply is lost. If the client retries, the server must recognize the same request ID and avoid incrementing again. A timeout alone cannot tell the client whether the server ran the request. The textbook introduces retries and acknowledgements to illustrate exactly-once delivery assumptions; RFC 5531 §5 explains why a missing reply leaves execution uncertain (book §3.6.2, p. 140; Lecture 03, PDF pp. 44–45).",
     "markingScheme": [
       {
         "criterion": "(a) Socket definition, IP address + port identification, well-known ports (<1024), and loopback 127.0.0.1",
@@ -935,17 +936,17 @@
         "marks": 1
       },
       {
-        "criterion": "(d) Correctly distinguishes at-most-once (timestamps/history, ignore duplicates) from exactly-once (at-most-once plus ACK and periodic client retries)",
+        "criterion": "(d) Distinguishes 0 or 1 execution from 1 execution and explains how tracking IDs, retrying the same request, and returning confirmation prevent repeated effects when delivery and duplicate tracking hold",
         "marks": 1
       }
     ],
     "commonMistakes": [
       "Identifying a socket by a process ID or a port alone instead of IP address + port.",
-      "Saying ports below 1024 are assigned to clients (clients get arbitrary ports >1024; servers listen on well-known ports <1024).",
+      "Confusing the server's service port with the temporary local port a client typically uses.",
       "Confusing the client and server stubs (the client stub marshals and sends; the server stub unmarshals and invokes the procedure).",
       "Claiming XDR is a transport protocol or an encryption scheme.",
       "Saying at-most-once guarantees the call runs exactly one time.",
-      "Forgetting that exactly-once needs acknowledgements from the server and periodic retries by the client."
+      "Assuming that a retry is safe without duplicate detection or that a timeout proves the server did not execute the request."
     ],
     "source": {
       "type": "textbook",
@@ -954,7 +955,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch3-018",
@@ -995,7 +996,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Section 3.6.1 defines a socket as an IP address concatenated with a port number, and a connection consists of the client's socket and the server's socket. The server listens on its well-known HTTP port 80 (all ports below 1024 are well-known), while the client is assigned an arbitrary port greater than 1024 (here 50000). Thus the connection uses (192.168.1.10:50000) and (10.0.0.5:80). Option d uses 127.0.0.1 (loopback), which refers to the client host itself and cannot identify the remote server.",
+    "explanation": "Build each endpoint separately. The client is `192.168.1.10` and the question assigns it port `50000`. The server is `10.0.0.5` and listens on standard HTTP port `80`. The TCP connection therefore pairs `192.168.1.10:50000` with `10.0.0.5:80`. The loopback address `127.0.0.1` would not identify the client's endpoint on this network connection (book §3.6.1; Lecture 03, PDF pp. 41–42).",
     "source": {
       "type": "lecture",
       "filename": "Chapter 3 - Processes (1).pdf",
@@ -1004,6 +1005,6 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   }
 ]

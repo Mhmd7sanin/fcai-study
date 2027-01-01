@@ -4,7 +4,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.2",
@@ -33,7 +33,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False — official key: F. The operating system has a device driver for each device controller (§1.2.3 I/O Structure), not one common driver for all controllers. Each driver understands its own controller's registers and hides the controller's differences from the rest of the kernel.",
+    "explanation": "False (official key). A driver knows how to operate the controller or class of compatible controllers it supports. It hides controller-specific details behind the OS's common I/O interface. A common interface does not imply one universal driver (§1.2.3, I/O Structure).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019.pdf",
@@ -47,7 +47,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.2",
@@ -76,7 +76,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False — official key: F. Solid-state disks (SSDs) are nonvolatile, but in general they are FASTER than magnetic disks because they have no moving parts (read §1.2.2 Storage Structure: \"Solid-state disks have several variants but in general are faster than magnetic disks and are nonvolatile\"). They are also more expensive per byte.",
+    "explanation": "False (official key). SSDs are nonvolatile. The incorrect part is “slower”: SSDs generally have lower access latency than magnetic disks because they do not need to move a disk head or wait for a platter to rotate (§1.2.2, Storage Structure).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019.pdf",
@@ -90,7 +90,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.5",
@@ -119,14 +119,14 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "Official key: T. Mode-switch instructions are treated as privileged: privileged instructions can be executed only in kernel mode, so a user program cannot change the mode bit on its own. Study note: §1.5 of the textbook words the example as \"The instruction to switch to kernel mode is an example of a privileged instruction\" — switching to user mode is performed by the operating system (setting the mode bit to 1) before passing control to a user program. The official answer key marks this statement True, so answer True for this paper, but be aware of the textbook's exact wording.",
+    "explanation": "True (official key). A privileged return instruction can restore user mode after the kernel handles a trap or system call. For example, [RISC‑V `SRET`](https://docs.riscv.org/reference/isa/v20260120/priv/machine.html#otherpriv) is a privileged trap return and can restore user mode. In the other direction, a user application can request service with a trap; the hardware performs the controlled transfer to the kernel. The lecture's dual-mode slide (1.33) makes this distinction; §1.5.1 uses different wording for its privileged-instruction example.\n\n```visual\nos-dual-mode\n```",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019.pdf",
       "page": 1,
       "examRef": "midterm-2019",
       "examQuestion": "Q1(3)",
-      "note": "Official key marks T; textbook §1.5 phrases the privileged example as switching to kernel mode."
+      "note": "2019 solution p. 1 marks True. OSC 9e §1.5.1 phrases its example as switching to kernel mode; see Wassif slide 1.33 and the RISC-V Privileged ISA, Trap-Return Instructions."
     }
   },
   {
@@ -177,7 +177,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.4",
@@ -206,7 +206,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False — official key: F. Sending to and receiving from mailboxes (ports) is indirect communication. Under direct communication each process explicitly names the recipient or sender of the message (send(P, msg) / receive(Q, msg)); §3.4.1 Interprocess Communication.",
+    "explanation": "False (official key). Mailboxes or ports are used for **indirect** message passing. In direct message passing the sender addresses the receiving process itself; in the symmetric form, the receiver names the sending process as well (§3.4.2, Message-Passing Systems).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019.pdf",
@@ -220,7 +220,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch2",
     "lectureId": "lec-02",
     "sectionId": "2.1",
@@ -235,7 +235,7 @@
     ],
     "difficulty": "medium",
     "marks": 0.5,
-    "questionText": "Program execution and resource allocation are example of operating-system services provides functions that are helpful to the user.",
+    "questionText": "In the course's classification of operating-system services, program execution and resource allocation both belong to the services directly helpful to the user.",
     "options": [
       {
         "id": "true",
@@ -249,13 +249,14 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False — official key: F. Operating-system services fall into two groups (§2.1): services helpful to the user (user interface, program execution, I/O operations, file-system manipulation, communications, error detection) and services for ensuring the efficient operation of the system (resource allocation, accounting, protection and security). Program execution is user-helpful, but resource allocation is not — it exists to keep the system efficient. Making both user-helpful is what makes the statement false.",
+    "explanation": "False (official key). In the classification used by §2.1 and the lecture, **program execution** belongs to the services directly helpful to users. **Resource allocation** belongs to the services for efficient operation of the system itself. Users benefit from allocation, but the two services sit in different groups in this classification.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019.pdf",
       "page": 1,
       "examRef": "midterm-2019",
-      "examQuestion": "Q1(6)"
+      "examQuestion": "Q1(6)",
+      "note": "Adapted the wording to identify the lecture's formal service classification. The 2019 solution p. 1 marks False."
     }
   },
   {
@@ -305,7 +306,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.2",
@@ -333,7 +334,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False — official key: F. The degree of multiprogramming is the number of processes in memory (§3.2.1: the long-term scheduler controls the degree of multiprogramming, i.e. the number of processes in memory). It is not the number of processes in the ready queue: a process in the ready queue is in memory, but processes waiting for I/O are also in memory without being in the ready queue.",
+    "explanation": "False (official key). In the textbook's scheduling model, the **degree of multiprogramming** counts processes in memory (§3.2.2). A resident process blocked for I/O or currently running contributes to that count even though it is absent from the ready queue.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019.pdf",
@@ -390,7 +391,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch5",
     "lectureId": "lec-04",
     "sectionId": "5.2",
@@ -406,7 +407,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "Any solution to the critical-section problem must satisfy at least one of three requirements.",
+    "questionText": "Satisfying at least one of the three critical-section requirements is sufficient for a correct solution.",
     "options": [
       {
         "id": "true",
@@ -420,13 +421,14 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False — official key: F. Any correct solution to the critical-section problem must satisfy ALL THREE requirements — mutual exclusion, progress, and bounded waiting (§5.2) — not just at least one of them.",
+    "explanation": "False. A correct solution must satisfy **all three**: mutual exclusion, progress, and bounded waiting (§5.2). The printed statement said a solution “must satisfy at least one,” which is literally a true but incomplete necessary condition. The official False key makes sense as a ruling on whether that condition is sufficient, as asked here.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019.pdf",
       "page": 1,
       "examRef": "midterm-2019",
-      "examQuestion": "Q1(10)"
+      "examQuestion": "Q1(10)",
+      "note": "Adapted 'must satisfy at least one' to ask explicitly whether at least one requirement suffices. The printed wording is logically weaker than the course's full requirement; the solution marks it False."
     }
   },
   {
@@ -434,7 +436,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch2",
     "lectureId": "lec-02",
     "sectionId": "2.3",
@@ -451,7 +453,7 @@
     "difficulty": "easy",
     "marks": 3,
     "questionText": "Describe the three methods for passing parameters needed by system calls.",
-    "modelAnswer": "System calls need a way to pass parameters from the calling program to the operating system. There are three general methods:\n\n1. **Pass parameters in registers.** The program loads the parameters directly into CPU registers before issuing the system-call instruction. This is fast, but registers can hold only a limited number of parameters.\n2. **Parameters stored in a block (or table) in memory, and the address of the block passed as a parameter in a register.** When there are more parameters than registers can hold, the parameters are stored in a memory block and a register holds the starting address of that block (used by Linux and Solaris).\n3. **Parameters placed (pushed) onto the stack by the program and popped off the stack by the operating system.** The program pushes the parameters on the stack; the operating system pops them off when it handles the system call.\n\nNo method is inherently wrong: the first is the simplest and fastest for few parameters, the second handles large parameter blocks, and the third is convenient because the stack grows/shrinks automatically as parameters are pushed and popped.",
+    "modelAnswer": "| Method | How the OS gets the parameters |\n|---|---|\n| Registers | The program places the values directly in the registers specified by the system-call convention. The number of argument registers is limited. |\n| Memory block or table | The program stores its parameters in a block in memory and passes the starting address in a register. The OS reads the parameters from that block. |\n| Stack | The program pushes its parameters onto the stack and the OS retrieves them from the agreed stack locations when it handles the call. |",
     "markingScheme": [
       {
         "criterion": "Method 1: pass parameters in registers",
@@ -485,7 +487,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.3",
@@ -501,7 +503,7 @@
     "difficulty": "medium",
     "marks": 5,
     "questionText": "What are the main types of multiprocessor systems? What are the advantages of using multiprocessors?",
-    "modelAnswer": "## Main types of multiprocessor systems\n\n1. **Asymmetric multiprocessing (AMP)** — each processor is assigned a specific task. A *boss* processor controls the system; the other *worker* processors either look to the boss for instruction or have predefined tasks. This defines a boss–worker relationship: the boss processor schedules and allocates work to the worker processors.\n2. **Symmetric multiprocessing (SMP)** — each processor performs all tasks within the operating system. All processors are peers, and no boss–worker relationship exists. SMP is the most common scheme used today.\n\n## Advantages of using multiprocessors\n\n1. **Increased throughput.** By increasing the number of processors, more work can be done in less time (speedup is not necessarily linear because of overhead and resource contention).\n2. **Economy of scale.** Multiprocessor systems can cost less than equivalent multiple single-processor systems because the processors can share peripherals, mass storage, and power supplies.\n3. **Increased reliability.** If functions can be distributed properly among several processors, then the failure of one processor will not halt the system — it only slows it down (graceful degradation / fault tolerance).",
+    "modelAnswer": "## Types\n\n- **Asymmetric multiprocessing (AMP):** processors have specific roles. A controlling processor can allocate work to others, or the others may have predefined tasks.\n- **Symmetric multiprocessing (SMP):** the processors are peers; each can perform operating-system tasks.\n\n## Advantages\n\n1. **Increased throughput:** multiple processors can complete more work per unit of time. Shared resources and coordination overhead can prevent linear speedup.\n2. **Economy of scale:** compared with separate single-processor machines, processors can share peripherals, storage, and power supplies.\n3. **Increased reliability:** if the system is designed to redistribute work after a processor failure, it can continue operating at reduced capacity (graceful degradation).",
     "markingScheme": [
       {
         "criterion": "Asymmetric multiprocessing: each processor has a specific task; boss controls and assigns work to workers",
@@ -543,7 +545,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch5",
     "lectureId": "lec-04",
     "sectionId": "5.6",
@@ -560,18 +562,18 @@
     "difficulty": "hard",
     "marks": 7,
     "questionText": "Show using a code how semaphores solve the critical section problem without busy waiting. Describe how the semaphores are used to solve the readers-writers problem.",
-    "modelAnswer": "## 1. Semaphore implementation without busy waiting\n\nTo avoid busy waiting, the `wait()` and `signal()` operations are redefined. Each semaphore has an integer value and an associated waiting list of processes. When a process executes `wait()` and the value is not positive, instead of spinning it **blocks itself**: it is added to the semaphore's waiting list and its state becomes Waiting. When another process executes `signal()`, if a process is waiting on that semaphore, one is removed from the list and **woken up** (`wakeup()` moves it from Waiting to Ready and into the ready queue).\n\n```c\ntypedef struct {\n    int value;\n    struct process *list;   /* waiting queue */\n} semaphore;\n\nwait(semaphore S) {\n    S.value--;\n    if (S.value < 0) {\n        add this process to S.list;\n        block();            /* block instead of busy waiting */\n    }\n}\n\nsignal(semaphore S) {\n    S.value++;\n    if (S.value <= 0) {\n        remove a process P from S.list;\n        wakeup(P);          /* move P to the ready queue */\n    }\n}\n```\n\nA semaphore used for mutual exclusion is initialized to 1. A process calls `wait(S)` before its critical section and `signal(S)` after it; if another process is already in its critical section (value = 0 or negative), the incoming process blocks in the waiting queue rather than looping on the CPU.\n\n## 2. Semaphores for the readers-writers problem\n\nThe processes share the following data structures:\n\n```c\nsemaphore rw_mutex = 1;   /* common to readers and writers */\nsemaphore mutex = 1;      /* protects updating read_count */\nint read_count = 0;       /* number of readers currently reading */\n```\n\n**Writer process** — a writer must acquire `rw_mutex` exclusively:\n\n```c\ndo {\n    wait(rw_mutex);\n    ...\n    /* writing is performed */\n    ...\n    signal(rw_mutex);\n} while (true);\n```\n\n**Reader process** — the first reader acquires `rw_mutex` (so no writer can enter), subsequent readers only increment `read_count`, and the last reader releases `rw_mutex`:\n\n```c\ndo {\n    wait(mutex);\n    read_count++;\n    if (read_count == 1)\n        wait(rw_mutex);\n    signal(mutex);\n    ...\n    /* reading is performed */\n    ...\n    wait(mutex);\n    read_count--;\n    if (read_count == 0)\n        signal(rw_mutex);\n    signal(mutex);\n} while (true);\n```\n\n`rw_mutex` guarantees mutual exclusion between writers and readers (a writer cannot write while any reader is reading, and readers cannot start while a writer is writing). `mutex` protects the shared counter `read_count`, so that the increment, test, decrement and test are atomic with respect to other readers. Multiple readers can read concurrently because only the first reader (read_count 1) waits on `rw_mutex`, and only the last reader (read_count 0) signals it.",
+    "modelAnswer": "## 1. A semaphore that blocks\n\nThe pseudocode below operates on the same shared semaphore by reference. The internal guard serializes changes to the count and queue. Enqueueing and parking must be coordinated with releasing the guard so a concurrent signal cannot be lost.\n\n```text\nsemaphore S: integer value, queue of waiters, internal guard\n\nwait(S):\n    lock S.guard\n    S.value -= 1\n    if S.value < 0:\n        enqueue current process on S.waiters\n        block_and_release(S.guard)   // enters Waiting; resumes after wakeup\n    else:\n        unlock S.guard\n\nsignal(S):\n    lock S.guard\n    S.value += 1\n    if S.value <= 0:\n        wakeup(dequeue S.waiters)   // moves one waiter to Ready\n    unlock S.guard\n```\n\nTo protect one critical section, initialize `S` to 1 and use `wait(S); critical_section(); signal(S);`. A contender that cannot acquire it sleeps instead of spinning for the duration of the critical section. The short internal guard may itself use spinning on a multiprocessor.\n\n## 2. Readers and writers\n\nInitially `read_count = 0`, `mutex = 1`, and `rw_mutex = 1`. Here `mutex` is a semaphore protecting the counter; `rw_mutex` is a semaphore shared by writers and the group of readers.\n\n```text\nwriter:\n    wait(rw_mutex)\n    write shared data\n    signal(rw_mutex)\n\nreader:\n    wait(mutex)\n    read_count += 1\n    if read_count == 1:\n        wait(rw_mutex)\n    signal(mutex)\n    read shared data\n    wait(mutex)\n    read_count -= 1\n    if read_count == 0:\n        signal(rw_mutex)\n    signal(mutex)\n```\n\nThe first reader acquires `rw_mutex` on behalf of the group; further readers enter concurrently after briefly acquiring `mutex`. The last reader releases `rw_mutex`. A writer requires `rw_mutex` for the entire write, excluding both other writers and readers. This reader-preference algorithm can starve writers if the reader count never reaches zero.",
     "markingScheme": [
       {
         "criterion": "Semaphore type declared with integer value and waiting list pointer",
         "marks": 1
       },
       {
-        "criterion": "wait(): decrements value; if value < 0 adds the process to S.list and calls block()",
+        "criterion": "wait(): decrements shared value; if value < 0, queues and blocks the process without a lost wakeup",
         "marks": 1.5
       },
       {
-        "criterion": "signal(): increments value; if value <= 0 removes a process P from S.list and calls wakeup(P)",
+        "criterion": "signal(): increments shared value; if value <= 0, removes a queued process and makes it Ready",
         "marks": 1.5
       },
       {
@@ -593,7 +595,7 @@
       "In readers-writers, having every reader wait on rw_mutex (which would serialize readers), or forgetting to lock rw_mutex when read_count becomes 1 / release it when read_count returns to 0.",
       "Updating read_count without protecting it with the mutex semaphore."
     ],
-    "explanation": "Official answer key (7 Marks): semaphore struct with value and list; wait() decrements and blocks when value < 0; signal() increments and wakes a process when value <= 0; readers-writers with rw_mutex = 1, mutex = 1, read_count = 0, the writer code and the reader code (first reader waits on rw_mutex, last reader signals rw_mutex). Textbook §5.6.2 Semaphore Implementation and §5.7.2 The Readers-Writers Problem.",
+    "explanation": "The 2019 solution (PDF pp. 2–3) gives the blocking-semaphore pseudocode and the first readers–writers solution. The worked code makes the shared state and synchronization explicit, as required by §5.6.2; §5.7.2 explains the reader-preference behavior.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019.pdf",
@@ -607,7 +609,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.2",
@@ -622,7 +624,7 @@
     ],
     "difficulty": "medium",
     "marks": 0.5,
-    "questionText": "Complete the following using the storage hierarchy diagram: All devices above the (______) are volatile, the rest are non-volatile.",
+    "questionText": "Complete the statement: All devices above the (______) are volatile; the rest are non-volatile.\n\n**Storage hierarchy, top to bottom:** registers → cache → main memory → solid-state disk → magnetic disk → optical disk → magnetic tapes.",
     "options": [
       {
         "id": "a",
@@ -644,14 +646,14 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "Official key: solid-state disk. In the storage hierarchy (registers → cache → main memory → solid-state disk → hard disk → optical disk → magnetic tape), the levels above the solid-state disk (registers, cache, main memory) are volatile and lose their contents when power is removed, while the solid-state disk and everything below it are non-volatile (§1.2.2 Storage Structure). Magnetic disks, optical disks, and magnetic tapes are all below the solid-state disk and are themselves non-volatile, so none of them can be the boundary. Trend of the hierarchy: moving upwards, speed and cost increase while size decreases.",
+    "explanation": "The key marks **solid-state disk**, the first nonvolatile level from the top of the exam diagram. Registers, cache, and main memory lose their contents when power is removed in this model. The SSD, magnetic disk, optical disk, and magnetic tapes retain their contents (§1.2.2).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019 (Second Version).pdf",
       "page": 1,
       "examRef": "midterm-2019b",
       "examQuestion": "Q1(1)",
-      "note": "Paper prints this as a completion item with a diagram; four options added for the MCQ format."
+      "note": "The question copy refers to a diagram; the diagram is visible in the solution PDF on p. 1. Four options were added for this adaptation."
     }
   },
   {
@@ -659,7 +661,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.2",
@@ -674,7 +676,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "Complete the following using the storage hierarchy diagram: The storage size (______) as we move upwards.",
+    "questionText": "Complete the statement: The storage size (______) as we move upwards.\n\n**Storage hierarchy, top to bottom:** registers → cache → main memory → solid-state disk → magnetic disk → optical disk → magnetic tapes.",
     "options": [
       {
         "id": "a",
@@ -696,14 +698,14 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Official key: decreases. Moving upwards in the storage hierarchy goes toward faster, smaller, more expensive storage (tape/disk → main memory → cache → registers). Thus storage size (capacity) DECREASES as we move upwards, while speed and cost per byte increase. Registers are the smallest and fastest level; magnetic tapes are the largest and slowest.",
+    "explanation": "The key marks **decreases**. Moving upward toward cache and registers generally reduces storage capacity while increasing speed and cost per byte. The diagram illustrates a hierarchy, not a rule about the capacity of every individual device (§1.2.2).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019 (Second Version).pdf",
       "page": 1,
       "examRef": "midterm-2019b",
       "examQuestion": "Q1(2)",
-      "note": "Paper prints this as a completion item with a diagram; four options added for the MCQ format."
+      "note": "The question copy refers to a diagram; see the solution PDF, p. 1. Four options were added for this adaptation."
     }
   },
   {
@@ -711,7 +713,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.2",
@@ -726,7 +728,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "Complete the following using the storage hierarchy diagram: The cost of the storage device (______) as we move upwards.",
+    "questionText": "Complete the statement: The cost per byte of storage (______) as we move upwards.\n\n**Storage hierarchy, top to bottom:** registers → cache → main memory → solid-state disk → magnetic disk → optical disk → magnetic tapes.",
     "options": [
       {
         "id": "a",
@@ -748,14 +750,14 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "Official key: increases. As we move upwards in the storage hierarchy (toward registers and cache), the cost per unit of storage INCREASES along with speed, while storage size decreases. Registers/cache are the most expensive per byte, magnetic tape is the cheapest.",
+    "explanation": "The key marks **increases**. Read “cost” as **cost per byte**: faster storage near the CPU costs more per unit of capacity. The question is not comparing the purchase prices of whole devices (§1.2.2).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019 (Second Version).pdf",
       "page": 1,
       "examRef": "midterm-2019b",
       "examQuestion": "Q1(3)",
-      "note": "Paper prints this as a completion item with a diagram; four options added for the MCQ format."
+      "note": "Adapted 'cost of the storage device' to the textbook metric, cost per byte. Four options added and tier order transcribed from solution PDF p. 1; the key says increases."
     }
   },
   {
@@ -763,7 +765,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.2",
@@ -778,7 +780,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "Complete the following using the storage hierarchy diagram: The speed of the storage device (______) as we move upwards.",
+    "questionText": "Complete the statement: The typical access speed of storage (______) as we move upwards.\n\n**Storage hierarchy, top to bottom:** registers → cache → main memory → solid-state disk → magnetic disk → optical disk → magnetic tapes.",
     "options": [
       {
         "id": "a",
@@ -800,14 +802,14 @@
     "correctOptionIds": [
       "a"
     ],
-    "explanation": "Official key: increases. Moving upwards in the storage hierarchy means going to faster devices: registers are fastest, then cache, main memory, solid-state disk, magnetic disk, optical disk, and magnetic tape (slowest). Speed increases upward, while size decreases and cost increases.",
+    "explanation": "The key marks **increases**. As storage moves closer to the CPU in the hierarchy, accesses generally become faster: for example, reading a register has lower latency than reading main memory. Capacity generally decreases and cost per byte rises (§1.2.2).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019 (Second Version).pdf",
       "page": 1,
       "examRef": "midterm-2019b",
       "examQuestion": "Q1(4)",
-      "note": "Paper prints this as a completion item with a diagram; four options added for the MCQ format."
+      "note": "Adapted to ask for the typical access-speed trend; the key says increases. Four options added and tier order transcribed from solution PDF p. 1."
     }
   },
   {
@@ -815,7 +817,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.2",
@@ -844,7 +846,7 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True — official key: T. The short-term scheduler (CPU scheduler) selects which process should be executed next and allocates the CPU to it; it is invoked frequently (at least once every few milliseconds). The long-term scheduler (job scheduler) selects which processes should be brought into the ready queue; it is invoked infrequently (only when a process exits) (§3.2.1).",
+    "explanation": "True (official key). The short-term scheduler chooses the next ready process to run and is invoked frequently. The long-term scheduler admits jobs to the ready pool and runs much less frequently; a process exit can free capacity for an admission, but it is not the only possible trigger (§3.2.2, Schedulers).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019 (Second Version).pdf",
@@ -858,7 +860,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.2",
@@ -886,7 +888,7 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True — official key: T. Context-switch time is pure overhead: while the kernel saves the context of the old process in its PCB and loads the saved context of the new process, the system does no useful work. The speed depends on the hardware (memory speed, number of registers, existence of special instructions) (§3.2.3).",
+    "explanation": "True (official key). Context switching is overhead on the switching CPU: it executes kernel instructions to save one process's state and restore another's, while neither process makes progress on its workload there (§3.2.3). Other CPUs may continue their work.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019 (Second Version).pdf",
@@ -900,7 +902,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.3",
@@ -929,7 +931,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False — official key: F. A parent process terminates its children using the abort() system call, not exit(). exit() is called by a process to terminate itself normally (§3.3.3 Process Termination).",
+    "explanation": "False (official key). `exit()` terminates the caller, not a specified child. The key and Chapter 3 lecture use `abort()` as a generic name for terminating another process; §3.3.2 uses Windows `TerminateProcess()` as its concrete example. In POSIX, [`abort()`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/abort.html) terminates its caller; a parent can use [`kill(child_pid, SIGTERM)`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/kill.html) to request termination of a child it is allowed to signal.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019 (Second Version).pdf",
@@ -943,7 +945,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.4",
@@ -973,7 +975,7 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True — official key: T. A blocking send is synchronous: the sender blocks until the message is received. If both the sending and receiving processes are blocking (synchronous), we have a rendezvous between the sender and receiver (§3.4.1).",
+    "explanation": "True (official key). In the course's message-passing model, a **rendezvous** pairs a blocking send with a blocking receive: the sender waits for the receiver to accept the message and the receiver waits for a message to arrive (§3.4.2, Synchronization).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019 (Second Version).pdf",
@@ -987,7 +989,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.6",
@@ -1016,7 +1018,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False — official key: F. It is ORDINARY (anonymous) pipes that require a parent–child relationship: an ordinary pipe exists only while the creating process is alive and is inherited by its child. Named pipes have a name in the file system, exist independently of the process that created them, and can be used by unrelated processes (even across a network) (§3.6.3 Pipes).",
+    "explanation": "False (official key). Processes with access to a named pipe can open it by name without being related. With an ordinary pipe, processes need access to the pipe's file descriptors; inheritance from parent to child is the example in §3.6.3, rather than a requirement imposed by [POSIX `pipe()`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/pipe.html). The pipe can remain usable after its creator exits if other processes still hold its ends open.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019 (Second Version).pdf",
@@ -1030,7 +1032,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch5",
     "lectureId": "lec-04",
     "sectionId": "5.4",
@@ -1059,7 +1061,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False — official key: F. An atomic instruction is executed as one uninterruptible unit — it cannot be interrupted during its execution. Atomic instructions such as test_and_set() and compare_and_swap() are the hardware support used for mutual exclusion (§5.4 Synchronization Hardware).",
+    "explanation": "False (official key). Atomic means indivisible with respect to other execution contexts: an operation like test-and-set has no observable halfway state between testing the old value and storing the new one. That is what “non-interruptible” means in the course treatment (§5.4).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019 (Second Version).pdf",
@@ -1123,7 +1125,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch2",
     "lectureId": "lec-02",
     "sectionId": "2.6",
@@ -1140,7 +1142,7 @@
     "difficulty": "easy",
     "marks": 2,
     "questionText": "What is the difference between mechanism and policy in designing and implementing an OS? Why is the separation of them desirable?",
-    "modelAnswer": "**Mechanism vs policy**\n\n- **Mechanism** determines *how* to do something — the low-level implementation that carries out an operation (for example, how a resource is protected, how a process is selected or switched).\n- **Policy** determines *what* will be done — the rules and decisions that choose how the mechanism is used (for example, which user gets access, which process runs first).\n\n**Why separating them is desirable**\n\nThe separation of policy from mechanism is a very important principle in OS design (§2.6.2): it allows **maximum flexibility**. If a policy decision has to be changed later (for a different environment, workload, or user requirement), only the policy is changed while the same mechanism is reused, without rewriting or redesigning the OS. A mechanism that is insensitive to changes in policy is therefore more desirable.",
+    "modelAnswer": "**Policy** decides what to do: for example, a scheduling policy chooses the next ready process. **Mechanism** implements how to do it: the dispatcher saves the current context and restores the chosen process's context. Separating the two lets the OS change its scheduling rule for a different workload without rewriting the dispatch operation (§2.6.2).",
     "markingScheme": [
       {
         "criterion": "Mechanism determines how to do something; policy determines what will be done (the rules/decisions)",
@@ -1169,7 +1171,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.1",
@@ -1185,7 +1187,7 @@
     "difficulty": "medium",
     "marks": 3,
     "questionText": "Illustrate using a diagram the different states of a process and what triggers the state of each state.",
-    "modelAnswer": "## Process states\n\nA process has five states: **New**, **Ready**, **Running**, **Waiting** (blocked), and **Terminated** (exit).\n\n```\n                  admitted                 scheduler dispatch\n       NEW  ───────────────────►  READY  ─────────────────────────►  RUNNING  ── exit ──►  TERMINATED\n                                 ▲   │                              │\n                                 │   └────── interrupt ─────────────┘  (preemption)\n                                 │\n                                 └────── I/O or event completion ──── WAITING\n                                                                        ▲\n                                                        I/O request or  │\n                                                        wait for event ─┘  (from RUNNING)\n```\n\n## What triggers each transition\n\n| Transition | Trigger |\n|---|---|\n| New → Ready | The process is **admitted** (created) by the system / long-term scheduler. |\n| Ready → Running | **Scheduler dispatch**: the short-term (CPU) scheduler selects the process and allocates the CPU to it. |\n| Running → Waiting | The process makes an **I/O request** or waits for some event (e.g. I/O completion or signal). |\n| Waiting → Ready | The **I/O or event completes**. |\n| Running → Ready | An **interrupt / preemption** occurs (e.g. the time slice expires or a higher-priority process arrives). |\n| Running → Terminated | The process **exits** (finishes execution normally or is killed/aborted). |",
+    "modelAnswer": "The five basic states are **New**, **Ready**, **Running**, **Waiting** (blocked), and **Terminated**.\n\n```visual\nos-process-states\n```\n\n| Transition | Trigger |\n|---|---|\n| New → Ready | The OS admits the newly created process and puts it in the ready queue. |\n| Ready → Running | The scheduler selects it and the dispatcher gives it a CPU. |\n| Running → Waiting | The running process blocks to wait for I/O or another event. |\n| Waiting → Ready | The I/O or other event it waited for occurs. |\n| Running → Ready | The scheduler preempts it, for example after a timer interrupt ends its time slice. |\n| Running → Terminated | It exits or is terminated. |",
     "markingScheme": [
       {
         "criterion": "Diagram/list shows all five states: new, ready, running, waiting, terminated",
@@ -1205,11 +1207,11 @@
       "Giving wrong triggers — e.g. saying a process goes from Running to Ready when its I/O completes (that is Waiting → Ready), or that a new process goes directly to Running.",
       "Forgetting the Running → Ready preemption transition."
     ],
-    "explanation": "Official model answer in the key is a state diagram (no text); the five states and the transition triggers follow the textbook's process state diagram (Figures 3.2 and 3.4, §3.1.2 Process State and §3.2.1 Scheduling Queues).",
+    "explanation": "The solution PDF (p. 2) reproduces the five-state diagram also shown in OSC 9e Figure 3.2 and the Chapter 3 lecture. An I/O completion makes a blocked process ready; it does not automatically dispatch the process.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019 (Second Version).pdf",
-      "page": 1,
+      "page": 2,
       "examRef": "midterm-2019b",
       "examQuestion": "Q5"
     }
@@ -1219,7 +1221,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.3",
@@ -1235,14 +1237,14 @@
     "difficulty": "easy",
     "marks": 2,
     "questionText": "What is the difference between zombie and orphan processes?",
-    "modelAnswer": "Both situations arise when a child process ends but its parent does not call `wait()`:\n\n- **Zombie process:** a process that has terminated but whose entry still exists in the process table because its parent has not yet invoked `wait()`. The child is finished (dead) but not yet fully cleaned up; the parent is still running and can still read the child's exit status with `wait()`, after which the process table entry is released.\n- **Orphan process:** a process whose parent has terminated without invoking `wait()`. The still-running orphan is adopted by `init`/`systemd` (or a subreaper), which then collects its exit status when it terminates.",
+    "modelAnswer": "| Term | What has happened? | What happens next on a Unix-like OS? |\n|---|---|---|\n| **Zombie** | The **child** has exited and its termination status has not been collected. | A process-table entry remains until the child is reaped, normally by a [`wait()`/`waitpid()`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/wait.html) call. |\n| **Orphan** | The **parent** has exited while the child is still running. | The child can continue under a new parent (traditionally `init`), which can reap it when it exits. |",
     "markingScheme": [
       {
         "criterion": "Zombie: process has terminated (entry still exists) while its parent is still running and has not invoked wait()",
         "marks": 1
       },
       {
-        "criterion": "Orphan: parent terminated without invoking wait(); the process is adopted by init/systemd",
+        "criterion": "Orphan: parent exits while the child is still running; the child is reparented on Unix-like systems",
         "marks": 1
       }
     ],
@@ -1250,7 +1252,7 @@
       "Reversing the definitions (calling a zombie a process whose parent died, and an orphan a terminated process not waited for).",
       "Defining a zombie as 'a programmed process that is dangerous' without the key fact that the parent has not called wait()."
     ],
-    "explanation": "Official answer key (2 Marks): If no parent invoked wait() but is still running, the process is a zombie. If a parent terminated without invoking wait(), the process is an orphan. Textbook §3.3.3 Process Termination.",
+    "explanation": "The solution (p. 2) contrasts a child's uncollected exit status with a child left behind when its parent exits. See §3.3.2, Process Termination.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2019 (Second Version).pdf",
@@ -1264,7 +1266,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch5",
     "lectureId": "lec-04",
     "sectionId": "5.2",
@@ -1281,14 +1283,14 @@
     "difficulty": "easy",
     "marks": 3,
     "questionText": "A solution to the critical section problem must satisfy three main requirements. Explain these requirements.",
-    "modelAnswer": "Any solution to the critical-section problem must satisfy these three requirements (§5.2):\n\n1. **Mutual exclusion.** If process Pi is executing in its critical section, then no other process can be executing in its critical section.\n2. **Progress.** If no process is executing in its critical section and some processes wish to enter their critical sections, then the selection of the process that will enter the critical section next cannot be postponed indefinitely (the selection cannot be made by a process that is not in its remainder section, and the decision cannot be postponed forever).\n3. **Bounded waiting.** A bound must exist on the number of times that other processes are allowed to enter their critical sections after a process has made a request to enter its critical section and before that request is granted. (Otherwise a process could be starved.)",
+    "modelAnswer": "1. **Mutual exclusion:** at most one process at a time may execute in the critical section for a shared resource.\n2. **Progress:** if the critical section is empty and there are contenders, the choice of the next entrant cannot be postponed indefinitely. Processes executing their remainder sections do not take part in that decision.\n3. **Bounded waiting:** once a process requests entry, there is a finite bound on how many times other processes can enter before that request is granted. This is a bound on overtaking, not a deadline measured in seconds.",
     "markingScheme": [
       {
         "criterion": "Mutual exclusion: if Pi is in its critical section, no other process may be in its critical section",
         "marks": 1
       },
       {
-        "criterion": "Progress: if no process is in the critical section and some wish to enter, the selection of the next process cannot be postponed indefinitely",
+        "criterion": "Progress: with an empty critical section and contenders, the next entrant must be selected without indefinite delay or participation by processes in their remainder sections",
         "marks": 1
       },
       {
@@ -1314,7 +1316,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.3",
@@ -1330,7 +1332,7 @@
     "difficulty": "medium",
     "marks": 2,
     "questionText": "Including the initial parent process, how many processes are created by the program shown in the code below? Illustrate your answer using a tree.",
-    "modelAnswer": "**Number of processes: 8** (the initial parent process plus 7 newly created child processes).\n\nEach `fork()` duplicates the calling process — after `fork()` both the parent and the new child continue executing from the next statement, so each fork doubles the number of processes. With three consecutive `fork()` calls the count is 2^3 = 8 processes.\n\n**Process tree** (parent → children created at each fork):\n\n```\nP0  (initial parent)\n├── P2      (created by P0 at fork #2)\n│   └── P6  (created by P2 at fork #3)\n├── P4      (created by P0 at fork #3)\n└── P1      (created by P0 at fork #1)\n    ├── P3  (created by P1 at fork #2)\n    │   └── P7  (created by P3 at fork #3)\n    └── P5  (created by P1 at fork #3)\n```\n\nStep by step:\n- Before any fork: 1 process (P0).\n- fork #1: P0 creates P1 → 2 processes.\n- fork #2: P0 creates P2 and P1 creates P3 → 4 processes.\n- fork #3: each of P0, P1, P2, P3 creates one child (P4, P5, P6, P7) → 8 processes.\n",
+    "modelAnswer": "**8 processes in total**: one initial process and seven new children, assuming all `fork()` calls succeed. Both the parent and child continue after each successful `fork()`, so the three call sites create 1, 2, and 4 new processes, respectively.\n\n```text\nP0 (initial process)\n├── P1 (fork #1)\n│   ├── P3 (fork #2)\n│   │   └── P7 (fork #3)\n│   └── P5 (fork #3)\n├── P2 (fork #2)\n│   └── P6 (fork #3)\n└── P4 (fork #3)\n```\n\nThe counts 1 → 2 → 4 → 8 describe the branching by call site. Scheduling is independent, so the eight processes need not all be alive at the same instant.",
     "markingScheme": [
       {
         "criterion": "Correct number: 8 processes including the initial parent (2^3; 7 new children)",
@@ -1467,7 +1469,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.2",
@@ -1504,7 +1506,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Official key: b (device queue). Each device has its own device queue: the list of processes waiting for that particular I/O device (§3.2.1 Scheduling Queues, Figure 3.5). The ready queue holds processes in main memory ready to execute, and 'standby queue' / 'interrupt queue' are not standard scheduling queues.",
+    "explanation": "Official key: **device queue**. In the textbook model, it contains processes waiting for a particular I/O device; the ready queue contains processes able to run as soon as a CPU is assigned (§3.2.1 and Figure 3.5).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2021.pdf",
@@ -1519,7 +1521,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch2",
     "lectureId": "lec-02",
     "sectionId": "2.6",
@@ -1556,7 +1558,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Official key: b (determines what will be done). Policy decides WHAT will be done (the rules applied), while mechanism determines HOW to do something; option a describes mechanism (§2.6.2). Mechanisms, not policies, tend to be stable across places, and policies — not mechanisms — are the part expected to change over time as requirements change.",
+    "explanation": "Official key: **what will be done**. A scheduling policy decides which ready process should run next. The mechanism (such as the dispatcher that switches execution to that process) carries out the decision. Different policies can use the same mechanism (§2.6.2).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2021.pdf",
@@ -1624,7 +1626,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.2",
@@ -1639,7 +1641,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "A _______ saves the state of the currently running process and restores the state of the next process to run.",
+    "questionText": "What operation saves the state of the currently running process and restores the state of the next process to run?",
     "options": [
       {
         "id": "a",
@@ -1661,14 +1663,14 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Official key: context switch. When a context switch occurs, the kernel saves the context of the old process in its PCB and loads the saved context of the new process scheduled to run (§3.2.3). The dispatcher is the module that actually hands the CPU to the selected process (switching context, switching to user mode, jumping to the proper location), the CPU scheduler selects which process runs next, and an interrupt handler services an interrupt — none of these is the save-and-restore operation itself.",
+    "explanation": "The original fill-in key says **context switch**: the operation that saves one process's CPU state and restores another's (§3.2.3). The dispatcher is the module that performs the operation when handing over the CPU (§6.1.4).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2021.pdf",
       "page": 1,
       "examRef": "midterm-2021",
       "examQuestion": "Q1(6)",
-      "note": "Marks are not printed on the paper; 0.5 per MCQ item is estimated. paper prints this as a fill-in-the-blank; options added for the MCQ format"
+      "note": "The paper prints a fill-in-the-blank; adapted to ask for the operation explicitly because the added dispatcher option names the actor. The original key says Context Switch. Marks estimated at 0.5."
     }
   },
   {
@@ -1676,7 +1678,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.1",
@@ -1699,7 +1701,7 @@
       },
       {
         "id": "b",
-        "text": "Awaiting its turn on the CPU"
+        "text": "A running process is preempted and must await another turn on the CPU"
       },
       {
         "id": "c",
@@ -1713,14 +1715,14 @@
     "correctOptionIds": [
       "d"
     ],
-    "explanation": "Official key: d (all the choices). A process becomes ready when it is newly admitted (new → ready), when an I/O event completes (waiting → ready), or when it is preempted / waiting for its turn on the CPU (running → ready, then waiting for dispatch). All of these actions place a process in the ready state (§3.1.2 Process State, Figure 3.2).",
+    "explanation": "Official key: **all the choices**. Admission moves New → Ready, I/O completion moves Waiting → Ready, and preemption moves Running → Ready (Figure 3.2).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2021.pdf",
       "page": 1,
       "examRef": "midterm-2021",
       "examQuestion": "Q1(7)",
-      "note": "Marks are not printed on the paper; 0.5 per MCQ item is estimated."
+      "note": "The original key marks all choices. Adapted choice b ('Awaiting its turn on the CPU') to specify preemption, the actual Running → Ready trigger. Marks estimated at 0.5."
     }
   },
   {
@@ -1779,7 +1781,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.4",
@@ -1817,7 +1819,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Official key: b (rendezvous). A blocking send is synchronous: the sender blocks until the message is received, and a blocking receive blocks until a message is available. If both the sender and the receiver are blocking (synchronous), the two processes are said to have a rendezvous (§3.4.1). An asynchronous message is non-blocking.",
+    "explanation": "Official key: **rendezvous**. When both operations are synchronous, the sender waits for the message to be received, and the receiver waits for a message to be available (§3.4.2, Synchronization).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2021.pdf",
@@ -1832,7 +1834,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.4",
@@ -1869,7 +1871,7 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "Official key: c. With indirect communication, messages are sent to and received from mailboxes (ports): each mailbox has a unique id, and processes can communicate only if they share a mailbox (§3.4.1). No intermediary process or machine is required — the mailbox is the shared object that decouples the sender from the receiver.",
+    "explanation": "Official key: **a mailbox**. P can send to mailbox A and Q can receive from A. They share access to the mailbox without naming each other or needing an intermediary process or machine (§3.4.2).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2021.pdf",
@@ -1884,7 +1886,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.1",
@@ -1898,7 +1900,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "The difference between a program and a process is that a program is a(n) _____ entity while a process is a _______ entity:",
+    "questionText": "Which exact terms does the course textbook use? A program is a(n) _____ entity, while a process is a(n) _____ entity.",
     "options": [
       {
         "id": "a",
@@ -1920,14 +1922,14 @@
     "correctOptionIds": [
       "a"
     ],
-    "explanation": "Official key: a (passive, active). §3.1.1: \"A program is a passive entity, such as a file containing a list of instructions stored on disk (often called an executable file); a process is an active entity, with a program counter specifying the next instruction to execute and a set of associated resources.\" Option d is tempting (a program is static, a process is dynamic), but the textbook's exact pairing is passive/active; c reverses the order.",
+    "explanation": "Official key: **passive, active**, the textbook's exact terms (§3.1.1). A program is stored instructions; a process is a running instance with execution state and resources. “Static, dynamic” also conveys the ordinary distinction, so the exam is testing recall of the textbook's wording.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2021.pdf",
       "page": 2,
       "examRef": "midterm-2021",
       "examQuestion": "Q1(11)",
-      "note": "Marks are not printed on the paper; 0.5 per MCQ item is estimated."
+      "note": "Adapted to ask for the textbook's exact terms. The original key marks passive/active, though static/dynamic also describes the distinction. Marks estimated at 0.5."
     }
   },
   {
@@ -1987,7 +1989,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.2",
@@ -2024,7 +2026,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Official key: b. The short-term scheduler (also called the CPU scheduler) selects from among the processes that are ready to execute and allocates the CPU to one of them (§3.2.1). Option a describes the long-term scheduler (job scheduler), which selects processes to bring into the ready queue; option c describes the medium-term scheduler, which swaps processes out of memory.",
+    "explanation": "Official key: **selects which ready process will execute next and allocates it the CPU**. Admission to the ready pool is long-term scheduling; suspending and swapping processes out of memory is medium-term scheduling (§3.2.2).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2021.pdf",
@@ -2039,7 +2041,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.4",
@@ -2075,7 +2077,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Official key: b. Under direct communication each process explicitly names the recipient or sender; the link is established automatically and is associated with exactly two processes. Between each pair of processes there is exactly ONE link, so d is wrong. A link associated with N processes (via a mailbox) belongs to indirect communication, so a is wrong; c states no such rule.",
+    "explanation": "Official key: **a link is associated with exactly two processes**. In the direct message-passing model there is one logical link per communicating pair, established automatically. Indirect communication uses mailboxes, which can be shared by more than two processes (§3.4.2).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2021.pdf",
@@ -2090,7 +2092,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.4",
@@ -2107,10 +2109,10 @@
     "difficulty": "easy",
     "marks": 3,
     "questionText": "What is the difference between each of the following term pairs?\n\n- Multiprocessors and Multi-core\n- Multiprogramming and Multitasking",
-    "modelAnswer": "**Multiprocessors vs Multi-core**\n\n- **Multiprocessor:** a system with more than one processor, where each processor has its own chip (each processor is a separate chip/package).\n- **Multi-core:** a system where more than one processor (core) is placed on the same chip — multiple cores inside a single processor chip.\n\n**Multiprogramming vs Multitasking**\n\n- **Multiprogramming:** keeping multiple programs (jobs) in main memory at the same time so that the CPU always has one program to execute; when the running job has to wait (e.g. for I/O) the OS switches to another job. Its objective is to maximize CPU utilization.\n- **Multitasking** (time sharing): a logical extension of multiprogramming in which the CPU switches among processes so frequently that users can interact with each program while it is running — working on two or more tasks \"simultaneously\" by switching back and forth from one to another, giving short response time.",
+    "modelAnswer": "| Pair | Distinction |\n|---|---|\n| **Multiprocessor / multicore** | The exam contrasts several separate processor chips with several execution cores on one chip. The broad term *multiprocessor* can include a multicore system, and a system can have several multicore chips (§1.3.2). |\n| **Multiprogramming / multitasking** | Multiprogramming keeps several jobs in memory so another can use the CPU when one blocks, improving utilization. Multitasking (time sharing) switches among tasks frequently, even when they are not blocked, to provide interactive response. On one core the tasks make interleaved progress (§1.4). |",
     "markingScheme": [
       {
-        "criterion": "Multiprocessor: multiple processors, each with its own chip",
+        "criterion": "Multiprocessor in the intended comparison: multiple separate processor chips",
         "marks": 0.75
       },
       {
@@ -2118,7 +2120,7 @@
         "marks": 0.75
       },
       {
-        "criterion": "Multiprogramming: keeping multiple programs in main memory so the CPU always has one to execute",
+        "criterion": "Multiprogramming: keeps multiple jobs in memory to maintain CPU utilization when one blocks",
         "marks": 0.75
       },
       {
@@ -2131,7 +2133,7 @@
       "Treating multiprogramming and multitasking as synonyms; multitasking (time sharing) is a logical extension of multiprogramming aimed at interactive response time.",
       "Confusing multi-core with multi-threading (threads are multiple execution flows inside one process)."
     ],
-    "explanation": "Official model answer (midterm-2021-solution): Multiprocessor = each processor has its own chip; Multicore = more than one processor in the same chip; Multiprogramming = keeping multiple programs in the main memory; Multitasking = working on two or more tasks simultaneously, switching back and forth from one thing to another. Marks are estimated because the paper prints no marks.",
+    "explanation": "The 2021 solution (p. 2) uses the separate-chip versus same-chip comparison. OSC 9e §1.3.2 places multicore within the broader class of multiprocessor designs; §1.4 distinguishes utilization from interactive response. The paper does not state marks, so the rubric is estimated.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2021.pdf",
@@ -2146,7 +2148,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch2",
     "lectureId": "lec-02",
     "sectionId": "2.3",
@@ -2163,10 +2165,10 @@
     "difficulty": "easy",
     "marks": 3,
     "questionText": "Describe the three methods for passing parameters needed by system calls. Explain each method briefly.",
-    "modelAnswer": "System calls need a way to pass parameters from the calling program to the operating system. The three general methods are:\n\n1. **Pass parameters in registers.** The program loads the parameters directly into CPU registers before the system call. This is fast, but only a few parameters can be passed because the number of registers is limited.\n2. **Parameters stored in a block, or table, in memory, and the address of the block passed as a parameter in a register.** This is the approach used by Linux and Solaris when there are more parameters than registers can hold: a register holds the starting memory address of the block containing the parameters.\n3. **Parameters placed, or pushed, onto the stack by the program and popped off the stack by the operating system.** The program pushes the parameters onto the stack and the OS pops them off when handling the system call; the stack needs no explicit limit on the number of parameters.",
+    "modelAnswer": "1. **Registers:** store the actual parameter values directly in registers before issuing the system call; the OS reads those registers.\n2. **Memory block or table:** store the parameters together in memory and place the block's starting address in a register. The OS reads the parameters through that address.\n3. **Stack:** push the parameters onto the stack according to the system-call convention. The OS retrieves them from the stack when servicing the call.",
     "markingScheme": [
       {
-        "criterion": "Method 1: pass parameters in registers (with the limitation on the number of registers)",
+        "criterion": "Method 1: pass parameter values directly in registers",
         "marks": 1
       },
       {
@@ -2197,7 +2199,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch5",
     "lectureId": "lec-04",
     "sectionId": "5.6",
@@ -2214,7 +2216,7 @@
     "difficulty": "hard",
     "marks": 7,
     "questionText": "A Semaphore does not suffer busy waiting. Explain how its implementation avoids this drawback and describe how it is used to solve the readers-writers problem.",
-    "modelAnswer": "## 1. How the semaphore implementation avoids busy waiting\n\nTo overcome the need for busy waiting, the definitions of the `wait()` and `signal()` operations are modified. When a process executes `wait()` and finds that the semaphore value is **not positive**, it must wait — but rather than spinning in a busy loop, the process **blocks itself**:\n\n- The `block()` operation places the process into a **waiting queue** associated with the semaphore, and the state of the process is switched to the **waiting** state.\n- A process that is blocked, waiting on a semaphore S, is restarted when some other process executes a `signal()` operation. The process is restarted by a `wakeup()` operation, which changes the process from the waiting state to the **ready** state and places it in the ready queue.\n\n```c\ntypedef struct {\n    int value;\n    struct process *list;   /* waiting queue */\n} semaphore;\n\nwait(semaphore S) {\n    S.value--;\n    if (S.value < 0) {\n        add this process to S.list;\n        block();\n    }\n}\n\nsignal(semaphore S) {\n    S.value++;\n    if (S.value <= 0) {\n        remove a process P from S.list;\n        wakeup(P);\n    }\n}\n```\n\n## 2. Solving the readers-writers problem with semaphores\n\nThe reader and writer processes share:\n\n```c\nsemaphore rw_mutex = 1;   /* common to readers and writers */\nsemaphore mutex = 1;      /* protects read_count */\nint read_count = 0;       /* number of readers currently reading */\n```\n\n**Writer process:**\n\n```c\ndo {\n    wait(rw_mutex);\n    ...\n    /* writing is performed */\n    ...\n    signal(rw_mutex);\n} while (true);\n```\n\n**Reader process:**\n\n```c\ndo {\n    wait(mutex);\n    read_count++;\n    if (read_count == 1)\n        wait(rw_mutex);\n    signal(mutex);\n    ...\n    /* reading is performed */\n    ...\n    wait(mutex);\n    read_count--;\n    if (read_count == 0)\n        signal(rw_mutex);\n    signal(mutex);\n} while (true);\n```\n\n**How it works:** `rw_mutex` enforces mutual exclusion between writers and readers — a writer needs `rw_mutex` exclusively, so no reader can read while a writer is writing. The first reader (read_count becomes 1) waits on `rw_mutex` to keep writers out; while at least one reader is active, subsequent readers only increment `read_count` under `mutex` and proceed concurrently. When the last reader finishes (read_count returns to 0) it signals `rw_mutex`, allowing a waiting writer to enter. `mutex` makes the updates of `read_count` atomic with respect to other readers.",
+    "modelAnswer": "## Blocking semaphore\n\nA blocking semaphore stores a shared counter and a wait queue. In the textbook's signed-counter implementation, `wait()` decrements the counter. If the result is negative, the caller queues and blocks, freeing the CPU instead of polling the counter. `signal()` increments the counter; if the result is zero or negative, it removes and wakes one queued process. Waking moves the process from Waiting to Ready, so the scheduler can run it later. Changes to the counter and queue, including the transition to sleep, are synchronized so `signal()` cannot miss a waiter. A short internal critical section may still use spinning.\n\n## Readers and writers\n\nInitially `rw_mutex = 1`, `mutex = 1`, and `read_count = 0`.\n\n```text\nwriter:\n    wait(rw_mutex)\n    write shared data\n    signal(rw_mutex)\n\nreader:\n    wait(mutex)\n    read_count += 1\n    if read_count == 1:\n        wait(rw_mutex)\n    signal(mutex)\n    read shared data\n    wait(mutex)\n    read_count -= 1\n    if read_count == 0:\n        signal(rw_mutex)\n    signal(mutex)\n```\n\n`mutex` protects the reader count. The first reader acquires `rw_mutex` for the group, and the last reader releases it. With the group holding `rw_mutex`, additional readers can join without waiting for exclusive access to the resource. A writer must hold `rw_mutex` by itself, excluding readers and other writers. Continued reader arrivals can indefinitely delay a waiting writer.",
     "markingScheme": [
       {
         "criterion": "Explains that wait() blocks the process and puts it in a semaphore waiting queue instead of busy waiting",
@@ -2225,16 +2227,16 @@
         "marks": 1.5
       },
       {
-        "criterion": "Correct semaphore code: struct with value and list; wait decrements and blocks if value < 0; signal increments and wakes up if value <= 0",
-        "marks": 2
+        "criterion": "Explains the protected shared semaphore state (counter and wait queue); equivalent signed-counter pseudocode accepted",
+        "marks": 1
       },
       {
         "criterion": "Readers-writers shared data structures (rw_mutex = 1, mutex = 1, read_count = 0) and writer process",
         "marks": 1
       },
       {
-        "criterion": "Reader process: mutex-protected read_count; first reader waits on rw_mutex and last reader signals rw_mutex",
-        "marks": 1
+        "criterion": "Reader process: mutex-protected read_count; first reader waits on rw_mutex and last reader signals rw_mutex, allowing concurrent reads",
+        "marks": 2
       }
     ],
     "commonMistakes": [
@@ -2242,7 +2244,7 @@
       "Using the wrong wakeup condition in signal() (must be S.value <= 0 after incrementing; otherwise no process is woken up).",
       "Making every reader wait on rw_mutex (that would serialize readers and lose concurrency), or forgetting to protect read_count with mutex."
     ],
-    "explanation": "Official model answer (midterm-2021-solution): the busy-waiting explanation text (block operation places the process in a waiting queue; wakeup restarts it and moves it to the ready queue) plus the readers-writers data structures, writer code and reader code (same as the textbook §5.6.2 and §5.7.2). Marks are estimated: the paper prints no marks.",
+    "explanation": "The 2021 solution (p. 3) explains blocking and waking in prose and shows code for the reader and writer. The prompt does not require source code for the semaphore implementation; an equivalent accurate description satisfies that part. Marks are estimated. See §5.6.2 and §5.7.2.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2021.pdf",
@@ -2257,7 +2259,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.5",
@@ -2285,14 +2287,14 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True — official key: T. Modern operating systems are interrupt driven (§1.5 Operating-System Operations): the OS waits for an event (an interrupt or a trap/system call) before doing anything; events are almost always signaled by an interrupt from hardware or software, and control returns to the OS via an interrupt, trap, or system call.",
+    "explanation": "True (official key). In this model, hardware interrupts and software traps transfer control to the OS to handle an event: for example, a timer expires, a device completes I/O, or a program requests a system service (§1.5; Wassif slide 1.33).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2022.pdf",
       "page": 1,
       "examRef": "midterm-2022",
       "examQuestion": "Q1(1)",
-      "note": "Marks are not printed on the question paper; the official answer key (midterm-2022-solution) gives this mark value."
+      "note": "Key: solution PDF p. 1. The Q1 mark total is not visible in the available scan; 0.5 per item is estimated."
     }
   },
   {
@@ -2300,7 +2302,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.5",
@@ -2315,7 +2317,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "Switching from User mode to kernel mode is a non-privileged instruction.",
+    "questionText": "A user-mode program can directly set the CPU to kernel mode and continue executing its own instructions with kernel privileges.",
     "options": [
       {
         "id": "true",
@@ -2329,14 +2331,14 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False — official key: F. Mode switching is protected by the dual-mode mechanism: the instruction to switch to kernel mode is a privileged instruction that can be executed only in kernel mode (§1.5). A user process cannot switch to kernel mode on its own; control enters the kernel only through a system call, trap, or interrupt.",
+    "explanation": "False (official key). User code cannot directly set its privilege level or continue executing arbitrary user code with kernel privileges. It can invoke a system-call instruction, such as [RISC‑V `ECALL`](https://docs.riscv.org/reference/isa/v20260120/priv/machine.html#2-1-3-1-environment-call-and-breakpoint); the instruction raises a trap and the hardware transfers control to the privileged handler. §1.5.1 and Wassif slide 1.33 distinguish the kernel's protected operation from the application requesting it.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2022.pdf",
       "page": 1,
       "examRef": "midterm-2022",
       "examQuestion": "Q1(2)",
-      "note": "Marks are not printed on the question paper; the official answer key (midterm-2022-solution) gives this mark value."
+      "note": "The solution PDF p. 1 marks 'Switching from User mode to kernel mode is a non-privileged instruction' False. Adapted to distinguish a direct privilege change from a legal user-mode trap instruction. Q1 marks estimated at 0.5 per item."
     }
   },
   {
@@ -2344,7 +2346,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.2",
@@ -2380,7 +2382,7 @@
       "page": 1,
       "examRef": "midterm-2022",
       "examQuestion": "Q1(3)",
-      "note": "Marks are not printed on the question paper; the official answer key (midterm-2022-solution) gives this mark value."
+      "note": "Key: solution PDF p. 1. The Q1 mark total is not visible in the available scan; 0.5 per item is estimated."
     }
   },
   {
@@ -2388,7 +2390,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.3",
@@ -2417,14 +2419,14 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False — official key: F. Multiprocessor systems have three advantages (§1.3): increased throughput, economy of scale, and increased reliability. Increasing the number of processors increases throughput and INCREASES reliability (if functions are properly distributed, the failure of one processor only slows the system down instead of halting it) — not decreases it.",
+    "explanation": "False (official key). Multiple processors can increase throughput and, if work can be taken over after a failure, can also improve reliability through graceful degradation. Reliability depends on the system's design; the textbook does not list reduced reliability as the expected effect (§1.3.2).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2022.pdf",
       "page": 1,
       "examRef": "midterm-2022",
       "examQuestion": "Q1(4)",
-      "note": "Marks are not printed on the question paper; the official answer key (midterm-2022-solution) gives this mark value."
+      "note": "Key: solution PDF p. 1. The Q1 mark total is not visible in the available scan; 0.5 per item is estimated."
     }
   },
   {
@@ -2432,7 +2434,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch9",
     "lectureId": "lec-07",
     "sectionId": "9.1",
@@ -2447,7 +2449,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "Virtual memory allows the execution of processes that are stored completely in memory.",
+    "questionText": "With virtual memory, a process must be stored completely in physical memory before it can execute.",
     "options": [
       {
         "id": "true",
@@ -2461,14 +2463,14 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False — official key: F. Virtual memory allows the execution of processes that are NOT completely in memory: only the parts of the program needed at a given time are brought into memory, so a program can be larger than physical memory and more processes can run concurrently (§9.1 Background). The statement says the opposite ('completely in memory').",
+    "explanation": "False. Virtual memory can let a process run **without all of its pages resident** (§9.1; Chapter 9 lecture). The question on the printed paper said that virtual memory “allows” a completely resident process to run, which is literally true; the official False key was testing whether complete residency is required. The [Linux kernel's Virtual Memory Primer](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) distinguishes virtual addressing from demand paging.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2022.pdf",
       "page": 1,
       "examRef": "midterm-2022",
       "examQuestion": "Q1(5)",
-      "note": "Marks are not printed on the question paper; the official answer key (midterm-2022-solution) gives this mark value."
+      "note": "Solution PDF p. 1 marks the original permissive wording ('allows … completely in memory') False. Adapted to ask whether full residency is required. Q1 marks estimated at 0.5 per item."
     }
   },
   {
@@ -2476,7 +2478,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.1",
@@ -2511,7 +2513,7 @@
       "page": 1,
       "examRef": "midterm-2022",
       "examQuestion": "Q1(6)",
-      "note": "Marks are not printed on the question paper; the official answer key (midterm-2022-solution) gives this mark value."
+      "note": "Key: solution PDF p. 1. The Q1 mark total is not visible in the available scan; 0.5 per item is estimated."
     }
   },
   {
@@ -2519,7 +2521,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.6",
@@ -2554,7 +2556,7 @@
       "page": 1,
       "examRef": "midterm-2022",
       "examQuestion": "Q1(7)",
-      "note": "Marks are not printed on the question paper; the official answer key (midterm-2022-solution) gives this mark value. Paper text reads '...are considered one.'; completed from the answer key."
+      "note": "The question copy stops at 'are considered one'; the full wording and True key are visible on solution PDF p. 1. The Q1 mark total is not visible in the scan; 0.5 per item is estimated."
     }
   },
   {
@@ -2562,7 +2564,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.1",
@@ -2598,7 +2600,7 @@
       "page": 1,
       "examRef": "midterm-2022",
       "examQuestion": "Q1(8)",
-      "note": "Marks are not printed on the question paper; the official answer key (midterm-2022-solution) gives this mark value."
+      "note": "Key: solution PDF p. 1. The Q1 mark total is not visible in the available scan; 0.5 per item is estimated."
     }
   },
   {
@@ -2606,7 +2608,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.1",
@@ -2649,7 +2651,7 @@
       "page": 1,
       "examRef": "midterm-2022",
       "examQuestion": "Q2(1)",
-      "note": "Paper prints this as a complete-the-statement item with a blank; four options added for the MCQ format. Marks are not printed on the question paper; the official answer key (midterm-2022-solution) gives this mark value."
+      "note": "Converted from a completion item. The solution PDF (pp. 1–2) gives 3 marks for six blanks, including a device-interrupt item absent from the question copy. The bank estimates 0.5 per blank."
     }
   },
   {
@@ -2657,7 +2659,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch2",
     "lectureId": "lec-02",
     "sectionId": "2.10",
@@ -2694,14 +2696,14 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Official key: BOOTSTRAP. §2.10 System Boot: the bootstrap program (bootstrap loader) is stored in ROM or EPROM; when the computer is powered up or rebooted, it is the first code that runs. It initializes the system (registers, device controllers, memory) and then locates and loads the operating-system kernel into memory. The kernel is loaded BY the bootstrap, not stored as the EPROM bootstrap itself.",
+    "explanation": "Official key: **bootstrap program**. Initial boot code is firmware in the model in §2.10 and on Wassif slide 2.54. It runs at startup, initializes hardware, and either loads the kernel directly or loads a later boot stage that does so.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2022.pdf",
       "page": 1,
       "examRef": "midterm-2022",
       "examQuestion": "Q2(2)",
-      "note": "Paper prints this as a complete-the-statement item with a blank; four options added for the MCQ format. Marks are not printed on the question paper; the official answer key (midterm-2022-solution) gives this mark value."
+      "note": "Converted from a completion item. The solution PDF (pp. 1–2) gives 3 marks for six blanks, including a device-interrupt item absent from the question copy. The bank estimates 0.5 per blank."
     }
   },
   {
@@ -2709,7 +2711,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.3",
@@ -2722,8 +2724,8 @@
       "asymmetric-multiprocessing"
     ],
     "difficulty": "easy",
-    "marks": 0.5,
-    "questionText": "Complete the following statement: _______ and _______ multiprocessing are the two types of multiprocessor systems.",
+    "marks": 1,
+    "questionText": "What are the two types of multiprocessor systems in the course classification?",
     "options": [
       {
         "id": "a",
@@ -2745,14 +2747,14 @@
     "correctOptionIds": [
       "c"
     ],
-    "explanation": "Official key: SYMMETRIC and ASYMMETRIC. §1.3: multiprocessor systems are of two types — asymmetric multiprocessing (AMP: a boss processor controls the system and allocates work to worker processors) and symmetric multiprocessing (SMP: all processors are peers and each performs all tasks within the OS). 'Direct/indirect' describes communication, 'synchronous/asynchronous' describes I/O or message passing, and 'static/dynamic' describes binding; none of these are multiprocessor types.",
+    "explanation": "Official key: **symmetric and asymmetric**. In symmetric multiprocessing (SMP), processors are peers and each can perform OS tasks. In asymmetric multiprocessing (AMP), processors have assigned roles; a controlling processor may direct or schedule work on the others (§1.3.2).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2022.pdf",
       "page": 1,
       "examRef": "midterm-2022",
       "examQuestion": "Q2(3)",
-      "note": "Paper prints this as a complete-the-statement item with two blanks; four options added for the MCQ format. Marks are not printed on the question paper; the official answer key (midterm-2022-solution) gives this mark value."
+      "note": "Question copy Q2(3) is Q2(4) on solution PDF p. 2. The solution gives 3 marks for six blanks; 1 mark for this two-blank item is inferred from 0.5 per blank. Converted to a single MCQ."
     }
   },
   {
@@ -2760,7 +2762,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.8",
@@ -2804,7 +2806,7 @@
       "page": 1,
       "examRef": "midterm-2022",
       "examQuestion": "Q2(4)",
-      "note": "Paper prints this as a complete-the-statement item with a blank; four options added for the MCQ format. Marks are not printed on the question paper; the official answer key (midterm-2022-solution) gives this mark value."
+      "note": "Question copy Q2(4) is Q2(5) on solution PDF p. 2. The solution gives 3 marks for six blanks; this single blank is estimated at 0.5. Converted to MCQ."
     }
   },
   {
@@ -2812,7 +2814,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.1",
@@ -2830,7 +2832,7 @@
     "difficulty": "easy",
     "marks": 3,
     "questionText": "Briefly Define each of the following terms:\n\n- Operating System\n- Process\n- Caching",
-    "modelAnswer": "**Operating System**\nA program that acts as an **intermediary between a user of a computer and the computer hardware**. It executes user programs and makes solving user problems easier, makes the computer system convenient to use, and uses the computer hardware in an efficient manner. Equivalently, the OS is a **resource manager** that manages the underlying hardware (CPU, memory, I/O devices) efficiently and allocates resources among competing programs.\n\n**Process**\nA **program in execution**; it needs resources (CPU time, memory, files, I/O devices) to accomplish its task. A program is a passive entity (an executable file on disk), whereas a process is an active entity with a program counter and associated resources (§3.1.1).\n\n**Caching**\nThe process of **copying information into a faster (but usually smaller and more expensive) storage system** — for example, copying data from main memory into the local processor cache. The cache is checked first when information is needed; if it is present, it is used directly from the cache (fast); if not, the needed data are copied into the cache and used there. Caching is the principle behind the storage hierarchy, where information moves between levels (§1.8.3).",
+    "modelAnswer": "- **Operating system:** software that mediates between users or applications and computer hardware, managing resources such as CPU time, memory, and devices (§1.1).\n- **Process:** a program in execution with its own execution state and associated resources (§3.1.1).\n- **Caching:** keeping copies of information in a faster storage level so it can be retrieved faster when needed again, such as keeping main-memory data in a processor cache (§1.8.3).",
     "markingScheme": [
       {
         "criterion": "Operating System: intermediary between user and computer hardware, OR resource manager that manages the underlying hardware (and resources) efficiently",
@@ -2850,7 +2852,7 @@
       "Defining a process as 'a program stored on disk' — that is a program (passive entity); a process is a program in execution (active entity).",
       "Describing caching as permanently saving files on disk instead of copying data into a faster storage level (main memory → cache)."
     ],
-    "explanation": "Official answer key (midterm-2022-solution, Q3 = 3 Marks): Operating System = a program that acts as an intermediary between a user of a computer and the computer hardware, OR a resource manager that manages the underlying hardware in an efficient way; Process = a program in execution that needs resources to accomplish its task; Caching = process of copying information into a faster storage system, i.e. from main memory to local processor cache.",
+    "explanation": "The 2022 solution (PDF p. 3) accepts either the intermediary or resource-manager description of an operating system and awards one mark per definition.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2022.pdf",
@@ -2865,7 +2867,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.4",
@@ -2882,7 +2884,7 @@
     "difficulty": "medium",
     "marks": 4,
     "questionText": "Briefly explain the fundamental models of interprocess communication and the difference between direct and indirect communication.",
-    "modelAnswer": "## Fundamental models of interprocess communication\n\nThere are two fundamental models of IPC (§3.4):\n\n1. **Shared memory:** a region of memory that is shared by cooperating processes is established. Processes can then exchange information by reading and writing data to the shared region. It is fast (no kernel involvement for each exchange), but the processes themselves must synchronize access to the shared region.\n2. **Message passing:** communication takes place through **messages** exchanged between the cooperating processes (send / receive operations). It is useful for exchanging smaller amounts of data and is easier to use in distributed systems, where processes may be on different machines.\n\n## Direct vs indirect communication (in message passing)\n\n- **Direct communication:** each process that wants to communicate must **explicitly name the recipient or sender** of the communication (e.g. `send(P, message)` and `receive(Q, message)`). The communication link is established automatically between the pair, and the link is associated with **exactly two processes**; between each pair of processes there is exactly one link.\n- **Indirect communication:** messages are sent to and received from **mailboxes** (or ports) — e.g. `send(A, message)` and `receive(A, message)`, where A is a mailbox. A link is established between a pair of processes only if both members of the pair have a shared mailbox; a link may be associated with more than two processes, and between each pair there may be several links (one per shared mailbox).",
+    "modelAnswer": "## Two IPC models\n\n- **Shared memory:** cooperating processes establish a shared region, then exchange data by reading and writing it. They need to synchronize access; once the mapping is in place, an ordinary read or write does not need a system call.\n- **Message passing:** processes exchange discrete messages with `send` and `receive`, without needing a shared address space. This model also works across machines.\n\n```visual\nos-ipc\n```\n\n| Message passing | What is named? | How is the link established? |\n|---|---|---|\n| **Direct** | The sender names the receiving process. In the symmetric form, the receiver names the sending process as well. | An automatic link joins exactly two processes; one link per communicating pair in the textbook model. |\n| **Indirect** | Both operations name a mailbox or port. | Processes need access to the same mailbox to use its link. More than two processes can share a mailbox, and a pair can share several mailboxes. |",
     "markingScheme": [
       {
         "criterion": "Shared-memory model: shared region of memory; processes exchange information by reading/writing the shared region",
@@ -2906,7 +2908,7 @@
       "Saying direct communication uses mailboxes (that is indirect) or that in indirect communication a link always has exactly two processes.",
       "Omitting that shared-memory IPC requires the processes to establish the shared region and synchronize access to it."
     ],
-    "explanation": "Official answer key (midterm-2022-solution, Q4 = 4 Marks): 2 marks for the two models (shared memory and message passing) and 2 marks for direct vs indirect communication (explicit naming, link between exactly two processes; mailboxes, link requires shared mailbox).",
+    "explanation": "The 2022 solution (PDF p. 4) awards 2 marks for shared memory and message passing, and 2 for distinguishing direct from indirect message passing. OSC 9e §3.4.2 additionally distinguishes symmetric and asymmetric naming in direct communication.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2022.pdf",
@@ -2921,7 +2923,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch5",
     "lectureId": "lec-04",
     "sectionId": "5.7",
@@ -2937,15 +2939,15 @@
     ],
     "difficulty": "hard",
     "marks": 6,
-    "questionText": "Regarding the Readers-Writers Problem:\n\nThe following variables are shared among all processes:\n\n```c\nint readCount;\nFILE *sharedFile;\nsemaphore mutex, writeBlock;\n```\n\nThe reader and writer processes execute the C++-like pseudo-programs in the code context. Answer the four questions:\n\n1. How should the shared variable readCount, and the semaphores mutex and writeBlock be initialized so that the system would work properly?\n2. Suppose that when a writer is updating, three new readers have arrived and they are the only reader processes at that time. Show where the readers are blocked.\n3. Suppose that some readers are reading, explain what happens to a newly arrived writer.\n4. Are writers subject to starvation in this solution? Justify your answer.",
-    "modelAnswer": "**1. Initialization**\n\n`readCount = 0;` `mutex = 1;` `writeBlock = 1;`\n\n`readCount` starts at 0 because no reader is reading yet. Both semaphores start at 1 (unlocked/free): `mutex` protects the shared counter `readCount`, and `writeBlock` is the mutual-exclusion semaphore shared by writers and readers (so the first reader or a writer can acquire it).\n\n**2. Three new readers arrive while a writer is updating — where are they blocked?**\n\nThe writer is in its critical section, so it holds `writeBlock` (`writeBlock = 0`).\n\n- The **first new reader** executes `wait(mutex)` (succeeds), `readCount++` (becomes 1), then because `readCount == 1` it executes `wait(writeBlock)` at **line 5** — and **blocks there** (it holds `mutex` while blocked).\n- The **second and third new readers** execute `wait(mutex)` at **line 2** and block there, because the first reader is still holding `mutex`.\n\nThe official answer key summarises this as: the readers **will be blocked inside the reader process at line 5** (`wait(writeBlock)`). When the writer finishes, it calls `signal(writeBlock)`, waking the first reader; that reader completes its entry, calls `signal(mutex)`, and the other two readers are then able to continue and read concurrently (readCount goes 2, 3).\n\n**3. Some readers are reading — what happens to a newly arrived writer?**\n\nThe first reader had acquired `writeBlock` (when readCount went from 0 to 1), so `writeBlock = 0` while any reader is reading. The newly arrived writer calls `wait(writeBlock)` and **blocks on the `writeBlock` semaphore** until all readers finish. When the last reader leaves, it decrements `readCount` to 0 and calls `signal(writeBlock)`, which unblocks the writer so it can write.\n\n**4. Are writers subject to starvation? Justify.**\n\n**Yes.** A writer that arrives while readers are reading blocks on `writeBlock` until *all* the readers finish. Because this is the readers-priority solution, new readers that arrive while the writer is waiting can still enter (as long as `readCount > 0` they only touch `mutex`, not `writeBlock`). If an endless / infinite stream of readers keeps arriving before the last reader leaves, `writeBlock` is never signalled and the writer can wait forever — **writer starvation** is possible.",
+    "questionText": "Use the readers–writers pseudocode shown to answer the four questions.\n\n1. How should `readCount`, `mutex`, and `writeBlock` be initialized?\n2. A writer is updating the file. There are no other readers, and three readers attempt to enter before the writer releases `writeBlock`. At which line does each reader block?\n3. If readers are already reading, what happens to a newly arrived writer?\n4. Can a writer starve in this solution? Justify your answer.",
+    "modelAnswer": "**1. Initialization:** `readCount = 0`, `mutex = 1`, and `writeBlock = 1`. `mutex` protects the reader count; `writeBlock` grants access to one writer or to the reader group.\n\n**2. Blocking trace:** The writer holds `writeBlock` throughout the trace. The first reader is whichever one acquires `mutex` first, independent of arrival order.\n\n| Reader | Line where it blocks | Why |\n|---|---|---|\n| First | **5**, `wait(writeBlock)` | It acquires `mutex`, raises `readCount` from 0 to 1, then waits for the writer to release `writeBlock`. It still holds `mutex`. |\n| Other two | **2**, `wait(mutex)` | The first reader still holds `mutex`. |\n\nThe legacy key gives only line 5. It omits the two readers stopped at line 2. When the first reader eventually gets `writeBlock`, it releases `mutex` and the others can proceed.\n\n**3. Writer arriving while readers are active:** It blocks at `wait(writeBlock)` while the reader group holds the semaphore. The last reader to leave lowers `readCount` to 0 and signals `writeBlock`, permitting a waiting writer to acquire it.\n\n**4. Starvation:** Yes. As long as there is at least one active reader, new readers can join the group before it releases `writeBlock`. If `readCount` never reaches 0, the writer can wait indefinitely.",
     "markingScheme": [
       {
         "criterion": "Q1: readCount = 0, mutex = 1, writeBlock = 1 (all three correct)",
         "marks": 1
       },
       {
-        "criterion": "Q2: readers blocked at line 5 — wait(writeBlock) (first reader blocks on writeBlock while the others queue on mutex at line 2)",
+        "criterion": "Q2: first reader blocks on writeBlock at line 5 while holding mutex; the other two block on mutex at line 2",
         "marks": 1.5
       },
       {
@@ -2963,17 +2965,17 @@
       "Answering that writers cannot starve in this solution — the basic readers-writers solution gives readers priority and can starve writers.",
       "Confusing the writer's wait statement: the writer blocks at wait(writeBlock), not on mutex."
     ],
-    "explanation": "Official answer key (midterm-2022-solution, Q5 = 6 Marks): 1 mark for readCount = 0, mutex = 1, writeBlock = 1; 1.5 marks for 'blocked inside reader process line 5'; 1.5 marks for 'the newly arrived writer will be blocked on the writeBlock semaphore till all readers finish'; 2 marks for 'Yes, the writer blocks until all readers finish, so starvation can happen due to an infinite number of readers arriving before allowing the writer to unblock.'",
+    "explanation": "The scanned key (PDF pp. 5–7) gives 1 + 1.5 + 1.5 + 2 = 6 marks. Its part 2 names only line 5. The actual trace follows from `mutex` remaining held across line 5: the other readers cannot pass line 2. This is the first readers–writers solution in OSC 9e §5.7.2.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2022.pdf",
       "page": 2,
       "examRef": "midterm-2022",
       "examQuestion": "Q5",
-      "note": "Marks are not printed on the question paper; the official answer key gives 1 + 1.5 + 1.5 + 2 = 6 marks. The question paper prints only the shared-variable declarations and the four sub-questions; the reader/writer pseudo-programs are given in the answer key and are reconstructed here from the key and textbook §5.7.2."
+      "note": "Question copy p. 2 omits the programs. The scan (PDF pp. 5–7) shows reader lines 1–7 and writer line 4; the clipped remainder is completed from OSC 9e §5.7.2. Adapted part 2 to specify that all three readers attempt entry during the write. The legacy key names only line 5. The solution's mark split is retained."
     },
     "context": {
-      "code": "/* Shared variables */\nint readCount;\nFILE *sharedFile;\nsemaphore mutex, writeBlock;\n\n/* Reader Process (line numbers as in the question) */\nwhile (TRUE) {\n1   <other computing>;\n2   wait(mutex);\n3   readCount++;\n4   if (readCount == 1)\n5       wait(writeBlock);\n6   signal(mutex);\n7   read(sharedFile);            // critical section\n8   wait(mutex);\n9   readCount--;\n10  if (readCount == 0)\n11      signal(writeBlock);\n12  signal(mutex);\n}\n\n/* Writer Process */\nwhile (TRUE) {\n1   <other computing>;\n2   wait(writeBlock);\n3   write(sharedFile);           // critical section\n4   signal(writeBlock);\n}",
+      "code": "/* Shared variables */\nint readCount;\nFILE *sharedFile;\nsemaphore mutex, writeBlock;\n\n/* Reader: lines 1–7 transcribed; exit protocol completed from §5.7.2. */\nwhile (TRUE) {\n1   <other computing>;\n2   wait(mutex);\n3   readCount++;\n4   if (readCount == 1)\n5       wait(writeBlock);\n6   signal(mutex);\n7   read(sharedFile);\n    wait(mutex);\n    readCount--;\n    if (readCount == 0)\n        signal(writeBlock);\n    signal(mutex);\n}\n\n/* Writer: reconstructed around the visible signal(writeBlock). */\nwhile (TRUE) {\n    <other computing>;\n    wait(writeBlock);\n    write(sharedFile);\n    signal(writeBlock);\n}",
       "codeLanguage": "c"
     }
   },
@@ -2982,7 +2984,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch5",
     "lectureId": "lec-04",
     "sectionId": "5.4",
@@ -3011,7 +3013,7 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True. An atomic instruction is executed as one uninterruptible unit — it cannot be interrupted during its execution. Atomic instructions such as test_and_set() and compare_and_swap() are the hardware support used to implement mutual exclusion (§5.4 Synchronization Hardware; compare Midterm 2019 Second Version Q2(6), which tests the opposite wording).",
+    "explanation": "True in the course's sense. An atomic instruction takes effect as one indivisible operation: other execution contexts cannot observe a partially completed test-and-set or compare-and-swap (§5.4). The 2019 Second Version key marks the inverse wording False.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2026.pdf",
@@ -3026,7 +3028,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.3",
@@ -3055,7 +3057,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False. A parent process terminates its children using the abort() system call; exit() is the system call a process uses to terminate ITSELF (normally). §3.3.3 Process Termination: \"A parent process may terminate the execution of its children by using the abort() system call.\"",
+    "explanation": "False. [`exit()`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/exit.html) terminates the caller. A parent can address its child explicitly with a suitable API, for example POSIX [`kill()`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/kill.html), subject to permission. Some OSes also terminate descendants automatically when a parent exits (cascading termination), but that policy is not a child-targeting `exit()` operation (§3.3.2).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2026.pdf",
@@ -3070,7 +3072,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch2",
     "lectureId": "lec-02",
     "sectionId": "2.10",
@@ -3085,7 +3087,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "Kernel is the first part of operating system to load into memory during booting.",
+    "questionText": "In the course's boot model, the kernel is the first operating-system component that the bootstrap loader loads into memory.",
     "options": [
       {
         "id": "true",
@@ -3097,16 +3099,16 @@
       }
     ],
     "correctOptionIds": [
-      "false"
+      "true"
     ],
-    "explanation": "False. When a computer is powered up, the first program that runs is the bootstrap program (bootstrap loader), stored in ROM/EPROM; it initializes the system, locates the kernel, loads the kernel into memory, and then starts its execution (§2.10 System Boot). Thus the kernel is loaded BY the bootstrap loader — it is not the first part of the OS to load.",
+    "explanation": "True in the course's boot model, where the question asks for the first **part of the operating system**. Firmware or a bootloader runs earlier and loads the kernel, which then starts the OS (§2.10; Wassif slide 2.54). “The kernel is the first code to run after power-on” would be false. The distinction also appears in the [Linux/x86 boot protocol](https://docs.kernel.org/arch/x86/boot.html). No official 2026 key is available.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2026.pdf",
       "page": 1,
       "examRef": "midterm-2026",
       "examQuestion": "Q1(3)",
-      "note": "No official answer key for Midterm 2026; answer solved from the textbook and lecture notes."
+      "note": "No official 2026 key. Adapted the original 'Kernel is the first part of operating system to load into memory during booting' to make explicit that firmware and loader are separate startup software."
     }
   },
   {
@@ -3114,7 +3116,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.2",
@@ -3143,7 +3145,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False. The operating system has a separate device driver for each device controller (§1.2.3 I/O Structure); different controllers require different drivers. There is no single common device driver for all device controllers.",
+    "explanation": "False. An OS can expose a common I/O interface even though it uses drivers that understand the specific controllers or compatible controller families they support (§1.2.3). The 2019 official key marks the identical statement False.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2026.pdf",
@@ -3158,7 +3160,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch1",
     "lectureId": "lec-01",
     "sectionId": "1.4",
@@ -3172,7 +3174,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "Multiprogramming is maximizing the utilization of CPU, so the CPU always has one process to execute.",
+    "questionText": "Multiprogramming aims to maximize CPU utilization by keeping other processes available to execute when the running process blocks.",
     "options": [
       {
         "id": "true",
@@ -3186,14 +3188,14 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True. Multiprogramming increases (maximizes) CPU utilization by organizing jobs (code and data) so that the CPU always has one process/job to execute: the OS keeps several jobs in memory and, when the running job must wait (e.g. for I/O), switches to another job (§1.4 Operating-System Structure; §3.2: \"The objective of multiprogramming is to have some process running at all times, to maximize CPU utilization\").",
+    "explanation": "True as an objective (§1.4 and §3.2). Multiprogramming keeps several jobs available so that when one blocks, the CPU can run another instead of idling. The word “always” expresses the goal, not a guarantee that a ready process exists even when every job is blocked.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2026.pdf",
       "page": 1,
       "examRef": "midterm-2026",
       "examQuestion": "Q1(5)",
-      "note": "No official answer key for Midterm 2026; answer solved from the textbook and lecture notes."
+      "note": "No official 2026 key. Adapted the original 'the CPU always has one process to execute' to state the course objective rather than promise a ready process at all times."
     }
   },
   {
@@ -3245,7 +3247,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch5",
     "lectureId": "lec-04",
     "sectionId": "5.5",
@@ -3260,7 +3262,7 @@
     ],
     "difficulty": "medium",
     "marks": 0.5,
-    "questionText": "Busy waiting is more desirable to avoid context switch overhead time.",
+    "questionText": "Busy waiting is always preferable to blocking because it avoids context-switch overhead.",
     "options": [
       {
         "id": "true",
@@ -3274,14 +3276,14 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False (as a general statement). Busy waiting (spinning) wastes CPU cycles that some other process could use productively — the textbook calls it \"clearly a problem in a real multiprogramming system\" (§5.5 Mutex Locks) and semaphores with waiting queues were introduced precisely to avoid it (§5.6.2). The textbook does note one narrow advantage: a spinlock requires no context switch when a process waits on it, so spinlocks are useful on multiprocessors when locks are held for very short times. But busy waiting is not \"more desirable\" in general — it is undesirable whenever the wait may be long. (No official key; this is the textbook-faithful reading.)",
+    "explanation": "False. Spinning avoids the cost of putting the waiter to sleep and waking it again. It can be preferable when the wait is very short and the lock holder can run on another CPU. Longer waits waste CPU time, so blocking is usually preferable (§5.5 and §5.6.2; see also [Linux locking documentation](https://docs.kernel.org/locking/locktypes.html) for sleeping versus spinning locks). The original paper did not say whether it meant only the short-wait case; there is no official key.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2026.pdf",
       "page": 1,
       "examRef": "midterm-2026",
       "examQuestion": "Q1(7)",
-      "note": "No official answer key for Midterm 2026; answer solved from the textbook and lecture notes. Judgment call: the textbook notes spinlocks avoid context-switch overhead for short waits, but treats busy waiting overall as a drawback; marked False as a general claim."
+      "note": "No official 2026 key. The original says 'Busy waiting is more desirable to avoid context switch overhead time.' Adapted to test the unconditional claim; spinning can be preferable for short waits."
     }
   },
   {
@@ -3289,7 +3291,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.2",
@@ -3303,7 +3305,7 @@
     ],
     "difficulty": "easy",
     "marks": 0.5,
-    "questionText": "In Context switch time, the CPU doesn't execute any process.",
+    "questionText": "During a process context switch, the switching CPU spends the interval saving and restoring process state rather than advancing either process's workload.",
     "options": [
       {
         "id": "true",
@@ -3317,14 +3319,14 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "True. Context-switch time is overhead: while the kernel saves the context (PCB) of the currently running process and loads the saved context of the next process, the system does no useful work — the CPU does not execute a user process (§3.2.3 Context Switch: \"Context-switch time is overhead; the system does no useful work while switching\").",
+    "explanation": "True in the course's accounting: on the switching CPU, neither workload makes progress while kernel code saves the old context and restores the next one (§3.2.3). The CPU is executing switch code during that interval, not sitting idle.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2026.pdf",
       "page": 1,
       "examRef": "midterm-2026",
       "examQuestion": "Q1(8)",
-      "note": "No official answer key for Midterm 2026; answer solved from the textbook and lecture notes. Student transcription flags uncertain wording; the variant recorded on the paper is \"Context switch overhead is the time when the CPU does not execute any process.\" Both wordings are True."
+      "note": "No official 2026 key. The question copy gives two uncertain variants saying the CPU does not execute any process during the switch; wording adapted to distinguish workload progress from executing kernel switch code."
     }
   },
   {
@@ -3375,7 +3377,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch6",
     "lectureId": "lec-05",
     "sectionId": "6.2",
@@ -3403,7 +3405,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "False. The amount of time to execute a particular process (from submission to completion) is its TURNAROUND time. THROUGHPUT is the number of processes that complete their execution per time unit (§6.2 Scheduling Criteria).",
+    "explanation": "False. **Throughput** counts how many processes complete per unit time. **Turnaround time** is elapsed time from submission to completion for one process; its CPU burst is just the time spent executing, excluding time spent waiting (§6.2).",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2026.pdf",
@@ -3418,7 +3420,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch3",
     "lectureId": "lec-03",
     "sectionId": "3.1",
@@ -3434,7 +3436,7 @@
     "difficulty": "medium",
     "marks": 5,
     "questionText": "Write the different states of a process and what triggers the state of each state.",
-    "modelAnswer": "## The five states of a process\n\n1. **New** — the process is being created.\n2. **Ready** — the process is waiting to be assigned to a processor (it is in main memory and ready to execute).\n3. **Running** — instructions are being executed; the process holds the CPU.\n4. **Waiting** — the process is waiting for some event to occur (such as an I/O completion or the receipt of a signal).\n5. **Terminated** — the process has finished execution.\n\n```\n                  admitted                 scheduler dispatch\n       NEW  ───────────────────►  READY  ─────────────────────────►  RUNNING  ── exit ──►  TERMINATED\n                                 ▲   │                              │\n                                 │   └────── interrupt ─────────────┘  (preemption)\n                                 │\n                                 └────── I/O or event completion ──── WAITING\n                                                                        ▲\n                                                        I/O request or  │\n                                                        wait for event ─┘  (from RUNNING)\n```\n\n## What triggers each state transition\n\n| Transition | Trigger |\n|---|---|\n| New → Ready | The process is **admitted** by the long-term scheduler (created and placed in the ready queue). |\n| Ready → Running | **Scheduler dispatch**: the short-term (CPU) scheduler selects the process and allocates the CPU to it. |\n| Running → Waiting | The process makes an **I/O request** or waits for some event (e.g. an I/O completion or a signal). |\n| Waiting → Ready | The **I/O or event completes**. |\n| Running → Ready | An **interrupt / preemption** occurs (the time slice expires or a higher-priority process becomes ready). |\n| Running → Terminated | The process **exits** (finishes execution normally or is killed/aborted). |",
+    "modelAnswer": "| State | Meaning and trigger |\n|---|---|\n| **New** | The process is being created. |\n| **Ready** | It can run but is waiting for a CPU. It gets here when admitted from New, after its blocking event completes, or when preempted while Running. |\n| **Running** | It is executing instructions on a CPU after being dispatched from Ready. |\n| **Waiting** | It cannot continue until an event occurs. It gets here when it issues a blocking I/O request or otherwise blocks for an event. |\n| **Terminated** | Its execution is over after it exits or is terminated. |\n\n```visual\nos-process-states\n```",
     "markingScheme": [
       {
         "criterion": "Lists all five states: new, ready, running, waiting, terminated (with a correct description of each)",
@@ -3462,7 +3464,7 @@
       "Omitting a state (commonly 'new' or 'terminated') or inventing a 'suspended' state as one of the five standard states.",
       "Forgetting the Running → Ready preemption transition caused by an interrupt (e.g. time-slice expiry)."
     ],
-    "explanation": "No official key (Midterm 2026). The five states, the diagram and the transition labels follow §3.1.2 Process State (Figure 3.2), §3.2.1 Scheduling Queues (Figure 3.4), and the Chapter 3 lecture slides. The question is worth 5 marks (1 mark per state/trigger group).",
+    "explanation": "Use the five-state model in OSC 9e §3.1.2 (Figure 3.2) and the Chapter 3 lecture. The question is worth 5 marks; the distribution across the model's states and transitions is a proposed rubric because no official 2026 key is available.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2026.pdf",
@@ -3477,7 +3479,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch5",
     "lectureId": "lec-04",
     "sectionId": "5.3",
@@ -3495,7 +3497,7 @@
     "difficulty": "hard",
     "marks": 6,
     "questionText": "How does Peterson's solution solve the critical section problem? Explain how it preserves the three requirements must any solution to the critical-section problem satisfy? What is its restriction?",
-    "modelAnswer": "## Peterson's solution — how it works\n\nPeterson's solution is a software solution to the critical-section problem for **two processes** P0 and P1 that share two variables:\n\n```c\nint turn;           /* whose turn is it to enter */\nboolean flag[2];    /* flag[i] = true means Pi wants to enter */\n```\n\n```c\ndo {\n    flag[i] = true;          /* announce desire to enter */\n    turn = j;                /* give priority to the other process */\n    while (flag[j] && turn == j);   /* wait while Pj wants in AND it is Pj's turn */\n        ;\n    /* critical section */\n\n    flag[i] = false;         /* exit: no longer interested */\n    /* remainder section */\n} while (true);\n```\n\n**How it works:** process Pi sets `flag[i] = true` to indicate that it wants to enter its critical section, then sets `turn = j` (yielding priority to the other process j). It then waits in the while loop only if the other process also wants to enter (`flag[j] == true`) AND it is the other process's turn (`turn == j`). When Pj is not interested, or when `turn == i`, Pi enters its critical section. On leaving the critical section, Pi sets `flag[i] = false`.\n\n## Preserving the three requirements\n\n1. **Mutual exclusion.** If Pi is executing in its critical section, then `flag[i] == true` and either `flag[j] == false` or `turn == i`. Pj could enter its critical section only if `flag[i] == false` or `turn == j` — both are impossible while Pi is in its critical section (the writable `turn` variable can hold only one value at a time). Hence at most one process can be in its critical section.\n2. **Progress.** If no process is in its critical section and both want to enter, the value of `turn` decides which one exits the while loop immediately (the one with `turn` pointing to it enters; the other waits only while the first is in its critical section). A process that is not interested (`flag == false`) cannot block a process that wants to enter, and the process that is selected cannot be postponed indefinitely by a process outside its remainder section. Hence the selection of the next process cannot be postponed indefinitely (no deadlock).\n3. **Bounded waiting.** Once Pi sets `flag[i] = true`, the other process Pj can enter its critical section at most once before Pi is allowed to enter. When Pj has finished, it sets `flag[j] = false`; if Pj immediately tries to enter again, it sets `turn = i`, which prevents it from entering while Pi is waiting. Therefore a bound exists on how many times other processes may enter after Pi makes its request.\n\n## Restriction\n\nPeterson's solution is **restricted to two processes** (P0 and P1) — it does not directly work for n processes. It also relies on **busy waiting** (the while loop) and assumes a **sequentially consistent** memory model (loads and stores are not reordered by the hardware/compiler).",
+    "modelAnswer": "Peterson's algorithm uses shared `flag[0] = flag[1] = false` initially and a shared `turn` that breaks ties. Each process `i` uses `j = 1 − i` to refer to the other process.\n\n```text\nrepeat:\n    flag[i] = true\n    turn = j\n    while flag[j] and turn == j:\n        spin\n    execute critical section\n    flag[i] = false\n    execute remainder section\n```\n\nSetting `flag[i]` announces intent to enter. Writing `turn = j` lets the other process go first if it is also requesting entry.\n\n1. **Mutual exclusion:** Suppose the two critical sections overlapped. Consider the two `turn` writes belonging to those entries. The later writer has already set its own flag and has written `turn` in favor of the earlier writer. The earlier writer's flag stays set through the supposed overlap. The later writer therefore cannot pass its loop before the earlier writer leaves, a contradiction.\n2. **Progress:** A process in its remainder section has a clear flag and cannot stop the other from entering. If both contend, the last write to `turn` leaves one process favored, so one can proceed. This assumes the processes continue taking steps.\n3. **Bounded waiting:** Once `i` is waiting in the entry loop, at most one entry by `j` can precede it. On leaving, `j` clears its flag. If `j` tries again before `i` enters, it must write `turn = i`; it cannot pass its own wait while `i` is still requesting entry.\n\n**Restriction:** This algorithm is for **two processes**. It spins and the proof assumes atomic, sequentially consistent shared reads and writes. Ordinary unsynchronized variables in C or C++ do not implement these assumptions.",
     "markingScheme": [
       {
         "criterion": "Correct Peterson's solution code for two processes (shared flag[] and turn; entry protocol and exit protocol + while condition)",
@@ -3506,7 +3508,7 @@
         "marks": 1
       },
       {
-        "criterion": "Mutual exclusion argued (cannot both enter: flag[i] true and turn cannot simultaneously give both priority / other's flag must be false or turn not other's)",
+        "criterion": "Mutual exclusion argued: of two overlapping attempts, the later turn write favors the earlier writer, whose flag stays set through its critical section",
         "marks": 1
       },
       {
@@ -3514,11 +3516,11 @@
         "marks": 1
       },
       {
-        "criterion": "Bounded waiting argued (other process can enter at most once after Pi sets flag[i] = true)",
+        "criterion": "Bounded waiting argued: once Pi waits in the entry loop, Pj can enter at most once and must yield to Pi when retrying",
         "marks": 1
       },
       {
-        "criterion": "Restriction: only two processes (and busy waiting in the while loop)",
+        "criterion": "Restriction: this version handles two processes; its correctness assumes atomic, sequentially consistent shared accesses",
         "marks": 1
       }
     ],
@@ -3528,7 +3530,7 @@
       "Stating the restriction as 'only works on two processors' — the restriction is that it is a two-PROCESS solution.",
       "Claiming Peterson's solution never busy-waits — it does spin in the entry while loop."
     ],
-    "explanation": "No official key (Midterm 2026). Model answer follows §5.3 Peterson's Solution (Algorithm 5.2 and the three-requirement proofs, plus the two-process restriction and busy-waiting note). Midterm 2019 Second Version Q5 asked the same topic in different words.",
+    "explanation": "No official 2026 key is available. The protocol and proof follow OSC 9e §5.3 (Figure 5.2) and the Chapter 5 lecture. The Peterson prompt printed before the 2019 Second Version heading is not that exam's Q5; its numbered Q5 asks for process states.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2026.pdf",
@@ -3543,7 +3545,7 @@
     "subjectId": "os",
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:22:51.462Z",
     "chapterId": "ch6",
     "lectureId": "lec-05",
     "sectionId": "6.3",
@@ -3561,7 +3563,7 @@
     "difficulty": "medium",
     "marks": 4,
     "questionText": "Assume the following set of processes in the ready queue with their arrival and burst time:\n\n| Process | Arrival time | Burst time |\n|---|---|---|\n| P1 | 0 | 8 |\n| P2 | 2 | 2 |\n| P3 | 3 | 5 |\n| P4 | 5 | 1 |\n\nCalculate the average turnaround time and the average waiting time for SRTF scheduling algorithm.",
-    "modelAnswer": "## SRTF (Shortest Remaining Time First) schedule\n\nSRTF is preemptive SJF: whenever a new process arrives, compare its burst time with the remaining time of the currently running process, and run whichever has the shorter remaining time.\n\n### Step-by-step decisions\n\n| Interval | Running process | Reason |\n|---|---|---|\n| [0, 2) | P1 | Only P1 has arrived (remaining 8). |\n| [2, 4) | P2 | P2 arrives at t = 2 with burst 2 < P1's remaining 6 → P2 preempts P1. At t = 3 P3 arrives with burst 5, but P2 has remaining 1 < 5, so P2 continues. P2 completes at t = 4. |\n| [4, 5) | P3 | P2 finishes at t = 4. Ready: P1 (remaining 6, arrived 0) and P3 (remaining 5, arrived 3) → P3 has the shorter remaining time. |\n| [5, 6) | P4 | P4 arrives at t = 5 with burst 1 < P3's remaining 4 → P4 preempts P3 and completes at t = 6. |\n| [6, 10) | P3 | P4 finishes at t = 6. Ready: P1 (remaining 6) and P3 (remaining 4) → P3 resumes for 4 units and completes at t = 10. |\n| [10, 16) | P1 | P3 finishes at t = 10. Only P1 is left (remaining 6) → P1 runs to t = 16 and completes. |\n\n### Gantt chart\n\n```\n0        2    4   5   6         10                  16\n|   P1   | P2 | P3| P4|    P3   |         P1        |\n```\n\n### Per-process results\n\n| Process | Arrival time | Burst time | Completion time | Turnaround time = Completion − Arrival | Waiting time = Turnaround − Burst |\n|---|---|---|---|---|---|\n| P1 | 0 | 8 | 16 | 16 − 0 = 16 | 16 − 8 = 8 |\n| P2 | 2 | 2 | 4 | 4 − 2 = 2 | 2 − 2 = 0 |\n| P3 | 3 | 5 | 10 | 10 − 3 = 7 | 7 − 5 = 2 |\n| P4 | 5 | 1 | 6 | 6 − 5 = 1 | 1 − 1 = 0 |\n\n**Waiting-time cross-check (time spent in the ready queue):**\n- P1 runs 0–2, is preempted, waits 2–10 = **8** units, then runs 10–16.\n- P2 arrives at 2 and runs immediately 2–4 → **0**.\n- P3 arrives at 3, waits 3–4 (1), runs 4–5 (1), waits 5–6 (1), runs 6–10 → **2**.\n- P4 arrives at 5 and runs immediately 5–6 → **0**.\n\n### Averages\n\n- **Average turnaround time** = (16 + 2 + 7 + 1) / 4 = **26 / 4 = 6.5**\n- **Average waiting time** = (8 + 0 + 2 + 0) / 4 = **10 / 4 = 2.5**",
+    "modelAnswer": "SRTF runs the available process with the smallest remaining CPU burst. At time 2, P2's burst of 2 preempts P1 with 6 left. P3 arrives at time 3 but P2 has only 1 left, so its arrival does not cause preemption. When P2 completes at 4, P3 has less remaining time than P1 (5 vs. 6). At 5, P4 preempts P3 (1 vs. 4). P3 resumes when P4 finishes, and P1 finishes last.\n\n```gantt\ntitle: Shortest remaining time first\nP1:0-2\nP2:2-4\nP3:4-5\nP4:5-6\nP3:6-10\nP1:10-16\n```\n\n| Process | Arrival | Burst | Completion | Turnaround = Completion − Arrival | Waiting = Turnaround − Burst |\n|---|---:|---:|---:|---:|---:|\n| P1 | 0 | 8 | 16 | 16 | 8 |\n| P2 | 2 | 2 | 4 | 2 | 0 |\n| P3 | 3 | 5 | 10 | 7 | 2 |\n| P4 | 5 | 1 | 6 | 1 | 0 |\n\n**Average turnaround:** (16 + 2 + 7 + 1) / 4 = **6.5 time units**.  \n**Average waiting:** (8 + 0 + 2 + 0) / 4 = **2.5 time units**.",
     "markingScheme": [
       {
         "criterion": "Correct SRTF Gantt chart / timeline with the right preemptions: P2 preempts P1 at t = 2; P3 runs at t = 4; P4 preempts P3 at t = 5; P3 resumes at t = 6; P1 finishes 10–16",
@@ -3579,10 +3581,10 @@
     "commonMistakes": [
       "Not preempting P1 when P2 arrives at t = 2 — that gives non-preemptive SJF, which is not SRTF.",
       "Choosing P1 instead of P3 at t = 4 (P1 has remaining 6, P3 has 5), or failing to preempt P3 when P4 (burst 1) arrives at t = 5.",
-      "Using the wrong formulas: waiting time = completion − burst or turnaround = completion − arrival are different formulas — turnaround = completion − arrival and waiting = turnaround − burst (= completion − arrival − burst).",
+      "Computing waiting as completion minus burst; the time before arrival must also be subtracted (waiting = completion − arrival − burst).",
       "Dividing by the wrong number of processes or omitting the zero waiting times of P2 and P4 from the average."
     ],
-    "explanation": "No official key (Midterm 2026). The table was read from the image printed in the paper: P1 arrival 0 burst 8; P2 arrival 2 burst 2; P3 arrival 3 burst 5; P4 arrival 5 burst 1. SRTF follows §6.3.3 Shortest-Job-First Scheduling (preemptive SJF / shortest-remaining-time-first): Gantt [0–2] P1, [2–4] P2, [4–5] P3, [5–6] P4, [6–10] P3, [10–16] P1 → completions P1 = 16, P2 = 4, P3 = 10, P4 = 6; turnaround 16, 2, 7, 1 (average 6.5); waiting 8, 0, 2, 0 (average 2.5). Arithmetic double-checked.\n\n```gantt\ntitle: Midterm 2026 Q4 — SRTF timeline (avg turnaround 6.5, waiting 2.5)\nP1:0-2\nP2:2-4\nP3:4-5\nP4:5-6\nP3:6-10\nP1:10-16\n```\n",
+    "explanation": "Solved from the table in the question image using preemptive SJF (§6.3.2 and the Chapter 6 lecture). With no context-switch time specified, the 16 scheduled units equal the sum of the four bursts. P1 waits 2–10 and P3 waits 3–4 and 5–6; P2 and P4 run immediately on arrival.",
     "source": {
       "type": "historical_exam",
       "filename": "Midterm 2026.pdf",

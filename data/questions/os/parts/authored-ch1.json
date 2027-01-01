@@ -18,16 +18,16 @@
     "difficulty": "medium",
     "marks": 6,
     "questionText": "Describe the storage hierarchy. State the criteria used to organize storage systems into a hierarchy, the trends of speed, cost and capacity along it, and where the volatility boundary lies. Then explain what caching is, how it works, why main memory can be viewed as a cache for secondary storage, and what cache management and cache coherency involve.",
-    "explanation": "## Storage hierarchy\n\nStorage systems are organized in a hierarchy according to **speed**, **cost**, **size** and **volatility** (book §1.2.2, Figure 1.4; slide 17). From the top (fastest, most expensive per bit, smallest capacity) to the bottom (slowest, cheapest per bit, largest capacity):\n\n```\n                faster - more expensive per bit - smaller capacity\n    registers\n      cache\n    main memory\n    solid-state disk   <-- boundary: above are VOLATILE, from here down are NONVOLATILE\n    magnetic disk\n    optical disk\n    magnetic tape\n                slower - cheaper per bit - larger capacity\n```\n\n- **Moving upward:** access speed increases (access time decreases), cost per bit increases, capacity decreases.\n- **Moving downward:** cost per bit generally decreases and access time generally increases, while capacity grows.\n- Typical levels (Figure 1.11): registers (< 1 KB, 0.25–0.5 ns, managed by the compiler), cache (< 16 MB, 0.5–25 ns, managed by hardware), main memory (< 64 GB, 80–250 ns), solid-state disk (< 1 TB, 25,000–50,000 ns), magnetic disk (< 10 TB, about 5,000,000 ns). The top four levels may be built from semiconductor memory.\n- **Volatility:** registers, cache and main memory are **volatile** (they lose their contents when power is removed); the **solid-state disk and every level below it are nonvolatile**. Data must be written to nonvolatile storage for safekeeping.\n\n## Caching\n\n**Caching** is copying information into a faster storage system on a temporary basis. When a piece of information is needed, the system checks the faster storage (the cache) first:\n\n- **Hit:** the information is in the cache and is used directly from it (fast).\n- **Miss:** the information is copied from the slower source into the cache, assuming it will be used again soon, and then used from the cache.\n\nA cache is always **smaller** than the storage being cached. Caching is performed at many levels of a computer (in hardware, the operating system and software). **Main memory can be viewed as a cache for secondary storage**, because data on disk must be copied into main memory before it can be used, and only main memory is directly accessible by the CPU.\n\n## Cache management and cache coherency\n\nBecause caches have limited size, **cache management** is an important design problem: the careful selection of the **cache size** and the **replacement policy** can greatly increase performance.\n\nIn a hierarchy the same datum (for example, integer A) can exist in several places at once: on the magnetic disk, in main memory, in the cache and in an internal register. After an increment in the register, the copies differ until the new value is written back. In a **multitasking** system the OS must ensure that every process obtains the most recently updated value. In a **multiprocessor** system, copies of A may exist in several CPU caches, so an update in one cache must be reflected in all other caches that hold A — this is **cache coherency**, which is usually handled in hardware below the operating-system level. In a distributed system, replicated copies of a file make the coherence problem even more complex.\n\n```visual\nos-storage-hierarchy\n```\n",
+    "explanation": "The hierarchy trades capacity for speed: the upper tiers respond faster but cost more per bit and hold less. In the lecture’s hierarchy, the SSD is the first nonvolatile tier; magnetic disk, optical disk, and tape are also nonvolatile. If a program rereads a file block already kept in RAM, it gets a **cache hit** and avoids a storage read. If the block has been evicted, the OS has to fetch it again. Cache coherency is about a different problem: what happens when two cores have copies of the same location and one core writes to it? (Lecture 01, PDF pp. 17–19 and 41–42; book §§1.2.2, 1.8.3.)",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
-      "section": "§1.8"
+      "section": "§§1.2.2, 1.8.3; Figures 1.4, 1.11–1.12"
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
-    "modelAnswer": "## Storage hierarchy\n\nStorage systems are organized in a hierarchy according to **speed**, **cost**, **size** and **volatility** (book §1.2.2, Figure 1.4; slide 17). From the top (fastest, most expensive per bit, smallest capacity) to the bottom (slowest, cheapest per bit, largest capacity):\n\n```\n                faster - more expensive per bit - smaller capacity\n    registers\n      cache\n    main memory\n    solid-state disk   <-- boundary: above are VOLATILE, from here down are NONVOLATILE\n    magnetic disk\n    optical disk\n    magnetic tape\n                slower - cheaper per bit - larger capacity\n```\n\n- **Moving upward:** access speed increases (access time decreases), cost per bit increases, capacity decreases.\n- **Moving downward:** cost per bit generally decreases and access time generally increases, while capacity grows.\n- Typical levels (Figure 1.11): registers (< 1 KB, 0.25–0.5 ns, managed by the compiler), cache (< 16 MB, 0.5–25 ns, managed by hardware), main memory (< 64 GB, 80–250 ns), solid-state disk (< 1 TB, 25,000–50,000 ns), magnetic disk (< 10 TB, about 5,000,000 ns). The top four levels may be built from semiconductor memory.\n- **Volatility:** registers, cache and main memory are **volatile** (they lose their contents when power is removed); the **solid-state disk and every level below it are nonvolatile**. Data must be written to nonvolatile storage for safekeeping.\n\n## Caching\n\n**Caching** is copying information into a faster storage system on a temporary basis. When a piece of information is needed, the system checks the faster storage (the cache) first:\n\n- **Hit:** the information is in the cache and is used directly from it (fast).\n- **Miss:** the information is copied from the slower source into the cache, assuming it will be used again soon, and then used from the cache.\n\nA cache is always **smaller** than the storage being cached. Caching is performed at many levels of a computer (in hardware, the operating system and software). **Main memory can be viewed as a cache for secondary storage**, because data on disk must be copied into main memory before it can be used, and only main memory is directly accessible by the CPU.\n\n## Cache management and cache coherency\n\nBecause caches have limited size, **cache management** is an important design problem: the careful selection of the **cache size** and the **replacement policy** can greatly increase performance.\n\nIn a hierarchy the same datum (for example, integer A) can exist in several places at once: on the magnetic disk, in main memory, in the cache and in an internal register. After an increment in the register, the copies differ until the new value is written back. In a **multitasking** system the OS must ensure that every process obtains the most recently updated value. In a **multiprocessor** system, copies of A may exist in several CPU caches, so an update in one cache must be reflected in all other caches that hold A — this is **cache coherency**, which is usually handled in hardware below the operating-system level. In a distributed system, replicated copies of a file make the coherence problem even more complex.",
+    "updatedAt": "2027-01-01T10:30:48.606Z",
+    "modelAnswer": "## Storage hierarchy\n\nThe textbook orders storage by **speed, cost per bit, capacity, and volatility**. From fast to slow: **registers → cache → main memory → solid-state disk → magnetic disk → optical disk → magnetic tape**. The upper tiers generally have shorter access times, cost more per bit, and have smaller capacities. Registers, cache, and main memory are **volatile** in this hierarchy: they lose their contents when power is removed. The SSD and the tiers below it are **nonvolatile**.\n\n## Caching and cache management\n\nA cache keeps temporary copies in faster storage. On a **hit**, the cached copy serves the request. On a **miss**, the system fetches the item from the slower tier and typically caches a copy for future requests. Main memory can act as a cache for secondary storage: the first read of a file block may bring it into RAM, and a later read can use the RAM copy. A cache has limited space, so its size and **replacement policy** matter. For example, if a full cache uses least-recently-used replacement, it evicts the item that has gone longest without an access.\n\n## Cache coherency\n\nSuppose cores 0 and 1 both have a cached copy of a shared location `A`. If core 0 writes a new value, a coherence protocol can invalidate core 1's old copy. Core 1 then has to obtain a valid copy the next time it reads `A`. CPU-cache coherence is usually managed in hardware. It does not, by itself, make a compound operation such as `A++` atomic or keep a copy on disk up to date.\n\n```visual\nos-storage-hierarchy\n```",
     "markingScheme": [
       {
         "criterion": "Lists the hierarchy levels in the correct order (registers → cache → main memory → solid-state disk → magnetic disk → optical disk → magnetic tape)",
@@ -79,7 +79,7 @@
     "difficulty": "medium",
     "marks": 6,
     "questionText": "Differentiate between multiprogramming and time sharing (multitasking). Explain how each makes better use of the computer, and describe the roles of the job pool, job scheduling, CPU scheduling, swapping and virtual memory. Why does time sharing require an interactive computer system with a short response time?",
-    "explanation": "## Multiprogramming\n\nA single program cannot keep the CPU and I/O devices busy at all times. **Multiprogramming** increases CPU utilization by organizing jobs (code and data) so that the CPU always has one job to execute:\n\n- The OS keeps **several jobs in memory simultaneously** (Figure 1.9).\n- Since main memory is usually too small for all jobs, the remaining jobs are kept on disk in the **job pool** — all processes residing on disk awaiting allocation of main memory.\n- **Job scheduling** selects jobs from the job pool and loads them into memory.\n- When the running job must wait (for example, for an I/O operation), the OS switches to and executes another job instead of leaving the CPU idle. As long as at least one job needs to execute, the CPU is never idle.\n\nMultiprogramming therefore improves **resource utilization**, but it provides **no user interaction** with the computer system.\n\n## Time sharing (multitasking)\n\n**Time sharing (multitasking)** is a **logical extension of multiprogramming**. The CPU executes multiple jobs by switching among them, but the switches occur so frequently that users can **interact with each program while it is running**, creating **interactive computing**.\n\n- It requires an **interactive computer system**: the user gives instructions directly to the OS or to a program (keyboard, mouse, touch screen) and waits for immediate results. Therefore the **response time must be short — typically less than one second**.\n- Many users share the computer simultaneously; each action or command is short, so each user gets the impression that the whole computer is dedicated to them even though it is shared.\n- Each user has at least one separate program in memory; a program loaded into memory and executing is a **process**.\n\n## Mechanisms that support time sharing\n\n- **CPU scheduling:** if several processes are ready to run at the same time, the OS decides which job runs first. The CPU switches rapidly so that it does not sit idle while a process waits for slow interactive input or I/O.\n- **Swapping:** if processes do not fit in memory, they are swapped in and out of main memory to disk.\n- **Virtual memory:** allows the execution of a process that is not completely in memory, so users can run programs larger than physical memory and logical memory is separated from physical memory.\n\n## Comparison\n\n| Aspect | Multiprogramming | Time sharing (multitasking) |\n|---|---|---|\n| Main goal | Maximize CPU utilization | Provide interactive computing and short response time |\n| User interaction | None | Direct interaction with each running program |\n| Switch trigger | Current job waits (e.g., for I/O) | Frequent CPU-scheduling switches (e.g., timer / I/O) |\n| Requires | Several jobs in memory; job scheduling | Interactive system; CPU scheduling, swapping/virtual memory |\n| Response time | Not a design goal | Typically less than 1 second |",
+    "explanation": "If job A blocks on a disk read, running job B instead keeps the CPU busy: that illustrates **multiprogramming**. If A keeps computing and a timer lets the scheduler give B a turn anyway, B can respond quickly to its user: that illustrates **time sharing**. Job scheduling decides what enters memory; CPU scheduling decides which ready process runs. See book §1.4 and Lecture 01, PDF pp. 30–32.",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -87,8 +87,8 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
-    "modelAnswer": "## Multiprogramming\n\nA single program cannot keep the CPU and I/O devices busy at all times. **Multiprogramming** increases CPU utilization by organizing jobs (code and data) so that the CPU always has one job to execute:\n\n- The OS keeps **several jobs in memory simultaneously** (Figure 1.9).\n- Since main memory is usually too small for all jobs, the remaining jobs are kept on disk in the **job pool** — all processes residing on disk awaiting allocation of main memory.\n- **Job scheduling** selects jobs from the job pool and loads them into memory.\n- When the running job must wait (for example, for an I/O operation), the OS switches to and executes another job instead of leaving the CPU idle. As long as at least one job needs to execute, the CPU is never idle.\n\nMultiprogramming therefore improves **resource utilization**, but it provides **no user interaction** with the computer system.\n\n## Time sharing (multitasking)\n\n**Time sharing (multitasking)** is a **logical extension of multiprogramming**. The CPU executes multiple jobs by switching among them, but the switches occur so frequently that users can **interact with each program while it is running**, creating **interactive computing**.\n\n- It requires an **interactive computer system**: the user gives instructions directly to the OS or to a program (keyboard, mouse, touch screen) and waits for immediate results. Therefore the **response time must be short — typically less than one second**.\n- Many users share the computer simultaneously; each action or command is short, so each user gets the impression that the whole computer is dedicated to them even though it is shared.\n- Each user has at least one separate program in memory; a program loaded into memory and executing is a **process**.\n\n## Mechanisms that support time sharing\n\n- **CPU scheduling:** if several processes are ready to run at the same time, the OS decides which job runs first. The CPU switches rapidly so that it does not sit idle while a process waits for slow interactive input or I/O.\n- **Swapping:** if processes do not fit in memory, they are swapped in and out of main memory to disk.\n- **Virtual memory:** allows the execution of a process that is not completely in memory, so users can run programs larger than physical memory and logical memory is separated from physical memory.\n\n## Comparison\n\n| Aspect | Multiprogramming | Time sharing (multitasking) |\n|---|---|---|\n| Main goal | Maximize CPU utilization | Provide interactive computing and short response time |\n| User interaction | None | Direct interaction with each running program |\n| Switch trigger | Current job waits (e.g., for I/O) | Frequent CPU-scheduling switches (e.g., timer / I/O) |\n| Requires | Several jobs in memory; job scheduling | Interactive system; CPU scheduling, swapping/virtual memory |\n| Response time | Not a design goal | Typically less than 1 second |",
+    "updatedAt": "2027-01-01T10:30:48.606Z",
+    "modelAnswer": "| | Multiprogramming | Time sharing (multitasking) |\n|---|---|---|\n| Main goal | Keep the CPU busy by keeping several jobs in memory. | Extend multiprogramming to give users fast interactive responses. |\n| When the CPU switches | A typical case is when the running job blocks for I/O and another job is ready. | The OS switches frequently, for example when a time slice expires or a process blocks. |\n| User interaction | The batch model described in §1.4 does not provide interaction while a job runs. | Users issue commands while programs are running and expect a quick response (typically under a second in the textbook’s example). |\n\n- **Job pool and job scheduling:** the job pool holds jobs on disk awaiting admission to memory. The job scheduler selects which to admit.\n- **CPU scheduling:** selects which ready process gets the CPU. Frequent turns let a short interactive request run without waiting for a long computation to finish.\n- **Swapping:** the OS can move a process out of main memory to backing storage and later bring it back so it can resume.\n- **Virtual memory:** a process can execute even when only part of its address space is resident in physical memory.",
     "markingScheme": [
       {
         "criterion": "Defines multiprogramming: several jobs kept in memory, CPU switched to another job when one waits, goal of high CPU utilization",
@@ -107,12 +107,12 @@
         "marks": 1
       },
       {
-        "criterion": "Gives a correct comparison (goal, interaction, switch trigger) and notes multiprogramming alone provides no user interaction",
+        "criterion": "Compares goals, interaction, and switch triggers; distinguishes batch multiprogramming from interactive time sharing",
         "marks": 1
       }
     ],
     "commonMistakes": [
-      "Saying multiprogramming lets users interact with their programs (that is time sharing).",
+      "Treating the improved CPU utilization of batch multiprogramming as a guarantee of interactive response.",
       "Confusing job scheduling (choosing jobs from the job pool to load into memory) with CPU scheduling (choosing among ready processes for the CPU).",
       "Claiming the primary goal of time sharing is maximizing CPU utilization rather than providing interaction and short response time.",
       "Saying swapping moves processes between the cache and main memory (it moves them between main memory and disk).",
@@ -141,7 +141,7 @@
     "difficulty": "medium",
     "marks": 7,
     "questionText": "Explain how a modern operating system protects itself and user programs. Your answer should cover: interrupts versus traps/exceptions; dual-mode operation and the mode bit; privileged instructions and what happens when a user program attempts one; the user-to-kernel transition during a system call; and the purpose and implementation of the timer.",
-    "explanation": "## Interrupt-driven operation: interrupts and traps\n\nA modern OS is **interrupt driven**. If no process needs the CPU, no I/O device needs service and no user needs a response, the OS sits quietly waiting for an event. Events are signalled by an **interrupt** or a **trap**:\n\n- A **hardware interrupt** is generated by a device (e.g., a device controller signals that an I/O operation has finished).\n- A **trap** (or **exception**) is a **software-generated interrupt** caused either by an error (e.g., division by zero, invalid memory access) or by a specific request from a user program that an OS service be performed (a system call).\n\n## Dual-mode operation\n\nTo protect the OS and other system components, the hardware provides at least two modes of operation: **user mode** and **kernel mode** (also called supervisor, system or privileged mode). A hardware **mode bit** indicates the current mode:\n\n- **kernel mode: mode bit = 0**;\n- **user mode: mode bit = 1**.\n\nAt boot time the hardware starts in kernel mode; the OS is loaded and starts user applications in user mode. Whenever a trap or interrupt occurs, the hardware switches from user mode to kernel mode (mode bit = 0); whenever the OS gains control of the computer it is in kernel mode. The system always switches to user mode (mode bit = 1) before passing control to a user program.\n\n```\n user process executing                      user mode (mode bit = 1)\n        |  system call (trap)\n        v\n kernel: mode bit = 0, execute system call   kernel mode (mode bit = 0)\n        |  return from system call\n        v\n user process resumes                        user mode (mode bit = 1)\n```\n\n## Privileged instructions\n\nInstructions that could cause harm are designated **privileged instructions**, and the hardware allows them to execute **only in kernel mode**. Examples: the instruction to switch to kernel mode, I/O control, timer management and interrupt management. If a user-mode program attempts to execute a privileged instruction, the hardware does **not** execute it; it treats the instruction as illegal and **traps to the operating system**, which normally terminates the program abnormally.\n\nWithout hardware dual-mode support a faulty user program could destroy the OS: MS-DOS ran on the Intel 8088, which had no mode bit, so a program running awry could overwrite the operating system. Modern CPUs may support more than two modes, e.g., a virtual machine manager (VMM) mode or Intel 64's four privilege levels.\n\n## System calls\n\nA **system call** is the method used by a process to request an action by the operating system. It usually takes the form of a trap to a specific location in the interrupt vector: the mode bit is set to kernel mode, the kernel's system-call service routine examines the request, verifies that the parameters are correct and legal, executes the request, and returns control to the instruction following the call (resetting the mode bit to user mode).\n\n## Timer\n\nThe OS must maintain control of the CPU and prevent a user program from getting stuck in an infinite loop or never returning control (hogging resources). A **timer** can be set to interrupt the computer after a specified period:\n\n- the period may be **fixed** (e.g., 1/60 second) or **variable** (e.g., 1 millisecond to 1 second);\n- a variable timer is implemented by a **fixed-rate clock and a counter**: the OS initializes the counter and every clock tick decrements it; when the counter reaches 0 an interrupt is generated;\n- example: a 10-bit counter with a 1-millisecond clock allows interrupts from 1 ms to 1,024 ms in 1 ms steps;\n- the OS sets the timer before turning control over to the user; **instructions that modify the timer are privileged**;\n- when the timer interrupts, control transfers to the OS, which may give the program more time or terminate it for exceeding its time limit.\n\n```visual\nos-dual-mode\n```\n",
+    "explanation": "Think about a user program reading a file: the program can request `read()` from user mode, but the processor transfers control to a designated kernel entry point. The kernel checks and carries out the request, then returns to user mode. A hardware timer can also hand control back to the kernel, even if the program never makes a system call. The mode-bit values shown are the textbook's teaching model (book §§1.5.1–1.5.2; Lecture 01, PDF pp. 33–34).",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -149,11 +149,11 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
-    "modelAnswer": "## Interrupt-driven operation: interrupts and traps\n\nA modern OS is **interrupt driven**. If no process needs the CPU, no I/O device needs service and no user needs a response, the OS sits quietly waiting for an event. Events are signalled by an **interrupt** or a **trap**:\n\n- A **hardware interrupt** is generated by a device (e.g., a device controller signals that an I/O operation has finished).\n- A **trap** (or **exception**) is a **software-generated interrupt** caused either by an error (e.g., division by zero, invalid memory access) or by a specific request from a user program that an OS service be performed (a system call).\n\n## Dual-mode operation\n\nTo protect the OS and other system components, the hardware provides at least two modes of operation: **user mode** and **kernel mode** (also called supervisor, system or privileged mode). A hardware **mode bit** indicates the current mode:\n\n- **kernel mode: mode bit = 0**;\n- **user mode: mode bit = 1**.\n\nAt boot time the hardware starts in kernel mode; the OS is loaded and starts user applications in user mode. Whenever a trap or interrupt occurs, the hardware switches from user mode to kernel mode (mode bit = 0); whenever the OS gains control of the computer it is in kernel mode. The system always switches to user mode (mode bit = 1) before passing control to a user program.\n\n```\n user process executing                      user mode (mode bit = 1)\n        |  system call (trap)\n        v\n kernel: mode bit = 0, execute system call   kernel mode (mode bit = 0)\n        |  return from system call\n        v\n user process resumes                        user mode (mode bit = 1)\n```\n\n## Privileged instructions\n\nInstructions that could cause harm are designated **privileged instructions**, and the hardware allows them to execute **only in kernel mode**. Examples: the instruction to switch to kernel mode, I/O control, timer management and interrupt management. If a user-mode program attempts to execute a privileged instruction, the hardware does **not** execute it; it treats the instruction as illegal and **traps to the operating system**, which normally terminates the program abnormally.\n\nWithout hardware dual-mode support a faulty user program could destroy the OS: MS-DOS ran on the Intel 8088, which had no mode bit, so a program running awry could overwrite the operating system. Modern CPUs may support more than two modes, e.g., a virtual machine manager (VMM) mode or Intel 64's four privilege levels.\n\n## System calls\n\nA **system call** is the method used by a process to request an action by the operating system. It usually takes the form of a trap to a specific location in the interrupt vector: the mode bit is set to kernel mode, the kernel's system-call service routine examines the request, verifies that the parameters are correct and legal, executes the request, and returns control to the instruction following the call (resetting the mode bit to user mode).\n\n## Timer\n\nThe OS must maintain control of the CPU and prevent a user program from getting stuck in an infinite loop or never returning control (hogging resources). A **timer** can be set to interrupt the computer after a specified period:\n\n- the period may be **fixed** (e.g., 1/60 second) or **variable** (e.g., 1 millisecond to 1 second);\n- a variable timer is implemented by a **fixed-rate clock and a counter**: the OS initializes the counter and every clock tick decrements it; when the counter reaches 0 an interrupt is generated;\n- example: a 10-bit counter with a 1-millisecond clock allows interrupts from 1 ms to 1,024 ms in 1 ms steps;\n- the OS sets the timer before turning control over to the user; **instructions that modify the timer are privileged**;\n- when the timer interrupts, control transfers to the OS, which may give the program more time or terminate it for exceeding its time limit.",
+    "updatedAt": "2027-01-01T10:30:48.606Z",
+    "modelAnswer": "1. **Interrupts and traps.** A hardware interrupt arrives asynchronously, for example when a disk controller finishes an I/O operation. In the course terminology, a trap or exception results from executing an instruction, either deliberately (a system-call request) or because of an error such as division by zero.\n2. **Dual mode.** In the book's model, the mode bit is `0` in kernel mode and `1` in user mode. The machine starts in a privileged mode so the OS can initialize it. Applications run in user mode, where the hardware restricts operations that could damage the OS or other processes.\n3. **Privileged instructions.** Reprogramming the system timer or disabling interrupts is reserved for kernel mode. If a user program tries to execute such an instruction, the CPU rejects it and raises an exception. The kernel handles the fault; an unhandled illegal-instruction fault can terminate the program.\n4. **System-call path.** The user program executes the designated system-call instruction. Hardware enters kernel mode at a controlled entry point. The kernel identifies the requested service, checks the arguments and permissions, and performs the operation or returns an error. The return path restores user mode and resumes user code. An ordinary user instruction cannot change the mode bit at will.\n5. **Timer.** A timer can interrupt after a fixed or programmable interval. In a clock-and-counter implementation, the kernel can load a count of 5 at 1 ms per tick; the fifth tick reaches zero and interrupts the CPU. Only privileged code can program the timer. The handler regains control even if the running program is stuck in an infinite loop; it can resume the same program or schedule another.\n\n```visual\nos-dual-mode\n```",
     "markingScheme": [
       {
-        "criterion": "Distinguishes hardware interrupts from traps/exceptions (software-generated by an error or a service request) and notes the OS is interrupt driven",
+        "criterion": "Distinguishes asynchronous hardware interrupts from traps/exceptions caused by an instruction or a deliberate service request",
         "marks": 1
       },
       {
@@ -161,28 +161,28 @@
         "marks": 1.5
       },
       {
-        "criterion": "Defines privileged instructions, gives valid examples, and states that an attempt in user mode traps to the OS (terminating the program)",
+        "criterion": "Defines privileged instructions, gives valid examples, and states that a user-mode attempt is rejected and raises an exception handled by the OS",
         "marks": 1.5
       },
       {
-        "criterion": "Describes the system-call transition: trap through the interrupt vector, kernel executes the service, return resets mode to user",
+        "criterion": "Describes the system-call transition: controlled kernel entry, checking and servicing the request, and return to user mode",
         "marks": 1
       },
       {
-        "criterion": "Explains the timer's purpose, fixed vs variable implementation (clock + counter), the counter example and that timer instructions are privileged",
+        "criterion": "Explains how a timer interrupt returns control to the OS, describes the clock-and-counter implementation, and notes that programming the timer is privileged",
         "marks": 1.5
       },
       {
-        "criterion": "Explains why dual mode and the timer are needed (protection from errant programs, MS-DOS counterexample) and includes a correct transition diagram",
+        "criterion": "Connects both mechanisms to protection: user code cannot perform unrestricted operations or keep the CPU indefinitely",
         "marks": 0.5
       }
     ],
     "commonMistakes": [
       "Reversing the mode bit values (writing kernel = 1, user = 0).",
-      "Claiming that switching from kernel mode to user mode is the privileged instruction (switching to kernel mode is privileged).",
-      "Calling a trap a hardware-generated interrupt (a trap is software-generated; a hardware interrupt comes from a device).",
+      "Assuming a system-call instruction lets user code set the mode bit directly or choose where kernel code starts executing.",
+      "Treating a synchronous trap caused by an instruction as an asynchronous device interrupt.",
       "Saying the user program decrements the timer counter (the OS sets it and each clock tick decrements it).",
-      "Stating that an attempted privileged instruction in user mode is silently ignored (it traps to the OS and usually terminates the program)."
+      "Stating that an attempted privileged instruction in user mode is silently ignored instead of raising an exception."
     ],
     "timeLimitMinutes": 12
   },
@@ -208,7 +208,7 @@
     "difficulty": "medium",
     "marks": 7,
     "questionText": "Compare computer-system architectures: single-processor systems, multiprocessor systems (asymmetric vs symmetric multiprocessing), multicore systems, and clustered systems. Include the three advantages of multiprocessors, the meaning of graceful degradation and fault tolerance, UMA vs NUMA, and asymmetric vs symmetric clustering. A table or diagram may be used.",
-    "explanation": "## Single-processor systems\n\nA single-processor system has **one main general-purpose CPU** capable of executing a general-purpose instruction set, including user-process instructions. Almost all such systems also contain **special-purpose processors** (disk, keyboard and graphics controllers, or I/O processors on mainframes) that run a limited instruction set and do not execute user processes. Their presence does **not** make the system a multiprocessor: if there is only one general-purpose CPU, the system is a single-processor system.\n\n## Multiprocessor systems\n\n**Multiprocessor systems** (also called **parallel** or **multicore** systems) have **two or more processors** in close communication, sharing the computer bus and sometimes the clock, memory and peripheral devices. Three main advantages:\n\n1. **Increased throughput** — more work is done in less time, but the speed-up with N processors is **less than N** because of overhead in keeping the processors cooperating and contention for shared resources.\n2. **Economy of scale** — sharing peripherals, mass storage and power supplies can cost less than equivalent separate single-processor systems; shared data can be stored once.\n3. **Increased reliability** — functions can be distributed so that the failure of one processor slows (not halts) the system. **Graceful degradation** means continuing service proportional to the level of surviving hardware; **fault-tolerant** systems can suffer failure of any single component and still continue, which requires detecting, diagnosing and correcting the fault (e.g., HP NonStop uses lockstep pairs of CPUs).\n\n### Asymmetric vs symmetric multiprocessing\n\n| | Asymmetric multiprocessing | Symmetric multiprocessing (SMP) |\n|---|---|---|\n| Roles | One **boss** processor controls the system and assigns work; the other processors are workers that follow instructions or have predefined tasks | All processors are **peers**; no boss-worker relationship exists |\n| Work | Boss schedules and allocates work to workers | Each processor performs all tasks within the operating system |\n| Notes | Boss-worker relationship | Each CPU has its own registers and private cache but all CPUs share physical memory; N processes can run on N CPUs |\n\nSMP is the most common form; virtually all modern OSes (Windows, Mac OS X, Linux) support it, and IBM's AIX is an SMP example. The difference may come from hardware or software: SunOS version 4 was asymmetric, whereas Solaris (version 5) is symmetric on the same hardware.\n\n### UMA vs NUMA and multicore\n\n- **UMA (uniform memory access):** access to any RAM from any CPU takes the same amount of time.\n- **NUMA (non-uniform memory access):** some parts of memory take longer to access than others, creating a performance penalty; the OS can reduce the penalty through resource management.\n- **Multicore:** multiple computing cores on a single chip. It is more efficient than multiple single-core chips because on-chip communication is faster than between-chip communication and one chip uses significantly less power. Each core has its own registers and local cache; the multicore CPU appears to the operating system as N standard processors. **Every multicore system is a multiprocessor system, but not every multiprocessor system is multicore** (e.g., multiple separate chips).\n- **Blade servers:** multiple processor, I/O and networking boards in one chassis; each blade boots independently and runs its own OS.\n\n## Clustered systems\n\nA **clustered system** gathers multiple CPUs, but unlike the multiprocessors above it is composed of **two or more individual systems (nodes)** joined together — it is **loosely coupled**. Each node may be a single-processor or multicore system. The nodes share storage (often via a storage-area network, SAN) and are linked by a LAN or faster interconnect. Clustering is usually used to provide **high-availability service**: cluster software lets nodes monitor each other, and if a monitored machine fails, another node takes ownership of its storage and restarts its applications.\n\n- **Asymmetric clustering:** one machine is in **hot-standby** mode while the other runs applications; the standby machine only monitors the active server.\n- **Symmetric clustering:** two or more hosts run applications and monitor each other (more efficient because all hardware is used, but more than one application must be available to run).\n\nClusters are also used for **high-performance computing (HPC)**: **parallelization** divides a program into parts that run concurrently on the nodes. Parallel clusters that allow multiple hosts to access shared data need access control and locking, often a **distributed lock manager (DLM)**. Beowulf clusters are low-cost HPC clusters built from commodity PCs running Linux.\n\n## Summary diagram\n\n```\nSingle-processor:  [ CPU ]  (+ special-purpose processors, not user processes)\n\nMultiprocessor:    [CPU0][CPU1]...[CPUn]  sharing bus / memory\n                   asymmetric: boss -> workers\n                   symmetric : peers, each runs OS tasks\n\nMulticore:         one chip = [core0][core1]... (each with registers + local cache)\n\nClustered:         [node] -- interconnect / SAN -- [node] -- ...   (loosely coupled)\n```",
+    "explanation": "First ask what is being counted: general-purpose processors, cores on a chip, or separate computers. Two cores in one laptop make it multicore and a kind of multiprocessor system. Two networked servers that monitor each other and take over after a failure form a cluster, even if each server has only one processor. See book §§1.3.1–1.3.3 and Lecture 01, PDF pp. 25–29.",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -216,15 +216,15 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
-    "modelAnswer": "## Single-processor systems\n\nA single-processor system has **one main general-purpose CPU** capable of executing a general-purpose instruction set, including user-process instructions. Almost all such systems also contain **special-purpose processors** (disk, keyboard and graphics controllers, or I/O processors on mainframes) that run a limited instruction set and do not execute user processes. Their presence does **not** make the system a multiprocessor: if there is only one general-purpose CPU, the system is a single-processor system.\n\n## Multiprocessor systems\n\n**Multiprocessor systems** (also called **parallel** or **multicore** systems) have **two or more processors** in close communication, sharing the computer bus and sometimes the clock, memory and peripheral devices. Three main advantages:\n\n1. **Increased throughput** — more work is done in less time, but the speed-up with N processors is **less than N** because of overhead in keeping the processors cooperating and contention for shared resources.\n2. **Economy of scale** — sharing peripherals, mass storage and power supplies can cost less than equivalent separate single-processor systems; shared data can be stored once.\n3. **Increased reliability** — functions can be distributed so that the failure of one processor slows (not halts) the system. **Graceful degradation** means continuing service proportional to the level of surviving hardware; **fault-tolerant** systems can suffer failure of any single component and still continue, which requires detecting, diagnosing and correcting the fault (e.g., HP NonStop uses lockstep pairs of CPUs).\n\n### Asymmetric vs symmetric multiprocessing\n\n| | Asymmetric multiprocessing | Symmetric multiprocessing (SMP) |\n|---|---|---|\n| Roles | One **boss** processor controls the system and assigns work; the other processors are workers that follow instructions or have predefined tasks | All processors are **peers**; no boss-worker relationship exists |\n| Work | Boss schedules and allocates work to workers | Each processor performs all tasks within the operating system |\n| Notes | Boss-worker relationship | Each CPU has its own registers and private cache but all CPUs share physical memory; N processes can run on N CPUs |\n\nSMP is the most common form; virtually all modern OSes (Windows, Mac OS X, Linux) support it, and IBM's AIX is an SMP example. The difference may come from hardware or software: SunOS version 4 was asymmetric, whereas Solaris (version 5) is symmetric on the same hardware.\n\n### UMA vs NUMA and multicore\n\n- **UMA (uniform memory access):** access to any RAM from any CPU takes the same amount of time.\n- **NUMA (non-uniform memory access):** some parts of memory take longer to access than others, creating a performance penalty; the OS can reduce the penalty through resource management.\n- **Multicore:** multiple computing cores on a single chip. It is more efficient than multiple single-core chips because on-chip communication is faster than between-chip communication and one chip uses significantly less power. Each core has its own registers and local cache; the multicore CPU appears to the operating system as N standard processors. **Every multicore system is a multiprocessor system, but not every multiprocessor system is multicore** (e.g., multiple separate chips).\n- **Blade servers:** multiple processor, I/O and networking boards in one chassis; each blade boots independently and runs its own OS.\n\n## Clustered systems\n\nA **clustered system** gathers multiple CPUs, but unlike the multiprocessors above it is composed of **two or more individual systems (nodes)** joined together — it is **loosely coupled**. Each node may be a single-processor or multicore system. The nodes share storage (often via a storage-area network, SAN) and are linked by a LAN or faster interconnect. Clustering is usually used to provide **high-availability service**: cluster software lets nodes monitor each other, and if a monitored machine fails, another node takes ownership of its storage and restarts its applications.\n\n- **Asymmetric clustering:** one machine is in **hot-standby** mode while the other runs applications; the standby machine only monitors the active server.\n- **Symmetric clustering:** two or more hosts run applications and monitor each other (more efficient because all hardware is used, but more than one application must be available to run).\n\nClusters are also used for **high-performance computing (HPC)**: **parallelization** divides a program into parts that run concurrently on the nodes. Parallel clusters that allow multiple hosts to access shared data need access control and locking, often a **distributed lock manager (DLM)**. Beowulf clusters are low-cost HPC clusters built from commodity PCs running Linux.\n\n## Summary diagram\n\n```\nSingle-processor:  [ CPU ]  (+ special-purpose processors, not user processes)\n\nMultiprocessor:    [CPU0][CPU1]...[CPUn]  sharing bus / memory\n                   asymmetric: boss -> workers\n                   symmetric : peers, each runs OS tasks\n\nMulticore:         one chip = [core0][core1]... (each with registers + local cache)\n\nClustered:         [node] -- interconnect / SAN -- [node] -- ...   (loosely coupled)\n```",
+    "updatedAt": "2027-01-01T10:30:48.606Z",
+    "modelAnswer": "| Architecture | How it is organized |\n|---|---|\n| Single-processor | One general-purpose CPU executes user processes. Special-purpose processors in disk or keyboard controllers do not change that classification. |\n| Multiprocessor | Two or more closely coupled processors share system resources. In **asymmetric multiprocessing**, a controlling processor assigns work or the workers have fixed roles. In **symmetric multiprocessing (SMP)**, the processors are peers that can perform OS work; they have their own registers, may have private caches, and share physical memory. |\n| Multicore | Multiple execution cores are on one chip. Each core has its own registers; caches can be private or shared. On-chip communication can be faster and more power-efficient than communication between chips. A machine with multiple single-core chips is also a multiprocessor, but is not multicore. |\n| Cluster | Two or more separate computers, or **nodes**, communicate over an interconnect. A high-availability cluster may use shared storage so another node can restart a service after a failure. In **asymmetric clustering**, a hot-standby node monitors an active node; in **symmetric clustering**, multiple active nodes run workloads and monitor one another. |\n\nThree advantages of multiprocessing:\n1. **Higher throughput:** processors can work in parallel. Four processors do not generally deliver four times the performance, because work may be serial and processors may compete for shared resources.\n2. **Economy of scale:** processors can share storage, peripherals, and power supplies rather than duplicating them in separate machines.\n3. **Potentially higher reliability:** a system designed for **graceful degradation** might keep serving requests at reduced capacity after losing one processor. **Fault tolerance** is the ability to keep delivering a service despite a fault the system is designed to withstand, often using redundancy and automatic recovery.\n\nIn **UMA**, the memory architecture presents the same access cost to each processor for all main memory. In **NUMA**, a processor accesses its local memory faster than memory attached to another processor. The OS can place a process and its memory close together to reduce remote accesses.",
     "markingScheme": [
       {
         "criterion": "Single-processor system: one general-purpose CPU; special-purpose processors do not make it a multiprocessor",
         "marks": 1
       },
       {
-        "criterion": "Multiprocessor definition and all three advantages; explains speed-up < N and graceful degradation vs fault tolerance",
+        "criterion": "Defines a multiprocessor and gives all three advantages; explains why speedup is usually sublinear and distinguishes graceful degradation from fault tolerance",
         "marks": 1.5
       },
       {
@@ -232,7 +232,7 @@
         "marks": 1
       },
       {
-        "criterion": "UMA vs NUMA and multicore characteristics (on-chip communication, power, appears as N processors, not all multiprocessors are multicore)",
+        "criterion": "Contrasts UMA and NUMA, defines multicore, and explains its relationship to multiprocessor systems and an on-chip communication or power benefit",
         "marks": 1.5
       },
       {
@@ -240,12 +240,12 @@
         "marks": 1.5
       },
       {
-        "criterion": "Clear comparison table/diagram and accurate terminology",
+        "criterion": "Presents a clear comparison with accurate terminology; prose, a table, or a diagram is acceptable",
         "marks": 0.5
       }
     ],
     "commonMistakes": [
-      "Saying N processors give a speed-up of N (it is less than N because of cooperation overhead and contention).",
+      "Assuming N processors guarantee N times the throughput, regardless of serial work and coordination overhead.",
       "Confusing asymmetric multiprocessing (boss-worker) with asymmetric clustering (hot-standby node).",
       "Concluding that a single-processor system with special-purpose device processors is a multiprocessor.",
       "Saying every multiprocessor system is multicore (every multicore system is a multiprocessor, not the reverse).",
@@ -274,7 +274,7 @@
     "difficulty": "medium",
     "marks": 6,
     "questionText": "Describe the main computing environments covered in §1.11: traditional, mobile, distributed, client–server, peer-to-peer, virtualization, cloud computing and real-time embedded systems. For cloud computing, distinguish public, private and hybrid clouds and SaaS, PaaS and IaaS. For real-time systems, explain the nature of their time constraints.",
-    "explanation": "## Traditional and mobile computing\n\n- **Traditional:** stand-alone general-purpose machines, now interconnected through the Internet. Companies provide **portals** (web access to internal systems); **network computers (thin clients)** replace workstations where more security or easier maintenance is wanted; mobile computers connect through wireless networks; home systems use firewalls.\n- **Mobile:** handheld smartphones and tablets. Extra OS features and device hardware (GPS, accelerometer, gyroscope, camera) enable new applications such as augmented reality. Connectivity uses IEEE 802.11 wireless or cellular data networks. The dominant mobile operating systems are Apple iOS and Google Android. Memory and processing power are more limited than on PCs because of power concerns.\n\n## Distributed systems\n\nA **distributed system** is a collection of physically separate, possibly heterogeneous, computer systems that are networked to provide users with access to shared resources (increasing computation speed, functionality, data availability and reliability). **TCP/IP** is the most common network protocol. Networks are classified by the distances between nodes: **LAN** (room, building, campus), **WAN** (buildings, cities, countries), **MAN** (city) and **PAN** (personal, e.g., Bluetooth/802.11). A **network operating system** provides features such as file sharing and message exchange while each machine acts autonomously; a **distributed operating system** gives the illusion that a single operating system controls the network.\n\n## Client–server computing\n\nMany systems act as **servers** that respond to requests generated by **clients** (desktop PCs, laptops, smartphones). Two categories of servers:\n\n- **Compute-server:** provides an interface through which a client can request an action (e.g., read data); a database server that responds to client requests is an example.\n- **File-server:** provides a file-system interface where clients can create, update, read and delete files (e.g., a web server delivering files to browsers).\n\n## Peer-to-peer (P2P) computing\n\nIn P2P, clients and servers are **not distinguished**; all nodes are **peers**, and each may act as client, server or both when requesting or providing a service. There is no single server bottleneck because services come from several nodes. A node joining the network either registers its service with a **centralized lookup service** (Napster) or uses a **discovery protocol** that broadcasts requests to other nodes (Gnutella). Skype (VoIP) uses a hybrid P2P approach.\n\n## Virtualization\n\n**Virtualization** allows operating systems to run as applications within other operating systems. The **virtual machine manager (VMM)** runs the guest operating systems, manages their resource use and protects each guest from the others. Guest OSes are natively compiled for the same CPU architecture as the host, unlike **emulation**, which is used when the source and target CPU types differ (e.g., PowerPC to Intel x86) and is generally the slowest method. Interpretation of languages such as Java is a form of emulation. Virtualization is used to run multiple OSes on one machine, to develop and test applications for multiple OSes, and to manage data-center environments.\n\n## Cloud computing\n\n**Cloud computing** delivers computing, storage and even applications **as a service across a network**; it is a logical extension of virtualization. **Deployment models:**\n\n- **Public cloud:** available via the Internet to anyone willing to pay.\n- **Private cloud:** run by a company for the company's own use.\n- **Hybrid cloud:** includes both public and private cloud components.\n\n**Service models:**\n\n- **SaaS (Software as a Service):** one or more applications available via the Internet (e.g., a word processor).\n- **PaaS (Platform as a Service):** a software stack ready for application use via the Internet (e.g., a database server).\n- **IaaS (Infrastructure as a Service):** servers or storage available over the Internet (e.g., storage for backup).\n\nCloud environments require security measures such as firewalls and load balancers to spread traffic across applications.\n\n## Real-time embedded systems\n\n**Embedded computers** are the most prevalent form of computers (car engines, manufacturing robots, DVDs, microwave ovens). They are special purpose, usually have little or no user interface, and many run a **real-time operating system (RTOS)** with **well-defined, fixed time constraints**. Processing must be done within the defined constraint, or the system fails: a real-time system operates correctly **only if it returns the correct result within its time constraints** (for example, fuel injection, medical imaging and industrial control systems). This is stricter than time sharing, where a quick response is desirable but not mandatory, and batch systems, which may have no time constraints at all.\n\n## Summary table\n\n| Environment | Key idea |\n|---|---|\n| Client–server | Servers (compute / file) answer client requests |\n| Peer-to-peer | All nodes are peers; no client/server distinction |\n| Virtualization | Guest OSes run under a VMM on the same native CPU architecture |\n| Cloud | Computing, storage and apps as a service; public/private/hybrid; SaaS/PaaS/IaaS |\n| Real-time embedded | Fixed time constraints; correct result within the deadline or failure |",
+    "explanation": "These categories can overlap. A hospital can use a mobile client to reach a service running on virtual machines in a private cloud; a controller inside an infusion pump can separately have a hard deadline. For cloud questions, identify **who can use the cloud** (deployment model) and **what the provider gives the customer** (service model). See book §§1.11.1–1.11.8 and Lecture 01, PDF pp. 45–56.",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -282,35 +282,35 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
-    "modelAnswer": "## Traditional and mobile computing\n\n- **Traditional:** stand-alone general-purpose machines, now interconnected through the Internet. Companies provide **portals** (web access to internal systems); **network computers (thin clients)** replace workstations where more security or easier maintenance is wanted; mobile computers connect through wireless networks; home systems use firewalls.\n- **Mobile:** handheld smartphones and tablets. Extra OS features and device hardware (GPS, accelerometer, gyroscope, camera) enable new applications such as augmented reality. Connectivity uses IEEE 802.11 wireless or cellular data networks. The dominant mobile operating systems are Apple iOS and Google Android. Memory and processing power are more limited than on PCs because of power concerns.\n\n## Distributed systems\n\nA **distributed system** is a collection of physically separate, possibly heterogeneous, computer systems that are networked to provide users with access to shared resources (increasing computation speed, functionality, data availability and reliability). **TCP/IP** is the most common network protocol. Networks are classified by the distances between nodes: **LAN** (room, building, campus), **WAN** (buildings, cities, countries), **MAN** (city) and **PAN** (personal, e.g., Bluetooth/802.11). A **network operating system** provides features such as file sharing and message exchange while each machine acts autonomously; a **distributed operating system** gives the illusion that a single operating system controls the network.\n\n## Client–server computing\n\nMany systems act as **servers** that respond to requests generated by **clients** (desktop PCs, laptops, smartphones). Two categories of servers:\n\n- **Compute-server:** provides an interface through which a client can request an action (e.g., read data); a database server that responds to client requests is an example.\n- **File-server:** provides a file-system interface where clients can create, update, read and delete files (e.g., a web server delivering files to browsers).\n\n## Peer-to-peer (P2P) computing\n\nIn P2P, clients and servers are **not distinguished**; all nodes are **peers**, and each may act as client, server or both when requesting or providing a service. There is no single server bottleneck because services come from several nodes. A node joining the network either registers its service with a **centralized lookup service** (Napster) or uses a **discovery protocol** that broadcasts requests to other nodes (Gnutella). Skype (VoIP) uses a hybrid P2P approach.\n\n## Virtualization\n\n**Virtualization** allows operating systems to run as applications within other operating systems. The **virtual machine manager (VMM)** runs the guest operating systems, manages their resource use and protects each guest from the others. Guest OSes are natively compiled for the same CPU architecture as the host, unlike **emulation**, which is used when the source and target CPU types differ (e.g., PowerPC to Intel x86) and is generally the slowest method. Interpretation of languages such as Java is a form of emulation. Virtualization is used to run multiple OSes on one machine, to develop and test applications for multiple OSes, and to manage data-center environments.\n\n## Cloud computing\n\n**Cloud computing** delivers computing, storage and even applications **as a service across a network**; it is a logical extension of virtualization. **Deployment models:**\n\n- **Public cloud:** available via the Internet to anyone willing to pay.\n- **Private cloud:** run by a company for the company's own use.\n- **Hybrid cloud:** includes both public and private cloud components.\n\n**Service models:**\n\n- **SaaS (Software as a Service):** one or more applications available via the Internet (e.g., a word processor).\n- **PaaS (Platform as a Service):** a software stack ready for application use via the Internet (e.g., a database server).\n- **IaaS (Infrastructure as a Service):** servers or storage available over the Internet (e.g., storage for backup).\n\nCloud environments require security measures such as firewalls and load balancers to spread traffic across applications.\n\n## Real-time embedded systems\n\n**Embedded computers** are the most prevalent form of computers (car engines, manufacturing robots, DVDs, microwave ovens). They are special purpose, usually have little or no user interface, and many run a **real-time operating system (RTOS)** with **well-defined, fixed time constraints**. Processing must be done within the defined constraint, or the system fails: a real-time system operates correctly **only if it returns the correct result within its time constraints** (for example, fuel injection, medical imaging and industrial control systems). This is stricter than time sharing, where a quick response is desirable but not mandatory, and batch systems, which may have no time constraints at all.\n\n## Summary table\n\n| Environment | Key idea |\n|---|---|\n| Client–server | Servers (compute / file) answer client requests |\n| Peer-to-peer | All nodes are peers; no client/server distinction |\n| Virtualization | Guest OSes run under a VMM on the same native CPU architecture |\n| Cloud | Computing, storage and apps as a service; public/private/hybrid; SaaS/PaaS/IaaS |\n| Real-time embedded | Fixed time constraints; correct result within the deadline or failure |",
+    "updatedAt": "2027-01-01T10:30:48.606Z",
+    "modelAnswer": "| Environment | Main idea and example |\n|---|---|\n| Traditional | General-purpose desktop and server systems, typically networked. An employee may use a desktop or thin client to open a company portal. |\n| Mobile | Phones and tablets combine wireless connectivity and battery limits with sensors such as GPS and accelerometers. A navigation app uses the phone's location sensor. |\n| Distributed | Separate networked computers cooperate or share resources. A network OS can offer file sharing while each computer operates independently; a distributed OS can present the participating machines as one system. |\n| Client–server | Clients request services from designated servers. A database server executes queries; a file server exposes files and directories for clients to access. |\n| Peer-to-peer | Peers can both request and provide services. For example, two peers can simultaneously download and upload parts of a file. Finding peers may use a central directory or a distributed discovery protocol. |\n| Virtualization | A virtual machine manager (hypervisor) presents virtual hardware and isolates guest operating systems. It can run on bare hardware or on a host OS. Running a same-architecture guest is the textbook's virtualization example; emulation can provide a different CPU architecture. See book §§1.11.6 and 16.2. |\n| Cloud | Computing resources are offered on demand over a network. Deployment and service models are described below. |\n| Real-time embedded | A dedicated device may have little or no user interface and must respond to events within specified timing constraints. With a **hard** deadline, a late answer is incorrect for the application: a correct fuel-injection command delivered after the relevant engine cycle is too late. See book §§1.11.8 and 6.6. |\n\n**Cloud deployment:** A **public** cloud is available for open use by the public; a **private** cloud is reserved for one organization, whether it or a provider operates it; a **hybrid** cloud connects distinct clouds (for example, a public service and a private cloud) so they can share data or workloads.\n\n**Cloud service:** With **SaaS** you use the provider's finished application, such as a browser-based word processor. With **PaaS** you deploy your own application to a managed runtime. With **IaaS** you rent infrastructure such as virtual servers or storage and manage what runs on it. See §1.11.7 and [NIST SP 800-145, Service Models and Deployment Models](https://csrc.nist.gov/pubs/sp/800/145/final).",
     "markingScheme": [
       {
-        "criterion": "Traditional and mobile computing (portals, thin clients, wireless, GPS/accelerometer, iOS/Android)",
+        "criterion": "Describes traditional general-purpose computing and mobile computing, with a distinguishing feature or example for each",
         "marks": 1
       },
       {
-        "criterion": "Distributed systems (heterogeneous networked systems, LAN/WAN/MAN/PAN, network vs distributed OS) and client–server (compute vs file server)",
+        "criterion": "Describes distributed systems as cooperating networked computers and client–server computing as clients requesting services from designated servers",
         "marks": 1.5
       },
       {
-        "criterion": "Peer-to-peer (all nodes peers, client/server/both, lookup service vs discovery protocol) and virtualization (VMM, native guest vs emulation)",
+        "criterion": "Explains that peers can request and provide services, and that a VMM manages and isolates guest operating systems on virtual hardware",
         "marks": 1.5
       },
       {
-        "criterion": "Cloud computing: public/private/hybrid and SaaS/PaaS/IaaS with correct examples",
+        "criterion": "Correctly distinguishes public, private, and hybrid cloud deployment and SaaS, PaaS, and IaaS service models",
         "marks": 1
       },
       {
-        "criterion": "Real-time embedded systems: fixed time constraints, correct only within the deadline, little/no user interface, examples",
+        "criterion": "Describes the dedicated purpose of an embedded system and why meeting a hard deadline can be part of correctness",
         "marks": 1
       }
     ],
     "commonMistakes": [
-      "Saying peer-to-peer systems distinguish clients from servers or suffer from a single central server bottleneck.",
-      "Treating a real-time system as one that merely responds quickly on average instead of meeting hard fixed time constraints or failing.",
-      "Defining a private cloud as a cloud available to anyone willing to pay (that is a public cloud).",
-      "Mixing up PaaS, SaaS and IaaS examples (e.g., calling a database server IaaS).",
+      "Treating peer roles as fixed or assuming all P2P systems must avoid centralized lookup.",
+      "Treating a quick average response as sufficient to meet a hard deadline.",
+      "Assuming a cloud must be hosted on an organization's premises to be private.",
+      "Confusing a finished application (SaaS), a managed runtime for your code (PaaS), and virtual servers or storage (IaaS).",
       "Saying virtualization requires emulation because the guest OS is compiled for a different CPU."
     ],
     "timeLimitMinutes": 10
@@ -333,7 +333,7 @@
     "difficulty": "easy",
     "marks": 2,
     "questionText": "Lab 1 lists three main functions of an operating system. Which of the following are among those main functions? Select all that apply.",
-    "explanation": "Lab 1 (theoretical part, page 1) defines an operating system as software acting as an intermediary between the user and the computer hardware, and lists exactly three main functions: providing a user interface, executing and providing services for programs, and allocating and managing resources.",
+    "explanation": "Take opening a file from the shell: the shell provides a **user interface**, the OS starts the requested program and provides file-access **services**, and it allocates **resources** such as memory and CPU time. Those illustrate the three functions listed in Lab 1, p. 1; see also book §1.1 and Lecture 01, PDF pp. 7–9.",
     "source": {
       "type": "lab",
       "filename": "Lab 1 - Intro to OS & Linux Commands (1).pdf",
@@ -341,7 +341,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:30:48.606Z",
     "options": [
       {
         "id": "a",
@@ -395,8 +395,8 @@
     ],
     "difficulty": "easy",
     "marks": 1,
-    "questionText": "The operating system kernel is the first program loaded when a computer is powered up or rebooted; it is stored in ROM or EEPROM firmware, initializes the CPU registers and device controllers, and then loads the rest of the system.",
-    "explanation": "False. The program described is the **bootstrap program**, not the kernel. When a computer is powered up or rebooted, the bootstrap program (stored in ROM or EPROM, generally called firmware) runs first: it initializes all aspects of the system — CPU registers, device controllers and memory contents — and then finds and loads the operating-system kernel into memory and starts its execution (Lecture 01, slide 10; book §1.2.1). The kernel is the one program running at all times on the computer, but it is loaded by the bootstrap program; confusing the bootstrap with the kernel is the intended trap.",
+    "questionText": "In the startup sequence shown in Lecture 01, the first code to run from firmware is the operating-system kernel itself.",
+    "explanation": "False. The **bootstrap program** runs first. It initializes enough hardware to start the system, locates the kernel or starts a loader that can locate it, and ultimately hands control to the kernel. Follow the order: firmware bootstrap → kernel loaded into RAM → kernel runs (Lecture 01, PDF p. 10; book §1.2.1 and §2.10).",
     "source": {
       "type": "lecture",
       "filename": "Chapter 1 - Introduction (1).pdf",
@@ -405,7 +405,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:30:48.606Z",
     "options": [
       {
         "id": "true",
@@ -437,8 +437,8 @@
     ],
     "difficulty": "medium",
     "marks": 1,
-    "questionText": "When a device controller finishes an I/O operation, it causes an interrupt. How does the CPU transfer control to the appropriate interrupt service routine?",
-    "explanation": "Interrupts must be handled quickly, so a table of pointers to interrupt routines (the **interrupt vector**) is stored in low memory; it is indexed by a unique device number given with the interrupt request, and the routine is called indirectly through the table with no intermediate routine needed (book §1.2.1; Lecture 01, slide 13). Option (a) describes the straightforward but slow 'generic routine' alternative that the vector table replaces. Option (c) confuses polling — one method of determining which type of interrupt occurred — with the vectored transfer of control. Option (d) is wrong because the device controller's local buffer holds the transferred data, not the address of the service routine.",
+    "questionText": "When a device controller finishes an I/O operation, it signals a vectored interrupt. How does the CPU find the corresponding interrupt service routine?",
+    "explanation": "In **vectored interrupt handling**, the interrupt supplies a vector number. If the number is 42, the CPU uses table entry 42 to find the handler. Polling to identify the interrupt source is a different approach, and the device's data buffer does not hold the handler address. The low-memory table location described in book §1.2.1 is an example, not a requirement for vectored handling (Lecture 01, PDF pp. 13–14).",
     "source": {
       "type": "lecture",
       "filename": "Chapter 1 - Introduction (1).pdf",
@@ -447,7 +447,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:30:48.606Z",
     "options": [
       {
         "id": "a",
@@ -455,7 +455,7 @@
       },
       {
         "id": "b",
-        "text": "It uses the interrupt vector, an array of addresses of service routines stored in low memory, indexed by the unique device number supplied with the interrupt request."
+        "text": "It uses the interrupt's vector number to index a table that identifies the service routine."
       },
       {
         "id": "c",
@@ -488,7 +488,7 @@
     "difficulty": "easy",
     "marks": 1,
     "questionText": "Which statement best distinguishes symmetric multiprocessing (SMP) from asymmetric multiprocessing?",
-    "explanation": "Lecture 01 (slide 25) states that multiprocessor systems come in two types: **asymmetric multiprocessing**, in which a boss processor controls the system and the other processors look to it for instruction or have predefined tasks, and **symmetric multiprocessing (SMP)**, in which all processors are peers and each performs all tasks within the operating system (book §1.3.2). Option (b) simply reverses the two definitions. Option (c) describes a single-processor system with special-purpose processors, which is not a multiprocessor. Option (d) is wrong because multicore (multiple cores on one chip) is a form of multiprocessor, and SMP can be built from either separate chips or multiple cores.",
+    "explanation": "In **SMP**, the processors are peers: any of them can schedule and execute work. In **asymmetric multiprocessing**, one processor controls the system and assigns work, or workers have fixed roles. Whether those processors are on one chip or several is a separate question (book §1.3.2; Lecture 01, PDF pp. 25–27).",
     "source": {
       "type": "lecture",
       "filename": "Chapter 1 - Introduction (1).pdf",
@@ -497,11 +497,11 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:30:48.606Z",
     "options": [
       {
         "id": "a",
-        "text": "In SMP every processor is a peer that performs all tasks within the operating system, whereas in asymmetric multiprocessing a boss processor controls the system and assigns work to worker processors."
+        "text": "In SMP the processors are peers capable of performing OS tasks, whereas in asymmetric multiprocessing a controlling processor assigns work to the others."
       },
       {
         "id": "b",
@@ -537,8 +537,8 @@
     ],
     "difficulty": "medium",
     "marks": 1,
-    "questionText": "Setting the mode bit to switch the CPU from kernel mode to user mode is an example of a privileged instruction.",
-    "explanation": "False. The instruction to switch **to kernel mode** is the classic example of a privileged instruction; privileged instructions can be executed only in kernel mode, and the hardware traps to the OS if a user-mode program attempts one (book §1.5.1). Returning to user mode (setting the mode bit to 1) happens when the system passes control to a user program after a system call or when starting an application; it is not an instruction a user program can abuse to gain privilege. This mirrors the common exam trap of swapping the direction of the transition: user → kernel is privileged, kernel → user is the controlled return.",
+    "questionText": "A user-mode program can enter kernel mode simply by writing to the mode bit and then continue executing its own instructions with kernel privileges.",
+    "explanation": "False. A system call can request a service, but the CPU enters kernel mode at a designated kernel entry point. User code cannot change the mode bit directly or continue its own instruction stream with kernel privileges. The kernel later returns to user mode; the instructions used to implement these transitions depend on the processor (book §1.5.1, Figure 1.10; Lecture 01, PDF p. 34; [RISC-V Privileged ISA, Environment Call and Breakpoint and Trap-Return Instructions](https://github.com/riscv/riscv-isa-manual/blob/main/src/priv/machine.adoc)).",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -546,7 +546,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:30:48.606Z",
     "options": [
       {
         "id": "true",
@@ -578,8 +578,8 @@
     ],
     "difficulty": "easy",
     "marks": 1,
-    "questionText": "A user launches the same compiled program twice at the same time. Which statement is correct according to the process-management discussion in Chapter 1?",
-    "explanation": "A **process is a program in execution**; a program by itself is not a process. A program is a **passive** entity (like the contents of a file stored on disk), whereas a process is an **active** entity with a program counter specifying the next instruction to execute (Lecture 01, slide 35; book §1.6). Although two processes may be associated with the same program, they are two separate execution sequences. Option (a) confuses processes and programs; option (c) ignores that each execution is a separate process with its own state and program counter; option (d) reverses active and passive.",
+    "questionText": "The OS starts two separate single-threaded instances of the same executable. Which statement correctly distinguishes the program from the processes?",
+    "explanation": "The executable file is one passive **program**. The OS creates two active **processes** to run it. For example, one instance may still be reading its input while the other is already printing a result: each has its own program counter and execution state (Lecture 01, PDF p. 35; book §§1.6, 3.1.1).",
     "source": {
       "type": "lecture",
       "filename": "Chapter 1 - Introduction (1).pdf",
@@ -588,7 +588,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:30:48.606Z",
     "options": [
       {
         "id": "a",
@@ -629,7 +629,7 @@
     "difficulty": "easy",
     "marks": 1,
     "questionText": "According to §1.7, why must general-purpose computers keep several programs in main memory at the same time?",
-    "explanation": "Section 1.7 states that 'to improve both the utilization of the CPU and the speed of the computer's response to its users, general-purpose computers must keep several programs in memory, creating a need for memory management.' Option (a) is wrong: keeping more programs in memory does not enlarge the directly addressable memory; memory-management schemes and hardware support are still required. Option (c) is wrong because main memory is the only large storage device the CPU can access directly — disk data must first be transferred to main memory. Option (d) is the opposite of the text: every memory-management algorithm requires its own hardware support.",
+    "explanation": "If one program blocks on a storage read, the OS can run another ready program already in memory. This keeps the CPU productive and can let the system respond sooner to input. It does not increase the amount of physical memory or remove the need to manage it (book §§1.4, 1.7; Lecture 01, PDF pp. 30–32 and 38).",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -637,7 +637,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:30:48.606Z",
     "options": [
       {
         "id": "a",
@@ -679,7 +679,7 @@
     "difficulty": "easy",
     "marks": 1,
     "questionText": "In Lab 1, the command `rmdir new1` failed with the message `rmdir: failed to remove 'new1': Directory not empty`. Which command removes the directory `new1` together with its contents?",
-    "explanation": "Lab 1 (page 4) explains that `rm` removes each given file and, by default, does not remove directories; it can remove directories along with their subdirectories and files using the option `-r` (`rm -r`). The handout's example removes directory `z` with `rm -r z`. Option (a) fails because `rm` without `-r` cannot remove a directory, and `rmdir` (option b) removes only empty directories — the handout defines `rmdir` as removing a directory only if it is empty, and its error message is exactly the one shown. Option (d) only renames or moves the directory; it does not delete it.",
+    "explanation": "`rm -r new1` recursively removes `new1` and its contents. Lab 1 shows the failed `rmdir new1` on p. 3 and demonstrates recursive removal with `rm -r z` on p. 4. Plain `rm` does not remove directories, `rmdir` only removes empty directories, and `mv` would rename or move the directory.",
     "source": {
       "type": "lab",
       "filename": "Lab 1 - Intro to OS & Linux Commands (1).pdf",
@@ -687,7 +687,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:30:48.606Z",
     "options": [
       {
         "id": "a",
@@ -777,8 +777,8 @@
     ],
     "difficulty": "easy",
     "marks": 1,
-    "questionText": "According to Lab 1, a virtual machine is a simulation of a physical machine that has its own operating system and its own virtual hardware (such as RAM and a CPU), and it can be represented as a file with an extension such as `.vdi`.",
-    "explanation": "True. Lab 1 (page 1) defines a virtual machine as 'a simulation of a physical machine that has its own operating system and its own virtual hardware (RAM, CPU, etc.)'. It adds that virtualization programs such as VMware Workstation Player and VirtualBox allow multiple virtual machines with different operating systems, and that a VM can be represented as a file (with extension `.vdi`, for example). This is the virtualization environment of §1.11: the guest OS shares the real CPU architecture through a virtual machine manager rather than emulating a different CPU.",
+    "questionText": "A virtual machine can run its own guest operating system with virtual hardware such as RAM and a CPU, and VirtualBox can store the guest's virtual disk in a `.vdi` file.",
+    "explanation": "True. A virtual machine manager presents virtual hardware to the guest OS. For example, a Linux guest can boot in VirtualBox and see a virtual hard disk backed by a `.vdi` file on the host. The `.vdi` stores the disk contents; the VM's CPU, memory, and device settings are separate (Lab 1, p. 1; book §1.11.6; [Oracle VirtualBox User Guide, Disk Image Files](https://docs.oracle.com/en/virtualization/virtualbox/7.1/user/storage.html)).",
     "source": {
       "type": "lab",
       "filename": "Lab 1 - Intro to OS & Linux Commands (1).pdf",
@@ -786,7 +786,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:30:48.606Z",
     "options": [
       {
         "id": "true",
@@ -820,7 +820,7 @@
     "difficulty": "easy",
     "marks": 1,
     "questionText": "Which statement about open-source operating systems is correct?",
-    "explanation": "Lecture 01 (slide 57) defines open-source operating systems as those made available in source-code format rather than just binary closed-source code, notes that the movement counters copy protection and Digital Rights Management (DRM), and states that it was started by the Free Software Foundation (FSF), which uses 'copyleft' under the GNU Public License (GPL); examples include GNU/Linux and BSD UNIX (including the core of Mac OS X). Book §1.12 adds that Linux is the most famous open-source OS while Windows is closed source, and that GPL requires source code to be distributed with binaries and modifications to be released under the same license. Option (b) is the opposite of open source; option (c) is false — Windows is closed source; option (d) is the opposite of the FSF's goals.",
+    "explanation": "GNU/Linux and BSD UNIX are open-source examples, but they need not use the same license. The **GNU General Public License** uses copyleft: if you distribute a GPL-covered modified version, you must preserve the GPL freedoms for recipients and make the corresponding source available under the license terms. A private modification need not be published. See Lecture 01, PDF p. 57; book §1.12; and [GNU GPL v2, §§2–3](https://www.gnu.org/licenses/gpl-2.0.html).",
     "source": {
       "type": "lecture",
       "filename": "Chapter 1 - Introduction (1).pdf",
@@ -829,11 +829,11 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:30:48.606Z",
     "options": [
       {
         "id": "a",
-        "text": "Linux and BSD UNIX are examples of open-source operating systems, and the Free Software Foundation's 'copyleft' GNU Public License (GPL) encourages sharing and improvement of source code."
+        "text": "GNU/Linux and BSD UNIX are examples of open-source operating systems, and the GNU General Public License (GPL) uses copyleft to preserve recipients' ability to share and modify covered code."
       },
       {
         "id": "b",

@@ -38,7 +38,7 @@
       "Listing only a user interface or only program execution and calling it 'the OS services'.",
       "Confusing protection (controlling access of processes/users to resources) with security (defending the system from external attacks)."
     ],
-    "explanation": "Section 2.1 and the lecture divide OS services into six user-helpful services (UI, program execution, I/O operations, file-system manipulation, communications, error detection) and three system-efficiency services (resource allocation, accounting, protection and security). A complete answer names all nine and explains each role.",
+    "explanation": "When you open a document, the UI lets you choose it, program execution starts the editor, and I/O and file-system services let it read the file. Meanwhile, the OS allocates CPU time and memory, records usage, and checks permissions. The groups in book §2.1 and Lecture 02, PDF pp. 4–7, describe the service's main purpose; a service such as error detection can help both the user and the system.",
     "timeLimitMinutes": 10,
     "source": {
       "type": "lecture",
@@ -48,7 +48,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch2-002",
@@ -101,7 +101,7 @@
       "d": "Correct. Protection and security ensure that access to resources is controlled and that the system is defended from outsiders, which keeps the system operating efficiently and safely.",
       "e": "Incorrect. Error detection is listed in the user-helpful group in §2.1 (along with program execution, I/O operations, file-system manipulation, and communications), even though it also helps keep the system consistent."
     },
-    "explanation": "Section 2.1 divides services into user-helpful functions (user interface, program execution, I/O operations, file-system manipulation, communications, error detection) and functions for efficient system operation (resource allocation, accounting, protection and security). Therefore a, c, and d are correct; b and e belong to the user-helpful group.",
+    "explanation": "In §2.1, the services that keep the system operating efficiently govern **who gets resources** (allocation), **who used them** (accounting), and **who can access them** (protection and security). Error detection also helps the system, but the textbook groups it with user-facing services because the OS detects and responds to errors that affect programs. See Lecture 02, PDF pp. 4–7.",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -109,7 +109,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch2-003",
@@ -128,7 +128,7 @@
     ],
     "difficulty": "medium",
     "marks": 1,
-    "questionText": "A UNIX user types `rm file.txt` at the shell prompt. Under the command-interpreter approach used by UNIX, which statement best describes how this command is carried out?",
+    "questionText": "A UNIX user types `rm file.txt` at the shell prompt. Assume `rm` is an external utility available on the shell's search path. What happens?",
     "options": [
       {
         "id": "a",
@@ -150,7 +150,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "In the alternative approach used by UNIX, the command interpreter does not understand the command; it merely uses the command name to identify a file to be loaded into memory and executed. Thus `rm file.txt` causes the shell to load the program `rm` and run it with the parameter `file.txt`. This keeps the shell small and lets programmers add new commands simply by creating new files with the proper names, without modifying the shell. Option a describes the other approach (command code built into the interpreter); options c and d incorrectly place command parsing and execution in the kernel.",
+    "explanation": "The shell parses `rm file.txt`, finds the external `rm` executable, and starts it with `file.txt` as an argument. The `rm` program then requests the file operation from the OS. This design lets you add an external command by placing an executable on the search path without changing the shell. Some commands are built in; this question is about the external-command case (book §2.2.1; Lecture 02, PDF pp. 8–9).",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -158,7 +158,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch2-004",
@@ -191,16 +191,15 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "Section 2.2.3 notes that the choice of CLI or GUI is mostly personal preference, but system administrators and power users frequently use the command line because it is more efficient and gives faster access to the activities they need. On some systems only a subset of functions is available through the GUI, and repetitive tasks are easier to automate because command lines have their own programmability (shell scripts interpreted by the command interpreter).",
+    "explanation": "True. For example, an administrator can write a shell script to check disk usage on several machines every morning. A GUI can be convenient for a one-off check; a script repeats the same commands automatically. Some systems expose administrative functions through the CLI that are unavailable in their GUI (book §2.2.3).",
     "source": {
-      "type": "lecture",
-      "filename": "Chapter 2 - OS Structures (1).pdf",
-      "lectureRef": "Lecture 02",
-      "section": "§2.2"
+      "type": "textbook",
+      "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
+      "section": "§2.2.3"
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch2-005",
@@ -219,15 +218,15 @@
     ],
     "difficulty": "medium",
     "marks": 6,
-    "questionText": "A user program needs to obtain services from the operating system, while the environment that a user interacts with is largely provided by system programs.\n\n(a) State the purpose of system calls and give one example.\n(b) State the purpose of system programs and give one example.\n(c) Describe the three general methods used to pass parameters to a system call, and mention the main limitation of each method.",
-    "modelAnswer": "**(a) Purpose of system calls**\n\nSystem calls provide the programming interface to the services made available by the operating system. They are generally available as routines written in C and C++ (some low-level tasks may need assembly), and programs usually reach them through a high-level API such as the Windows API, the POSIX API (UNIX, Linux, Mac OS X), or the Java API rather than calling the system call directly. Each system call has a number; the system-call interface keeps a table indexed by these numbers, invokes the intended system call in the OS kernel, and returns the status and any return values to the caller. Example: `open()`, `read()`, `write()`, `close()`, or `fork()` in UNIX/Linux; `CreateProcess()` in Windows.\n\n**(b) Purpose of system programs**\n\nSystem programs provide a convenient environment for program development and execution. Some of them are simply user interfaces to system calls (e.g., a command interpreter/shell), while others are considerably more complex (e.g., compilers, text editors, file managers, debuggers). Most users' view of the operating system is defined by system programs rather than by the actual system calls. Example: a shell such as `bash`, a compiler such as `gcc`, or a text editor.\n\n**(c) Three methods for passing parameters to system calls**\n\n1. **Pass parameters in registers.** This is the simplest approach: the caller places the parameter values directly in CPU registers before executing the system-call instruction. *Limitation:* there may be more parameters than there are registers available.\n2. **Store parameters in a block or table in memory, and pass the starting address of the block in a register.** The OS reads the parameters from the table using that address (Figure 2.7). This is the approach taken by Linux and Solaris. *Limitation:* none on the number or length of parameters (an extra memory access is needed).\n3. **Push parameters onto the stack, and let the operating system pop them off.** The program places (pushes) the parameters on the stack and the OS removes (pops) them when handling the call. *Limitation:* none on the number or length of parameters; the block and stack methods do not limit the number or length of parameters being passed.",
+    "questionText": "(a) State the purpose of system calls and give one example.\n(b) State the purpose of system programs and give one example.\n(c) Describe the three general methods for passing system-call parameters. Which method is directly limited by the number of argument registers?",
+    "modelAnswer": "**(a)** A system call is a controlled entry point for requesting a kernel service. For example, a program uses `read()` to ask the kernel to read bytes from an open file descriptor. Programs usually call a library or API wrapper that follows the operating system's calling convention and handles the return value.\n\n**(b)** A system program gives users a convenient way to develop or run programs. A shell such as `bash`, for example, interprets commands and uses OS services to start programs and manage their input and output.\n\n**(c)** The three methods are:\n\n| Method | How parameters reach the kernel |\n|---|---|\n| Registers | Put the values directly in designated CPU registers. The number of values passed directly is limited by the registers allotted to arguments. |\n| Memory block or table | Put values in a memory block and pass its starting address in a register. The kernel validates the address and reads the fields according to the ABI. |\n| Stack | Put the values on the stack; the kernel retrieves them at the agreed positions. |\n\nThe block and stack methods avoid the direct register-count limit. They can still have limits set by memory or by the OS's application binary interface (ABI). See book §2.3 and Figure 2.7, §2.5, and Lecture 02, PDF pp. 18–19 and 26.",
     "markingScheme": [
       {
         "criterion": "Part (a): defines system calls as the programming interface to OS services, mentions API access and/or the system-call interface, and gives a valid example.",
         "marks": 1.5
       },
       {
-        "criterion": "Part (b): defines system programs as providing a convenient environment for program development and execution (some are user interfaces to system calls, others are more complex), notes that they define most users' view of the OS, and gives a valid example.",
+        "criterion": "Part (b): explains that system programs provide a convenient environment for program development or execution, and gives a valid example.",
         "marks": 1.5
       },
       {
@@ -235,21 +234,21 @@
         "marks": 1
       },
       {
-        "criterion": "Part (c): block/table method correctly described — parameters stored in a memory block/table and the block's starting address passed in a register (Linux and Solaris); note that it does not limit the number or length of parameters.",
+        "criterion": "Part (c): explains that the argument block is stored in memory and its starting address is passed in a register.",
         "marks": 1
       },
       {
-        "criterion": "Part (c): stack method correctly described — parameters pushed onto the stack by the program and popped off by the OS; note that it does not limit the number or length of parameters.",
+        "criterion": "Part (c): explains that the program places the arguments on the stack and the kernel retrieves them from the stack.",
         "marks": 1
       }
     ],
     "commonMistakes": [
       "Confusing system calls with system programs: system calls are the programming interface into OS services, while system programs are user-level programs that build on those calls (some are just interfaces to system calls).",
       "Listing only two parameter-passing methods, or omitting the limitation of the register method.",
-      "Claiming the block/table method is limited in the number of parameters; it is the register method that has this limitation, whereas the block and stack methods do not limit the number or length of parameters.",
+      "Applying the limit on available CPU argument registers to the number of values stored in the memory block or stack.",
       "Stating that system calls execute in user mode or that system programs are always part of the kernel."
     ],
-    "explanation": "This is the long-form theme of Final 2023 Q4, reworded: system calls are the programming interface to OS services (usually accessed through APIs), system programs provide the convenient user environment (and define most users' view of the OS), and parameters reach a system call in registers, in a memory block whose address is passed in a register, or on the stack. Only the register method is limited by the number of registers.\n\n```visual\nos-dual-mode\n```\n",
+    "explanation": "A shell is a **system program**; the call it makes to ask the kernel to read a file is a **system call**. To picture the memory-block method, suppose the call needs eight values. One register can hold the address of a block containing those values, instead of needing eight argument registers. See book §§2.3, 2.5 and Lecture 02, PDF pp. 18–19 and 26.",
     "timeLimitMinutes": 12,
     "source": {
       "type": "reframed",
@@ -258,7 +257,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch2-006",
@@ -277,7 +276,7 @@
     ],
     "difficulty": "medium",
     "marks": 1,
-    "questionText": "A C program calls `printf(\"Greetings\");`. Which sequence correctly traces how this request reaches the operating-system kernel?",
+    "questionText": "A C program calls `printf(\"Greetings\");` on a UNIX-like system. When the standard C library sends the formatted bytes to standard output using `write()`, which sequence correctly describes the request?",
     "options": [
       {
         "id": "a",
@@ -285,7 +284,7 @@
       },
       {
         "id": "b",
-        "text": "The standard C library implements `printf()` and invokes the `write()` system call; the system-call interface uses the call number to dispatch to the kernel's `write()` implementation and returns the status to the caller."
+        "text": "The C library formats the output in user mode and invokes `write()`; the system-call interface dispatches to the kernel's write handler and returns the result to the library."
       },
       {
         "id": "c",
@@ -299,15 +298,15 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "The standard C library (`libc`) provides a portion of the system-call interface. It intercepts the `printf()` call and invokes the necessary system call — in this example the `write()` system call — in the operating system, then takes the value returned by `write()` and passes it back to the user program. The system-call interface maintains a table indexed by system-call numbers, invokes the intended call in the kernel, and returns its status and return values. Options a and c wrongly bypass the API/system-call interface, and option d describes a user-space daemon that bypasses the kernel, which is not how `printf()` reaches the device.",
+    "explanation": "`printf()` is a library function. It formats the bytes in user mode and may buffer them, so the kernel `write()` need not happen during that same call. When the library issues `write()`, the system-call interface dispatches by call number and returns the result to the library. A `printf()` return value is governed by the library's own contract. See book §2.3 and p. 69 (“Example of Standard C Library”), Lecture 02, PDF p. 25, and [POSIX `printf()`, Return Value](https://pubs.opengroup.org/onlinepubs/9799919799/functions/printf.html).\n\n```visual\nos-dual-mode\n```",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
-      "section": "§2.3"
+      "section": "§2.3; p. 69, “Example of Standard C Library”"
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch2-007",
@@ -326,7 +325,7 @@
     ],
     "difficulty": "easy",
     "marks": 1,
-    "questionText": "A system call requires more parameters than there are general-purpose registers available. Which parameter-passing approach is used by Linux and Solaris?",
+    "questionText": "A system-call interface passes all the arguments in one memory block, even when there are more arguments than available argument registers. How does it tell the kernel where to find the block?",
     "options": [
       {
         "id": "a",
@@ -348,7 +347,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "When there may be more parameters than registers, the parameters are generally stored in a block or table in memory, and the address of the block is passed as a parameter in a register. The textbook notes that this is the approach taken by Linux and Solaris. Like the stack method, the block method does not limit the number or length of parameters being passed. Option a invents a repeated-trap mechanism; option c confuses the stack method with dumping a register file; option d confuses system-call parameters with the system-call number that indexes the dispatch table.",
+    "explanation": "The register contains the **address** of the argument block; the kernel uses the agreed layout to find the values inside. For example, one register can hold the address of a structure containing several flags and lengths. This avoids the register-count limit of passing each value directly. Actual conventions depend on the architecture and system call; Linux interfaces can also pass values directly in registers. See book §2.3, Figure 2.7; Lecture 02, PDF pp. 18–19; [Linux `syscall(2)`, Architecture calling conventions](https://man7.org/linux/man-pages/man2/syscall.2.html).",
     "source": {
       "type": "lecture",
       "filename": "Chapter 2 - OS Structures (1).pdf",
@@ -357,7 +356,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch2-008",
@@ -407,7 +406,7 @@
       "Mixing up device management and file management examples, or putting `chmod()`/`chown()` under file manipulation instead of protection.",
       "Giving only the generic category name without any concrete operations or examples, or giving fewer than two operations per category."
     ],
-    "explanation": "Section 2.4 and Figure 2.8 group system calls into process control, file management, device management, information maintenance, communications, and protection. Each category has a recognizable set of operations, and the same operation name (such as read or write) can appear under both file and device management depending on whether the target is a file or a device.",
+    "explanation": "Classify each call by what it does in the example. `getpid()` reports a process's ID (**information maintenance**), while `fork()` creates a process (**process control**). `write()` can apply to either a regular file or a device. The six categories are introduced in book §2.4; Figure 2.8 lists five, and §2.4.6 plus the Windows/UNIX examples table (p. 68) cover protection. See also Lecture 02, PDF pp. 20–24.",
     "timeLimitMinutes": 10,
     "source": {
       "type": "textbook",
@@ -416,7 +415,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch2-009",
@@ -435,7 +434,7 @@
     ],
     "difficulty": "medium",
     "marks": 2,
-    "questionText": "Which of the following UNIX system calls are matched with the correct category of system calls? Select all that apply.",
+    "questionText": "In the textbook's Windows/UNIX examples table, which UNIX interfaces are matched to the category shown there? Select all that apply.",
     "options": [
       {
         "id": "a",
@@ -467,10 +466,10 @@
       "a": "Correct. Creating and terminating processes are process-control calls; UNIX uses `fork()` to create a process and `exit()` to terminate it.",
       "b": "Correct. `chmod()` changes file permissions and `umask()` sets the file-mode creation mask; both control access to resources, so they belong to the protection category.",
       "c": "Incorrect. `ioctl()` is a device-management call (it manages device attributes and special device operations). Information maintenance examples are `getpid()`, `alarm()`, and `sleep()`.",
-      "d": "Correct. `getpid()` gets a process attribute (its identifier) and `alarm()`/`sleep()` get or set timing information; these are information-maintenance calls.",
-      "e": "Incorrect. `pipe()` creates a communication connection and `mmap()` maps memory for shared communication; both belong to the communications category, not file management."
+      "d": "Correct. The table puts `getpid()` (returns the caller's process ID) and `alarm()` (schedules a signal after an interval) under information maintenance.",
+      "e": "Incorrect. The table illustrates communications with `pipe()` and with shared-memory use of `mmap()`. `mmap()` also has uses outside IPC, such as mapping an ordinary file."
     },
-    "explanation": "The textbook's Windows/UNIX examples table lists `fork()`/`exec()`/`exit()`/`wait()` under process control; `chmod()`/`umask()`/`chown()` under protection; `ioctl()` under device manipulation; `getpid()`/`alarm()`/`sleep()` under information maintenance; and `pipe()`/`shm_open()`/`mmap()` under communications. Only a, b, and d are matched correctly.",
+    "explanation": "The examples table classifies `fork()` and `exit()` as process control, `chmod()` and `umask()` as protection, and `getpid()` and `alarm()` as information maintenance. It places `ioctl()` under device manipulation and `pipe()` and `mmap()` under communication. The table groups examples by use; an interface such as `mmap()` can serve more than one purpose. See book §2.4, Windows/UNIX examples table on p. 68, and Lecture 02, PDF p. 24.",
     "source": {
       "type": "lecture",
       "filename": "Chapter 2 - OS Structures (1).pdf",
@@ -479,7 +478,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch2-010",
@@ -520,7 +519,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Section 2.5 defines system programs as programs that provide a convenient environment for program development and execution. Some are simply user interfaces to system calls (e.g., a shell) while others are much more complex; most users' view of the operating system is defined by system programs, not by the actual system calls. Categories include file management/manipulation, status information, file modification, programming-language support, program loading and execution, communications, background services, and application programs. Option a confuses them with kernel routines; option c describes application programs, which are a separate category not typically part of the OS; option d describes the system-call interface table.",
+    "explanation": "A shell, file utility, or compiler provides a convenient way to work with the system. For example, a file utility can turn one command into several file-related system calls. The utility is a **system program**; the kernel routines it reaches are OS services. Applications such as web browsers and games are normally treated separately (book §2.5; Lecture 02, PDF pp. 26–29).",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -528,7 +527,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch2-011",
@@ -547,7 +546,7 @@
     ],
     "difficulty": "medium",
     "marks": 1,
-    "questionText": "Background services such as disk checking, process scheduling, and error logging are launched at boot time and run in kernel context inside kernel space.",
+    "questionText": "A printing or logging daemon must run in kernel mode because the operating system starts it in the background.",
     "options": [
       {
         "id": "true",
@@ -561,7 +560,7 @@
     "correctOptionIds": [
       "false"
     ],
-    "explanation": "Background services are launched at boot time, but they run in user context, not kernel context. Some are for system startup and then terminate, while others run from boot to shutdown; they provide facilities such as disk checking, process scheduling, error logging, and printing, and are known as services, subsystems, or daemons. The statement is therefore false.",
+    "explanation": "False. The daemons classified as system programs run in user space. A printing daemon can, for example, run in the background from boot and make system calls when it needs kernel services. User-space daemons are different from facilities such as the kernel CPU scheduler. See book §2.5; Lecture 02, PDF p. 29; and [Linux kernel scheduler documentation, Scheduling classes](https://docs.kernel.org/scheduler/sched-design-CFS.html).",
     "source": {
       "type": "lecture",
       "filename": "Chapter 2 - OS Structures (1).pdf",
@@ -570,7 +569,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch2-012",
@@ -615,7 +614,7 @@
       "Listing only advantages of high-level languages and claiming there are no disadvantages (reduced speed and increased storage are the textbook's possible disadvantages).",
       "Treating user goals and system goals as identical, or giving only one goal per group."
     ],
-    "explanation": "Section 2.6 covers design goals (user vs system goals), the separation of policy (what) from mechanism (how) for flexibility, and implementation in high-level languages (faster development, easier debugging and porting, at the possible cost of speed and storage). The timer example is the textbook's standard illustration: the timer construct is the mechanism, and the duration chosen for a user is the policy.",
+    "explanation": "If an OS changes a process's time slice from 10 ms to 5 ms, it has changed the **policy**. It can still use the same timer interrupt **mechanism**. A user goal might be a responsive desktop; a system goal might be code that is easy to port. Using C can help achieve the second goal, with possible execution-time or code-size trade-offs on some routines (book §§2.6.1–2.6.3; Lecture 02, PDF pp. 30–32).",
     "timeLimitMinutes": 10,
     "source": {
       "type": "textbook",
@@ -624,7 +623,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch2-013",
@@ -646,14 +645,14 @@
     "difficulty": "hard",
     "marks": 6,
     "questionText": "Compare four approaches to structuring an operating system: (1) simple/monolithic structure, (2) layered approach, (3) microkernel, and (4) loadable kernel modules. For each approach, describe its main idea, name an example system, and state at least one advantage and one disadvantage. Briefly explain why most real operating systems use a hybrid structure.",
-    "modelAnswer": "**(1) Simple / monolithic structure**\n\n- **Main idea:** little or no modular structure; functionality is packed together. MS-DOS was written to provide the most functionality in the least space and was not carefully divided into modules; its interfaces and levels of functionality are not well separated, so application programs can access basic I/O routines directly. Traditional UNIX is also only partly layered: it consists of two separable parts — system programs and the kernel — with everything below the system-call interface and above the hardware in one kernel that provides the file system, CPU scheduling, memory management, and more.\n- **Example:** MS-DOS; original UNIX kernel.\n- **Advantages:** simple to design for limited hardware; monolithic kernels have very little overhead in the system-call interface or in communication within the kernel, giving a performance advantage.\n- **Disadvantages:** not well separated and vulnerable — an errant program can crash the whole system (MS-DOS had no dual mode or hardware protection); a large monolithic kernel is difficult to implement and maintain.\n\n**(2) Layered approach**\n\n- **Main idea:** the OS is divided into layers (levels); layer 0 is the hardware and layer N is the user interface. Each layer is built on top of lower layers and may use operations/services of only lower-level layers; each layer hides its data structures and implementation from higher layers (information hiding).\n- **Example:** a layered OS design in which each layer provides an abstract object (data plus operations) to the layer above.\n- **Advantages:** simplicity of construction and debugging — layers can be debugged bottom-up because if an error is found in a layer, the lower layers are already debugged; modularity and information hiding make the system easier to verify and change.\n- **Disadvantages:** difficult to define the layers appropriately (e.g., the backing-store driver must be below memory management, yet its position relative to the CPU scheduler is tricky); less efficient because each layer adds overhead as a system call passes through it (parameters may be modified and data passed at each layer).\n\n**(3) Microkernel**\n\n- **Main idea:** move as much functionality as possible from the kernel into user space. The microkernel provides only minimal process and memory management plus communication (typically message passing) between client programs and user-space services such as file systems and device drivers. Services communicate indirectly by exchanging messages through the microkernel.\n- **Example:** Mach (partly the basis of the Mac OS X/Darwin kernel); QNX Neutrino is another microkernel example.\n- **Advantages:** easier to extend (new services are added in user space without modifying the kernel); easier to port to new architectures; more reliable and secure because most services run as user processes, so a failing service does not take down the kernel.\n- **Disadvantages:** performance overhead caused by user-space to kernel-space communication (message passing); system-function overhead can be high (e.g., early Windows NT with a layered microkernel organization had low performance and later became more monolithic).\n\n**(4) Loadable kernel modules**\n\n- **Main idea:** the kernel has a set of core components and links additional services dynamically via loadable modules, either at boot time or at run time. Modules use an object-oriented approach, each core component is separate and talks to the others over known interfaces, and each module can be loaded as needed.\n- **Example:** Solaris (core kernel with seven types of loadable modules: scheduling classes, file systems, loadable system calls, executable formats, STREAMS modules, miscellaneous, and device and bus drivers); Linux also uses loadable kernel modules for device drivers and file systems.\n- **Advantages:** more flexible than a layered system because any module can call any other module; services can be added without recompiling the kernel; more efficient than a microkernel because modules do not need message passing to communicate.\n- **Disadvantages:** modules run in kernel space, so a faulty module can still affect the kernel's reliability/security; the core kernel plus module interfaces must be designed carefully.\n\n**Why real systems are hybrid**\n\nVery few operating systems adopt a single strict structure; practical systems combine approaches to balance performance, security, and usability. Linux and Solaris are monolithic (all kernel code in one address space for performance) but also modular, so functionality can be added dynamically. Windows is largely monolithic for performance but keeps microkernel-like support for separate subsystem personalities and dynamically loadable kernel modules. Mac OS X is layered (Aqua UI, application environments) over a kernel that contains the Mach microkernel and BSD UNIX components plus I/O kit and loadable kernel extensions. iOS and Android similarly layer frameworks and services above a core OS (Android uses a modified Linux kernel plus Dalvik).",
+    "modelAnswer": "| Approach | Main idea and example | Advantage | Trade-off |\n|---|---|---|---|\n| Simple / monolithic | Traditional UNIX puts scheduling, memory management, file systems, and other services inside one kernel. MS-DOS is the book's simple-structure example, with particularly weak separation between layers. | Kernel components can call each other directly with little communication overhead. | A large kernel is harder to maintain and a kernel bug can affect the whole system. In MS-DOS, weak protection also allowed applications to reach basic I/O routines directly. |\n| Layered | Each layer uses services from lower layers and hides its implementation from higher layers. The book's schematic places hardware at layer 0 and the UI at layer N. Dijkstra's **THE** system is a historical example. | Developers can test lower layers before building and debugging higher ones. | Choosing clean layer boundaries is difficult, and crossing layers can add overhead. |\n| Microkernel | A small kernel retains basic process and memory management and communication. Other services, such as a file-system server, may run in user space and exchange messages. Example: Mach. | A user-space service can be changed without changing the kernel, and service failures are better isolated. | Servicing a request may require extra message transfers and user/kernel transitions. |\n| Loadable kernel modules | A core kernel loads components, such as a device driver, at boot or run time. Modules use defined kernel interfaces without a strict layer order. Examples: Solaris or Linux. | Modules can extend the kernel without rebuilding it and can use direct calls. | Modules have kernel privileges, so a faulty module can crash the kernel or damage its data. |\n\nA **hybrid** combines structures to trade off speed, flexibility, and isolation. Linux and Solaris have monolithic kernels that can be extended with modules; the textbook's Mac OS X example combines layers above a kernel with Mach and BSD components. See book §§2.7.1–2.7.5, Lecture 02, PDF pp. 33–43, and [Dijkstra, *The Structure of the “THE”-Multiprogramming System*, “The system hierarchy”](https://www.cs.utexas.edu/users/EWD/transcriptions/EWD01xx/EWD196.html).",
     "markingScheme": [
       {
         "criterion": "Simple/monolithic: describes the lack of well-separated modules (MS-DOS or original UNIX), gives an example, and notes an advantage (low overhead/performance) and a disadvantage (difficult to maintain; MS-DOS applications can access I/O directly and crash the system).",
         "marks": 1.5
       },
       {
-        "criterion": "Layered: describes layer 0 = hardware through layer N = user interface, each layer using only lower layers / information hiding, gives an advantage (simplicity of construction and debugging) and a disadvantage (difficulty defining layers; less efficient due to per-layer overhead).",
+        "criterion": "Layered: explains that higher layers use lower-layer services; names a layered system such as THE and gives an advantage and a disadvantage.",
         "marks": 1.5
       },
       {
@@ -672,10 +671,10 @@
     "commonMistakes": [
       "Mixing up layered and microkernel advantages: saying layers communicate by message passing, or that microkernels are faster because of message passing (message passing is their performance disadvantage).",
       "Describing microkernels as moving everything into the kernel, instead of moving as much as possible out of the kernel into user space.",
-      "Saying modules are the same as layers: modules have defined interfaces but any module can call any other module, unlike layers which may call only lower layers.",
+      "Assuming modules have the same one-way dependency rule as layers; modules can interact through their defined interfaces without a fixed layer order.",
       "Forgetting to give a concrete system example or to state both an advantage and a disadvantage for each approach."
     ],
-    "explanation": "Section 2.7 compares simple/monolithic (MS-DOS, traditional UNIX), layered (layer 0 hardware to layer N UI; debug-friendly but hard to define and slower), microkernel (Mach, QNX; user-space services over message passing; extendable, portable, reliable/secure, but slower), and modules (Solaris, Linux; dynamic loadable modules, flexible, no message-passing overhead). Real systems are hybrid: Linux/Solaris monolithic + modular, Windows monolithic + microkernel-like subsystems, Mac OS X layered with Mach and BSD.",
+    "explanation": "Follow a file request. A monolithic kernel handles it through kernel components. A layered design follows its lower-layer interfaces. A microkernel design may send it to a user-space file-system server. A modular kernel can call a dynamically loaded file-system module in kernel space. Look for where the service runs, how it is reached, and what happens if it fails (book §2.7; Lecture 02, PDF pp. 33–43).",
     "timeLimitMinutes": 15,
     "source": {
       "type": "textbook",
@@ -684,7 +683,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch2-014",
@@ -716,7 +715,7 @@
       },
       {
         "id": "c",
-        "text": "Loadable kernel modules are more flexible than a pure layered design because any module can call any other module, and they are more efficient than microkernels because modules do not need message passing to communicate."
+        "text": "Loadable kernel modules can call one another through defined interfaces without a fixed layer order and can avoid message-passing overhead for those calls."
       },
       {
         "id": "d",
@@ -735,7 +734,7 @@
     "optionExplanations": {
       "a": "Incorrect. In the layered approach, a layer may use functions (operations) and services of only lower-level layers; it cannot call layers above it.",
       "b": "Correct. A microkernel removes nonessential components from the kernel and implements them as system or user-level programs; typically it keeps minimal process and memory management plus a communication facility, while file systems and device drivers run in user space.",
-      "c": "Correct. The module approach resembles layers because each kernel section has defined, protected interfaces, but it is more flexible because any module can call any other module; it resembles a microkernel (small core with loadable extensions) but is more efficient because modules do not use message passing to communicate.",
+      "c": "Correct. Modules communicate through defined interfaces within the kernel. Direct calls can avoid the message-passing and mode-switch costs of calling a user-space service.",
       "d": "Incorrect. MS-DOS has interfaces and levels of functionality that are not well separated, and application programs are able to access the basic I/O routines to write directly to the display and disk drives.",
       "e": "Correct. Mac OS X is a layered hybrid: Aqua GUI and application environments above a kernel environment made of the Mach microkernel, BSD UNIX components, I/O kit, and loadable kernel extensions."
     },
@@ -748,7 +747,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch2-015",
@@ -776,7 +775,7 @@
       },
       {
         "id": "b",
-        "text": "Firmware (ROM/EEPROM bootstrap code such as BIOS/UEFI) runs diagnostics and initializes system state, then locates a bootstrap loader (for example, via a boot block on disk and GRUB) that finds the kernel, loads it into main memory, and starts its execution."
+        "text": "Firmware runs initial setup and starts a boot loader. The loader locates the kernel, loads it into main memory, and transfers control to it."
       },
       {
         "id": "c",
@@ -790,7 +789,7 @@
     "correctOptionIds": [
       "b"
     ],
-    "explanation": "Section 2.10 explains that when a CPU receives a reset event, the instruction register is loaded with a predefined memory location containing the initial bootstrap program, which is stored in ROM/firmware because RAM is in an unknown state at startup. The bootstrap program runs diagnostics, initializes all aspects of the system (CPU registers, device controllers, main memory contents), and starts the operating system. For large operating systems the bootstrap loader is stored in firmware and performs a two-step process: it reads a single block at a fixed location (the boot block) from the boot disk into memory and executes it; the full bootstrap program then traverses the file system, finds the kernel, loads it, and starts it. GRUB is a common open-source bootstrap loader. Option a is wrong because the kernel is on disk, not permanently in ROM; option c invents a mandatory manual prompt; option d confuses the boot block with the system-call interface.",
+    "explanation": "A typical PC starts by fetching instructions at a predefined reset address. Firmware initializes enough hardware to boot and hands control to a loader such as GRUB. The loader finds the selected kernel, places it in RAM, and jumps to its entry point. The boot block in book §2.10 is one way to start a loader, not a required step on every PC. The system-call interface becomes relevant only after the kernel is running (Lecture 02, PDF p. 50).",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -798,7 +797,7 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   },
   {
     "id": "os-ch2-016",
@@ -831,7 +830,7 @@
     "correctOptionIds": [
       "true"
     ],
-    "explanation": "The lecture slides (§2.10) state that GRUB is a common bootstrap loader that allows selection of a kernel from multiple disks, versions, and kernel options. In the textbook's description, GRUB is an example of an open-source bootstrap program for Linux systems: after the firmware bootstrap code loads the boot block, the full bootstrap program locates the kernel, loads it into memory, and starts its execution, at which point the system is considered running.",
+    "explanation": "True. For example, GRUB can offer a default kernel and an older kernel in its boot menu. After you choose an entry, or the menu times out, GRUB loads the selected kernel and passes control to it. See Lecture 02, PDF p. 50; book §2.10; and the [GNU GRUB manual, Menu interface](https://www.gnu.org/software/grub/manual/grub/html_node/Menu-interface.html).",
     "source": {
       "type": "lecture",
       "filename": "Chapter 2 - OS Structures (1).pdf",
@@ -840,6 +839,6 @@
     },
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z"
+    "updatedAt": "2027-01-01T10:30:48.606Z"
   }
 ]

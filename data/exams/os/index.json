@@ -1,6 +1,6 @@
 {
   "subjectId": "os",
-  "bankVersion": 1,
+  "bankVersion": 2,
   "exams": [
     {
       "id": "midterm-2019",
@@ -109,7 +109,7 @@
         "os-m22-q5"
       ],
       "instructions": "Answer ALL questions.",
-      "sourceNote": "Midterm 2022 — transcription; marks are not printed on the paper, bank marks are estimated from the model answers (midterm-2022-solution, scanned)."
+      "sourceNote": "Midterm 2022 — marks are inferred from the scanned solution. Its Q2 includes a device-controller interrupt blank absent from the available question copy; the simulation follows the question copy."
     },
     {
       "id": "midterm-2026",

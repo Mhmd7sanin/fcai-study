@@ -10,8 +10,8 @@
     ],
     "difficulty": "easy",
     "marks": 1,
-    "questionText": "In the race-condition demonstration from Lab 3, two threads P1 and P2 share an integer variable `counter` whose initial value is 1. P1 executes `counter++` and P2 executes `counter--`, and each high-level statement is compiled into three lower-level steps (load the variable into a register, modify the register, store the register back into the variable). If the two threads execute concurrently, which set of final values of `counter` is possible?",
-    "explanation": "Each update is a three-step read-modify-write. A serial execution gives 1. If both threads load 1 before either stores, the last store wins: producer last gives 2, consumer last gives 0. Therefore 0, 1, and 2 are all reachable, whereas 3 or -1 is impossible because there is only one increment and one decrement. Since only 1 is the correct count, the example shows how interleaving produces an inconsistent result.",
+    "questionText": "In the Lab 3 race-condition model, two threads P1 and P2 share an integer `counter` initially equal to 1. P1 executes `counter++` once and P2 executes `counter--` once. Each update consists of three steps in order: load into a private register, modify that register, and store it back. Assume execution is an interleaving of these steps. What final values can `counter` take?",
+    "explanation": "If one thread stores before the other loads, both updates take effect and the final count is 1. If both load 1 before either stores, the last store overwrites the first. These cases cover every interleaving.\n\n| Order of the two updates | Stores to `counter` | Final value |\n|---|---|---|\n| P1 completes before P2 loads | 2, then 1 | 1 |\n| Both load 1; P1 stores first | 2, then 0 | 0 |\n| Both load 1; P2 stores first | 0, then 2 | 2 |\n\nThe correct count after both updates is 1. The other two outcomes are lost updates.",
     "source": {
       "type": "lab",
       "filename": "Lab 3 - Synchronization (1).pdf",
@@ -24,7 +24,7 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
     "options": [
       {
         "id": "a",
@@ -60,7 +60,7 @@
     "difficulty": "easy",
     "marks": 0.5,
     "questionText": "When cooperating processes access shared data concurrently, the situation is called a race condition if the final result depends on the particular order in which the individual reads and writes are interleaved.",
-    "explanation": "This is the definition of a race condition in §5.1: concurrent processes manipulate the same data and the outcome depends on the order of access. The producer-consumer `counter` (which can end as 0, 1, or 2 instead of 1) is the standard illustration, and synchronization is needed to make the access mutually exclusive.",
+    "explanation": "True. In §5.1's producer–consumer example, if both processes load the old counter before either stores, one update is lost. If the second process loads after the first has stored, both updates take effect. A mutex around each entire read–modify–write or an atomic increment/decrement prevents this lost update.",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -72,7 +72,7 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
     "options": [
       {
         "id": "true",
@@ -100,7 +100,7 @@
     "difficulty": "medium",
     "marks": 1.5,
     "questionText": "Which of the following are requirements that every correct solution to the critical-section problem must satisfy? (Select all that apply.)",
-    "explanation": "A correct solution must satisfy exactly three requirements: mutual exclusion, progress, and bounded waiting. Mutual exclusion keeps at most one process in its critical section; progress guarantees that when nobody is in the critical section, only processes trying to enter (not processes in their remainder sections) take part in the decision and that the decision cannot be postponed indefinitely; bounded waiting puts a limit on how many times other processes may enter after a request. FIFO service is not required - bounded waiting only demands some bound, not a particular queue order - so the fairness option is not one of the three requirements.",
+    "explanation": "The three requirements are mutual exclusion (only one process inside), progress (an empty critical section cannot stay unassigned indefinitely when processes want to enter), and bounded waiting (a requester can be bypassed only a bounded number of times). A cyclic scan of waiting process IDs can meet bounded waiting even if it admits a later arrival before an earlier one, so FIFO is not required.",
     "source": {
       "type": "lecture",
       "filename": "Chapter 5 - Process Synchronization (1).pdf",
@@ -115,7 +115,7 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
     "options": [
       {
         "id": "a",
@@ -158,8 +158,8 @@
     ],
     "difficulty": "medium",
     "marks": 1,
-    "questionText": "A nonpreemptive kernel is essentially free from race conditions on kernel data structures because only one process is active in the kernel at a time. Which statement best explains why an operating-system designer might still choose a preemptive kernel?",
-    "explanation": "According to §5.2, a preemptive kernel is more responsive because a kernel-mode process cannot run for an arbitrarily long period before relinquishing the CPU, and it is better suited to real-time programming where a real-time process must be able to preempt kernel code. The price is that shared kernel data must now be protected explicitly, and on SMP systems two kernel-mode processes can run on different processors simultaneously. Options (a) and (c) are wrong because a preemptive kernel still needs locking and is harder, not easier, on SMPs; (d) is unrelated to kernel preemption.",
+    "questionText": "On a single CPU, a nonpreemptive kernel does not switch from one running process to another while the first is executing kernel code, unless it blocks or voluntarily yields. Why might an operating-system designer choose a preemptive kernel?",
+    "explanation": "A preemptible kernel can let a higher-priority task run without waiting for the current task to leave kernel mode or yield. This improves responsiveness and can reduce scheduling latency for real-time tasks. Kernel preemption requires care around shared structures: a preempted task may leave an update half-finished. Even without kernel preemption, interrupt handlers can access shared data and, on SMP, two CPUs can execute kernel code simultaneously.",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -172,7 +172,7 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
     "options": [
       {
         "id": "a",
@@ -180,7 +180,7 @@
       },
       {
         "id": "b",
-        "text": "It is more responsive, because kernel-mode code cannot run arbitrarily long before yielding the CPU, and it is better suited to real-time programming."
+        "text": "It can improve responsiveness by letting a higher-priority task preempt kernel-mode code, which helps with real-time scheduling."
       },
       {
         "id": "c",
@@ -208,7 +208,7 @@
     "difficulty": "medium",
     "marks": 8,
     "questionText": "Peterson's solution is a classic software solution to the critical-section problem for two processes P0 and P1 that share the declarations shown in the code context (`flag` is initialized to false and `turn` may start at either value). (a) Write the entry section, critical section, exit section and remainder section for process Pi, where j = 1 - i. (b) Prove that the solution preserves mutual exclusion. (c) Show that it satisfies progress and bounded waiting. (d) State the restrictions and assumptions of Peterson's solution, explain why it may fail on modern architectures, and explain why it is a busy-waiting solution.",
-    "explanation": "A full answer gives the exact four-part structure of Figure 5.2, proves the three requirements, and states that Peterson's solution is restricted to two processes, assumes atomic loads/stores executed in program order (so it can fail under instruction reordering on modern processors unless memory barriers are added), and spins in a while loop.",
+    "explanation": "Each process raises its own flag and gives the other process the turn. When both contend, look at the last write to `turn`: its writer yields to the other process. After the other process exits, it must give back the turn before trying to reenter. These arguments assume atomic, sequentially consistent shared accesses; an ordinary implementation on a weakly ordered machine need not preserve that behavior.",
     "source": {
       "type": "lecture",
       "filename": "Chapter 5 - Process Synchronization (1).pdf",
@@ -224,19 +224,19 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
     "context": {
       "code": "int turn;\nboolean flag[2];   /* flag[0] = flag[1] = false */",
       "codeLanguage": "c"
     },
-    "modelAnswer": "**(a) Code for process Pi (j = 1 - i):**\n\n```c\ndo {\n    flag[i] = true;                 /* entry section: announce interest */\n    turn = j;                       /* give the turn to the other process */\n    while (flag[j] && turn == j)    /* wait only if Pj is interested and it is Pj's turn */\n        ;                           /* busy wait */\n\n    /* critical section */\n\n    flag[i] = false;                /* exit section: no longer interested */\n\n    /* remainder section */\n} while (true);\n```\n\n**(b) Mutual exclusion.** Pi enters its critical section only if either `flag[j] == false` or `turn == i`. Suppose both P0 and P1 are in their critical sections at the same time. Then `flag[0] == true` and `flag[1] == true`, so each process must have passed its while loop because `turn == i` (P0 must have seen `turn == 0` and P1 must have seen `turn == 1`). But `turn` holds only one value at a time, and the last assignment to `turn` wins; it cannot be 0 and 1 simultaneously. The process whose turn was overwritten is stuck in its while loop as long as the other process keeps `flag` true, so both cannot be in the critical section. Mutual exclusion is preserved.\n\n**(c) Progress and bounded waiting.**\n- *Progress:* Pi can be delayed only while `flag[j] == true` and `turn == j`. If Pj is not interested, `flag[j] == false` and Pi enters immediately. If both are interested, `turn` is either i or j: if `turn == i`, Pi enters; if `turn == j`, Pj enters. Once Pj finishes, it sets `flag[j] = false`, which lets Pi enter. Thus the selection of the next process cannot be postponed indefinitely.\n- *Bounded waiting:* After Pi sets `flag[i] = true`, Pj can enter its critical section at most once before Pi. If Pj wants to enter again, it must set `flag[j] = true` and then `turn = i`; Pi does not change `turn` while spinning, so Pi enters as soon as Pj leaves. Hence there is a bound of one bypass.\n\n**(d) Restrictions, assumptions and failure on modern architectures.**\n- Peterson's solution is restricted to **two processes**; it uses `flag[2]` and `j = 1 - i` and does not generalize directly to n processes.\n- It assumes that the statements `flag[i] = true;` and `turn = j;` are **atomic** and that load/store operations are not reordered. Modern processors and compilers may reorder independent stores; if both processes' stores become visible in a different order, both can observe the other's flag as false and enter the critical section together. Memory barriers (or stronger memory-ordering guarantees) would be needed, which is why the textbook says the solution is not guaranteed to work on modern architectures.\n- It uses **busy waiting**: a waiting process spins in the while loop consuming CPU cycles. It is only reasonable when critical sections are short, and it is wasteful on a single CPU. It is a software-only algorithmic description used to illustrate the three requirements, not a practical general-purpose lock.",
+    "modelAnswer": "**(a) Code for process Pi (j = 1 - i):**\n\n```c\ndo {\n    flag[i] = true;                 /* entry: announce interest */\n    turn = j;                       /* yield to the other process if it is interested */\n    while (flag[j] && turn == j)\n        ;                           /* busy wait */\n\n    /* critical section */\n\n    flag[i] = false;                /* exit: withdraw interest */\n\n    /* remainder section */\n} while (true);\n```\n\n**(b) Mutual exclusion.** Suppose both processes are in their critical sections. Of the two `turn` writes for those entries, let Pi's write `turn = j` be the later one. Pj set `flag[j] = true` before its earlier write and has not cleared it, since it has not exited. Therefore Pi's loop reads `flag[j] == true` and `turn == j` and cannot have admitted Pi. This is a contradiction.\n\n| Example with two contenders | `flag[0]` | `flag[1]` | `turn` | Result |\n|---|---|---|---|---|\n| P0 raises its flag and writes `turn = 1` | true | false | 1 | P0 has not checked yet |\n| P1 raises its flag and writes `turn = 0` | true | true | 0 | P1's test is true; P0's test is false |\n| P0 enters, then clears its flag on exit | false | true | 0 | P1 can enter |\n\n**(c) Progress and bounded waiting.**\n- *Progress:* If Pj is in its remainder section, `flag[j]` is false and cannot block Pi. If both reach the loop with their flags set, the final value of `turn` admits one of them. A process that leaves the critical section clears its flag; if it retries before the other sees that clear, it must write the turn in the other process's favor.\n- *Bounded waiting:* Once Pi raises its flag, a new test by Pj cannot pass with the flag false. Pj's own entry writes `turn = i`, so it can pass only if Pi has written `turn = j` after that write. Pi writes `turn = j` only once per attempt. Thus Pj can bypass Pi at most once; a second attempt writes `turn = i` again and yields to Pi.\n\n**(d) Assumptions and failure on modern architectures.** This algorithm is for **two processes**. Its proof assumes atomic reads and writes of the shared variables in a single order consistent with each process's program order (sequential consistency). If both processors can read the other flag before their own flag stores become visible, both can see false and enter together. An implementation needs appropriate language-level atomics and memory ordering; the plain declarations above are pseudocode. The loop is **busy waiting** because a denied process repeatedly tests the condition using CPU time instead of blocking.",
     "markingScheme": [
       {
         "criterion": "Correct code for Pi: flag[i] = true; turn = j; while (flag[j] && turn == j); critical section; flag[i] = false; remainder",
         "marks": 3
       },
       {
-        "criterion": "Mutual-exclusion argument: turn cannot be both 0 and 1; one process must be blocked while the other has flag true",
+        "criterion": "Mutual-exclusion proof: the later writer of turn sees the other flag still true and yields while that process is in its critical section",
         "marks": 1.5
       },
       {
@@ -244,7 +244,7 @@
         "marks": 2
       },
       {
-        "criterion": "Restrictions: two processes only; assumes atomic loads/stores in order and may fail under reordering; busy waiting",
+        "criterion": "Restrictions: two processes only; assumes atomic, sequentially consistent shared accesses and may fail under weaker ordering; busy waiting",
         "marks": 1.5
       }
     ],
@@ -270,7 +270,7 @@
     "difficulty": "easy",
     "marks": 0.5,
     "questionText": "Peterson's solution works unchanged for any number of processes n, because each process only needs to read the single shared variable `turn` and its own entry of `flag`.",
-    "explanation": "False. Peterson's solution is restricted to two processes: it declares `boolean flag[2]` and uses `j = 1 - i`, so there is no third flag entry and no way to order more than two contenders with a single `turn` variable. The book explicitly presents it as a two-process solution.",
+    "explanation": "False. In the textbook's two-process solution, `j = 1 - i` identifies the only other process. Pi writes `flag[i]` but reads its rival's `flag[j]` in `while (flag[j] && turn == j)`. That test gives no way to account for a third contender without changing the algorithm.",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -282,7 +282,7 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
     "options": [
       {
         "id": "true",
@@ -309,8 +309,8 @@
     ],
     "difficulty": "medium",
     "marks": 8,
-    "questionText": "Modern processors provide atomic instructions such as `test_and_set()` and `compare_and_swap()`, whose definitions are shown in the code context. (a) Explain what \"atomic\" means for these instructions and show how each can enforce mutual exclusion using a shared `lock` variable (give the code for both). (b) Explain why these simple lock-loop solutions satisfy mutual exclusion and progress but not bounded waiting. (c) Using `test_and_set()` together with a `waiting[n]` array, write the bounded-waiting solution and explain why any waiting process enters within at most n - 1 turns. (d) Why is disabling interrupts not an acceptable general solution for multiprocessor systems? (Optional: mention the role of memory barriers.)",
-    "explanation": "The answer must define atomic execution, give the two lock-loop programs, show that the bounded-waiting version hands the lock directly to the first waiting process found in cyclic order, and discuss why interrupt disabling is impractical across processors.",
+    "questionText": "The code context describes the effects of the atomic instructions `test_and_set()` and `compare_and_swap()`; the function bodies specify their behavior rather than implement it in ordinary C. In the textbook shared-memory model, (a) explain what atomic means and show how each instruction can enforce mutual exclusion using a shared `lock` variable. (b) Explain why these simple lock loops satisfy mutual exclusion and progress but do not guarantee bounded waiting. (c) Give the bounded-waiting `test_and_set()` solution using `waiting[n]` and explain the bound of n − 1 turns. (d) Why is disabling interrupts unsuitable as a general solution on multiprocessors? (Optional: explain the role of memory ordering.)",
+    "explanation": "A simple atomic lock has one winner per release, but the same process can win repeatedly. The bounded-waiting version scans from the exiting process's next index and hands the lock directly to a waiter while keeping `lock` set. New contenders cannot steal that handoff. Disabling local interrupts cannot stop another CPU from touching the shared data.",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -324,12 +324,12 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
     "context": {
       "code": "boolean test_and_set(boolean *target) {\n    boolean rv = *target;\n    *target = true;\n    return rv;\n}\n\nint compare_and_swap(int *value, int expected, int new_value) {\n    int temp = *value;\n    if (*value == expected)\n        *value = new_value;\n    return temp;\n}",
       "codeLanguage": "c"
     },
-    "modelAnswer": "**(a) Atomic semantics and mutual-exclusion code.**\n\nAn instruction is **atomic** (non-interruptible) when it executes as one indivisible unit: if two CPUs execute it at the same time, the hardware serializes them in some arbitrary order, and no other instruction can observe a half-completed state. `test_and_set` reads the old value and sets the word to true in one atomic step; `compare_and_swap` compares, conditionally swaps, and returns the old value in one atomic step.\n\n`test_and_set` with `boolean lock = false`:\n\n```c\ndo {\n    while (test_and_set(&lock))\n        ;   /* do nothing - spin */\n    /* critical section */\n    lock = false;   /* exit: release lock */\n    /* remainder section */\n} while (true);\n```\n\n`compare_and_swap` with `int lock = 0`:\n\n```c\ndo {\n    while (compare_and_swap(&lock, 0, 1) != 0)\n        ;   /* do nothing - spin */\n    /* critical section */\n    lock = 0;       /* exit: release lock */\n    /* remainder section */\n} while (true);\n```\n\n**(b) Mutual exclusion, progress, but no bounded waiting.** The first process to execute `test_and_set` (or `compare_and_swap(&lock, 0, 1)`) sees `false`/`0`, changes `lock` to `true`/`1`, and enters; later callers see the locked value and spin. Only the process that exits sets `lock` back, so at most one process is in the critical section (mutual exclusion). When the lock is released, some waiting process will succeed, so progress holds. However, there is no bound on *which* waiter succeeds: the process that just released the lock, or any faster waiter, can reacquire it immediately, and the same process may be bypassed arbitrarily many times. Hence bounded waiting is not guaranteed.\n\n**(c) Bounded-waiting solution with `test_and_set`.** Shared data (all initialized to false):\n\n```c\nboolean waiting[n];\nboolean lock;\n```\n\n```c\ndo {\n    waiting[i] = true;\n    key = true;\n    while (waiting[i] && key)\n        key = test_and_set(&lock);\n    waiting[i] = false;\n\n    /* critical section */\n\n    j = (i + 1) % n;\n    while ((j != i) && !waiting[j])\n        j = (j + 1) % n;\n\n    if (j == i)\n        lock = false;       /* no one else is waiting */\n    else\n        waiting[j] = false; /* hand the lock to the next waiter in cyclic order */\n\n    /* remainder section */\n} while (true);\n```\n\nOnly the first `test_and_set` returns false (setting `key = false`), so only one process exits the entry loop. On exit, the leaving process scans the `waiting` array cyclically from `i + 1` and either releases `lock` when nobody is waiting or sets `waiting[j] = false` for the first waiting process `j`. Because the scan visits the array in cyclic order and passes over at most n - 1 other processes, any process that sets `waiting[i] = true` is selected after at most n - 1 turns. Mutual exclusion holds because only one `waiting[j]` is cleared (or `lock` set false) per exit, and progress holds because every exit enables exactly one waiter.\n\n**(d) Disabling interrupts.** On a single processor, disabling interrupts while a shared variable is modified prevents preemption, so no other process can run and race conditions on kernel data disappear. On a multiprocessor, interrupts would have to be disabled on every processor (a message is sent to all of them), which delays entry into critical sections, reduces efficiency and is not scalable; it may also disturb the clock updated by interrupts. That is why multiprocessors use atomic instructions, spinlocks or `compare_and_swap` instead.\n\n**(Optional) Memory barriers.** On processors with a relaxed memory model, a memory barrier forces all loads and stores issued before the barrier to be completed/visible before those after it, preventing reordering around lock acquisition and release so that the atomic instruction alone is enough to protect the critical section.",
+    "modelAnswer": "**(a) Atomicity and two simple locks.** Atomic means that the entire read and update take effect as one indivisible operation with respect to competing accesses. `test_and_set` sets the word to true and returns the previous value. `compare_and_swap` writes the new value only if the old value matches the expected value and returns the old value in either case.\n\nWith a shared boolean `lock` initialized to `false`:\n\n```c\ndo {\n    while (test_and_set(&lock))\n        ;\n    /* critical section */\n    lock = false;\n    /* remainder section */\n} while (true);\n```\n\nWith a shared integer `lock` initialized to `0`:\n\n```c\ndo {\n    while (compare_and_swap(&lock, 0, 1) != 0)\n        ;\n    /* critical section */\n    lock = 0;\n    /* remainder section */\n} while (true);\n```\n\n**(b) Mutual exclusion and progress.** Exactly one contender can observe and change the free value; the others spin until an owner releases the lock. Once the lock is free, the next atomic acquisition attempt succeeds, so some contender progresses. But nothing selects a particular waiter: for example, P0 can release and reacquire just before P1's next attempt every time. P1 has no bound on the number of times it can be bypassed.\n\n**(c) Bounded waiting.** Initialize the shared boolean `lock` and all entries of shared `waiting[n]` to false. Each process uses local variables `key` and `j`.\n\n```c\ndo {\n    waiting[i] = true;\n    key = true;\n    while (waiting[i] && key)\n        key = test_and_set(&lock);\n    waiting[i] = false;\n\n    /* critical section */\n\n    j = (i + 1) % n;\n    while (j != i && !waiting[j])\n        j = (j + 1) % n;\n    if (j == i)\n        lock = false;\n    else\n        waiting[j] = false;\n\n    /* remainder section */\n} while (true);\n```\n\nA process enters either by atomically changing `lock` from false to true or by having the exiting owner clear its waiting flag. On a handoff the owner leaves `lock` set, so exactly one chosen waiter can enter. If nobody is selected, releasing `lock` lets a contender acquire it normally. Each handoff starts its scan just after the outgoing owner and cannot skip an index whose waiting flag is set. For example, if P0 exits with P1 and P3 waiting, it hands off to P1; P1's exit scans from P2 and reaches P3 before it can circle back to P0. A persistent requester cannot be passed over on a full circuit, giving the bound of at most n − 1 other turns.\n\n**(d) Interrupts.** On a single CPU the kernel can mask interrupts around a short, nonblocking critical region to prevent local interrupt-driven interleaving. Masking on one CPU does nothing to prevent another CPU from accessing the same data. Coordinating interrupt masking across all CPUs is expensive and disrupts other work, so multiprocessor locks use atomic instructions instead.\n\n**Optional: memory ordering.** Atomic lock-word updates alone do not order accesses to protected data on every architecture. Acquire ordering prevents following critical-section accesses from moving ahead of lock acquisition; release ordering makes preceding updates visible to a later acquirer. Real locks use the corresponding atomics or barriers.",
     "markingScheme": [
       {
         "criterion": "Definition of atomic execution and correct semantics of test_and_set and compare_and_swap",
@@ -377,8 +377,8 @@
     ],
     "difficulty": "medium",
     "marks": 1,
-    "questionText": "A shared integer `lock` is initialized to 0. Process A executes `compare_and_swap(&lock, 0, 1)` and afterwards process B executes `compare_and_swap(&lock, 0, 1)`. The function returns the original value of `lock` and writes `new_value` only if the original value equals `expected`. What values do A and B receive, and what is the final value of `lock`?",
-    "explanation": "A finds lock == 0 == expected, so it sets lock to 1 and returns the old value 0; A may enter the critical section. B finds lock == 1 != expected, so lock is left unchanged at 1 and the function returns the old value 1; B spins. Hence the return values are 0 for A and 1 for B, with lock = 1.",
+    "questionText": "A shared integer `lock` is initialized to 0. Process A executes `compare_and_swap(&lock, 0, 1)` and then process B executes the same operation. There are no other accesses to `lock`. The instruction returns the old value and writes 1 only if the old value is 0. What do A and B receive, and what is the final value of `lock`?",
+    "explanation": "| Caller | Old `lock` | Matches expected 0? | Returned value | New `lock` |\n|---|---|---|---|---|\n| A | 0 | Yes | 0 | 1 |\n| B | 1 | No | 1 | 1 |\n\nA acquires the lock. B's one call fails to acquire it; a lock loop would retry.",
     "source": {
       "type": "lecture",
       "filename": "Chapter 5 - Process Synchronization (1).pdf",
@@ -392,7 +392,7 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
     "options": [
       {
         "id": "a",
@@ -428,7 +428,7 @@
     "difficulty": "easy",
     "marks": 6,
     "questionText": "A mutex lock is the simplest software tool an operating system provides for protecting a critical section. (a) Give pseudocode for `acquire()` and `release()` using a boolean `available` flag, and show the general structure of a process that uses the lock. (b) Explain why this implementation is called a spinlock, and state one disadvantage and one advantage of a spinlock compared with a blocking lock. (c) Use the mutex to fix the critical-section problem in the bounded-buffer producer-consumer example: show how the producer's and consumer's updates of `counter` and the buffer are protected, and explain which race condition the lock prevents.",
-    "explanation": "The answer should give the busy-wait acquire/release code, explain the name spinlock, weigh busy waiting against context-switch cost, and wrap the producer/consumer buffer and counter update in acquire/release.",
+    "explanation": "Acquisition has to claim an available lock atomically. In the buffer example, the same lock must cover the full/empty check and the ensuing buffer, index, and counter updates. A thread that finds no slot or item releases the lock before retrying, so the other thread can change the buffer state.",
     "source": {
       "type": "lecture",
       "filename": "Chapter 5 - Process Synchronization (1).pdf",
@@ -443,11 +443,11 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
-    "modelAnswer": "**(a) Mutex pseudocode.** The shared boolean `available` is initialized to `true`.\n\n```c\nacquire() {\n    while (!available)\n        ;               /* busy wait */\n    available = false;\n}\n\nrelease() {\n    available = true;\n}\n\ndo {\n    acquire();          /* entry section */\n    /* critical section */\n    release();          /* exit section */\n    /* remainder section */\n} while (true);\n```\n\nBoth `acquire()` and `release()` must be executed atomically (usually built from `test_and_set` or `compare_and_swap`), otherwise two processes could both see `available == true` and enter together.\n\n**(b) Spinlock.** A process waiting to acquire a held lock loops continuously in `while (!available)`, i.e. it \"spins\" and keeps the CPU busy; this kind of mutex is called a **spinlock**.\n- *Disadvantage:* busy waiting wastes CPU cycles that another process could use productively; on a single-CPU multiprogramming system this is especially wasteful, and it is a poor choice for long critical sections.\n- *Advantage:* no context switch is required to wait, and a context switch is expensive; when the critical section is short, a spinlock can be cheaper than blocking and waking up, and it is useful on multiprocessors where one thread spins on one core while another runs the critical section on another core.\n\n**(c) Protecting the bounded-buffer producer and consumer.** The original code let `counter++` (producer) and `counter--` (consumer) interleave their load-modify-store steps, producing 0, 1 or 2 instead of the correct value. Protect the buffer update and the counter update with one mutex shared by both processes:\n\n```c\n/* Producer */\ndo {\n    /* produce an item in next_produced */\n    acquire(mutex);\n    while (counter == BUFFER_SIZE) {   /* buffer full: wait without holding the lock */\n        release(mutex);\n        acquire(mutex);\n    }\n    buffer[in] = next_produced;\n    in = (in + 1) % BUFFER_SIZE;\n    counter++;\n    release(mutex);\n} while (true);\n\n/* Consumer */\ndo {\n    acquire(mutex);\n    while (counter == 0) {             /* buffer empty: wait without holding the lock */\n        release(mutex);\n        acquire(mutex);\n    }\n    next_consumed = buffer[out];\n    out = (out + 1) % BUFFER_SIZE;\n    counter--;\n    release(mutex);\n    /* consume the item in next_consumed */\n} while (true);\n```\n\nOnly one process at a time can execute the critical region containing the buffer write/read, the `in`/`out` index update and `counter++`/`counter--`, so the two updates can no longer interleave and `counter` always equals the number of full buffers. Notice that a process must never spin on `counter == BUFFER_SIZE` while holding the mutex, because the other process would need the mutex to change `counter`; the release/reacquire pattern above avoids that, and §5.7 replaces this polling with the blocking `empty` and `full` semaphores.",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
+    "modelAnswer": "**(a) Mutex pseudocode.** The shared boolean `available` is initially true. `atomic_claim` compares the flag with true and changes it to false in one indivisible step if it matches; it returns whether it succeeded. Treat `available` as part of the one shared lock.\n\n```c\nacquire(mutex) {\n    while (!atomic_claim(mutex.available))\n        ;   /* keep trying until the claim succeeds */\n}\n\nrelease(mutex) {\n    atomic_store(mutex.available, true);\n}\n\ndo {\n    acquire(mutex);\n    /* critical section */\n    release(mutex);\n    /* remainder section */\n} while (true);\n```\n\nIf testing and setting the flag were separate, both threads could see true and then both enter. The successful claim and the store use acquire and release ordering, respectively, in a real lock.\n\n**(b) Spinlock.** A waiter repeatedly tries the claim and stays runnable, using CPU cycles that could do other work. The advantage is that waiting does not require blocking and waking the thread, which can save context switches when a holder on another CPU releases the lock quickly.\n\n**(c) Protecting the bounded buffer.** Initialize `in`, `out`, and `counter` to 0 for an empty buffer and use the same mutex in both processes.\n\n```c\n/* Producer */\ndo {\n    /* produce an item in next_produced */\n    acquire(mutex);\n    while (counter == BUFFER_SIZE) {\n        release(mutex);\n        acquire(mutex);\n    }\n    buffer[in] = next_produced;\n    in = (in + 1) % BUFFER_SIZE;\n    counter++;\n    release(mutex);\n} while (true);\n\n/* Consumer */\ndo {\n    acquire(mutex);\n    while (counter == 0) {\n        release(mutex);\n        acquire(mutex);\n    }\n    next_consumed = buffer[out];\n    out = (out + 1) % BUFFER_SIZE;\n    counter--;\n    release(mutex);\n    /* consume next_consumed */\n} while (true);\n```\n\nEvery check is under the same lock as the operation it authorizes. The producer and consumer cannot both load an old `counter` value and overwrite one another's updates; at the end of each critical section, `counter` matches the number of occupied slots. Both loops release the lock before retrying. Holding it throughout a full/empty wait would prevent the other process from changing `counter`. The blocking semaphore solution in §5.7 avoids this polling.",
     "markingScheme": [
       {
-        "criterion": "Correct acquire/release pseudocode with available initialized true, and the acquire-CS-release process structure",
+        "criterion": "Correct acquire/release pseudocode with available initially true and an atomic test-and-claim, plus the acquire–critical section–release structure",
         "marks": 2
       },
       {
@@ -481,7 +481,7 @@
     "difficulty": "hard",
     "marks": 1,
     "questionText": "In the Lab 3 Java synchronization exercise, two threads thrA and thrB share one `SynchronizedCounter` object `count` (field `c` starts at 0). Each thread executes `sc.increment()` and then prints `\"C = \" + sc.value() + \" in Thread \" + myName`; both `increment()` and `value()` are `synchronized` methods on the same object. Which statement about the possible output is correct?",
-    "explanation": "`increment()` and `value()` are each individually atomic, but the lock is released after `increment()` returns and reacquired for `value()`, so the two calls are not one atomic increment-and-print block. Both increments happen exactly once, so c takes the values 1 and 2 and the printed values can be 1 then 2 (either thread order) or 2 and 2 if both threads increment before either reads value(). Both threads printing 1 is impossible because the second thread's value() call occurs after both increments, when c is already 2.",
+    "explanation": "The two increments cannot overlap on the same object, so `c` goes 0 → 1 → 2. The counter monitor is released between calls and `value()` finishes while evaluating the argument to `println`, before the print itself.\n\n| Example order (`inc` = `increment`) | Values printed in order |\n|---|---|\n| A inc, A reads 1 and prints; B inc, B reads 2 and prints | 1, 2 |\n| A inc, A reads 1 but pauses; B inc, B reads 2 and prints; A prints | 2, 1 |\n| A inc, B inc; both read and print | 2, 2 |\n\nEither thread may increment first. The second incrementing thread must read 2, so 1, 1 is impossible.",
     "source": {
       "type": "lab",
       "filename": "Lab 3 - Synchronization (1).pdf",
@@ -495,7 +495,7 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
     "context": {
       "code": "class SynchronizedCounter {\n    private int c = 0;\n    public synchronized void increment() {\n        int register = c;\n        register = register + 1;\n        c = register;\n    }\n    public synchronized int value() { return c; }\n}\n\nclass MyThread extends Thread {\n    private SynchronizedCounter sc;\n    private String myName;\n    public MyThread(String name, SynchronizedCounter sc) {\n        this.sc = sc; this.myName = name;\n    }\n    public void run() {\n        sc.increment();\n        System.out.println(\"C = \" + sc.value() + \" in Thread \" + myName);\n    }\n}\n/* main: count = new SynchronizedCounter(); thrA = new MyThread(\"A\", count);\n         thrB = new MyThread(\"B\", count); thrA.start(); thrB.start(); */",
       "codeLanguage": "java"
@@ -507,7 +507,7 @@
       },
       {
         "id": "b",
-        "text": "The printed values can be 1 in one thread then 2 in the other (either thread order), or 2 in both threads, because the lock is released between `increment()` and `value()`; both threads printing 1 is impossible."
+        "text": "The two values can be 1 and 2 in either output order, or 2 and 2. Both threads cannot print 1."
       },
       {
         "id": "c",
@@ -535,7 +535,7 @@
     "difficulty": "medium",
     "marks": 7,
     "questionText": "The busy-waiting definition of a semaphore has `wait(S) { while (S <= 0); S--; }` and `signal(S) { S++; }`. A semaphore can instead be implemented so that a waiting process blocks and is later woken up by a `signal()`. (a) Define the semaphore structure (integer value and list) and write the blocking definitions of `wait()` and `signal()` using `block()` and `wakeup()`. (b) Explain why the semaphore value may now become negative and what the magnitude of a negative value means. (c) Why must `wait()` and `signal()` still be executed atomically, and how can this be achieved on a single-processor system and on a multiprocessor system? (d) Does this implementation eliminate all busy waiting? Justify your answer, and name one problem that can still occur when semaphores are used (explain briefly).",
-    "explanation": "The answer must give the typedef struct with value and list, the decrement-before-test wait() and increment-before-test signal(), explain negative values as the number of blocked processes, discuss atomicity via interrupt disabling or hardware locks, and note that busy waiting remains only inside the short semaphore implementation critical section.",
+    "explanation": "The blocking version decrements before deciding whether to sleep. Each negative unit accounts for one queued waiter; `signal()` increments and wakes one waiter if the result is still nonpositive. Updating the count, enqueuing a caller, and committing it to sleep must be coordinated so a signal cannot be lost. An internal spinlock may still be used briefly, even though callers block while waiting for a permit.",
     "source": {
       "type": "lecture",
       "filename": "Chapter 5 - Process Synchronization (1).pdf",
@@ -550,8 +550,8 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
-    "modelAnswer": "**(a) Structure and blocking operations.**\n\n```c\ntypedef struct {\n    int value;\n    struct process *list;   /* queue/list of waiting processes */\n} semaphore;\n\nwait(semaphore *S) {\n    S->value--;\n    if (S->value < 0) {\n        add this process to S->list;\n        block();            /* suspend the caller */\n    }\n}\n\nsignal(semaphore *S) {\n    S->value++;\n    if (S->value <= 0) {\n        remove a process P from S->list;\n        wakeup(P);          /* move P to the ready queue */\n    }\n}\n```\n\n`block()` suspends the invoking process and transfers control to the CPU scheduler; `wakeup(P)` changes `P` from waiting to ready. The operations are listed in the code above - the classic semaphore with busy waiting is the special case where the waiting process spins in place instead of being placed on `S->list`.\n\n**(b) Meaning of the value.** Because `wait()` decrements *before* testing, a process that finds no free resource first makes the value negative and then blocks. Each additional blocked process makes it one more negative. Therefore, if `S->value == -k` with k > 0, exactly k processes are blocked on S. If the value is positive, it equals the number of resources (or permissions) still available; if it is 0 there are no waiters and no free permissions. Similarly, `signal()` increments first: if the result is still <= 0, some process was waiting and one is removed and woken; if the result is positive, nobody was waiting and the extra count is available for the next `wait()`.\n\n**(c) Atomicity.** No two processes may execute `wait()` or `signal()` on the same semaphore at the same time; otherwise both could see value 1 and both decrement, or a signal could be lost. The test/decrement and increment/test are critical sections themselves.\n- *Single processor:* inhibit (disable) interrupts while `wait()`/`signal()` execute, so the running process cannot be preempted and no other process can interleave.\n- *Multiprocessor:* interrupts would have to be disabled on every processor, which is expensive and not scalable; instead use hardware locking such as spinlocks, `compare_and_swap()` or `test_and_set()` to protect the few instructions of the semaphore code.\n\n**(d) Remaining busy waiting and other problems.** It does not remove busy waiting completely; it moves it from the application's entry section into the critical sections of `wait()`/`signal()` themselves. Those sections are very short (about ten instructions) and are rarely occupied, so the remaining spinning is brief and acceptable, whereas application critical sections may be long. Problems that can still occur:\n- **Deadlock:** e.g. P0 does `wait(S); wait(Q);` and P1 does `wait(Q); wait(S);` with S and Q initialized to 1 - each holds one semaphore and waits forever for the other.\n- **Starvation (indefinite blocking):** if blocked processes are removed from the waiting list in LIFO order, a process may wait forever.\n- **Priority inversion:** a lower-priority process holds a lock needed by a higher-priority one; a medium-priority process may preempt the holder and delay the high-priority process (solved by priority inheritance).",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
+    "modelAnswer": "**(a) Structure and blocking operations.** Initialize the count to the number of permits and the wait list to empty. The following pseudocode shows the logical steps, with atomicity supplied by the kernel as described in (c).\n\n```c\ntypedef struct {\n    int value;\n    struct process *list;   /* list of waiting processes */\n} semaphore;\n\nwait(semaphore *S) {\n    S->value--;\n    if (S->value < 0) {\n        add this process to S->list;\n        block();            /* suspend the caller */\n    }\n}\n\nsignal(semaphore *S) {\n    S->value++;\n    if (S->value <= 0) {\n        remove a process P from S->list;\n        wakeup(P);          /* move P to the ready queue */\n    }\n}\n```\n\n`block()` stops the caller until it is woken; `wakeup(P)` makes P ready. P resumes when the scheduler runs it, returning from the original `wait()` without decrementing again.\n\n**(b) Count invariant.** If the value is positive, it counts unclaimed permits. At zero there are no free permits and no queued waiters. If the value is −k, k processes are on the semaphore's wait list. For example, starting with one permit, two calls to `wait` take the count to 0 and then −1. A `signal` takes −1 back to 0 and grants the permit to the one waiter rather than creating a free permit.\n\n**(c) Atomicity.** Serialize the count and wait-list updates for each semaphore. If `wait()` reduced the count to −1 and a `signal()` intervened before the caller was enqueued, the signal could find no waiter and the caller could then sleep forever. The kernel must coordinate enqueuing and committing to sleep with releasing its internal protection, so a wakeup cannot be lost. On a uniprocessor the kernel can mask interrupts during the short state updates. On an SMP system a spinlock built from an atomic instruction can protect those updates across CPUs. The sleeping process does not keep this internal lock held.\n\n**(d) Remaining busy waiting and possible problems.** Processes block while waiting for a permit. The multiprocessor implementation may still spin briefly to acquire the internal lock around semaphore bookkeeping. Semaphore use can still cause:\n- **Deadlock:** starting with `S = Q = 1`, P0 gets S, P1 gets Q, then P0 waits for Q and P1 waits for S. Neither can release the permit the other needs.\n- **Starvation:** a LIFO wait list can keep bypassing an older waiter in favor of newly arrived ones.\n- **Priority inversion:** a high-priority process waits for a resource held by a low-priority process, which is itself delayed by a medium-priority process. Priority inheritance can mitigate this for a lock with an identifiable owner.",
     "markingScheme": [
       {
         "criterion": "semaphore struct with value and list plus correct blocking wait(): decrement, test < 0, add to list, block()",
@@ -566,18 +566,18 @@
         "marks": 1
       },
       {
-        "criterion": "Atomicity discussion: disable interrupts on uniprocessor; spinlocks/compare_and_swap on multiprocessor",
+        "criterion": "Why count, queue and sleep transitions need coordination; interrupt masking on a uniprocessor or atomic locking on a multiprocessor",
         "marks": 1
       },
       {
-        "criterion": "Busy waiting remains only inside the short wait/signal critical section, plus one valid remaining problem (deadlock, starvation or priority inversion)",
+        "criterion": "Permit waiters block, though the implementation may briefly spin for its internal lock; explains one remaining problem",
         "marks": 1
       }
     ],
     "commonMistakes": [
       "Testing `value` before decrementing, which makes the magnitude of a negative value mean the wrong count.",
       "Using the wrong condition in signal(): `< 0` instead of `<= 0` (or vice versa in wait()).",
-      "Saying the blocking implementation removes all busy waiting instead of only moving it into the semaphore operations.",
+      "Assuming that blocking for a permit rules out brief spinning on an internal implementation lock.",
       "Forgetting that wait()/signal() themselves must be atomic, or that a blocked process must be put on a waiting list before block().",
       "Saying a negative value means resources are available, or that it is impossible."
     ],
@@ -596,7 +596,7 @@
     "difficulty": "medium",
     "marks": 1,
     "questionText": "A counting semaphore `S` is initialized to 4 to control access to 4 identical printers. Six processes then call `wait(S)` before any process calls `signal(S)`. In the classical busy-waiting definition (test `while (S <= 0)` then `S--`) and in the blocking implementation (decrement first, block if negative), what are the resulting values of S and how many processes are blocked?",
-    "explanation": "Four processes decrement S through 3, 2, 1, 0 and proceed. In the busy-waiting version, the fifth and sixth processes test S <= 0 and spin without decrementing, so S remains 0 and two processes are busy waiting. In the blocking version, the fifth process decrements S to -1 and blocks, and the sixth decrements it to -2 and blocks; a value of -2 means two processes are waiting.",
+    "explanation": "| Calls processed | Busy-waiting `S` | Blocking `S` | Result |\n|---|---:|---:|---|\n| First four `wait` calls | 0 | 0 | Four processes each obtain a printer |\n| Fifth `wait` call | 0 | −1 | The fifth spins or blocks, respectively |\n| Sixth `wait` call | 0 | −2 | The sixth spins or blocks, respectively |\n\nThe spinner tests `S <= 0` before decrementing. The blocking waiter decrements first, so two queued waiters are represented by `S = −2`.",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -609,7 +609,7 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
     "options": [
       {
         "id": "a",
@@ -645,7 +645,7 @@
     "difficulty": "medium",
     "marks": 0.5,
     "questionText": "Priority inversion occurs when a high-priority process acquires a lock that a lower-priority process is waiting for, forcing the lower-priority process to be delayed.",
-    "explanation": "False - the roles are reversed. Priority inversion happens when a lower-priority process holds a resource or lock that a higher-priority process needs; if a medium-priority process preempts the low-priority holder, the high-priority process ends up waiting indirectly for the medium-priority process (with priorities L < M < H, L holds R, H needs R, and M preempts L). The usual remedy is a priority-inheritance protocol, in which L temporarily inherits H's priority until it releases R.",
+    "explanation": "False. Let L, M and H have low, medium and high priority. L locks a resource; H tries to lock it and blocks. M can now run ahead of L, indirectly delaying H even though M has lower priority than H. With priority inheritance, L temporarily runs at H's priority so it can finish the critical section and release the lock.",
     "source": {
       "type": "lecture",
       "filename": "Chapter 5 - Process Synchronization (1).pdf",
@@ -658,7 +658,7 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
     "options": [
       {
         "id": "true",
@@ -686,7 +686,7 @@
     "difficulty": "medium",
     "marks": 9,
     "questionText": "The bounded-buffer (producer-consumer) problem uses n buffers, each able to hold one item. (a) List the shared data, giving the initial value of each of the three semaphores. (b) Write C-like pseudocode for the producer process and for the consumer process using `wait()` and `signal()`. (c) Explain what each of the three semaphores enforces (`empty`, `full`, `mutex`) and what happens to the caller of `wait()` and of `signal()`. (d) Explain why the order of `wait(empty)` and `wait(mutex)` in the producer matters: what can happen if the producer executes `wait(mutex)` before `wait(empty)` when the buffer is full?",
-    "explanation": "The answer needs the declarations mutex = 1, empty = n, full = 0, both producer and consumer code with the counting-semaphore wait before the mutex wait, the role of each semaphore, and the deadlock caused by acquiring the mutex first and then blocking on empty.\n\n```visual\nos-bounded-buffer\n```\n",
+    "explanation": "Start with `empty = n`, `full = 0`, and `mutex = 1`. The producer reserves an empty slot before locking the buffer, then publishes an item after insertion. The consumer reserves an item before locking the buffer, then returns a slot after removal. If a producer holds `mutex` while waiting for an empty slot, a consumer cannot acquire `mutex` to free one.",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -701,11 +701,11 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
-    "modelAnswer": "**(a) Shared data.**\n\n```c\nint n;                      /* number of buffers */\nsemaphore mutex = 1;        /* binary: protects access to the buffer pool */\nsemaphore empty = n;        /* counts empty buffers, initially n */\nsemaphore full  = 0;        /* counts full buffers, initially 0 */\n```\n\n**(b) Producer and consumer.**\n\n```c\n/* Producer */\ndo {\n    /* produce an item in next_produced */\n    wait(empty);            /* first: make sure a buffer slot is free */\n    wait(mutex);            /* then: enter the buffer critical section */\n    /* add next_produced to the buffer */\n    buffer[in] = next_produced;\n    in = (in + 1) % n;\n    signal(mutex);          /* leave the critical section */\n    signal(full);           /* announce one more full buffer */\n} while (true);\n\n/* Consumer */\ndo {\n    wait(full);             /* first: make sure a full buffer exists */\n    wait(mutex);            /* then: enter the buffer critical section */\n    /* remove an item from the buffer to next_consumed */\n    next_consumed = buffer[out];\n    out = (out + 1) % n;\n    signal(mutex);          /* leave the critical section */\n    signal(empty);          /* announce one more empty buffer */\n    /* consume the item in next_consumed */\n} while (true);\n```\n\n**(c) Role of each semaphore and the effect of wait/signal.**\n- `mutex` (initial 1) is a binary semaphore giving mutual exclusion for the buffer pool and the shared indices `in`/`out`: only one thread at a time can insert into or remove from the buffer. A thread that calls `wait(mutex)` while another holds it is blocked (in the blocking implementation; in the busy-waiting definition it spins) until `signal(mutex)` wakes it.\n- `empty` (initial n) is a counting semaphore for the number of free slots. `wait(empty)` decrements it; if the buffer is full the producer blocks until a consumer frees a slot with `signal(empty)`. `signal(empty)` increments it (up to n) and wakes a waiting producer if there is one.\n- `full` (initial 0) is a counting semaphore for the number of items ready. `wait(full)` decrements it; if the buffer is empty the consumer blocks until a producer adds an item with `signal(full)`. `signal(full)` increments it and wakes a waiting consumer if there is one.\n\nEvery `wait(S)` atomically decrements S and blocks the caller if S becomes negative (it spins while S <= 0 in the busy-waiting definition); every `signal(S)` atomically increments S and wakes one blocked process if the value is still <= 0. The producer signals `full` (not `empty`) after inserting, and the consumer signals `empty` (not `full`) after removing, giving the symmetry between \"produce full buffers\" and \"produce empty buffers\".\n\n**(d) Order of the two waits.** A process must `wait` on the resource-counting semaphore first and acquire `mutex` only after it knows a slot/item is available. Suppose the producer instead did:\n\n```c\nwait(mutex);\nwait(empty);    /* wrong order */\n```\n\nand the buffer is full (`empty == 0`). The producer holds `mutex` and blocks inside `wait(empty)`. A consumer that wants to consume an item must execute `wait(mutex)` before removing it and calling `signal(empty)`, so the consumer blocks on `mutex`, which the producer holds. The consumer can never free a slot, the producer can never get `empty`, and neither can call `signal` - a deadlock. Acquiring `empty` first avoids this: a producer that cannot get a slot waits without holding the mutex, so consumers can still enter, remove items and signal `empty`. (The same reasoning applies to the consumer, which must do `wait(full)` before `wait(mutex)`.)",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
+    "modelAnswer": "**(a) Shared data.**\n\n```c\n/* n > 0; buffer initially empty */\nitem buffer[n];\nint in = 0, out = 0;\nsemaphore mutex = 1;\nsemaphore empty = n;\nsemaphore full = 0;\n```\n\n**(b) Producer and consumer.**\n\n```c\n/* Producer */\ndo {\n    /* produce an item in next_produced */\n    wait(empty);            /* reserve a slot */\n    wait(mutex);\n    buffer[in] = next_produced;\n    in = (in + 1) % n;\n    signal(mutex);\n    signal(full);           /* publish the item */\n} while (true);\n\n/* Consumer */\ndo {\n    wait(full);             /* reserve an item */\n    wait(mutex);\n    next_consumed = buffer[out];\n    out = (out + 1) % n;\n    signal(mutex);\n    signal(empty);          /* return a slot */\n    /* consume next_consumed */\n} while (true);\n```\n\n**(c) Semaphore roles.**\n\n```visual\nos-bounded-buffer\n```\n\n`mutex` gives one thread at a time access to the buffer and its indices. `empty` represents unclaimed slot permits for producers, and `full` represents unclaimed item permits for consumers. Permits need not equal physical occupancy during an operation: a producer can reserve a slot before filling it, and an inserted item becomes available to consumers only when the producer signals `full`. In the blocking implementation, `wait(S)` decrements atomically and queues the caller if the count becomes negative. `signal(S)` increments atomically, makes one queued waiter ready if the new count is nonpositive, and does not block waiting for that thread to run.\n\n**(d) Deadlock with the reversed order.** Suppose no slot is free and the producer waits on `mutex` first.\n\n| Step | Producer | Consumer |\n|---|---|---|\n| 1 | Acquires `mutex` | Has not removed anything |\n| 2 | Blocks in `wait(empty)` while holding `mutex` | Obtains an item permit with `wait(full)` |\n| 3 | Needs a consumer to signal `empty` | Blocks in `wait(mutex)` before it can remove an item |\n\nNeither can enable the other. Waiting on `empty` first lets a producer sleep without holding the buffer lock. Similarly, waiting on `full` first lets a consumer sleep on an empty buffer without locking out producers.",
     "markingScheme": [
       {
-        "criterion": "Shared semaphores with correct initial values: mutex = 1, empty = n, full = 0",
+        "criterion": "Shared buffer and indices (or equivalent buffer representation), with mutex = 1, empty = n and full = 0",
         "marks": 1.5
       },
       {
@@ -746,8 +746,8 @@
     ],
     "difficulty": "medium",
     "marks": 9,
-    "questionText": "A shared database is read by reader processes and updated by writer processes. In the first readers-writers solution the shared data are `semaphore rw_mutex = 1;` (also called `writeBlock`), `semaphore mutex = 1;`, and `int read_count = 0;`. (a) Write pseudocode for a writer process and for a reader process. (b) Explain the role of `read_count` and why the first reader executes `wait(rw_mutex)` while the last reader executes `signal(rw_mutex)`. (c) Suppose a writer is currently writing and three new readers arrive; show exactly where each reader blocks. (d) Explain why writers can starve in this solution and why readers can starve in the second variation of the problem, and describe one way to prevent starvation.",
-    "explanation": "The answer needs the writer's single wait/signal on rw_mutex, the reader's mutex-protected read_count update with the first-reader/last-reader rule, the blocking analysis for three readers (one on rw_mutex while holding mutex, two on mutex), and the starvation analysis of the two variations.",
+    "questionText": "A shared database is read by reader processes and updated by writer processes. In the first readers-writers solution the shared data are `semaphore rw_mutex = 1;` (also called `writeBlock`), `semaphore mutex = 1;`, and `int read_count = 0;`. (a) Write pseudocode for a writer and for a reader. (b) Explain the role of `read_count` and why the first reader waits on `rw_mutex` while the last reader signals it. (c) A writer holds `rw_mutex` throughout the three new readers' entry attempts. Show where each reader blocks. (d) Explain why writers can starve in this solution and why readers can starve in the second variation, and describe one way to prevent starvation of either class.",
+    "explanation": "Readers share one acquisition of `rw_mutex`: the first reader acquires it and the last releases it. The first reader can block on a writer while holding `mutex`, keeping later readers from even incrementing `read_count`. Reader preference can starve writers; writer preference can starve readers. A FIFO admission queue shared by both classes prevents later arrivals from repeatedly overtaking an earlier request.",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -761,8 +761,8 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
-    "modelAnswer": "**(a) Writer and reader pseudocode.**\n\n```c\n/* Writer */\ndo {\n    wait(rw_mutex);         /* exclusive access */\n    /* writing is performed */\n    signal(rw_mutex);\n} while (true);\n\n/* Reader */\ndo {\n    wait(mutex);            /* protect read_count */\n    read_count++;\n    if (read_count == 1)    /* first reader */\n        wait(rw_mutex);     /* lock out writers */\n    signal(mutex);          /* release read_count lock */\n\n    /* reading is performed */\n\n    wait(mutex);            /* protect read_count again */\n    read_count--;\n    if (read_count == 0)    /* last reader */\n        signal(rw_mutex);   /* allow a waiting writer */\n    signal(mutex);\n} while (true);\n```\n\n**(b) Role of `read_count`.** `read_count` tracks how many readers are currently reading. `mutex` protects `read_count` itself so that two readers cannot update it concurrently and lose a count. The first reader (count goes 0 -> 1) calls `wait(rw_mutex)`: it acquires the common writer lock so that no writer can start while any reader is reading. While `read_count > 0`, later readers only increment the count or (if they are exiting) decrement it without touching `rw_mutex`, so they may all read concurrently. The last reader (count goes 1 -> 0) calls `signal(rw_mutex)`, releasing the exclusion so a waiting writer can enter. `rw_mutex` is shared by readers and writers and thus provides the mutual exclusion between writing and reading.\n\n**(c) Writer active and three readers arrive.** The writer is inside its critical section and holds `rw_mutex` (its value is 0).\n1. **Reader 1** calls `wait(mutex)`, succeeds (mutex = 0), increments `read_count` to 1, then executes `wait(rw_mutex)` and blocks because the writer holds `rw_mutex`. Reader 1 is blocked on `rw_mutex` **while still holding `mutex`** (read_count remains 1).\n2. **Reader 2** calls `wait(mutex)` and blocks on `mutex` (held by Reader 1) before it can increment `read_count`.\n3. **Reader 3** also reaches `wait(mutex)` and blocks on `mutex`.\n\nSo of the three readers, **one is queued on `rw_mutex` and the other two are queued on `mutex`** (in general, with n waiting readers, 1 is on `rw_mutex` and n - 1 are on `mutex`). When the writer executes `signal(rw_mutex)`, either Reader 1 or a waiting writer may be resumed (the scheduler chooses); when Reader 1 gets `rw_mutex`, it reads, decrements `read_count` and signals `mutex`, letting the next reader enter.\n\n**(d) Starvation.** \n- In the **first variation** (the solution above), no reader is kept waiting unless a writer *has already obtained* `rw_mutex`. This favors readers: as long as at least one reader holds `rw_mutex`, newly arriving readers also enter without waiting, even if a writer is queued. A continuous stream of readers therefore keeps `rw_mutex` held and a waiting writer can **starve**.\n- In the **second variation**, once a writer is ready it performs its write as soon as possible and no new readers may start reading while a writer is waiting. This favors writers: a continuous stream of writers can keep `rw_mutex` occupied and waiting readers can **starve**.\n- **Prevention:** add a fairness/turnstile semaphore (or a FIFO queue / aging policy in a reader-writer lock) so that once a writer is queued, new readers wait behind it (or waiting writers are served in FIFO order). For example, a `turnstile` semaphore: readers pass through it only when no writer is queued, and writers acquire it before waiting on `rw_mutex`, preventing new readers from overtaking a waiting writer. This yields a bounded waiting time for both classes.",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
+    "modelAnswer": "**(a) Writer and reader pseudocode.**\n\n```c\n/* Writer */\ndo {\n    wait(rw_mutex);\n    /* write */\n    signal(rw_mutex);\n} while (true);\n\n/* Reader */\ndo {\n    wait(mutex);\n    read_count++;\n    if (read_count == 1)\n        wait(rw_mutex);\n    signal(mutex);\n\n    /* read */\n\n    wait(mutex);\n    read_count--;\n    if (read_count == 0)\n        signal(rw_mutex);\n    signal(mutex);\n} while (true);\n```\n\n**(b) The reader group.** `read_count` counts readers that have incremented and not yet decremented it, including a first reader that may still be blocked before reading. `mutex` protects those transitions. The first reader (0 → 1) acquires `rw_mutex` on behalf of the group before releasing `mutex`. Subsequent readers can join the group without acquiring `rw_mutex` again. The last reader (1 → 0) releases `rw_mutex` so a writer can take it.\n\n**(c) Trace while the writer holds `rw_mutex`.** Assume R1 is the first to acquire `mutex`.\n\n| Reader | Entry operations reached | Blocks on | `read_count` afterward |\n|---|---|---|---:|\n| R1 | Gets `mutex`, increments count, tries `rw_mutex` | `rw_mutex` (still holds `mutex`) | 1 |\n| R2 | Tries `mutex` | `mutex` | 1 |\n| R3 | Tries `mutex` | `mutex` | 1 |\n\nOnce R1 obtains `rw_mutex`, it **signals `mutex` before it starts reading**. R2 or R3 can then join R1 and read concurrently. If another writer also waits on `rw_mutex`, the semaphore's selection policy determines which waiter receives the next permit.\n\n**(d) Starvation and a fair alternative.** With reader preference, a waiting writer may never acquire `rw_mutex` if new readers keep joining before the last active reader leaves. With writer preference, newly waiting writers can keep new readers from starting indefinitely. A FIFO admission queue for both classes can prevent both: admit a writer only when it is at the head and the resource is idle; admit a contiguous group of readers at the head together, without admitting readers from behind a queued writer. If admitted work finishes, each request eventually reaches the head; later arrivals cannot overtake it.",
     "markingScheme": [
       {
         "criterion": "Correct writer process: wait(rw_mutex), write, signal(rw_mutex)",
@@ -807,7 +807,7 @@
     "difficulty": "medium",
     "marks": 7,
     "questionText": "Five philosophers sit around a circular table; each alternates thinking and eating, and needs the two chopsticks next to her to eat. The shared data are `semaphore chopstick[5]`, each initialized to 1, and philosopher i uses `chopstick[i]` and `chopstick[(i + 1) % 5]`. (a) Write the naive solution for philosopher i. (b) Explain precisely how the naive solution deadlocks, naming the condition involved. (c) Describe one valid fix that prevents the deadlock and give the modified logic or pseudocode. (d) Does deadlock freedom guarantee that no philosopher starves? Justify your answer.",
-    "explanation": "The naive solution lets each philosopher wait on the left chopstick and then the right one; if all five grab their left chopstick simultaneously, every philosopher blocks on the right chopstick held by a neighbour, forming a circular wait. The fix must break this circular wait (asymmetric pickup order, at most four seated, or atomic pickup of both only when both are free). Deadlock freedom does not imply starvation freedom.",
+    "explanation": "If all five take their left chopstick before any tries for the right, the wait chain is P0 → P1 → P2 → P3 → P4 → P0. Changing the pickup order for some philosophers breaks that cycle. It can guarantee that someone eats without guaranteeing that each hungry philosopher eventually eats.",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -821,8 +821,8 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
-    "modelAnswer": "**(a) Naive solution for philosopher i.**\n\n```c\ndo {\n    wait(chopstick[i]);                 /* pick up left chopstick */\n    wait(chopstick[(i + 1) % 5]);       /* pick up right chopstick */\n    /* eat for awhile */\n    signal(chopstick[i]);               /* put down left */\n    signal(chopstick[(i + 1) % 5]);     /* put down right */\n    /* think for awhile */\n} while (true);\n```\n\nEach chopstick is a binary semaphore initialized to 1; `wait` picks a chopstick up and `signal` puts it down. No two neighbours can eat simultaneously, so mutual exclusion holds.\n\n**(b) How the naive solution deadlocks.** Suppose all five philosophers become hungry at the same time and each executes `wait(chopstick[i])` (her left chopstick) before anyone tries the right one. All five chopsticks now have value 0, each held by one philosopher. Next each philosopher executes `wait(chopstick[(i + 1) % 5])`, which is the chopstick held by her right neighbour. Every philosopher blocks forever waiting for a chopstick that only her neighbour can release, but that neighbour is also blocked waiting for her own right chopstick. The wait-for graph is a cycle (P0 -> P1 -> ... -> P4 -> P0), i.e. **circular wait**, and no philosopher ever reaches the `signal` statements. This is a deadlock; the progress requirement is violated even though mutual exclusion is enforced.\n\n**(c) One valid fix (asymmetric ordering / at most four seated).**\n\n*Asymmetric ordering:* odd-numbered philosophers pick up the left chopstick first, even-numbered philosophers pick up the right chopstick first. This breaks the circular wait because the pickup order around the table is no longer uniform, so at least one philosopher can obtain both chopsticks.\n\n```c\ndo {\n    if (i % 2 == 0) {\n        wait(chopstick[i]);                 /* even: left first */\n        wait(chopstick[(i + 1) % 5]);\n    } else {\n        wait(chopstick[(i + 1) % 5]);       /* odd: right first */\n        wait(chopstick[i]);\n    }\n    /* eat for awhile */\n    signal(chopstick[i]);                   /* release both */\n    signal(chopstick[(i + 1) % 5]);\n    /* think for awhile */\n} while (true);\n```\n\n*Alternative fix - at most four seated:* introduce `semaphore seats = 4;` and do `wait(seats); ...pick up and eat...; signal(seats);`. With at most four philosophers competing for five chopsticks, at least one philosopher can always get both chopsticks, so the circular wait cannot form.\n\n*Another alternative:* let a philosopher pick up both chopsticks only if both are available, performing the availability check and pickup atomically inside a critical section (or with a monitor/state array). Care must be taken not to block while holding the critical-section lock; the book's monitor solution uses `state[5]` and condition variables for this.\n\n**(d) Deadlock freedom vs starvation.** No. Removing the deadlock only guarantees that the system as a whole keeps making progress; an individual philosopher can still **starve** if she repeatedly finds one or both chopsticks held by neighbours and loses the race for them every time (for example, a fast neighbour may repeatedly put down and immediately reacquire a chopstick before the waiting philosopher is scheduled). The asymmetric solution is deadlock-free but does not guarantee bounded waiting. Any satisfactory solution must also prevent a philosopher from waiting forever, e.g. by using a fair FIFO queue for the chopsticks or by guaranteeing each hungry philosopher eventually gets priority.",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
+    "modelAnswer": "**(a) Naive solution.** Each chopstick has one permit.\n\n```c\ndo {\n    wait(chopstick[i]);\n    wait(chopstick[(i + 1) % 5]);\n    /* eat */\n    signal(chopstick[i]);\n    signal(chopstick[(i + 1) % 5]);\n    /* think */\n} while (true);\n```\n\n**(b) Circular wait.** Suppose all five successfully call their first `wait` before anyone calls the second.\n\n| Philosopher | Holds | Requests | Held by |\n|---|---:|---:|---|\n| P0 | 0 | 1 | P1 |\n| P1 | 1 | 2 | P2 |\n| P2 | 2 | 3 | P3 |\n| P3 | 3 | 4 | P4 |\n| P4 | 4 | 0 | P0 |\n\nAll five hold their first chopstick while waiting for the second. Nobody can eat and reach a `signal`. Thus there is deadlock even though each chopstick is held by at most one philosopher.\n\n**(c) Asymmetric pickup.** Odd-numbered philosophers take the left chopstick first; even-numbered philosophers take the right first.\n\n```c\ndo {\n    if (i % 2 == 0) {\n        wait(chopstick[(i + 1) % 5]);\n        wait(chopstick[i]);\n    } else {\n        wait(chopstick[i]);\n        wait(chopstick[(i + 1) % 5]);\n    }\n    /* eat */\n    signal(chopstick[i]);\n    signal(chopstick[(i + 1) % 5]);\n    /* think */\n} while (true);\n```\n\nA cycle of philosophers holding one chopstick and requesting the other would have to go all the way around the ring; no pair can hold two different chopsticks that they both share. But P0 and P1 both try for chopstick 1 first, so they cannot both be holding their first chopstick in that full cycle.\n\nTwo other valid fixes: require a permit from a `seats = 4` semaphore before trying either chopstick, and return it after releasing both; this leaves at least one philosopher out of the ring of contenders. Or check and reserve both chopsticks atomically only when both are available, so a waiting philosopher holds neither chopstick.\n\n**(d) Starvation.** Deadlock freedom permits individual starvation. For example, with unfair semaphore admission, a fast neighbor can repeatedly release and reacquire a wanted chopstick before a waiting philosopher gets it. Others may eat repeatedly even as one philosopher waits indefinitely. A fairness policy must also ensure service for each hungry philosopher.",
     "markingScheme": [
       {
         "criterion": "Correct naive code for philosopher i (wait left, wait right, eat, signal both, think)",
@@ -862,8 +862,8 @@
     ],
     "difficulty": "medium",
     "marks": 1,
-    "questionText": "The code context shows the bounded-buffer class from Lab 3. A single producer thread calls `produce()` 50 times and a single consumer thread calls `consume()` 50 times on the same `buffer` object (`size = 5`). Neither `produce()` nor `consume()` is declared `synchronized`. Which statement is correct?",
-    "explanation": "In the lab design, `spaces` starts at `size` (5 empty slots) and `elements` starts at 0 (no filled slots). The producer's `spaces.P()`/`elements.V()` and the consumer's `elements.P()`/`spaces.V()` are the counting-semaphore operations, and the semaphore methods are themselves synchronized (using wait/notify). Because only the single producer thread updates `inptr` and only the single consumer thread updates `outptr`, no two threads write the same index, so `produce()`/`consume()` do not need an additional synchronized modifier. Option (a) is unnecessary, (c) has the initial values reversed, and (d) is wrong because `synchronized` alone gives mutual exclusion but does not enforce the buffer bound or make the consumer wait for an item.",
+    "questionText": "In the Lab 3 bounded-buffer design shown, one producer calls `produce()` 50 times and one consumer calls `consume()` 50 times on the same buffer of size 5. Assume `P()` and `V()` correctly implement blocking counting semaphores with the required memory visibility. Neither buffer method is declared `synchronized`. Which statement is correct?",
+    "explanation": "`spaces` starts at 5 and `elements` at 0. On the first use of slot 0, the producer reserves space, writes the item, and signals `elements`; the consumer must acquire that item permit before it reads. On wraparound, the producer can reuse a slot only after the consumer has released a space permit; each side advances its own index in ring order. Thus the semaphore operations order access to a given slot, and only the producer writes `inptr` while only the consumer writes `outptr`. This relies on a correct semaphore: the shortened lab implementation's Java `Object.wait()` can wake spuriously, so real code needs a correct guarded-wait implementation or a library semaphore.",
     "source": {
       "type": "lab",
       "filename": "Lab 3 - Synchronization (1).pdf",
@@ -877,7 +877,7 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
     "context": {
       "code": "class buffer {\n    private int size = 5;\n    private Object store[] = new Object[size];\n    private int inptr = 0;\n    private int outptr = 0;\n    semaphore spaces  = new semaphore(size);\n    semaphore elements = new semaphore(0);\n\n    public void produce(Object value) {\n        spaces.P();\n        store[inptr] = value;\n        inptr = (inptr + 1) % size;\n        elements.V();\n    }\n\n    public Object consume() {\n        Object value;\n        elements.P();\n        value = store[outptr];\n        outptr = (outptr + 1) % size;\n        spaces.V();\n        return value;\n    }\n}\n/* P() = wait(), V() = signal(); the semaphore methods are synchronized. */",
       "codeLanguage": "java"
@@ -889,7 +889,7 @@
       },
       {
         "id": "b",
-        "text": "The two methods can run without an extra buffer mutex: P()/V() are synchronized and enforce the buffer bound, and there is only one writer of `inptr` and one writer of `outptr`, so no index is updated concurrently."
+        "text": "The two methods can run without an extra buffer mutex: the permits coordinate publication and reuse of slots, and each index has just one writer."
       },
       {
         "id": "c",
@@ -916,8 +916,8 @@
     ],
     "difficulty": "medium",
     "marks": 1,
-    "questionText": "In the standard first readers-writers solution (`int read_count = 0;`, `semaphore mutex = 1;`, `semaphore rw_mutex = 1;`), a writer is currently executing its write and no reader is active. Three reader processes then arrive while the writer is still writing. Where are the three readers blocked?",
-    "explanation": "The writer holds `rw_mutex`. Reader 1 acquires `mutex`, increments `read_count` to 1 and then blocks on `wait(rw_mutex)` while still holding `mutex`. Readers 2 and 3 block on `wait(mutex)` before they can touch `read_count`. Thus 1 reader is queued on `rw_mutex` and the other 2 are queued on `mutex` (n readers -> 1 on rw_mutex and n - 1 on mutex).",
+    "questionText": "In the standard first readers-writers solution (`int read_count = 0;`, `semaphore mutex = 1;`, `semaphore rw_mutex = 1;`), there are no active readers and a writer holds `rw_mutex` while three readers each attempt to enter. Where do the three readers block before the writer releases `rw_mutex`?",
+    "explanation": "| Reader | Last operation attempted | State while writer is active |\n|---|---|---|\n| First to get `mutex` | `wait(rw_mutex)` after incrementing `read_count` to 1 | Blocked on `rw_mutex`; still holds `mutex` |\n| Second | `wait(mutex)` | Blocked before incrementing `read_count` |\n| Third | `wait(mutex)` | Blocked before incrementing `read_count` |\n\nOnly the first reader reaches `rw_mutex`. Its count of 1 records the entry attempt, even though it has not started reading.",
     "source": {
       "type": "textbook",
       "filename": "Abraham Silberschatz-Operating System Concepts (9th,2012.12).pdf",
@@ -930,7 +930,7 @@
     ],
     "status": "verified",
     "createdAt": "2026-12-29T00:00:00Z",
-    "updatedAt": "2026-12-29T00:00:00Z",
+    "updatedAt": "2027-01-01T10:40:08.023Z",
     "options": [
       {
         "id": "a",

@@ -1,7 +1,7 @@
 # Implementation Progress
 
 **Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
-**Last updated:** 2026-12-31
+**Last updated:** 2027-01-01
 **Overall status:** Computer Architecture & Organization (`coa`) and Operating Systems (`os`)
 **implemented and verified**. Repository pushed to `https://github.com/Mhmd7sanin/fcai-study` (`main`).
 
@@ -16,7 +16,7 @@
       5 labs, real exam schedule (Tue 5 Jan 2027, 09:00–11:00 Africa/Cairo, from the schedule
       PDF), question bank version 2.
 - [x] `data/subjects/os.subject.json` — `available`, 7 chapters, 7 lectures, 6 labs, real
-      schedule (Sat 2 Jan 2027, 09:00–11:00, from the schedule PDF), question bank version 1.
+      schedule (Sat 2 Jan 2027, 09:00–11:00, from the schedule PDF), question bank version 2.
 - [x] `data/materials/coa/index.json` — 28 materials in 6 categories (textbook 1, lectures
       11, labs 5, past exams 9, schedule 1, syllabus text 1), page counts verified.
 - [x] `data/exams/coa/index.json` — 9 historical entries (2 midterm parts + 7 finals, with
@@ -43,8 +43,19 @@
 - [x] `data/questions/os/` — 326 questions (161 mcq, 83 true_false, 71 essay, 11 msq;
       ch1 42 / ch2 35 / ch3 66 / ch5 40 / ch6 42 / ch8 48 / ch9 53; historical_exam 210,
       textbook 51, lecture 42, lab 13, reframed 10), authored in 10 part files, assembled
-      to `bank.json` (v1), `coverage-matrix.json` generated (every non-exempt section
+      to `bank.json` (v2), `coverage-matrix.json` generated (every non-exempt section
       covered, no gaps).
+- [x] 2027-01-01 full answer/explanation audit of all 326 OS questions against Wassif's
+      lecture slides, labs, the seven past papers and Silberschatz/Galvin/Gagne 9e.
+      Every scheduling/page-replacement/allocation trace was re-simulated; key corrections
+      include the Final-2023 RR average (9.75 under the Lab 4 arrival-first tie rule; the
+      printed 10.25 is absent from the options), Final-2023 Q69 (12 evictions vs 15 faults),
+      the Midterm-2022 readers–writers blocking trace, the Midterm-2026 boot-sequence T/F,
+      and the Final-2024 RR tie-rule note. Printed questions with no exact valid option were
+      adapted for exact scoring, with the original wording/key recorded in `source.note`.
+      Essay diagrams were moved into `modelAnswer` (the surface the app renders), and the
+      shared OS diagram presets were corrected (TLB-miss vs page-fault, clock trace,
+      fragmentation labels, process-state preemption wording).
 - [x] 7 Typst study guides (20 / 22 / 22 / 22 / 21 / 22 / 20 pages = 149 pages) in
       `data/study-guides/os/` with per-chapter coverage notes and shared `lib/os.typ`.
 - [x] Extraction notes: `data/extraction/os/exam-transcriptions.md` (352 lines, verbatim),
@@ -54,6 +65,11 @@
 - [x] `scripts/shared/schema.ts` (Zod 4), `scripts/ingestion/inventory.ts`,
       `scripts/question-processing/validate.ts`, `assemble.ts`,
       `scripts/validation/validate-content.ts`, `scripts/pdf-generation/typst-pipeline.ts`.
+- [x] `web/scripts/ensure-static-rsc-flat.mjs` (runs as the web `postbuild` step):
+      copies nested dynamic-route RSC `__PAGE__.txt` payloads to the flat segment
+      filenames the Next 16 client router requests, fixing client-side navigation to
+      `[param]` routes in static exports where the exporter emits nested payload
+      directories (idempotent no-op when flat files already exist).
 - [x] Root `package.json` scripts all point to existing files and pass:
       `validate:questions`, `validate:content`, `coverage`, `inventory`, `build:guides`, `sync`.
 
@@ -81,12 +97,13 @@
 - [x] Explanation diagrams: shared Markdown renderer supports ```visual presets
       (10 OS + 7 COA themed vector/HTML diagrams), ```gantt schedules,
       ```memmap bars and ```bits field layouts (`web/src/components/ui/diagram/`).
-      30 OS + 21 COA explanation blocks inserted; covered by
-      `markdown-diagrams.test.tsx` and visually QA'd via temporary gallery routes.
+      47 OS + 21 COA diagram blocks across explanations and model answers (28 visual,
+      16 Gantt, 3 bit-layout for OS); covered by `markdown-diagrams.test.tsx` and
+      visually QA'd in the browser.
 - [x] `npm run validate:questions` → 126 (coa) + 326 (os) validated, 0 errors, 0 warnings.
 - [x] `npm run validate:content` → 0 errors, 0 warnings (both subjects available).
-- [x] `web`: ESLint 0 warnings, `tsc --noEmit` clean, **44 Vitest tests pass** (6 files),
-      `next build` exports the static site to `web/out/`, **4 Playwright E2E tests pass**
+- [x] `web`: ESLint 0 warnings, `tsc --noEmit` clean, **132 Vitest tests pass** (22 files),
+      `next build` exports 146 static pages to `web/out/`, **4 Playwright E2E tests pass**
       against the static export.
 - [x] `npm audit` (web): 0 vulnerabilities after upgrading Next.js to 16.5.3.
 - [x] CI workflow: content validation job + web job (lint, typecheck, test, build, E2E,
@@ -108,7 +125,7 @@
 | Study guides | 4 PDFs (89 pages total) | 7 PDFs (149 pages total) |
 | Original materials | 28 entries (27 source files) | 27 entries (27 source files) |
 | Screens | 18 (shared by both subjects) | — |
-| Unit/integration tests | 44 (6 files) | — |
+| Unit/integration tests | 132 (22 files) | — |
 | E2E tests | 4 | — |
 
 ---

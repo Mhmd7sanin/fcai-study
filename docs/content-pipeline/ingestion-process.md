@@ -108,7 +108,7 @@ data/
 ├── study-guides/coa/index.json + pdfs/   # 4 guides
 ├── study-guides/os/index.json + pdfs/    # 7 guides
 ├── questions/coa/bank.json               # 126 questions, version 2
-├── questions/os/bank.json                # 326 questions, version 1
+├── questions/os/bank.json                # 326 questions, version 2
 ├── questions/<subject>/coverage-matrix.json
 ├── questions/<subject>/parts/*.json
 ├── extraction/coa/exam-transcriptions.md

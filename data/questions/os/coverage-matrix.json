@@ -1,7 +1,7 @@
 {
   "subjectId": "os",
-  "bankVersion": 1,
-  "generatedAt": "2026-12-31T03:15:42.788Z",
+  "bankVersion": 2,
+  "generatedAt": "2027-01-01T11:31:32.420Z",
   "totalQuestions": 326,
   "byType": {
     "essay": 71,
@@ -10,9 +10,9 @@
     "mcq": 161
   },
   "bySourceType": {
-    "textbook": 51,
+    "textbook": 52,
     "lab": 13,
-    "lecture": 42,
+    "lecture": 41,
     "reframed": 10,
     "historical_exam": 210
   },
@@ -407,9 +407,10 @@
           "id": "2.6",
           "title": "Operating-System Design and Implementation",
           "status": "covered",
-          "questionCount": 3,
+          "questionCount": 4,
           "questionIds": [
             "os-ch2-012",
+            "os-f24-q1-55",
             "os-m19b-q4",
             "os-m21-q1-04"
           ],
@@ -417,22 +418,22 @@
             "design-goals",
             "policy-vs-mechanism",
             "high-level-language",
-            "mechanism",
-            "policy",
+            "policy-mechanism-separation",
+            "os-design",
             "flexibility",
-            "os-design"
+            "mechanism",
+            "policy"
           ]
         },
         {
           "id": "2.7",
           "title": "Operating-System Structure",
           "status": "covered",
-          "questionCount": 7,
+          "questionCount": 6,
           "questionIds": [
             "os-ch2-013",
             "os-ch2-014",
             "os-f24-q1-54",
-            "os-f24-q1-55",
             "os-f24-q1-56",
             "os-m19-q1-07",
             "os-m21-q1-02"
@@ -446,10 +447,6 @@
             "os-structure",
             "layer-0",
             "user-interface",
-            "policy-mechanism-separation",
-            "os-design",
-            "flexibility",
-            "mechanism",
             "macos",
             "linux",
             "windows",
@@ -647,13 +644,14 @@
           "id": "3.4",
           "title": "Interprocess Communication",
           "status": "covered",
-          "questionCount": 14,
+          "questionCount": 15,
           "questionIds": [
             "os-ch3-011",
             "os-ch3-012",
             "os-ch3-013",
             "os-f23-q1-28",
             "os-f23-q2-08",
+            "os-f23-q2-29",
             "os-f24-q1-49",
             "os-f24-q1-50",
             "os-f24-q1-51",
@@ -680,9 +678,9 @@
             "direct-ipc",
             "indirect-ipc",
             "ipc-models",
+            "zero-capacity-queue",
             "send",
             "receive",
-            "zero-capacity-queue",
             "blocking-send",
             "rendezvous",
             "blocking-receive",
@@ -711,12 +709,11 @@
           "id": "3.6",
           "title": "Communication in Client–Server Systems",
           "status": "covered",
-          "questionCount": 7,
+          "questionCount": 6,
           "questionIds": [
             "os-ch3-016",
             "os-ch3-017",
             "os-ch3-018",
-            "os-f23-q2-29",
             "os-f24-q1-52",
             "os-f24-q1-53",
             "os-m19b-q2-5"
@@ -733,9 +730,6 @@
             "xdr",
             "port-numbers",
             "socket-pair",
-            "zero-capacity-queue",
-            "message-passing",
-            "synchronization",
             "client-stub",
             "remote-procedure-call",
             "rmi",

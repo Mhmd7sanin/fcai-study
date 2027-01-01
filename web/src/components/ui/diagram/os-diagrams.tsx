@@ -114,11 +114,11 @@ function ProcessStates() {
         <Box tone="rust" title="Running" className="min-w-16" />
         <ArrowLabel>I/O or event wait</ArrowLabel>
         <Box tone="gold" title="Waiting" sub="waits for an event" className="min-w-20" />
-        <ArrowLabel>I/O completion</ArrowLabel>
+        <ArrowLabel>event completes</ArrowLabel>
         <Box tone="navy" title="Ready" className="min-w-16" />
       </div>
       <p className="text-center text-[9.5px] text-muted-foreground">
-        An interrupt / timer expiry moves Running → Ready; only the scheduler dispatch moves Ready → Running.
+        If the scheduler preempts the running process (for example, after its time slice expires), it moves Running → Ready.
       </p>
     </div>
   );
@@ -151,7 +151,7 @@ function IpcModels() {
           <Box tone="rust" title="P2" className="w-20" />
         </div>
         <p className="mt-1 text-[9px] leading-snug text-muted-foreground">
-          send/receive system calls copy messages through the kernel — easier and works across machines.
+          Processes exchange messages via send and receive. The kernel can mediate the exchange; the model also works across machines.
         </p>
       </div>
     </div>
@@ -159,17 +159,17 @@ function IpcModels() {
 }
 
 function BoundedBuffer() {
-  const slots = [1, 1, 1, 0, 0, 0, 0, 0];
+  const slots = Array.from({ length: 8 }, (_, index) => index);
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-center gap-2">
         <Box tone="rust" title="Producer" className="w-20" />
         <div className="flex gap-0.5">
-          {slots.map((full, i) => (
+          {slots.map((slot) => (
             <span
-              key={i}
-              className={`h-6 w-4 rounded-[3px] border ${full ? "border-moss/50 bg-moss/70" : "border-rule-strong bg-paper"}`}
-              title={full ? "full" : "empty"}
+              key={slot}
+              className="h-6 w-4 rounded-[3px] border border-rule-strong bg-paper"
+              title="empty"
             />
           ))}
         </div>
@@ -181,7 +181,8 @@ function BoundedBuffer() {
         <span className="rounded bg-navy-wash px-1.5 py-0.5 font-semibold text-navy">mutex = 1</span>
       </div>
       <p className="text-center text-[9.5px] text-muted-foreground">
-        wait(empty/full) first, then wait(mutex) — reversing the order deadlocks.
+        Initially all n slots are empty. Wait on empty (producer) or full (consumer) before taking mutex;
+        otherwise a thread can block while holding the lock its partner needs.
       </p>
     </div>
   );
@@ -196,15 +197,23 @@ function PagingTranslation() {
         </div>
         <div className="flex-1 bg-surface px-2 py-1 text-center text-[10px] font-bold">offset d</div>
       </div>
-      <div className="flex flex-wrap items-center justify-center gap-1">
-        <Box tone="navy" title="p → TLB" sub="hit: frame f" />
-        <span className="text-[10px] text-muted-foreground">miss ↓</span>
-        <Box tone="plain" title="Page table" sub="PTBR + p → entry" />
-        <ArrowLabel>frame f</ArrowLabel>
+      <div className="flex flex-col items-center">
+        <Box tone="navy" title="Look up page p in the TLB" />
+        <div className="grid w-full max-w-sm grid-cols-2 gap-2">
+          <div className="flex flex-col items-center">
+            <ArrowLabel dir="down">Hit</ArrowLabel>
+            <Box title="Get frame f from the TLB" />
+          </div>
+          <div className="flex flex-col items-center">
+            <ArrowLabel dir="down">Miss</ArrowLabel>
+            <Box title="Get frame f from entry p" sub="PTBR locates the page table" />
+          </div>
+        </div>
+        <ArrowLabel dir="down">Either path for a resident page</ArrowLabel>
         <Box tone="moss" title="f × page size + d" sub="physical address" />
       </div>
       <p className="text-center text-[9.5px] text-muted-foreground">
-        The offset d is copied unchanged; every memory access costs an extra page-table lookup unless the TLB hits.
+        The offset d is copied unchanged. A TLB miss means the translation was not cached; it does not mean the page is absent.
       </p>
     </div>
   );
@@ -233,11 +242,12 @@ function SegmentationTranslation() {
 
 function PageFaultFlow() {
   const steps = [
-    "CPU accesses a page; valid–invalid bit says invalid",
-    "Hardware traps to the OS (page-fault handler)",
-    "Find a free frame, or replace a victim frame",
-    "Read the page from disk into the frame; update the page table",
-    "Restart the interrupted instruction",
+    "The CPU references a page, but the page-table entry is marked not present.",
+    "The paging hardware raises an exception and the OS page-fault handler runs.",
+    "Check whether the address is legal. If it is not, stop; do not load a page.",
+    "For a legal page, get a free frame. If necessary, evict a victim and save its dirty contents.",
+    "Load or initialize the page and update the page table to point to the frame.",
+    "Restart the instruction that caused the fault.",
   ];
   return (
     <ol className="space-y-1">
@@ -261,7 +271,7 @@ function Fragmentation() {
   return (
     <div className="space-y-2">
       <div>
-        <p className="mb-0.5 text-[9.5px] font-semibold text-rust">External — free space is scattered (45 units free, no hole ≥ 25)</p>
+        <p className="mb-0.5 text-[9.5px] font-semibold text-rust">External — 45 units free in total, but a 25-unit request cannot fit in any hole</p>
         <div className="flex h-6 overflow-hidden rounded border border-rule-strong">
           {ext.map(([label, w, tone], i) => (
             <div key={i} style={{ width: `${w / 140 * 100}%` }} className={`flex items-center justify-center border-r border-white/70 text-[8.5px] font-bold ${tone === "plain" ? "bg-paper text-muted-foreground" : TONE_CLASS[tone]}`}>
