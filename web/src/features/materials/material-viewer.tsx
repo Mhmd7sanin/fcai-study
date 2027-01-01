@@ -55,7 +55,11 @@ export function MaterialViewer({
       )}
 
       {material.kind === "pdf" && material.url && (
-        <PdfViewer src={material.url} title={material.title} />
+        <PdfViewer
+          src={material.url}
+          title={material.title}
+          studyKey={`${subject.id}:material:${material.id}`}
+        />
       )}
 
       {material.kind === "image" && material.url && (

@@ -19,13 +19,10 @@ test("home lists CAO and OS as available, and opens the CAO workspace", async ({
     page.getByRole("heading", { level: 3, name: "Computer Architecture and Organization" })
   ).toBeVisible();
 
-  // Backup dialog opens from the home footer.
-  await page.getByRole("button", { name: "Backup & restore progress" }).click();
-  const backup = page.getByRole("dialog", { name: "Backup & restore" });
-  await expect(backup).toBeVisible();
-  await expect(backup.getByRole("button", { name: "Download backup" })).toBeVisible();
-  await backup.getByRole("button", { name: "Close dialog" }).click();
-  await expect(backup).toBeHidden();
+  // Footer credit: made-by links to the author's GitHub; backup lives in
+  // the subject sidebar now (no backup button in the home footer).
+  await expect(page.getByRole("link", { name: /@Mhmd7sanin/ }).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Backup & restore progress" })).toHaveCount(0);
 
   await page
     .getByRole("link", { name: /Computer Architecture and Organization/ })
@@ -36,6 +33,14 @@ test("home lists CAO and OS as available, and opens the CAO workspace", async ({
     page.getByRole("heading", { level: 1, name: "Computer Architecture and Organization" })
   ).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Subject sections" }).first()).toBeVisible();
+
+  // Backup dialog opens from the subject sidebar.
+  await page.getByRole("button", { name: "Backup & restore" }).click();
+  const backup = page.getByRole("dialog", { name: "Backup & restore" });
+  await expect(backup).toBeVisible();
+  await expect(backup.getByRole("button", { name: "Download backup" })).toBeVisible();
+  await backup.getByRole("button", { name: "Close dialog" }).click();
+  await expect(backup).toBeHidden();
 });
 
 test("historical midterm simulation: answer, reload, submit, self-assess and save", async ({

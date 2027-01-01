@@ -9,6 +9,7 @@ import { CountdownPanel } from "./countdown";
 import { SidebarNav } from "./sidebar-nav";
 import { SubjectIcon, subjectAccent } from "./subject-icon";
 import { BackupDialog } from "@/features/portability/backup-dialog";
+import { GithubLinks } from "./github-links";
 
 export function SidebarContent({
   subject,
@@ -83,6 +84,9 @@ export function SidebarContent({
 
       <div className="mt-auto px-4 pt-8">
         <div className="border-t border-sidebar-border pt-3">
+          <GithubLinks />
+        </div>
+        <div className="mt-3 border-t border-sidebar-border pt-3">
           <BackupDialog className="w-full justify-start" />
           <p className="mt-1 px-2 text-[11px] leading-relaxed text-muted-foreground">
             No account, no tracking. Everything you do stays in this browser.

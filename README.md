@@ -1,5 +1,11 @@
 # FCAI Study — Professor-Based Exam Preparation & Study Platform
 
+> **Credits & inspiration:** FCAI Study was inspired by and modelled on
+> [**web-study**](https://github.com/zzokm/web-study) by
+> [**Yehia (@zzokm)**](https://github.com/zzokm) — thank you for building the
+> reference project this one grew from. All course content served here is from
+> FCAI professors' own materials; see the [reference analysis](docs/research/reference-repository-analysis.md).
+
 A browser-based, **static** educational platform for university students to prepare for
 professor-specific examinations: the professor's own documents, original visual study
 guides, historical papers, seeded mocks and timed practice — with no accounts, no backend
@@ -61,8 +67,11 @@ Full rationale and trade-offs: [`docs/decisions/architecture-decisions.md`](docs
   exam countdown, Study / Exams / Practice groups, and local backup.
 - **Original Materials** — untouched professor files (textbook, 11 lectures, 5 labs, 9 past
   exam scans, schedule, syllabus) in an EmbedPDF viewer with `?page=N` deep links.
+- **Study timer (per PDF)** — a bar above every PDF viewer counts only while the tab is
+  visible and focused (pauses on tab/app switch, blur, minimize or lock; resumes on
+  return), aggregates across visits per document, and stays on the device.
 - **Visual Study Guides** — professionally typeset Typst PDFs, one per syllabus chapter,
-  kept separate from original materials.
+  kept separate from original materials (same per-PDF study timer applies).
 - **Past papers** — midterm and final listings with real dates where printed, duplicate
   handling, exam setup (simulation / practice modes) and attempt history.
 - **Mocks** — predefined seeded mocks plus a builder (template, scope, seed) that generates

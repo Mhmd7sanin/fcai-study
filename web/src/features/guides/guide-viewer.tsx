@@ -41,7 +41,11 @@ export function GuideViewer({
           </a>
         }
       />
-      <PdfViewer src={guide.pdfUrl} title={guide.title} />
+      <PdfViewer
+        src={guide.pdfUrl}
+        title={guide.title}
+        studyKey={`${subject.id}:guide:${guide.id}`}
+      />
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted-foreground">
         <p>
           {guide.pageCount ?? "—"} pages · Sections {guide.sectionRange ?? ch?.range} · Original

@@ -1,7 +1,7 @@
 import { GraduationCap } from "lucide-react";
 import { getSubjects } from "@/lib/content";
 import { SubjectCard } from "@/features/home/subject-card";
-import { BackupDialog } from "@/features/portability/backup-dialog";
+import { FooterCredits } from "@/features/shell/github-links";
 import { Badge } from "@/components/ui/badge";
 
 export default function HomePage() {
@@ -88,9 +88,8 @@ export default function HomePage() {
       </main>
 
       <footer className="border-t border-rule">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-4 text-xs text-muted-foreground">
-          <p>FCAI Study · Year {year} · {semester}</p>
-          <BackupDialog label="Backup & restore progress" />
+        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-3 px-6 py-4 text-xs text-muted-foreground">
+          <FooterCredits />
         </div>
       </footer>
     </div>

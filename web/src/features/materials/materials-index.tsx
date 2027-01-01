@@ -5,6 +5,7 @@ import { getExamsIndex, getMaterialsIndex } from "@/lib/content";
 import { PageHeader } from "@/components/ui/page-header";
 import { EmptyState } from "@/components/ui/empty-state";
 import { buttonVariants } from "@/components/ui/button";
+import { StudyTimeBadge } from "@/features/viewer/study-time-badge";
 
 export function MaterialsIndex({ subject }: { subject: Subject }) {
   const base = `/subjects/${subject.id}`;
@@ -102,11 +103,16 @@ export function MaterialsIndex({ subject }: { subject: Subject }) {
                             Exam · {exam.questionIds.length} Qs
                           </Link>
                         )}
-                        {m.kind !== "text" && m.pageCount ? (
-                          <span className="ml-auto text-xs text-muted-foreground">
-                            {m.pageCount} {m.pageCount === 1 ? "page" : "pages"}
-                          </span>
-                        ) : null}
+                        <span className="ml-auto inline-flex items-center gap-3">
+                          {m.kind === "pdf" ? (
+                            <StudyTimeBadge studyKey={`${subject.id}:material:${m.id}`} />
+                          ) : null}
+                          {m.kind !== "text" && m.pageCount ? (
+                            <span className="text-xs text-muted-foreground">
+                              {m.pageCount} {m.pageCount === 1 ? "page" : "pages"}
+                            </span>
+                          ) : null}
+                        </span>
                       </div>
                     </li>
                   );

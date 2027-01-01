@@ -11,6 +11,7 @@ import { getBank } from "./content";
 import { completeSession } from "./session-result";
 import { statusFor, type SelfAssessment } from "./grade";
 import { pickActiveSession } from "./mocks";
+import { clearAllStudySeconds } from "./study-time";
 
 export function questionsByIds(subjectId: string, ids: string[]): Question[] {
   const map = new Map((getBank(subjectId)?.questions ?? []).map((q) => [q.id, q]));
@@ -123,6 +124,7 @@ export async function setSetting(key: string, value: string): Promise<void> {
 }
 
 export async function clearAllData(): Promise<void> {
+  clearAllStudySeconds();
   await db.transaction(
     "rw",
     [db.sessions, db.results, db.generatedExams, db.savedQuestions, db.progress, db.settings],

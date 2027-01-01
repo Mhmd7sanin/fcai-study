@@ -317,3 +317,16 @@ dialog.app-dialog::backdrop {
     color: inherit;
   }
 }
+
+/*
+ * EmbedPDF floating "page-controls" overlay (prev / page / total / next chip
+ * that fades in over the document while scrolling). Disabled at the schema
+ * level in pdf-viewer.tsx; this rule is the belt-and-braces fallback so the
+ * chip can never float over the document. Page navigation lives in the
+ * viewer header strip (PdfPageNav), next to the study timer. The snippet
+ * overlay renderer emits data-overlay-id="page-controls" (verified in the
+ * @embedpdf/snippet bundle).
+ */
+.fcai-pdf-viewer [data-overlay-id="page-controls"] {
+  display: none !important;
+}
