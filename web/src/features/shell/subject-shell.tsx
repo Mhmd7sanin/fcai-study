@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import type { Subject } from "@/lib/types";
 import { normalizePath } from "@/lib/utils";
 import { SidebarContent } from "./sidebar-content";
 import { CountdownChip } from "./countdown";
+import { Breadcrumbs } from "./breadcrumbs";
 
 /**
  * Persistent-sidebar workspace frame. Rendered per page (not as a layout) so
@@ -103,24 +103,7 @@ export function SubjectShell({
             >
               <Menu className="h-4 w-4" />
             </button>
-            <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-sm">
-              <Link
-                href="/"
-                className="hidden shrink-0 text-muted-foreground transition-colors hover:text-foreground sm:block"
-              >
-                FCAI Study
-              </Link>
-              <span aria-hidden="true" className="hidden shrink-0 text-muted-foreground/60 sm:block">
-                /
-              </span>
-              <Link
-                href={`/subjects/${subject.id}/`}
-                aria-current="page"
-                className="min-w-0 truncate font-medium text-foreground"
-              >
-                {subject.name}
-              </Link>
-            </nav>
+            <Breadcrumbs subject={subject} path={path} />
           </div>
           <CountdownChip schedule={subject.examSchedule} />
         </header>
