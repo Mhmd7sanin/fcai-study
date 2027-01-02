@@ -16,7 +16,13 @@
  * Cross-tab safe: each flush re-reads storage and never lowers the total.
  */
 import { useEffect, useRef, useState } from "react";
-import { loadStudySeconds, saveStudySeconds } from "@/lib/study-time";
+import {
+  loadStudySeconds,
+  publishStudyTimeUpdate,
+  saveStudySeconds,
+  STUDY_TIME_UPDATE_EVENT,
+  type StudyTimeUpdate,
+} from "@/lib/study-time";
 
 export type StudyTimerStatus = "counting" | "paused";
 
@@ -65,6 +71,7 @@ export function useStudyTimer(key: string | null): StudyTimer {
       if (total !== secondsRef.current) {
         secondsRef.current = total;
         setSeconds(total);
+        publishStudyTimeUpdate({ key, seconds: total });
       }
       if (total - lastFlushed >= FLUSH_EVERY_SEC) flush(total);
     };
@@ -102,6 +109,19 @@ export function useStudyTimer(key: string | null): StudyTimer {
       if (document.visibilityState === "hidden") pause();
       else resumeIfBack();
     };
+    const onStudyTimeUpdate = (event: Event) => {
+      const { detail } = event as CustomEvent<StudyTimeUpdate>;
+      if (detail?.key !== null) return;
+
+      // Erase-all may be invoked while this timer is mounted. Start the
+      // still-active segment from zero so the next tick cannot restore the
+      // erased total.
+      baseRef.current = 0;
+      secondsRef.current = 0;
+      lastFlushed = 0;
+      if (segmentStart !== null) segmentStart = Date.now();
+      setSeconds(0);
+    };
 
     const events: [Window | Document, string, () => void][] = [
       [document, "visibilitychange", onVisibility],
@@ -113,6 +133,7 @@ export function useStudyTimer(key: string | null): StudyTimer {
     // Page Lifecycle (Chromium/Android): freezing behaves like hiding.
     (document as Document).addEventListener("freeze", pause);
     (document as Document).addEventListener("resume", resumeIfBack);
+    window.addEventListener(STUDY_TIME_UPDATE_EVENT, onStudyTimeUpdate);
     events.forEach(([t, type, fn]) => t.addEventListener(type, fn));
 
     resumeIfBack();
@@ -121,6 +142,7 @@ export function useStudyTimer(key: string | null): StudyTimer {
       pause();
       (document as Document).removeEventListener("freeze", pause);
       (document as Document).removeEventListener("resume", resumeIfBack);
+      window.removeEventListener(STUDY_TIME_UPDATE_EVENT, onStudyTimeUpdate);
       events.forEach(([t, type, fn]) => t.removeEventListener(type, fn));
     };
   }, [key]);

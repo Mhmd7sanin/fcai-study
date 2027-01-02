@@ -19,6 +19,11 @@ import { getBank } from "@/lib/content";
 import { summarize } from "@/lib/grade";
 import type { GeneratedExamRecord } from "@/lib/records";
 import type { EssayQuestion, McqQuestion } from "@/lib/types";
+import {
+  loadStudySeconds,
+  saveStudySeconds,
+  subjectStudyTimeKey,
+} from "@/lib/study-time";
 
 const questions = getBank("coa")!.questions;
 const essayQuestion = questions.find(
@@ -41,6 +46,18 @@ function sessionFor(questionId: string, now = Date.now()) {
 
 beforeEach(async () => {
   await clearAllData();
+});
+
+it("erase-all clears both PDF and subject study-time totals", async () => {
+  saveStudySeconds("coa:material:textbook", 600);
+  saveStudySeconds(subjectStudyTimeKey("coa"), 900);
+  window.localStorage.setItem("unrelated", "keep");
+
+  await clearAllData();
+
+  expect(loadStudySeconds("coa:material:textbook")).toBe(0);
+  expect(loadStudySeconds(subjectStudyTimeKey("coa"))).toBe(0);
+  expect(window.localStorage.getItem("unrelated")).toBe("keep");
 });
 
 describe("session persistence", () => {

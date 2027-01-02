@@ -17,8 +17,12 @@
 | Export/import | manual | Full table dumps validated with Zod |
 | Survives refresh/restart | yes | yes |
 
-`localStorage` is **not used** for any data. A `settings` table (`key → value`) exists in
-Dexie for future preferences (not required today). No remote storage, cookies or accounts.
+IndexedDB is the store for structured student records. `localStorage` is used
+narrowly for study-time counters: independent per-PDF totals and per-subject
+totals, which need small synchronous flushes when a page is hidden or unloaded.
+These counters are device-local and are not part of IndexedDB backups. A
+`settings` table (`key → value`) exists in Dexie for future preferences (not
+required today). No remote storage, cookies or accounts.
 
 ---
 
@@ -97,6 +101,11 @@ All writes go through helpers in `web/src/lib/` rather than raw UI calls:
   timed attempts. Practice mode never expires (elapsed timer only).
 - **Timer accuracy:** the UI ticks with `useNow(1000)` for display; all math uses
   `Date.now()` and persisted timestamps, so tests drive the clock deterministically.
+- **Study-time counters:** per-PDF and per-subject totals are separate local
+  counters, not fields in attempt records. Subject totals attribute eligible
+  time across subject routes and are not derived by summing PDF or attempt
+  timing. See [Subject Study Time](subject-study-time.md) for route attribution
+  and foreground/visibility semantics.
 
 ---
 
@@ -135,7 +144,8 @@ All writes go through helpers in `web/src/lib/` rather than raw UI calls:
 - **Import:** file picker → Zod validation (format, version, array shapes) → **Merge**
   (puts records, keeping existing others) or **Replace** (clears tables first). Invalid
   files are rejected with a readable message; nothing is written.
-- **Erase everything:** two-step confirmation inside the backup dialog → clears all tables.
+- **Erase everything:** two-step confirmation inside the backup dialog → clears all tables
+  and the app's local study-time keys (per-PDF and per-subject).
 - All of this happens locally; no upload.
 
 ---
@@ -155,6 +165,9 @@ All writes go through helpers in `web/src/lib/` rather than raw UI calls:
 
 ## 8. Privacy
 
-- All data stays in the browser, same-origin, per-device.
-- No analytics, no tracking IDs, no network requests carrying student data.
+- Student records and study-time counters stay in the browser, same-origin,
+  per-device.
+- No analytics, tracking IDs, or network requests carrying student data;
+  study-time counters are local usage durations, not remotely collected
+  analytics.
 - Clearing site data or using "Erase everything" removes progress immediately.

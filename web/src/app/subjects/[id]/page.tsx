@@ -4,6 +4,7 @@ import { getSubject, getSubjects } from "@/lib/content";
 import { SubjectShell } from "@/features/shell/subject-shell";
 import { WorkspaceOverview } from "@/features/workspace/workspace-overview";
 import { ComingSoonWorkspace } from "@/features/workspace/coming-soon-workspace";
+import { SubjectStudyTime } from "@/features/study-time/subject-study-time";
 
 export function generateStaticParams() {
   return getSubjects().map((s) => ({ id: s.id }));
@@ -34,6 +35,10 @@ export default async function SubjectPage({
 
   return (
     <SubjectShell subject={subject}>
+      <SubjectStudyTime
+        subjectId={subject.id}
+        className="mb-3 block text-right text-xs text-muted-foreground"
+      />
       <WorkspaceOverview subject={subject} />
     </SubjectShell>
   );

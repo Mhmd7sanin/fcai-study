@@ -8,6 +8,7 @@ import { cn, formatExamDate } from "@/lib/utils";
 import { useNow } from "@/lib/hooks";
 import { ExamMoment } from "@/features/shell/countdown";
 import { SubjectIcon, subjectAccent } from "@/features/shell/subject-icon";
+import { SubjectStudyTime } from "@/features/study-time/subject-study-time";
 
 export function SubjectCard({ subject }: { subject: Subject }) {
   const accent = subjectAccent(subject);
@@ -46,6 +47,14 @@ export function SubjectCard({ subject }: { subject: Subject }) {
         {subject.name}
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{subject.description}</p>
+      {available && (
+        <div id={`subject-study-time-${subject.id}`} className="mt-2">
+          <SubjectStudyTime
+            subjectId={subject.id}
+            className="text-xs text-muted-foreground"
+          />
+        </div>
+      )}
 
       <div className="flex-1" aria-hidden="true" />
       <div className="mt-5 flex items-end justify-between gap-3 border-t border-border pt-4">
@@ -86,6 +95,7 @@ export function SubjectCard({ subject }: { subject: Subject }) {
     <Link
       href={`/subjects/${subject.id}/`}
       aria-label={`Enter ${subject.name} (${subject.courseCode})`}
+      aria-describedby={`subject-study-time-${subject.id}`}
       className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
     >
       {body}
