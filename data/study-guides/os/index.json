@@ -56,18 +56,18 @@
       "title": "Chapter 8 — Main Memory",
       "chapterId": "ch8",
       "sectionRange": "8.1–8.6",
-      "description": "How the operating system gives each process its own address space: address binding and the MMU, swapping, contiguous allocation with first-fit, best-fit and worst-fit, segmentation, paging with the TLB and effective access time, and the page-table structures that keep large address spaces manageable.",
-      "generatedAt": "2027-01-01T00:00:00Z",
+      "description": "Follow addresses from the CPU to memory with step-by-step diagrams for base and limit, segmentation, paging, and the TLB. Trace first-fit, best-fit, and worst-fit on the same memory map, then practise page-table walks, access-time calculations, and exam sketches.",
+      "generatedAt": "2027-01-02T00:00:00Z",
       "pdfUrl": "/content/os/study-guides/os-ch8-main-memory.pdf",
-      "pageCount": 23
+      "pageCount": 35
     },
     {
       "id": "os-ch9-virtual-memory",
       "title": "Chapter 9 — Virtual Memory",
       "chapterId": "ch9",
       "sectionRange": "9.1–9.6",
-      "description": "How demand paging, copy-on-write, page replacement, frame allocation and the working-set model let a program run without ever being fully in memory — with every frame trace counted fault by fault.",
-      "generatedAt": "2027-01-01T00:00:00Z",
+      "description": "Follow a page fault from detection to instruction restart, see copy-on-write before and after a store, and work through readable FIFO, OPT, and LRU traces. Diagrams and worked examples explain clock replacement, frame allocation, working sets, and thrashing.",
+      "generatedAt": "2027-01-02T00:00:00Z",
       "pdfUrl": "/content/os/study-guides/os-ch9-virtual-memory.pdf",
       "pageCount": 21
     }

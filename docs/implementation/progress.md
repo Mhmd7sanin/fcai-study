@@ -1,11 +1,11 @@
 # Implementation Progress
 
 **Project:** FCAI Study — Professor-Based Exam Preparation & Study Platform
-**Last updated:** 2027-01-01
+**Last updated:** 2027-01-02
 **Overall status:** Computer Architecture & Organization (`coa`) and Operating Systems (`os`)
 are implemented and verified. OS Final 2025 is integrated across its bank, exam/material
-catalogs, chapter practice, and seven rebuilt guides. This integration has not been committed
-or pushed.
+catalogs, chapter practice, and seven rebuilt guides. The Main Memory and Virtual Memory
+guides have been redesigned with step-by-step explanations, diagrams, and worked examples.
 
 ---
 
@@ -62,7 +62,7 @@ or pushed.
 - [x] Final 2025's 45 items were independently solved and checked. The TLB EAT (130 ns),
       page-fault totals (LRU 12, FIFO 15), and all six scheduling averages were cross-checked;
       printed numbering and wording ambiguities are documented rather than silently normalized.
-- [x] 7 Typst study guides (20 / 22 / 22 / 23 / 23 / 23 / 21 pages = 154 pages) in
+- [x] 7 Typst study guides (20 / 22 / 22 / 23 / 23 / 35 / 21 pages = 166 pages) in
       `data/study-guides/os/` with per-chapter coverage notes and shared `lib/os.typ`; Final
       2025 topic maps and worked TLB/page-replacement material have been added across all
       seven source guides.
@@ -137,7 +137,7 @@ or pushed.
 | Questions | 126 (50 mcq / 11 msq / 11 true_false / 54 essay) | 371 (181 mcq / 11 msq / 103 true_false / 76 essay) |
 | Historical exams | 9 entries (2 midterm parts + 7 finals; 2012 duplicates 2011) | 8 (5 midterms, 3 finals) |
 | Predefined mocks / templates | 5 (seeds 1001–1005) / 1 (`final`, 6 essay slots) | 5 (seeds 2001–2005) / 1 (`final`, 20 T/F + 20 MCQ + 6 essays) |
-| Study guides | 4 PDFs (89 pages total) | 7 PDFs (154 pages total) |
+| Study guides | 4 PDFs (89 pages total) | 7 PDFs (166 pages total) |
 | Original materials | 28 entries (27 source files) | 28 entries (28 source files) |
 | Screens | 18 (shared by both subjects) | — |
 | Unit/integration tests | 132 (22 files) | — |

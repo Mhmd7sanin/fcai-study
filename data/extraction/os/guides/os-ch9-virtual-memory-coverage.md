@@ -1,130 +1,30 @@
 # Chapter 9 — Virtual Memory: coverage notes
 
-Companion to `data/study-guides/os/pdfs/os-ch9-virtual-memory.pdf` (20 A4 pages at last compile; source `scripts/study-guide-generation/typst/os/os-ch9-virtual-memory.typ`, 1,000 lines).
-Heading order: `== 9.1 Background` → `== 9.2 Demand Paging` → `== 9.3 Copy-on-Write` → `== 9.4 Page Replacement` → `== 9.5 Allocation of Frames` → `== 9.6 Thrashing` → `== Exam focus`. Template: `lib/guide.typ` components plus the OS helpers in `lib/os.typ` (`os-guide-doc`, `diagram`, `obox`, `harr`, `varr`, `field-row`, `data-table`); the shared library was not modified.
+The [Typst source](../../../../scripts/study-guide-generation/typst/os/os-ch9-virtual-memory.typ) builds the [21-page A4 guide](../../../study-guides/os/pdfs/os-ch9-virtual-memory.pdf). It uses the shared OS cover and study-guide helpers.
 
-## Sources used
+## Sections and visuals
 
-- **Textbook:** Silberschatz, Galvin & Gagne, *Operating System Concepts*, 9th ed. — §9.1 pp. 397–400 (Figures 9.1–9.3), §9.2 pp. 401–408 (Figures 9.4–9.6), §9.3 pp. 408–409 (Figures 9.7–9.8), §9.4 pp. 409–421 (Figures 9.9–9.17), §9.5 pp. 421–425, §9.6 pp. 425–430 (Figures 9.18–9.21; subsections 9.6.1–9.6.4).
-- **Lecture 07 — Virtual Memory** (`Chapter 9 - Virtual Memory`): slides 4–7 (deck labels 9.4–9.7) background and virtual address space; 10–22 (9.10–9.22) demand paging, page-fault handling and EAT; 23–25 (9.23–9.25) copy-on-write; 26–45 (9.26–9.45) page replacement, FIFO/Belady, OPT, LRU, second chance and enhanced second chance; 47–50 (9.47–9.50) frame allocation and global vs local replacement; 52–60 (9.52–9.60) cause of thrashing, working set, PFF and working-set/page-fault rates.
-- **Lab 6 — Memory Management:** slides 34–47 — page-replacement frame-table conventions, FIFO / OPT / LRU solving recipe and the Belady challenge (slide labels 39–46).
-- **Past exams (paraphrased by topic and format, never reproduced verbatim):** Final 2023 Q1 #1–11 (T/F), Q2 #50–57 (MCQ), Q3.68–70 (three 1.5-mark MCQs); Final 2024 Q1 #24–37 (MCQ), Q2.4 (5-mark written page-replacement counts). **Final 2025 is not cited** (unpublished; no content or question is drawn from it).
+| Pages | Section | Worked material and visuals |
+| --- | --- | --- |
+| 3–4 | §9.1 Background | Chapter roadmap and sparse address-space mapping (Figs. 1–2); address translation with the offset preserved. |
+| 5–7 | §9.2 Demand Paging | Resident vs. illegal vs. nonresident entries, PTE fields, fault-handler decisions, instruction restart, and the two EAT paths (Figs. 3–7); EAT sensitivity and a 10% slowdown bound (Table 1). |
+| 8 | §9.3 Copy-on-Write | Parent and child before and after one write (Fig. 8); counting copies across repeated stores; zero-fill and `vfork()`. |
+| 9–15 | §9.4 Page Replacement | Free-frame and dirty-victim branches (Fig. 9), split FIFO/OPT/LRU traces and the Belady comparison (Tables 2–5), clock before and after (Fig. 10), enhanced second chance and other policy comparisons (Tables 6–8). |
+| 16–17 | §9.5 Allocation of Frames | Minimum frames, equal and proportional shares, local vs. global victim sets (Figs. 11–12 and Table 9), and the Final 2024 rounding exercise. |
+| 18–19 | §9.6 Thrashing | Admission feedback loop, locality transition across working-set windows, and PFF decisions (Figs. 13–15); worked total-demand calculation. |
+| 20–21 | Exam focus | Separate Final 2025 trace continuation (Table 10), frame-table answer method, past-paper map (Table 11), and quick checks. |
 
-## Section-by-section coverage
+## Sources and exam alignment
 
-### 9.1 Background
-- Why virtual memory: the old requirement that an entire process be in physical memory; dynamic loading as a partial fix; the observation that real programs use only part of their code and data at a time (rare error paths, over-allocated arrays/tables, rarely used options, phases of execution).
-- Three benefits of running a program partially in memory: program size no longer bounded by physical memory, more processes resident at once (higher CPU utilization and throughput with no added response/turnaround time), and less I/O to load or swap.
-- **Definition** — virtual memory: separation of logical memory from physical memory; partial residency; sharing between processes and efficient process creation; implemented by demand paging or demand segmentation.
-- Virtual address space from 0 to Max vs fixed-size physical frames; MMU mapping; the sparse address space (heap grows up, stack grows down, the hole consumes no frames); sharing read-only library/code pages across address spaces and sharing at `fork()` (lead-in to §9.3).
-- **Figure 1**: sparse virtual address space of one process — code, data, heap (grows upward), hole, shared library, stack (grows downward), with a three-point "what the logical view buys" side panel.
-- **Keypoint** — virtual memory is not "more RAM"; only currently needed pages must be resident.
-- Source note: textbook §9.1 pp. 397–400 (Figures 9.1–9.3); Lecture 07 slides 4–7 (labels 9.4–9.7); Lab 6 slides 35–36.
-
-### 9.2 Demand Paging
-- Demand paging vs swapping whole processes; lazy swapper/pager; pure demand paging (starts with no pages resident); hardware support (valid–invalid bit, secondary swap space, instruction restart); reduced I/O and memory use; locality keeps faults clustered.
-- **Definition** — demand paging, lazy swapper/pager, pure demand paging, and the three hardware requirements.
-- **Figure 2**: virtual pages → page table with valid–invalid bits and frame numbers → physical frames plus free-frame list, with invalid pages (B, D, E, G, H) on the backing store; caption explains that a reference to an invalid page traps while a valid page translates directly.
-- Valid–invalid bit semantics (`v` = legal and in memory; `i` = illegal or on disk); the page fault as a trap to the OS.
-- The six-step page-fault sequence (validate reference in the PCB's internal table → terminate if illegal → find a free frame → swap page in → update page table/internal table → restart the instruction); **Figure 3** flow diagram of the same sequence with the valid-page fast path, the "no free frame → page replacement (§9.4)" branch, TLB update, and the note that another process may run while the disk read is in progress.
-- Restarting the instruction: saved registers/condition code/instruction counter; instruction-fetch vs operand-fetch fault; the three-address `ADD` example; the IBM System/360–370 `MVC` overlapping-block problem and the two fixes (touch both ends first; temporary registers restore overwritten memory).
-- Performance of demand paging: EAT formula `(1 − p)·ma + p × page-fault time`; **Worked example** with `ma = 200 ns` and an 8 ms fault service time → `EAT = 200 + 7,999,800·p` ns; **Table 1** for `p` = 0, 1 in 10⁶, 1 in 10⁵, 1 in 10⁴, 0.001, 0.001 with a dirty victim (16 ms → 16.2 μs, 81×) and `p = 1` (8 ms, 40,000×); the ~40× slowdown at one fault in 1,000; the 10% slowdown bound `p < 2.5 × 10⁻⁶` (about one fault in 400,000; the book computes 1 in 399,990).
-- **Keypoint** — EAT is proportional to `p`; a millisecond disk read makes even rare faults dominate.
-- **Figure 4** (PTE bits via `field-row`): a 17-bit sample entry (V, D, R, 2-bit protection, 12-bit frame number) with cards explaining valid, dirty/modify, reference and protection bits and the OS's role in clearing/setting them.
-- **Pitfall** — valid bit ≠ protection bits ≠ dirty bit; `valid = 0` usually means "legal page on disk", not an error; a TLB miss is not a page fault.
-- Source note: textbook §9.2 pp. 401–408 (Figures 9.4–9.6); Lecture 07 slides 10–22 (labels 9.10–9.22); Lab 6 slides 35–38.
-
-### 9.3 Copy-on-Write
-- `fork()` copies the whole address space; the child usually calls `exec()` at once, so most copying is wasted; COW shares pages until a write.
-- **Definition** — copy-on-write: parent and child share physical pages marked COW; a write traps, the OS copies only the written page for the writer; read-only code needs no copy and stays shared.
-- Mechanics in detail: child PTEs point at parent frames, COW marking; write trap → allocate frame → copy → map new frame writable → resume; zero-fill-on-demand pool (frames zeroed before allocation, old contents erased); **worked example** of a 200-page parent whose child modifies 3 pages before `exec()` — traditional fork copies 200 pages, COW at most 3 (1.5%).
-- `vfork()`: parent suspended, child uses the parent's address space directly, no COW, modifications visible to the parent on resume, intended for immediate `exec()`.
-- **Figure 5**: COW before/after write — process 1 and process 2 share A(F1), B(F2), C(F3) all COW; after process 1 writes C, C is copied into F4 for process 1 while process 2 keeps F3 and A/B stay shared.
-- **Keypoint** — COW cost is proportional to pages written after `fork()`, not address-space size; zero-fill-on-demand supplies frames; `vfork()` is a different mechanism.
-- **Pitfall** — COW copies on write, not at `fork()`; `vfork()` does not use COW.
-- Source note: textbook §9.3 pp. 408–409 (Figures 9.7–9.8); Lecture 07 slides 23–25 (labels 9.23–9.25).
-
-### 9.4 Page Replacement
-- Why replacement is needed (pages fault more than once; over-allocated memory; I/O buffers consuming frames); the three options when no frame is free (terminate, swap out a whole process, page replacement) and why replacement is the common solution.
-- **Definition** — page replacement: free a frame (write the victim back if modified, invalidate its PTE), use it for the faulting page; completes the separation of logical from physical memory.
-- **Figure 6**: page-replacement flow — fault with no free frame → select victim by the replacement algorithm → dirty bit decides write-back vs discard → read desired page → update page/frame tables and TLB → restart the instruction; note that two transfers double the fault service time and the dirty bit halves I/O when the victim is clean.
-- Reference strings: address trace reduced to page numbers with consecutive duplicates dropped; textbook example (100-byte pages → 1, 4, 1, 6, 1, 6, 1, 6, 1, 6, 1 → 3 faults with ≥3 frames vs 11 with 1 frame); the guide's **own 20-reference string** `0, 3, 0, 5, 0, 5, 7, 0, 3, 1, 7, 0, 1, 2, 4, 2, 1, 6, 2, 4` (pages 0–7, 3 initially empty frames, F = fault, H = hit) used for FIFO/OPT/LRU so their totals compare directly; textbook 22-reference string counts stated as FIFO 15, OPT 9, LRU 12.
-- **Figure 7** FIFO trace on the own string — 15 faults (12 replacements), with victim row and reading note (FIFO evicts page 0 at ref #7 although 0 was used at ref #5; load-order queue only).
-- **Belady's anomaly:** FIFO on `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5` gives 9 faults with 3 frames and 10 faults with 4 frames; definition of Belady's anomaly; stack algorithms (LRU and OPT are stack algorithms; FIFO is not); **Figure 8** two-panel FIFO trace comparing 3 and 4 frames.
-- OPT (MIN): evict the page whose next use is farthest in the future (or never); lowest possible fault rate; never suffers Belady's anomaly; requires future knowledge, so it is a benchmark; **Figure 9** OPT trace on the own string — 8 faults (5 replacements).
-- LRU: evict the page whose last use is farthest in the past; **Figure 10** LRU trace on the own string — 12 faults (9 replacements), with reading notes for refs #7 and #9; stack algorithm.
-- LRU implementation: hardware counters/time-of-use field (logical clock, search + PTE write every reference) and stack/doubly linked list (push on top, LRU at bottom, up to six pointer changes per reference); why software-updated LRU is at least 10× slower and is only approximated in practice.
-- **Table 2**: FIFO vs OPT vs LRU on the same own string — victim rule, what it looks at, faults (15/8/12), replacements (12/5/9), Belady? (yes/no/no).
-- **Keypoint** — who looks where: FIFO load time only, LRU looks left (past), OPT looks right (future, ∞ if never again); OPT lower bound; LRU approximates it.
-- **Pitfall** — five frame-table slips: hits copy the column unchanged; first fill of an empty frame is a fault but not a replacement (`replacements = faults − 3`); LRU compares last use, OPT next use; new page stays in the victim's frame row; LRU/OPT faults cannot increase with more frames.
-- Second chance: reference bit set by hardware and cleared by the OS; FIFO + reference-bit check — bit 0 → replace, bit 1 → clear and give a second chance (move to back / advance hand); clock implementation as a circular queue with a hand; worst case all bits 1 → full turn then FIFO behaviour.
-- **Figure 11**: top — clock ring A(1), B(0), C(1), D(0), E(1) with hand at A; fault on X clears A, replaces B, inserts X and moves the hand to C, result A(0), X(1), C(1), D(0), E(1); bottom — enhanced second chance classes 1–4 ordered by `(reference, modify)` pair from (0,0) best to (1,1) worst, plus a worked scan of P1(1,1), P2(0,1), P3(1,0), P4(0,0), P5(0,1) with hand at P1 → victim P4 (lowest nonempty class).
-- Counting algorithms and page buffering: **Table 3** — LFU (smallest count; aging by shifting counts right periodically), MFU (largest count; poor approximation, uncommon), page buffering (free-frame pool, immediate restart, write victim later; pre-cleaning modified pages when idle; keeping page identity in free frames for reclaim without disk read).
-- Source note: textbook §9.4 pp. 409–421 (Figures 9.9–9.17); Lecture 07 slides 26–45 (labels 9.26–9.45); Lab 6 slides 39–46.
-
-### 9.5 Allocation of Frames
-- The allocation question and its bounds: minimum frames from the instruction-set architecture (enough for any single instruction's pages — simple load 2, one level of indirection 3, PDP-11 move 6, IBM 370 MVC 6, EXECUTE of it 8; deep indirection capped); maximum = available physical memory; below minimum → suspend the process and page it out.
-- Equal allocation `m / n`: 93 frames / 5 processes → 18 each with 3 left over to a free-frame buffer pool; 62 frames / 2 processes → 31 each; wasted frames when process sizes differ (10-page process given 31).
-- Proportional allocation `a_i = (s_i / S) × m` with `S = Σ s_i`; integer adjustment ≥ architecture minimum and total ≤ `m`; textbook example 62 frames, 10-page process and 127-page database (`S = 137`) → 4.53 → 4 and 57.47 → 57, floors leave one spare frame; priority-weighted variants.
-- **Figure 12**: left — equal allocation (`m = 120`, `n = 3` → 40 each) ignores size: P1 has 20 pages and wastes 20 frames, P3 with 130 pages is starved; right — proportional allocation with sizes 20/50/130 (`S = 200`) gives 12, 30 and 78 (sum 120); bottom — local replacement (victim only from the process's own frames; allocation fixed; no frame stealing, process may be stuck with too few) vs global replacement (victim from any frame; allocations change dynamically; higher throughput, less isolation, performance depends on other processes).
-- **Worked example** — proportional allocation by hand for `s = 20, 50, 130`, `m = 120`: 12 + 30 + 78 = 120; equal allocation contrast; plus a second variant `m = 128`, sizes 30 and 215 → 15.67 → 16 and 112.33 → 112; and equal allocation 93/5 → 18 each + 3 leftover.
-- Source note: textbook §9.5 pp. 421–425; Lecture 07 slides 47–50 (labels 9.47–9.50).
-
-### 9.6 Thrashing
-- **Definition** — thrashing: a process spends more time paging (and waiting for the paging device) than executing; excessive page faults from insufficient frames for its locality; the scheduler's natural reaction (low CPU utilization → admit more processes) makes it worse.
-- Cause of thrashing: degree of multiprogramming rises, frames per process fall below locality needs, fault rate rises, processes queue for the paging device, ready queue empties, CPU utilization drops, scheduler admits another process — feedback loop; cure: decrease the degree of multiprogramming, swap out a process and reallocate frames; local replacement prevents one process from stealing frames.
-- **Figure 13**: CPU utilization vs degree of multiprogramming curve — rising region, peak, and falling thrashing zone; right-hand panel lists the four-step feedback loop and the cure.
-- Locality model and the working-set model: working-set window Δ = most recent Δ page references; `WS(t)` = distinct pages in that window; `WSS(t)` = size; `D = Σ WSS_i`; if `D > m` thrash and suspend a process; window-size trade-off (too small misses locality, too large merges localities).
-- **Figure 14**: 24-reference sequence strip `1, 5, 1, 2, 3, 1, 5, 2, 3, 5, 1, 2, 4, 0, 4, 6, 4, 0, 6, 4, 0, 4, 6, 0` with Δ = 8 windows at t = 8, 16, 22 — WS {1,2,3,5} WSS 4; WS {0,1,2,3,4,5,6} WSS 7 (window spans two localities); WS {0,4,6} WSS 3; doubling Δ to 16 at t = 22 gives WSS 7.
-- Demand test worked in prose: WSS values 4, 3, 5, 2 with `m = 12` → `D = 14 > 12` (thrashing); suspend the size-5 process → 9 ≤ 12; reallocate its frames.
-- Page-fault frequency (PFF): track each process's fault rate against upper and lower bounds; above upper → add a frame; below lower → remove a frame; if rate too high and no free frame → swap out a process and redistribute its frames; **Figure 15** PFF curve with the two bounds and the add/remove/suspend actions.
-- **Keypoint** — thrashing is a feedback failure, not a slow disk; adding processes when CPU utilization is low reduces frames per process, raises faults and lowers utilization further; either keep every process's working set resident and suspend a process when `D > m`, or regulate the fault rate with PFF bounds; in practice the best cure is enough physical memory that all working sets fit.
-- **Pitfall** — thrashing is too few frames for the active locality (not too many); thrashing ≠ swapping; reacting to low CPU utilization by adding processes worsens thrashing.
-- Source note: textbook §9.6 pp. 425–430 (Figures 9.18–9.21; §9.6.1–9.6.4); Lecture 07 slides 52–60 (labels 9.52–9.60).
-
-### Exam focus
-- Intro: Chapter 9 appears in two registers — numeric page-replacement traces (Final 2023 Q3.68–70 as three 1.5-mark MCQs with choices 6/9/12/15; Final 2024 Q2.4 as a 5-mark written answer for all three counts) on the textbook 22-reference string with 3 frames (LRU = 12, OPT = 9, FIFO = 15), and conceptual MCQs/T-F items (Final 2024 Q1 #24–37; Final 2023 Q1 #1–11, Q2 #50–57) on every definition box; the scanned 2023 paper prints the same 22-reference string, and the reader is told always to trace the string as printed in the paper.
-- **`=== The frame-table answer template`** — `#exam-note` "How it appears in the exam": table layout once and reused for every algorithm (header 1…n, rows F1–F3, optional fault row and victim row); per-column rules (hit = copy column unchanged; fault = write F in the same frame row or overwrite the victim in place; copy remaining frames); victim rules (FIFO load order, OPT look right, LRU look left); finish (count F entries, replacements = faults − 3, safety checks OPT ≤ LRU ≤ FIFO, all three tables identical until the third distinct page); 5-mark essay advice (three clean tables with titles and totals; unlabelled tables lose marks); two small MCQ calculations (proportional allocation `m = 128`, `s = 30, 215` → 16 and 112; EAT formula and dirty-victim doubling).
-- **`=== Exam question map`** — **Table 4** six rows mapping Final 2023 Q3.68–70, Final 2024 Q2.4, Final 2024 Q1 #24–37, Final 2023 Q1 #1–11 (T/F), Final 2023 Q2 #50–57 and Lab 6 slides 39–46 to what is asked and the sections to revise.
-- **Pitfall** — wording that flips a T/F or MCQ answer: thrashing = too few frames; valid bit = in memory, dirty = written; global takes all frames, local only its own; second chance clears the reference bit; Belady only FIFO; page fault requires valid = 0; zero-fill-on-demand erases old contents; second chance replaces the first page with bit 0.
-- **Keypoint** — ten one-liners worth memorising (demand paging, page-fault steps, COW/vfork, Belady, second chance/enhanced second chance, EAT, equal/proportional allocation, global vs local, working set/demand test, thrashing cause and cure).
-- Source note: Final 2023 Q1 #1–11, Q2 #50–57, Q3.68–70; Final 2024 Q1 #24–37, Q2.4 (paraphrased); Silberschatz 9e §9.1–9.6 pp. 397–430; Lecture 07 slides 4–60; Lab 6 slides 34–47; textbook reference string and 3-frame counts quoted from the textbook, not from an exam paper.
-
-## Other template components
-
-- **Definitions (5):** virtual memory (§9.1); demand paging, lazy swapper/pager, pure demand paging (§9.2); copy-on-write (§9.3); page replacement (§9.4); thrashing (§9.6).
-- **Keypoints (6):** VM is not "more RAM" (§9.1); EAT proportional to fault rate (§9.2); COW cost and `vfork()` (§9.3); FIFO/OPT/LRU look-here rules (§9.4); PFF vs working-set trade-off (§9.6); ten one-liners (Exam focus).
-- **Pitfalls (5):** valid/protection/dirty bits and TLB miss (§9.2); COW on write not fork, `vfork()` (§9.3); five frame-table slips (§9.4); thrashing cause and swapping distinction (§9.6); T/F and MCQ wording traps (Exam focus).
-- **Worked examples (2):** EAT table and 10% bound (§9.2); proportional allocation by hand plus variants (§9.5).
-- **Exam notes (1):** frame-table answer template and MCQ calculations (Exam focus).
-- **Data tables (4 captioned):** Table 1 EAT values; Table 2 FIFO/OPT/LRU comparison; Table 3 counting algorithms and page buffering; Table 4 exam question map. `data-table` is wrapped in a local `dtable` helper.
-- **Source notes (7):** one at the end of §§9.1–9.6 and one at the end of Exam focus.
-- **No `code-block` or `opill` usage:** the chapter has no algorithm code listing to typeset, and the pills/rings in the clock and allocation diagrams are drawn with local vector helpers in the OS colour palette (matching the ch6 precedent).
-
-## Exam alignment
-
-- **Final 2023 Q3.68–70** — three 1.5-mark MCQs asking for LRU, FIFO and Optimal page-fault counts on the textbook 22-reference string with 3 frames and choices 6/9/12/15. Matched to §9.4 (FIFO Figure 7, OPT Figure 9, LRU Figure 10, Table 2), the own-string traces that teach the method, and the Exam focus frame-table template plus safety check OPT ≤ LRU ≤ FIFO.
-- **Final 2024 Q2.4** — 5-mark written part asking for the page-fault counts under (i) LRU, (ii) FIFO, (iii) Optimal on the same textbook string with 3 frames (counts 12, 15, 9). Matched to §9.4 and the Exam focus 5-mark advice to draw three clean tables and label totals.
-- **Final 2024 Q1 #24–37** — objective MCQs on page fault, COW's benefit, Belady's anomaly (FIFO), working set, second chance, swap space, lazy swapper, thrashing, EAT, global vs local replacement, enhanced second chance, clock algorithm, and proportional allocation (`m = 128`, `s = 30, 215` → 16 and 112). Matched to §9.2–§9.6 definitions, figures, and the Exam focus question map and calculations.
-- **Final 2023 Q1 #1–11 (T/F)** — statements on VM/throughput, resident page not faulting, page-fault handler as OS code reached by a trap, switching processes during a disk read, EAT, zero-fill-on-demand, dirty bit, frame allocation, second-chance reference bit, equal allocation, and thrashing (too few frames). Matched to §9.1–§9.6 definitions and the Exam focus wording pitfall.
-- **Final 2023 Q2 #50–57** — MCQs on global vs local replacement, thrashing vs swapping, the main advantage of virtual memory, valid vs dirty bit, demand paging, Belady's anomaly (FIFO), and what the working set is (the pages currently used, i.e. the most recent Δ references). Matched to §9.4–§9.6 and the Exam focus pitfall.
-- **Lab 6 slides 39–46** — page-replacement solving conventions, FIFO/OPT/LRU recipe and Belady challenge (9 faults at 3 frames vs 10 at 4). Matched to §9.4 frame tables, Belady Figure 8 and the Exam focus template.
-- **Paraphrase / source policy:** every past-exam reference is paraphrased by topic and format; no exam question text is reproduced verbatim. Final 2025 is not cited anywhere in the guide or these notes.
+- **Textbook:** Silberschatz, Galvin & Gagne, *Operating System Concepts*, 9th ed., §§9.1–9.6, pp. 397–430.
+- **Course materials:** Lecture 07, *Chapter 9 — Virtual Memory* (deck labels cited per section), and Lab 6, *Memory Management* (demand paging and replacement exercises).
+- **Exam references:** 44 Chapter 9 items matched against `data/questions/os/bank.json` and `data/exams/os/index.json`: Final 2023 (21), Final 2024 (15), Final 2025 (7), and Midterm 2022 (1).
+- **Final 2023 Q3(68)–(70):** 22 references, three initially empty frames. LRU: 12 faults. FIFO: 12 replacements, corresponding to 15 faults minus three empty-frame loads. OPT: 9 faults. Q2(51) belongs to Chapter 8 (TLB).
+- **Final 2024 Q2(3)(b):** Same 22 references, but all three totals are faults: LRU 12, FIFO 15, OPT 9. The paper prints the part as `b.`. Q1(37) uses 128 frames and virtual sizes 30 and 215 pages; the largest fractional remainder receives the last frame, yielding 16 and 112.
+- **Final 2025, second printed Q3:** Its 20 references match the textbook example. The first 12 are shared with the 22-reference exam string. LRU gives 12 faults and FIFO 15. These are worked results; the exam index records no official key.
 
 ## Verification
 
-- Compiled with Typst 0.15.1, zero errors: `typst compile scripts/study-guide-generation/typst/os/os-ch9-virtual-memory.typ data/study-guides/os/pdfs/os-ch9-virtual-memory.pdf`. `pdfinfo` reports **20 A4 pages** (`595.276 × 841.89 pts`), not encrypted; source is 1,000 lines (`wc -l`).
-- All worked numbers were recomputed in Python: own reference string FIFO 15 / LRU 12 / OPT 8 faults; Belady string FIFO 9 faults at 3 frames and 10 at 4 frames; textbook/exam 22-reference string FIFO 15 / LRU 12 / OPT 9 faults (the OCR text's 4-ending variant would give FIFO 15 / LRU 13 / OPT 10; the 2023 scan actually ends in 1); EAT rows `EAT = 200 + 7,999,800·p` ns; 10% bound `p < 2.5 × 10⁻⁶`; proportional allocation `m = 120`, sizes 20/50/130 → 12/30/78, `m = 62`, sizes 10/127 → 4 and 57, `m = 128`, sizes 30/215 → 16 and 112, equal 93/5 → 18 each + 3; clock ring victim B and result A(0)·X(1)·C(1)·D(0)·E(1); enhanced second chance victim P4; working-set t = 8 / 16 / 22 → WSS 4 / 7 / 3 and Δ = 16 at t = 22 → WSS 7; demand test 4 + 3 + 5 + 2 = 14 > 12 → suspend size 5 → 9 ≤ 12.
-- Rendered pages with `pdftoppm -r 80/90/100 -png` and visually checked the cover, contents, diagrams, worked-example tables, Exam focus pages and closing page. No blank pages, no clipped diagrams; the only layout fixes needed after visual checks were (a) an allocation-diagram label starting with `= 12` that Typst parsed as a heading, (b) the "utilization falls" and "below lower: remove a frame" annotations, and (c) prose tightening to bring the total from 21 to 20 pages.
-- Heading order matches the brief: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, Exam focus; 15 `#diagram` figures (Figures 1–15, every one with a caption); 4 captioned tables (Table 1 EAT, Table 2 FIFO/OPT/LRU comparison, Table 3 counting/buffering, Table 4 exam question map) plus the uncaptioned `dtable` helper definition.
-- Only the three assigned files were created for this chapter: `scripts/study-guide-generation/typst/os/os-ch9-virtual-memory.typ`, `data/study-guides/os/pdfs/os-ch9-virtual-memory.pdf`, `data/extraction/os/guides/os-ch9-virtual-memory-coverage.md`. `lib/*.typ`, `subjects/os/**`, `data/study-guides/os/index.json` and `bank.json` were not modified; question assemblers/validators were not run; nothing was committed or pushed.
-
-## Source gaps / caveats
-
-- **Final 2023 OCR last digit:** the OCR text of the 2023 paper reads the last reference as `4`, but the scan (`f2023-7.png`) prints the textbook's 22-reference string ending in `1`, identical to the Final 2024 string. On that string the counts are LRU 12, OPT 9, FIFO 15 (the 6/9/12/15 menu); the OCR's 4-ending variant would give LRU 13, OPT 10, FIFO 15. The guide states the verified counts and tells the reader always to trace the string as printed in the paper.
-- **OCR garbling in Final 2023 objective items:** a few T/F and MCQ stems are partially garbled in the OCR; the guide paraphrases only clearly legible topics and avoids quoting or relying on corrupted wording.
-- **Textbook rounding:** the book calls the one-fault-in-1,000 slowdown "roughly 40×" while the computed ratio is 8,199.8 / 200 ≈ 41×; the guide writes "about 40×" in the prose and shows ≈ 41× in Table 1. The book's bound is computed as 1 in 399,990 while the guide's clean inequality gives about 1 in 400,000; both are shown.
-- **Book's confusing enhanced-second-chance sentence** about giving preference to modified pages is stated in terms of the four `(reference, modify)` classes instead: class 1 (0,0) is the best victim, class 2 (0,1) needs a write-back, and so on.
-- **Own reference string vs exam string:** the four frame-trace figures use the guide's own 20-reference string (pages 0–7, 3 frames) so FIFO 15, LRU 12 and OPT 8 are not the exam's 6/9/12/15 choices; the textbook 22-reference string counts are stated in the prose and used in the Exam focus. Do not confuse the two strings when revising.
-- **Book figures:** Figures 1–15 are original vector diagrams redrawn after the cited textbook figures and Lecture 07 slides; the working-set strip, EAT table and all own-string traces are constructed for the guide.
-- **Page count:** 20 A4 pages, within the 12–22 target; no shared-template changes were made.
+- `npm run build:guides -- os-ch9-virtual-memory` completed without Typst errors or warnings (Typst 0.15.1). `typstyle --check` passed. The PDF still matches the index's 21-page count.
+- An independent simulation checked frame contents, hit/fault flags, and eviction entries for every column in each trace. The Belady example gives 9 FIFO faults with three frames and 10 with four.
+- All 21 pages were rendered to PNG with `pypdfium2` and Pillow and visually checked. The output has 15 numbered figures and 11 numbered tables with in-text references. Text-bound checks found no out-of-page characters; page review found no blank pages, clipping, split trace panels, or orphaned headings.
