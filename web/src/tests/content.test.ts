@@ -10,7 +10,7 @@ import {
   getSubjects,
 } from "@/lib/content";
 import { generateMockPaper, idsResolvable } from "@/lib/mocks";
-import { examCompanionPdfUrl } from "@/features/exams/exam-companion-url";
+import { examCompanionPdfUrl, examCompanionViewUrl } from "@/features/exams/exam-companion-url";
 
 describe("content registry", () => {
   it("exposes coa and os as available", () => {
@@ -166,6 +166,9 @@ describe("exam companion PDFs", () => {
       for (const exam of exams) {
         const url = examCompanionPdfUrl(subjectId, exam.id);
         expect(url).toBe(`/content/${subjectId}/exam-companions/${exam.id}.pdf`);
+        expect(examCompanionViewUrl(subjectId, exam.group === "mock" ? "mocks" : "exams", exam.id)).toBe(
+          `/subjects/${subjectId}/${exam.group === "mock" ? "mocks" : "exams"}/${exam.id}/companion/`
+        );
         expect(
           fs.existsSync(path.join(process.cwd(), "public", url.replace(/^\//, "")))
         ).toBe(true);

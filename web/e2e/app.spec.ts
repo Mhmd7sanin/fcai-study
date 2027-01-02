@@ -204,10 +204,12 @@ test("historical and fixed mock setups link to published companion PDFs", async 
       `/subjects/${exam.subjectId}/${exam.materialId ? "exams" : "mocks"}/${exam.examId}/`
     );
 
-    const companion = page.getByRole("link", { name: "Questions & answers PDF" });
+    const companionKind = exam.materialId ? "exams" : "mocks";
+    const companion = page.getByRole("link", { name: "View questions & answers" });
     const pdfHref = `/content/${exam.subjectId}/exam-companions/${exam.examId}.pdf`;
+    const viewHref = `/subjects/${exam.subjectId}/${companionKind}/${exam.examId}/companion/`;
     await expect(companion).toBeVisible();
-    await expect(companion).toHaveAttribute("href", pdfHref);
+    await expect(companion).toHaveAttribute("href", viewHref);
     await expect(page.getByText("Includes model answers and full explanations.")).toBeAttached();
 
     const response = await page.request.get(new URL(pdfHref, page.url()).toString());
@@ -225,5 +227,11 @@ test("historical and fixed mock setups link to published companion PDFs", async 
     } else {
       await expect(original).toHaveCount(0);
     }
+
+    // Opens in the in-site PDF viewer (same tab), not a new browser tab.
+    await companion.click();
+    await expect(page).toHaveURL(new RegExp(`${viewHref}$`));
+    await expect(page.locator(".fcai-pdf-viewer")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Back to exam setup" }).first()).toBeVisible();
   }
 });

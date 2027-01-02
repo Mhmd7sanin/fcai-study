@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Download, FileText, Pause, Play, RotateCcw } from "lucide-react";
+import { ArrowLeft, Eye, FileText, Pause, Play, RotateCcw } from "lucide-react";
 import type { Question, Subject } from "@/lib/types";
 import type { ExamSession, ResultRecord } from "@/lib/records";
 import { db } from "@/lib/db";
@@ -15,7 +15,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { useStartSession } from "@/features/engine/use-start-session";
 import { AttemptHistory, BlueprintList, ModeOption, type BlueprintItem } from "./exam-setup-parts";
-import { examCompanionPdfUrl } from "./exam-companion-url";
+import { examCompanionViewUrl } from "./exam-companion-url";
 
 export interface SetupExam {
   id: string;
@@ -260,19 +260,21 @@ export function ExamSetup({
                   <FileText className="h-3.5 w-3.5" aria-hidden="true" /> View original paper
                 </Link>
               )}
-              <a
-                href={examCompanionPdfUrl(subject.id, setup.id)}
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                href={examCompanionViewUrl(
+                  subject.id,
+                  setup.origin === "mock" ? "mocks" : "exams",
+                  setup.id
+                )}
                 aria-describedby="exam-companion-description"
                 className={cn(
                   buttonVariants({ variant: "secondary", size: "sm" }),
                   "h-auto min-h-7 min-w-0 justify-center py-1 whitespace-normal text-center leading-snug"
                 )}
               >
-                <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Questions &amp; answers PDF
-              </a>
+                <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                View questions &amp; answers
+              </Link>
             </div>
             <span id="exam-companion-description" className="sr-only">
               Includes model answers and full explanations.
