@@ -1,6 +1,6 @@
 {
   "subjectId": "os",
-  "bankVersion": 3,
+  "bankVersion": 4,
   "exams": [
     {
       "id": "midterm-2019",

@@ -9,6 +9,8 @@
     "validate:content": "tsx scripts/validation/validate-content.ts",
     "coverage": "tsx scripts/question-processing/validate.ts --coverage",
     "build:guides": "tsx scripts/pdf-generation/typst-pipeline.ts",
+    "build:exam-companions": "tsx scripts/pdf-generation/cli.ts",
+    "test:exam-companions": "tsx --test scripts/pdf-generation/tests/*.test.ts",
     "cf:build": "cd web && npm ci --no-audit --no-fund && npm run build",
     "sync": "node web/scripts/sync-content.mjs",
     "test": "npm run validate:questions && npm run validate:content"
@@ -16,8 +18,12 @@
   "devDependencies": {
     "@types/node": "^22.10.0",
     "pdf-lib": "^1.17.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
+    "unified": "^11.0.6",
     "zod": "^4.6.7"
   }
 }

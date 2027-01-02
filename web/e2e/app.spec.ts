@@ -186,3 +186,44 @@ test("seeded mock builder: start, pause, reload, resume, exit and keep the paper
   await expect(mine.getByText(/Final-style paper/)).toBeVisible();
   await expect(mine.getByRole("button", { name: "Simulation" })).toBeVisible();
 });
+
+test("historical and fixed mock setups link to published companion PDFs", async ({ page }) => {
+  const cases = [
+    {
+      subjectId: "coa",
+      examId: "midterm-2026-p1",
+      materialId: "midterm-2026-p1",
+    },
+    { subjectId: "coa", examId: "mock-001" },
+    { subjectId: "os", examId: "final-2025", materialId: "final-2025" },
+    { subjectId: "os", examId: "mock-001" },
+  ];
+
+  for (const exam of cases) {
+    await page.goto(
+      `/subjects/${exam.subjectId}/${exam.materialId ? "exams" : "mocks"}/${exam.examId}/`
+    );
+
+    const companion = page.getByRole("link", { name: "Questions & answers PDF" });
+    const pdfHref = `/content/${exam.subjectId}/exam-companions/${exam.examId}.pdf`;
+    await expect(companion).toBeVisible();
+    await expect(companion).toHaveAttribute("href", pdfHref);
+    await expect(page.getByText("Includes model answers and full explanations.")).toBeAttached();
+
+    const response = await page.request.get(new URL(pdfHref, page.url()).toString());
+    expect(response.ok()).toBe(true);
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+
+    const original = page.getByRole("link", { name: "View original paper" });
+    if (exam.materialId) {
+      await expect(original).toHaveAttribute(
+        "href",
+        `/subjects/${exam.subjectId}/materials/${exam.materialId}/`
+      );
+      await expect(companion.locator("xpath=..").getByRole("link", { name: "View original paper" }))
+        .toHaveCount(1);
+    } else {
+      await expect(original).toHaveCount(0);
+    }
+  }
+});

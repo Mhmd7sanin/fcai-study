@@ -1,3 +1,5 @@
+import * as fs from "node:fs";
+import * as path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   getBank,
@@ -8,6 +10,7 @@ import {
   getSubjects,
 } from "@/lib/content";
 import { generateMockPaper, idsResolvable } from "@/lib/mocks";
+import { examCompanionPdfUrl } from "@/features/exams/exam-companion-url";
 
 describe("content registry", () => {
   it("exposes coa and os as available", () => {
@@ -148,6 +151,44 @@ describe("materials and study guides", () => {
     }
     // The subject-level professor remains the course professor/examiner.
     expect(getSubject("coa")!.professor).toMatch(/Ahmed/i);
+  });
+});
+
+describe("exam companion PDFs", () => {
+  it("derives and publishes one PDF for every indexed historical exam and fixed mock", () => {
+    for (const subjectId of ["coa", "os"]) {
+      const index = getExamsIndex(subjectId)!;
+      const exams = index.exams.filter(
+        (exam) => exam.group === "midterm" || exam.group === "final" || exam.group === "mock"
+      );
+      expect(exams.length).toBeGreaterThan(0);
+
+      for (const exam of exams) {
+        const url = examCompanionPdfUrl(subjectId, exam.id);
+        expect(url).toBe(`/content/${subjectId}/exam-companions/${exam.id}.pdf`);
+        expect(
+          fs.existsSync(path.join(process.cwd(), "public", url.replace(/^\//, "")))
+        ).toBe(true);
+      }
+    }
+  });
+
+  it("uses the same deterministic question order as the fixed seeded mock route", () => {
+    for (const subjectId of ["coa", "os"]) {
+      const index = getExamsIndex(subjectId)!;
+      const bank = getBank(subjectId)!;
+      const byId = new Map(bank.questions.map((question) => [question.id, question]));
+
+      for (const exam of index.exams.filter((entry) => entry.group === "mock")) {
+        const template = index.mockTemplates.find((entry) => entry.id === exam.templateId)!;
+        const paper = generateMockPaper(template, bank.questions, { kind: "full" }, exam.seed!);
+        expect(paper.missingSlots).toBe(0);
+        expect(paper.questionIds).toEqual(paper.slots.map((slot) => slot.questionId));
+        expect(paper.questionIds.map((questionId) => byId.get(questionId)?.id)).toEqual(
+          paper.questionIds
+        );
+      }
+    }
   });
 });
 

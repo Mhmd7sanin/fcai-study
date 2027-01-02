@@ -54,9 +54,9 @@ stay in sync; it must not stop at a standalone file listing.
 | Pattern | MVVM (rich client) + content-driven modular monolith |
 | Framework | Next.js 16.5.3 (App Router, `output: "export"`, `trailingSlash: true`), React 19.2.4, TypeScript 5 |
 | Styling | Tailwind CSS 4, project-owned accessible UI kit (`web/src/components/ui/`) |
-| Persistence | Dexie 4 / IndexedDB (`qb-prep`), no `localStorage`, JSON backup export/import |
+| Persistence | Dexie 4 / IndexedDB (`qb-prep`) plus local study-time counters, JSON backup export/import |
 | PDF viewer | EmbedPDF (`@embedpdf/react-pdf-viewer`), self-hosted `pdfium.wasm` |
-| PDF authoring | Typst 0.15.1 (visual study guides) |
+| PDF authoring | Typst 0.15.1 (visual study guides and indexed exam companions) |
 | Content validation | Zod 4 (`scripts/shared/schema.ts`) |
 | Tests | Vitest 4 + Testing Library + fake-indexeddb; Playwright 1.66 against the static export |
 | Deployment | Static export (`web/out/`), any static host; no runtime backend |
@@ -70,9 +70,9 @@ Full rationale and trade-offs: [`docs/decisions/architecture-decisions.md`](docs
   exam countdown, Study / Exams / Practice groups, and local backup.
 - **Original Materials** — untouched professor files (textbook, 11 lectures, 5 labs, 9 past
   exam scans, schedule, syllabus) in an EmbedPDF viewer with `?page=N` deep links.
-- **Study timer (per PDF)** — a bar above every PDF viewer counts only while the tab is
-  visible and focused (pauses on tab/app switch, blur, minimize or lock; resumes on
-  return), aggregates across visits per document, and stays on the device.
+- **Study time** — separate per-subject totals span eligible subject routes, while per-PDF
+  totals stay specific to each document. Both use the app's visibility and blur/focus event
+  behavior, stay on the device, and are cleared by erase-all; they are not attempt timings.
 - **Visual Study Guides** — professionally typeset Typst PDFs, one per syllabus chapter,
   kept separate from original materials (same per-PDF study timer applies).
 - **Past papers** — midterm and final listings with real dates where printed, duplicate
@@ -102,8 +102,8 @@ web/                 Next.js static application (src/, e2e/, scripts/, public/)
 
 ## Getting Started
 
-Prerequisites: Node.js 22+ (developed on 24), npm. Typst 0.15+ only if you regenerate study
-guide PDFs.
+Prerequisites: Node.js 22+ (developed on 24), npm. Typst 0.15+ only if you regenerate
+study-guide or exam-companion PDFs; Typst is not required for the web build or deployment.
 
 ```bash
 # 1. Root tooling (content validation, inventory, guide builds)
@@ -124,7 +124,7 @@ npm run serve:out              # serve the export on http://127.0.0.1:3100
 content sync automatically; `pretest:e2e` builds the export first.
 
 Root scripts: `inventory`, `validate:questions`, `validate:content`, `coverage`,
-`build:guides <guide-id>`, `sync`, `test`.
+`build:guides <guide-id>`, `build:exam-companions`, `sync`, `test`.
 
 ## Deployment (Docker, like the reference deployment)
 
@@ -171,7 +171,7 @@ works too: run `npm run build` in `web/` and serve the resulting `web/out/` dire
 | Check | Command | Scope |
 |---|---|---|
 | Question bank validation | `npm run validate:questions` (root) | 126 questions, coverage, templates, exams |
-| Content validation | `npm run validate:content` (root) | all datasets, files, PDF page counts |
+| Content validation | `npm run validate:content` (root) | all datasets, files, PDF page counts, companion manifest freshness |
 | Lint | `npm run lint` (web) | ESLint, zero warnings |
 | Typecheck | `npm run typecheck` (web) | `tsc --noEmit` |
 | Unit / integration | `npm test` (web) | 50 Vitest tests (grading, sessions, mocks, DB, content, question UI, markdown diagrams) |
@@ -186,10 +186,12 @@ static build and Playwright E2E. See [`docs/implementation/testing-strategy.md`]
 subjects/coa/  (raw, never edited by the app)
    │  scripts/ingestion/inventory.ts           -> data/manifests/inventory-coa.json
    │  manual/agent extraction + transcription  -> data/extraction/coa/*.md
-   │  data/questions/coa/parts/*.json          -> assembled bank.json + coverage-matrix.json
-   │  scripts/study-guide-generation/typst/*.typ + lib/guide.typ
-   │       └─ scripts/pdf-generation/typst-pipeline.ts -> data/study-guides/coa/pdfs/*.pdf
-   ▼
+    │  data/questions/coa/parts/*.json          -> assembled bank.json + coverage-matrix.json
+    │  scripts/study-guide-generation/typst/*.typ + lib/guide.typ
+    │       └─ scripts/pdf-generation/typst-pipeline.ts -> data/study-guides/coa/pdfs/*.pdf
+    │  data/exams/<subject>/index.json + data/questions/<subject>/bank.json
+    │       └─ npm run build:exam-companions -> data/exam-companions/<subject>/pdfs/*.pdf
+    ▼
 data/  (published datasets, validated by Zod)
    │  web/scripts/sync-content.mjs
    ▼
@@ -199,7 +201,14 @@ web/src/content/ + web/public/content/ (generated, gitignored)
 Details: [`docs/content-pipeline/ingestion-process.md`](docs/content-pipeline/ingestion-process.md),
 [`question-generation.md`](docs/content-pipeline/question-generation.md),
 [`study-guide-generation.md`](docs/content-pipeline/study-guide-generation.md),
+[`exam-companion-pdfs.md`](docs/content-pipeline/exam-companion-pdfs.md),
 [`validation-rules.md`](docs/content-pipeline/validation-rules.md).
+
+The exam-companion command creates a PDF for every indexed historical exam and fixed seeded
+mock in every available subject; arbitrary browser-created mocks are not static artifacts.
+Run it before content validation and sync after changing an exam, its canonical answers,
+bank version, or mock-selection inputs. The linked workflow documents provenance, supported diagrams,
+layout checks, stale-manifest handling, and publication.
 
 ## Adding a Subject
 
@@ -208,7 +217,9 @@ A subject is **configuration + datasets only** — no new pages or subject-speci
 1. `data/subjects/<id>.subject.json` (status, chapters, lectures, exam schedule, icon/accent).
 2. `data/materials/<id>/index.json`, `data/exams/<id>/index.json`,
    `data/study-guides/<id>/index.json`, `data/questions/<id>/bank.json` + parts.
-3. Run `npm run validate:questions`, `npm run validate:content` and `npm run sync`.
+3. Run `npm run build:exam-companions`, `npm run validate:questions`,
+   `npm run validate:content` and `npm run sync`. The shared pipeline discovers all
+   available subjects; see the [exam-companion workflow](docs/content-pipeline/exam-companion-pdfs.md).
 
 ## Documentation
 
@@ -217,7 +228,7 @@ A subject is **configuration + datasets only** — no new pages or subject-speci
 | Research | [`reference-repository-analysis.md`](docs/research/reference-repository-analysis.md), [`technology-evaluation.md`](docs/research/technology-evaluation.md), [`design-research.md`](docs/research/design-research.md) |
 | Architecture | [`system-architecture.md`](docs/architecture/system-architecture.md), [`folder-structure.md`](docs/architecture/folder-structure.md), [`data-model.md`](docs/architecture/data-model.md), [`content-schema.md`](docs/architecture/content-schema.md), [`persistence-design.md`](docs/architecture/persistence-design.md) |
 | Design | [`design-system.md`](docs/design/design-system.md), [`navigation.md`](docs/design/navigation.md), [`screen-specifications.md`](docs/design/screen-specifications.md) |
-| Content pipeline | [`ingestion-process.md`](docs/content-pipeline/ingestion-process.md), [`question-generation.md`](docs/content-pipeline/question-generation.md), [`study-guide-generation.md`](docs/content-pipeline/study-guide-generation.md), [`validation-rules.md`](docs/content-pipeline/validation-rules.md) |
+| Content pipeline | [`ingestion-process.md`](docs/content-pipeline/ingestion-process.md), [`question-generation.md`](docs/content-pipeline/question-generation.md), [`study-guide-generation.md`](docs/content-pipeline/study-guide-generation.md), [`exam-companion-pdfs.md`](docs/content-pipeline/exam-companion-pdfs.md), [`validation-rules.md`](docs/content-pipeline/validation-rules.md) |
 | Decisions | [`architecture-decisions.md`](docs/decisions/architecture-decisions.md) |
 | Implementation | [`roadmap.md`](docs/implementation/roadmap.md), [`testing-strategy.md`](docs/implementation/testing-strategy.md), [`progress.md`](docs/implementation/progress.md), [`risk-register.md`](docs/implementation/risk-register.md) |
 | Visualizers | [`docs/visualizers/`](docs/visualizers/README.md) — interactive step-player engine (`web/src/features/visualizers/`, subjects/<subject>/<visualizer>/): OS CPU scheduling (with Lab-4 context-switch cost), CAO cache mapping and pipeline/hazards implemented + tested; architecture, stack decision and remaining chapter maps in the linked docs |

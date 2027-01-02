@@ -7,9 +7,11 @@
  */
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { createHash } from "node:crypto";
 import { z } from "zod";
 import { PDFDocument } from "pdf-lib";
 import { QuestionBankSchema, SubjectSchema } from "../shared/schema";
+import { generateMockPaper } from "../../web/src/lib/mocks";
 
 const ROOT = process.cwd();
 const DATA = path.join(ROOT, "data");
@@ -125,6 +127,54 @@ const GuidesIndexSchema = z.object({
   ),
 });
 
+const ExamCompanionsManifestSchema = z.object({
+  subjectId: z.string().min(1),
+  generatorVersion: z.string().min(1),
+  exams: z.array(
+    z.object({
+      examId: z.string().min(1),
+      sourceHash: z.string().min(1),
+      pdfFile: z.string().min(1),
+      pageCount: z.number().int().positive(),
+    })
+  ),
+});
+
+/**
+ * Fingerprint the exact fixed paper and resolved question records. The generator
+ * uses this same ordered JSON payload: subject, bank version, indexed exam,
+ * mock template (when applicable), resolved question IDs/records and generator
+ * version.
+ */
+function examCompanionSourceHash({
+  subjectId,
+  bankVersion,
+  exam,
+  template,
+  questionIds,
+  questions,
+  generatorVersion,
+}: {
+  subjectId: string;
+  bankVersion: number;
+  exam: unknown;
+  template: unknown;
+  questionIds: string[];
+  questions: unknown[];
+  generatorVersion: string;
+}): string {
+  const source = JSON.stringify({
+    subjectId,
+    bankVersion,
+    exam,
+    template,
+    questionIds,
+    questions,
+    generatorVersion,
+  });
+  return createHash("sha256").update(source).digest("hex");
+}
+
 function unique(ids: string[], label: string) {
   const seen = new Set<string>();
   for (const id of ids) {
@@ -236,7 +286,8 @@ async function validateSubject(subject: z.infer<typeof SubjectSchema>) {
 
   // --- Exams & mock templates -------------------------------------------------
   const examsPath = path.join(DATA, "exams", id, "index.json");
-  const exams = parseWith(ExamsIndexSchema, readJson(examsPath), `${id} exams`);
+  const examsRaw = readJson(examsPath);
+  const exams = parseWith(ExamsIndexSchema, examsRaw, `${id} exams`);
   if (exams) {
     if (exams.subjectId !== id) fail(`${id} exams: subjectId mismatch`);
     if (exams.bankVersion !== subject.questionBankVersion) {
@@ -252,6 +303,30 @@ async function validateSubject(subject: z.infer<typeof SubjectSchema>) {
       fail(`${id} mock templates: must define exactly one final-style template`);
     }
     const examById = new Map(exams.exams.map((e) => [e.id, e]));
+    const rawExamsIndex =
+      examsRaw && typeof examsRaw === "object" ? (examsRaw as Record<string, unknown>) : {};
+    const rawExamRecords = Array.isArray(rawExamsIndex.exams) ? rawExamsIndex.exams : [];
+    const rawExamById = new Map(
+      rawExamRecords
+        .filter(
+          (rawExam): rawExam is Record<string, unknown> =>
+            Boolean(rawExam) && typeof rawExam === "object" && !Array.isArray(rawExam)
+        )
+        .filter((rawExam) => typeof rawExam.id === "string")
+        .map((rawExam) => [rawExam.id as string, rawExam])
+    );
+    const rawTemplateRecords = Array.isArray(rawExamsIndex.mockTemplates)
+      ? rawExamsIndex.mockTemplates
+      : [];
+    const rawTemplateById = new Map(
+      rawTemplateRecords
+        .filter(
+          (rawTemplate): rawTemplate is Record<string, unknown> =>
+            Boolean(rawTemplate) && typeof rawTemplate === "object" && !Array.isArray(rawTemplate)
+        )
+        .filter((rawTemplate) => typeof rawTemplate.id === "string")
+        .map((rawTemplate) => [rawTemplate.id as string, rawTemplate])
+    );
     for (const sourceId of exams.generation.sourceExamIds) {
       const source = examById.get(sourceId);
       if (!source || source.group !== "final") {
@@ -300,6 +375,105 @@ async function validateSubject(subject: z.infer<typeof SubjectSchema>) {
         }
         if (exam.materialId && materials && !materialIds.has(exam.materialId)) {
           fail(`exam ${exam.id}: unknown materialId ${exam.materialId}`);
+        }
+      }
+    }
+
+    // --- Exam companion PDFs -------------------------------------------------
+    const expectedCompanions = exams.exams.filter(
+      (exam) => exam.group === "midterm" || exam.group === "final" || exam.group === "mock"
+    );
+    const manifestPath = path.join(DATA, "exam-companions", id, "manifest.json");
+    const manifestRaw = readJson(manifestPath);
+    const manifest = fs.existsSync(manifestPath)
+      ? parseWith(
+          ExamCompanionsManifestSchema,
+          manifestRaw,
+          `${id} exam companion manifest`
+        )
+      : null;
+    if (!manifest) {
+      if (!fs.existsSync(manifestPath)) fail(`${id}: missing ${path.relative(ROOT, manifestPath)}`);
+    } else {
+      if (manifest.subjectId !== id) fail(`${id} exam companion manifest: subjectId mismatch`);
+      const manifestExamIds = manifest.exams.map((entry) => entry.examId);
+      unique(manifestExamIds, `${id} exam companion manifest exams`);
+      const expectedById = new Map(expectedCompanions.map((exam) => [exam.id, exam]));
+      const manifestById = new Map(manifest.exams.map((entry) => [entry.examId, entry]));
+      for (const exam of expectedCompanions) {
+        const entry = manifestById.get(exam.id);
+        if (!entry) {
+          fail(`${id} exam companion manifest: missing exam ${exam.id}`);
+          continue;
+        }
+
+        const expectedPdfFile = `pdfs/${exam.id}.pdf`;
+        if (entry.pdfFile !== expectedPdfFile) {
+          fail(
+            `${id} exam companion ${exam.id}: pdfFile must be "${expectedPdfFile}", got "${entry.pdfFile}"`
+          );
+          continue;
+        }
+
+        const companionRoot = path.join(DATA, "exam-companions", id);
+        const pdfPath = path.resolve(companionRoot, entry.pdfFile);
+        const pdfRelative = path.relative(companionRoot, pdfPath);
+        if (pdfRelative.startsWith("..") || path.isAbsolute(pdfRelative)) {
+          fail(`${id} exam companion ${exam.id}: PDF reference escapes its subject directory`);
+          continue;
+        }
+        if (!fs.existsSync(pdfPath)) {
+          fail(`${id} exam companion ${exam.id}: PDF missing (${path.relative(ROOT, pdfPath)})`);
+          continue;
+        }
+
+        const actualPageCount = await pdfPageCount(pdfPath);
+        if (actualPageCount == null) {
+          fail(`${id} exam companion ${exam.id}: could not read PDF`);
+        } else if (actualPageCount !== entry.pageCount) {
+          fail(
+            `${id} exam companion ${exam.id}: pageCount ${entry.pageCount} != actual ${actualPageCount}`
+          );
+        }
+
+        const template = exam.group === "mock"
+          ? exams.mockTemplates.find((candidate) => candidate.id === exam.templateId)
+          : undefined;
+        const rawTemplate = exam.templateId ? rawTemplateById.get(exam.templateId) : undefined;
+        const questionIds =
+          exam.group === "mock" && template && exam.seed != null
+            ? generateMockPaper(
+                template as Parameters<typeof generateMockPaper>[0],
+                bank.questions as Parameters<typeof generateMockPaper>[1],
+                { kind: "full" },
+                exam.seed
+              ).questionIds
+            : exam.questionIds;
+        const questionById = new Map(bank.questions.map((question) => [question.id, question]));
+        const resolvedQuestions = questionIds
+          .map((questionId) => questionById.get(questionId))
+          .filter((question) => question != null);
+        const rawExam = rawExamById.get(exam.id);
+        if (!rawExam || resolvedQuestions.length !== questionIds.length) {
+          fail(`${id} exam companion ${exam.id}: cannot resolve current source records`);
+          continue;
+        }
+        const expectedHash = examCompanionSourceHash({
+          subjectId: id,
+          bankVersion: exams.bankVersion,
+          exam: rawExam,
+          template: rawTemplate,
+          questionIds,
+          questions: resolvedQuestions,
+          generatorVersion: manifest.generatorVersion,
+        });
+        if (entry.sourceHash !== expectedHash) {
+          fail(`${id} exam companion ${exam.id}: sourceHash is stale`);
+        }
+      }
+      for (const entry of manifest.exams) {
+        if (!expectedById.has(entry.examId)) {
+          fail(`${id} exam companion manifest: unknown exam ${entry.examId}`);
         }
       }
     }

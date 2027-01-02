@@ -6,6 +6,8 @@
 .agent/
 .agents/
 .opencode/
+# Personal generated media is intentionally local-only.
+/personal-videos/
 # Agent planning/brain state and the skills-CLI lockfile (tooling-local)
 /state/
 /skills-lock.json

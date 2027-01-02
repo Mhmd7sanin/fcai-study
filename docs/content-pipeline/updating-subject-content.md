@@ -17,6 +17,10 @@ change across the subject.
 | Questions | `data/questions/<id>/parts/*.json` (never edit `bank.json` by hand) |
 | Materials (originals) | `data/materials/<id>/index.json` + raw files under `subjects/<id>/` |
 | Study guides | `data/study-guides/<id>/index.json` + PDFs |
+| Exam companion PDFs | Generated from the exam index and canonical bank into `data/exam-companions/<id>/pdfs/` |
+
+See [Exam Companion PDFs](exam-companion-pdfs.md) for the shared build,
+validation, sync, provenance, and layout requirements.
 
 `generation{}` in the exams index is the exam-format profile:
 `blueprintSource` (always `professor-uploaded-finals`), `sourceExamIds`
@@ -41,6 +45,7 @@ it to the right subject scope, practice, exam, and guide surfaces instead.
 | Exam schedule | Material entry and `subject.examSchedule`, including the date/time shown in the workspace and its tests |
 | Question or answer change | Canonical part file, assembled bank and coverage matrix, exam membership where relevant, practice eligibility, and any worked guide material that uses it |
 | Study guide | Typst source, rebuilt PDF, guide index metadata and page count, chapter coverage notes, and links/references to the source material |
+| Exam index, question/answer, bank version, or mock-selection change | Rebuild the exam companions and verify their generated manifest is current; see [Exam Companion PDFs](exam-companion-pdfs.md) |
 
 Every row is an impact check, not a command to change unrelated data. When
 review finds no dependency, record “reviewed — no change” and the reason in
@@ -56,6 +61,7 @@ Before calling the change complete, check each line:
 - [ ] Relevant questions, answers, coverage, exam membership, and mock
       provenance are updated.
 - [ ] Affected guide sources, PDFs, coverage notes, and index page counts agree.
+- [ ] Affected exam companion PDFs and their generated manifest are current.
 - [ ] Synced routes and the relevant automated tests cover the change.
 - [ ] README/progress counts and change notes are current.
 - [ ] Unaffected surfaces have an explicit “reviewed — no change” reason.
@@ -127,8 +133,10 @@ Before calling the change complete, check each line:
    duplicate copies of the exam questions.
 5. Update `exam-structure.json` and `generation.sourceExamIds` if the paper
    changes or contributes to the real exam-format profile.
-6. Assemble, regenerate coverage, rebuild affected guides, validate, sync,
-   and test the exam/material/practice routes.
+6. Assemble, regenerate coverage, rebuild affected guides and exam companions,
+   validate, sync, and test the exam/material/practice routes. Companion PDFs
+   cover every indexed historical exam and fixed seeded mock; use the shared
+   [companion workflow](exam-companion-pdfs.md).
 
 ## Standard command sequence (after any change)
 
@@ -138,6 +146,8 @@ npx tsx scripts/question-processing/assemble.ts <id>   # only if parts/ changed
 npm run coverage                                         # regenerate coverage matrices
 # For every changed guide source, compile and update its index pageCount:
 npm run build:guides -- <guide-id>                      # from repository root
+# Rebuild when exam metadata, questions/answers, bank version, or mock selection changes:
+npm run build:exam-companions                           # from repository root
 npm run validate:questions                             # all available subjects
 npm run validate:content                               # cross-dataset + format profile
 cd web

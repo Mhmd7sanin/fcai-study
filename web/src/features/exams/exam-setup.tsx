@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, FileText, Pause, Play, RotateCcw } from "lucide-react";
+import { ArrowLeft, Download, FileText, Pause, Play, RotateCcw } from "lucide-react";
 import type { Question, Subject } from "@/lib/types";
 import type { ExamSession, ResultRecord } from "@/lib/records";
 import { db } from "@/lib/db";
@@ -15,6 +15,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { useStartSession } from "@/features/engine/use-start-session";
 import { AttemptHistory, BlueprintList, ModeOption, type BlueprintItem } from "./exam-setup-parts";
+import { examCompanionPdfUrl } from "./exam-companion-url";
 
 export interface SetupExam {
   id: string;
@@ -242,16 +243,40 @@ export function ExamSetup({
                 </dd>
               </div>
             </dl>
-            <div className="mt-3.5 flex flex-wrap gap-2 border-t border-rule pt-3">
+            <div
+              className={cn(
+                "mt-3.5 grid gap-2 border-t border-rule pt-3",
+                setup.materialId ? "grid-cols-2" : "grid-cols-1"
+              )}
+            >
               {setup.materialId && (
                 <Link
                   href={`${base}/materials/${setup.materialId}/`}
-                  className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "w-full")}
+                  className={cn(
+                    buttonVariants({ variant: "secondary", size: "sm" }),
+                    "h-auto min-h-7 min-w-0 justify-center py-1 whitespace-normal text-center leading-snug"
+                  )}
                 >
                   <FileText className="h-3.5 w-3.5" aria-hidden="true" /> View original paper
                 </Link>
               )}
+              <a
+                href={examCompanionPdfUrl(subject.id, setup.id)}
+                target="_blank"
+                rel="noreferrer"
+                aria-describedby="exam-companion-description"
+                className={cn(
+                  buttonVariants({ variant: "secondary", size: "sm" }),
+                  "h-auto min-h-7 min-w-0 justify-center py-1 whitespace-normal text-center leading-snug"
+                )}
+              >
+                <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                Questions &amp; answers PDF
+              </a>
             </div>
+            <span id="exam-companion-description" className="sr-only">
+              Includes model answers and full explanations.
+            </span>
             {setup.sourceNote && (
               <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{setup.sourceNote}</p>
             )}

@@ -1,7 +1,7 @@
 {
   "subjectId": "os",
-  "version": 3,
-  "generatedAt": "2027-01-01T19:18:43.957Z",
+  "version": 4,
+  "generatedAt": "2027-01-02T01:32:30.217Z",
   "questions": [
     {
       "id": "os-ch1-001",
@@ -13212,7 +13212,7 @@
       "marks": 5,
       "questionText": "In the Bounded-Buffer problem, why is a binary semaphore (mutex) necessary even if we are already using counting semaphores to track empty and full slots?",
       "explanation": "The counting semaphores `empty` and `full` control how many producers may reserve free slots and consumers may reserve available items. They do not by themselves make updates to the shared buffer, `in`/`out` indices, or other shared bookkeeping mutually exclusive. A binary mutex protects those critical updates and prevents races among concurrent producers/consumers.",
-      "modelAnswer": "The counting semaphores answer **how many** operations are currently permitted: `empty` counts available slots and `full` counts available items. They do not, by themselves, serialize the several instructions that update shared buffer state. Two producers can both obtain `empty` permits and then race while writing `buffer[in]` and advancing `in`; similarly, multiple consumers can race on `out`. A lost or duplicated index/count update can overwrite an item, consume the same item twice, or make the bookkeeping disagree with the buffer.\\n\\nA binary `mutex`, initialized to 1, provides **mutual exclusion** around the shared buffer and index updates. In the standard solution, a producer waits on `empty`, then `mutex`, inserts and advances `in`, releases `mutex`, and signals `full`. A consumer waits on `full`, then `mutex`, removes and advances `out`, releases `mutex`, and signals `empty`. The counting semaphores prevent full/empty overrun; the mutex protects the critical section. It is not redundant even when `empty` and `full` are already present. (Silberschatz 9e §5.7.1; Wassif, Chapter 5, slides 5.28–5.30.)",
+      "modelAnswer": "The counting semaphores answer **how many** operations are currently permitted: `empty` counts available slots and `full` counts available items. They do not, by themselves, serialize the several instructions that update shared buffer state. Two producers can both obtain `empty` permits and then race while writing `buffer[in]` and advancing `in`; similarly, multiple consumers can race on `out`. A lost or duplicated index/count update can overwrite an item, consume the same item twice, or make the bookkeeping disagree with the buffer.\n\nA binary `mutex`, initialized to 1, provides **mutual exclusion** around the shared buffer and index updates. In the standard solution, a producer waits on `empty`, then `mutex`, inserts and advances `in`, releases `mutex`, and signals `full`. A consumer waits on `full`, then `mutex`, removes and advances `out`, releases `mutex`, and signals `empty`. The counting semaphores prevent full/empty overrun; the mutex protects the critical section. It is not redundant even when `empty` and `full` are already present. (Silberschatz 9e §5.7.1; Wassif, Chapter 5, slides 5.28–5.30.)",
       "markingScheme": [
         {
           "criterion": "Explains that `empty` and `full` are counting semaphores for slot/item availability and buffer bounds.",
@@ -13246,7 +13246,7 @@
       },
       "status": "verified",
       "createdAt": "2027-01-01T00:00:00Z",
-      "updatedAt": "2027-01-01T00:00:00Z"
+      "updatedAt": "2027-01-02T00:00:00Z"
     },
     {
       "id": "os-f25-critical-section",
@@ -13268,7 +13268,7 @@
       "marks": 5,
       "questionText": "Define the Critical-Section Problem and discuss the three essential requirements that any solution to this problem must satisfy to be considered valid.",
       "explanation": "A correct solution coordinates processes that share data across their entry, critical, exit, and remainder sections. It must provide mutual exclusion, progress, and bounded waiting.",
-      "modelAnswer": "The **critical-section problem** is to design a protocol for concurrent processes that share data so their accesses to the critical section are coordinated and the shared data remain consistent. A process's general structure is entry section (request permission), critical section (access shared data), exit section (release permission), and remainder section (other work). A valid solution satisfies all three requirements:\\n\\n1. **Mutual exclusion:** If one process is executing in its critical section, no other process may be in its critical section for the same protected resource.\\n2. **Progress:** If no process is in the critical section and some wish to enter, the choice of the next entrant cannot be postponed indefinitely. Only processes that want to enter participate in that decision.\\n3. **Bounded waiting:** After a process requests entry, there is a finite bound on how many times other processes can enter before that request is granted. This rules out indefinite postponement/starvation.\\n\\nMutual exclusion protects correctness; progress avoids an empty critical section being left idle indefinitely when contenders exist; bounded waiting limits how long a particular requester can be bypassed. (Silberschatz 9e §5.2; Wassif, Chapter 5, slide 5.10.)",
+      "modelAnswer": "The **critical-section problem** is to design a protocol for concurrent processes that share data so their accesses to the critical section are coordinated and the shared data remain consistent. A process's general structure is entry section (request permission), critical section (access shared data), exit section (release permission), and remainder section (other work). A valid solution satisfies all three requirements:\n\n1. **Mutual exclusion:** If one process is executing in its critical section, no other process may be in its critical section for the same protected resource.\n2. **Progress:** If no process is in the critical section and some wish to enter, the choice of the next entrant cannot be postponed indefinitely. Only processes that want to enter participate in that decision.\n3. **Bounded waiting:** After a process requests entry, there is a finite bound on how many times other processes can enter before that request is granted. This rules out indefinite postponement/starvation.\n\nMutual exclusion protects correctness; progress avoids an empty critical section being left idle indefinitely when contenders exist; bounded waiting limits how long a particular requester can be bypassed. (Silberschatz 9e §5.2; Wassif, Chapter 5, slide 5.10.)",
       "markingScheme": [
         {
           "criterion": "Defines the problem as coordinating concurrent access to shared data / a critical section.",
@@ -13302,7 +13302,7 @@
       },
       "status": "verified",
       "createdAt": "2027-01-01T00:00:00Z",
-      "updatedAt": "2027-01-01T00:00:00Z"
+      "updatedAt": "2027-01-02T00:00:00Z"
     },
     {
       "id": "os-f25-page-replacement",
@@ -13324,7 +13324,7 @@
       "marks": 10,
       "questionText": "A process has access to 3 physical frames and the page reference string is 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1. Fill in the frame table and calculate the total number of page faults using both Least Recently Used (LRU) and First-In, First-Out (FIFO) page replacement algorithms.",
       "explanation": "With three initially empty physical frames, LRU incurs 12 faults and FIFO incurs 15 faults. A hit updates LRU recency but never changes FIFO's arrival order. The rows below keep Frame 1–3 as fixed physical slots; '-' denotes a not-yet-filled frame.",
-      "modelAnswer": "Reference string, in order (20 references): `7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1`. Frames start empty. `F` marks a page fault and `–` a hit.\\n\\n**LRU** (a fault replaces the resident page whose most recent reference is oldest):\\n\\n| | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 | 2 | 1 | 2 | 0 | 1 | 7 | 0 | 1 |\\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\\n| Frame 1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 4 | 4 | 4 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |\\n| Frame 2 | – | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 3 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 |\\n| Frame 3 | – | – | 1 | 1 | 1 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 7 | 7 | 7 |\\n| Fault? | F | F | F | F | – | F | – | F | F | F | F | – | – | F | – | F | – | F | – | – |\\n\\n**LRU faults = 12** (reference positions 1, 2, 3, 4, 6, 8, 9, 10, 11, 14, 16, 18).\\n\\n**FIFO** (a fault replaces the page loaded earliest among those still resident; hits do not change FIFO order):\\n\\n| | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 | 2 | 1 | 2 | 0 | 1 | 7 | 0 | 1 |\\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\\n| Frame 1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 7 | 7 |\\n| Frame 2 | – | 0 | 0 | 0 | 0 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 0 | 0 |\\n| Frame 3 | – | – | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 3 | 3 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 1 |\\n| Fault? | F | F | F | F | – | F | F | F | F | F | F | – | – | F | F | – | – | F | F | F |\\n\\n**FIFO faults = 15** (reference positions 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 14, 15, 18, 19, 20).",
+      "modelAnswer": "Reference string, in order (20 references): `7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1`. Frames start empty. `F` marks a page fault and `–` a hit.\n\n**LRU** (a fault replaces the resident page whose most recent reference is oldest):\n\n| | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 | 2 | 1 | 2 | 0 | 1 | 7 | 0 | 1 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Frame 1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 4 | 4 | 4 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |\n| Frame 2 | – | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 3 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 |\n| Frame 3 | – | – | 1 | 1 | 1 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 7 | 7 | 7 |\n| Fault? | F | F | F | F | – | F | – | F | F | F | F | – | – | F | – | F | – | F | – | – |\n\n**LRU faults = 12** (reference positions 1, 2, 3, 4, 6, 8, 9, 10, 11, 14, 16, 18).\n\n**FIFO** (a fault replaces the page loaded earliest among those still resident; hits do not change FIFO order):\n\n| | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 | 2 | 1 | 2 | 0 | 1 | 7 | 0 | 1 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Frame 1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 7 | 7 |\n| Frame 2 | – | 0 | 0 | 0 | 0 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 0 | 0 |\n| Frame 3 | – | – | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 3 | 3 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 1 |\n| Fault? | F | F | F | F | – | F | F | F | F | F | F | – | – | F | F | – | – | F | F | F |\n\n**FIFO faults = 15** (reference positions 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 14, 15, 18, 19, 20).",
       "markingScheme": [
         {
           "criterion": "Correct LRU frame trace (fixed frame rows) and total of 12 faults.",
@@ -13356,7 +13356,7 @@
       },
       "status": "verified",
       "createdAt": "2027-01-01T00:00:00Z",
-      "updatedAt": "2027-01-01T00:00:00Z"
+      "updatedAt": "2027-01-02T00:00:00Z"
     },
     {
       "id": "os-f25-q1-01",
@@ -15275,7 +15275,7 @@
       "marks": 15,
       "questionText": "Consider processes P1 (arrival 0, burst 8, priority 4), P2 (arrival 1, burst 4, priority 1), P3 (arrival 2, burst 2, priority 3), and P4 (arrival 3, burst 1, priority 2), with times in milliseconds and smaller priority numbers indicating higher priority. Draw the Gantt charts and calculate each process's turnaround time (TAT), waiting time (WT), and the average TAT and WT for FCFS, non-preemptive SJF, preemptive SJF/SRTF, non-preemptive priority, preemptive priority, and RR with quantum 3. Circle the algorithms with minimum average times.",
       "explanation": "Use TAT = completion − arrival and WT = TAT − CPU burst. The printed prose names four methods, but the printed result tables request six variants; all six are solved below. SRTF keeps the running process on an equal remaining-time tie. For RR, an arrival at the exact quantum boundary enters the ready queue before the expired process is requeued, consistent with the local Lab 4 convention. No dispatch overhead is included.",
-      "modelAnswer": "All times are ms. **Turnaround** = completion time − arrival time; **waiting** = turnaround − CPU burst (there is no I/O in this data set). Assume no dispatch overhead. For equal remaining times in SRTF, keep the running process; other ties are resolved by earlier arrival, then process number. For RR at a quantum boundary, enqueue processes arriving at that instant before requeuing the just-expired process.\\n\\nThe question's prose lists four algorithms, but its printed tables contain six columns (including nonpreemptive SJF and preemptive priority). All six are answered.\\n\\n### Gantt charts\\n- **FCFS:** P1 (0–8) → P2 (8–12) → P3 (12–14) → P4 (14–15)\\n- **SJF, nonpreemptive:** P1 (0–8) → P4 (8–9) → P3 (9–11) → P2 (11–15)\\n- **SRTF, preemptive SJF:** P1 (0–1) → P2 (1–2) → P3 (2–4) → P4 (4–5) → P2 (5–8) → P1 (8–15). At t=3, P3 and P4 each have 1 ms remaining; the tie rule leaves P3 running.\\n- **Priority, nonpreemptive:** P1 (0–8) → P2 (8–12) → P4 (12–13) → P3 (13–15)\\n- **Priority, preemptive:** P1 (0–1) → P2 (1–5) → P4 (5–6) → P3 (6–8) → P1 (8–15)\\n- **RR, q = 3:** P1 (0–3) → P2 (3–6) → P3 (6–8) → P4 (8–9) → P1 (9–12) → P2 (12–13) → P1 (13–15)\\n\\n### Turnaround times\\n\\n| Process | FCFS | SJF non-preemptive | SRTF | Priority non-preemptive | Priority preemptive | RR q=3 |\\n|---|---:|---:|---:|---:|---:|---:|\\n| P1 | 8 | 8 | 15 | 8 | 15 | 15 |\\n| P2 | 11 | 14 | 7 | 11 | 4 | 12 |\\n| P3 | 12 | 9 | 2 | 13 | 6 | 6 |\\n| P4 | 12 | 6 | 2 | 10 | 3 | 6 |\\n| **Average** | **10.75** | **9.25** | **6.50** | **10.50** | **7.00** | **9.75** |\\n\\n### Waiting times\\n\\n| Process | FCFS | SJF non-preemptive | SRTF | Priority non-preemptive | Priority preemptive | RR q=3 |\\n|---|---:|---:|---:|---:|---:|---:|\\n| P1 | 0 | 0 | 7 | 0 | 7 | 7 |\\n| P2 | 7 | 10 | 3 | 7 | 0 | 8 |\\n| P3 | 10 | 7 | 0 | 11 | 4 | 4 |\\n| P4 | 11 | 5 | 1 | 9 | 2 | 5 |\\n| **Average** | **7.00** | **5.50** | **2.75** | **6.75** | **3.25** | **6.00** |\\n\\n**Minimum average turnaround time and waiting time are both under SRTF:** 6.50 ms average TAT and 2.75 ms average WT. The averages use the four process values in each column.",
+      "modelAnswer": "All times are ms. **Turnaround** = completion time − arrival time; **waiting** = turnaround − CPU burst (there is no I/O in this data set). Assume no dispatch overhead. For equal remaining times in SRTF, keep the running process; other ties are resolved by earlier arrival, then process number. For RR at a quantum boundary, enqueue processes arriving at that instant before requeuing the just-expired process.\n\nThe question's prose lists four algorithms, but its printed tables contain six columns (including nonpreemptive SJF and preemptive priority). All six are answered.\n\n### Gantt charts\n- **FCFS:** P1 (0–8) → P2 (8–12) → P3 (12–14) → P4 (14–15)\n- **SJF, nonpreemptive:** P1 (0–8) → P4 (8–9) → P3 (9–11) → P2 (11–15)\n- **SRTF, preemptive SJF:** P1 (0–1) → P2 (1–2) → P3 (2–4) → P4 (4–5) → P2 (5–8) → P1 (8–15). At t=3, P3 and P4 each have 1 ms remaining; the tie rule leaves P3 running.\n- **Priority, nonpreemptive:** P1 (0–8) → P2 (8–12) → P4 (12–13) → P3 (13–15)\n- **Priority, preemptive:** P1 (0–1) → P2 (1–5) → P4 (5–6) → P3 (6–8) → P1 (8–15)\n- **RR, q = 3:** P1 (0–3) → P2 (3–6) → P3 (6–8) → P4 (8–9) → P1 (9–12) → P2 (12–13) → P1 (13–15)\n\n### Turnaround times\n\n| Process | FCFS | SJF non-preemptive | SRTF | Priority non-preemptive | Priority preemptive | RR q=3 |\n|---|---:|---:|---:|---:|---:|---:|\n| P1 | 8 | 8 | 15 | 8 | 15 | 15 |\n| P2 | 11 | 14 | 7 | 11 | 4 | 12 |\n| P3 | 12 | 9 | 2 | 13 | 6 | 6 |\n| P4 | 12 | 6 | 2 | 10 | 3 | 6 |\n| **Average** | **10.75** | **9.25** | **6.50** | **10.50** | **7.00** | **9.75** |\n\n### Waiting times\n\n| Process | FCFS | SJF non-preemptive | SRTF | Priority non-preemptive | Priority preemptive | RR q=3 |\n|---|---:|---:|---:|---:|---:|---:|\n| P1 | 0 | 0 | 7 | 0 | 7 | 7 |\n| P2 | 7 | 10 | 3 | 7 | 0 | 8 |\n| P3 | 10 | 7 | 0 | 11 | 4 | 4 |\n| P4 | 11 | 5 | 1 | 9 | 2 | 5 |\n| **Average** | **7.00** | **5.50** | **2.75** | **6.75** | **3.25** | **6.00** |\n\n**Minimum average turnaround time and waiting time are both under SRTF:** 6.50 ms average TAT and 2.75 ms average WT. The averages use the four process values in each column.",
       "markingScheme": [
         {
           "criterion": "Six correct Gantt charts, including all variants present in the paper's tables and sensible tie handling.",
@@ -15316,7 +15316,7 @@
       },
       "status": "verified",
       "createdAt": "2027-01-01T00:00:00Z",
-      "updatedAt": "2027-01-01T00:00:00Z"
+      "updatedAt": "2027-01-02T00:00:00Z"
     },
     {
       "id": "os-f25-tlb",
@@ -15338,7 +15338,7 @@
       "marks": 5,
       "questionText": "A paging system uses a Translation Lookaside Buffer (TLB). Given: TLB hit ratio H = 90%, time taken to access the TLB = 20 ns, and time taken to access main memory = 100 ns. Calculate the Effective Access Time (EAT) for a memory reference.",
       "explanation": "A hit requires the TLB lookup and one memory access: 20 + 100 = 120 ns. A miss requires the TLB lookup, a page-table memory access, and the requested memory access: 20 + 100 + 100 = 220 ns. Thus EAT = 0.90(120) + 0.10(220) = 108 + 22 = 130 ns.",
-      "modelAnswer": "Let h = 0.90, TLB lookup time ε = 20 ns, and memory access time m = 100 ns.\\n\\n- **TLB hit (90%):** lookup plus the actual memory access = ε + m = 20 + 100 = **120 ns**.\\n- **TLB miss (10%):** lookup, one memory access to read the page-table entry, then one memory access for the requested data/instruction = ε + 2m = 20 + 200 = **220 ns**.\\n\\nTherefore,\\n\\n`EAT = h(ε + m) + (1 − h)(ε + 2m)`\\n`= 0.90(120) + 0.10(220)`\\n`= 108 + 22 = 130 ns`.\\n\\n**Effective access time = 130 ns.** This assumes a one-level memory-resident page table and that the TLB lookup time is paid on both hits and misses, as in the course model. (Silberschatz 9e §8.5.2; Wassif, Chapter 8, slide 8.47.)",
+      "modelAnswer": "Let h = 0.90, TLB lookup time ε = 20 ns, and memory access time m = 100 ns.\n\n- **TLB hit (90%):** lookup plus the actual memory access = ε + m = 20 + 100 = **120 ns**.\n- **TLB miss (10%):** lookup, one memory access to read the page-table entry, then one memory access for the requested data/instruction = ε + 2m = 20 + 200 = **220 ns**.\n\nTherefore,\n\n`EAT = h(ε + m) + (1 − h)(ε + 2m)`\n`= 0.90(120) + 0.10(220)`\n`= 108 + 22 = 130 ns`.\n\n**Effective access time = 130 ns.** This assumes a one-level memory-resident page table and that the TLB lookup time is paid on both hits and misses, as in the course model. (Silberschatz 9e §8.5.2; Wassif, Chapter 8, slide 8.47.)",
       "markingScheme": [
         {
           "criterion": "Correct hit path: TLB lookup plus one main-memory access = 120 ns.",
@@ -15373,7 +15373,7 @@
       },
       "status": "verified",
       "createdAt": "2027-01-01T00:00:00Z",
-      "updatedAt": "2027-01-01T00:00:00Z"
+      "updatedAt": "2027-01-02T00:00:00Z"
     },
     {
       "id": "os-m19-q1-01",

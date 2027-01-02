@@ -53,6 +53,11 @@ In `data/exams/<id>/index.json`:
 - Generated papers a student builds in the browser are stored locally
   (IndexedDB `generatedExams`) with template + seed + scope + bank version;
   they are not committed content.
+- The shared exam-companion pipeline generates a PDF for every indexed
+  historical exam and each of these fixed seeded mocks. Browser-created mocks
+  are intentionally excluded because they have no fixed exam-index record.
+  Follow [Exam Companion PDFs](exam-companion-pdfs.md); no subject-specific
+  PDF/UI branch is needed.
 
 Counts shown in the UI (sidebar group counts, "N ready mocks" tile) are
 computed from this file — never hardcode them in components.
@@ -112,14 +117,16 @@ flows and record deliberate exclusions.
 
 ## 7. Then sync and validate
 
-1. `npm run sync` (in `web/`) — regenerates `web/src/content/*` and
+1. Root: `npm run inventory -- <id>` when raw sources change, then `npm run
+   coverage` and rebuild changed Typst outputs. Run
+   `npm run build:exam-companions` to create the indexed historical/fixed-seed
+   PDFs and refresh their generated manifest.
+2. Root: `npm run validate:questions` and `npm run validate:content`. The
+   content validator checks companion PDFs and manifest freshness.
+3. `npm run sync` (root) — regenerates `web/src/content/*` and
    `web/public/content/*`. Never edit synced output by hand.
-2. Root: `npm run inventory -- <id>` when raw sources change, then `npm run
-   coverage`, `npm run validate:questions`, and `npm run validate:content`.
-3. Rebuild every changed Typst guide and verify the page count in the guide
-   index against the resulting PDF.
 4. Web: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, and
    `npm run test:e2e`.
-5. Verify the built materials, exam, guide, and relevant practice routes.
+5. Verify the built materials, exam, companion PDF, guide, and relevant practice routes.
    Update counts in `README.md` and `docs/implementation/progress.md` if they
    changed.

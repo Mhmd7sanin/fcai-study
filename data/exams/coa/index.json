@@ -1,6 +1,6 @@
 {
   "subjectId": "coa",
-  "bankVersion": 2,
+  "bankVersion": 3,
   "exams": [
     {
       "id": "midterm-2026-p1",

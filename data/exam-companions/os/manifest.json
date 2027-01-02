@@ -1,0 +1,84 @@
+{
+  "subjectId": "os",
+  "generatorVersion": "1.0.0",
+  "exams": [
+    {
+      "examId": "midterm-2019",
+      "sourceHash": "09ef1f3c8b7a9b6ec01c2dc6ef8f68379504f0cd18c73e4837e1ce079d27831a",
+      "pdfFile": "pdfs/midterm-2019.pdf",
+      "pageCount": 10
+    },
+    {
+      "examId": "midterm-2019b",
+      "sourceHash": "7eac78f0f657503ef7ba93494591e46c59f9ea988a5b6beafe5204b4b2e01037",
+      "pdfFile": "pdfs/midterm-2019b.pdf",
+      "pageCount": 12
+    },
+    {
+      "examId": "midterm-2021",
+      "sourceHash": "9b2d4ff0e730357778c9659b45b97c87a0485bf8882793ca38aa7b155d71a14d",
+      "pdfFile": "pdfs/midterm-2021.pdf",
+      "pageCount": 13
+    },
+    {
+      "examId": "midterm-2022",
+      "sourceHash": "17d6c3805458abcf0416207c05a43f99cfcc55b2fd8936eb4f1ac107a8836d1a",
+      "pdfFile": "pdfs/midterm-2022.pdf",
+      "pageCount": 12
+    },
+    {
+      "examId": "midterm-2026",
+      "sourceHash": "3e51c6d3419648d068104fe28567ca97742fa488f777f43fee537c2c37a0c1c4",
+      "pdfFile": "pdfs/midterm-2026.pdf",
+      "pageCount": 11
+    },
+    {
+      "examId": "final-2023",
+      "sourceHash": "83689f633558861cfce873c2e5737c887d518a40d81c0d65f870c3f031d5d135",
+      "pdfFile": "pdfs/final-2023.pdf",
+      "pageCount": 51
+    },
+    {
+      "examId": "final-2024",
+      "sourceHash": "84e19732e35de61e65dcfc30a75f92c32d934407440c33bb45b363aaab70f774",
+      "pdfFile": "pdfs/final-2024.pdf",
+      "pageCount": 45
+    },
+    {
+      "examId": "final-2025",
+      "sourceHash": "d700337dc7c0de1062c5f0b5cb0ed034df7fa3ac0cdbf46f7e330df2e1a54098",
+      "pdfFile": "pdfs/final-2025.pdf",
+      "pageCount": 30
+    },
+    {
+      "examId": "mock-001",
+      "sourceHash": "20249d25e368ca4bbc7a3463deb72147e5bf4936558ce27f44b1420ea16ff4f7",
+      "pdfFile": "pdfs/mock-001.pdf",
+      "pageCount": 36
+    },
+    {
+      "examId": "mock-002",
+      "sourceHash": "b92d1d06061a624ed5aa6a697c109720fdd406fa60de4d3d9dc5083769799ff2",
+      "pdfFile": "pdfs/mock-002.pdf",
+      "pageCount": 35
+    },
+    {
+      "examId": "mock-003",
+      "sourceHash": "4982b37655aa3328b5722f65f62af366fb821230550fa1ac0383948c49acf665",
+      "pdfFile": "pdfs/mock-003.pdf",
+      "pageCount": 36
+    },
+    {
+      "examId": "mock-004",
+      "sourceHash": "f1b6e0a8f1ad9ec7582d5bc6e4d3c0be0218afb591d2189b1fe6d39bde892cc4",
+      "pdfFile": "pdfs/mock-004.pdf",
+      "pageCount": 38
+    },
+    {
+      "examId": "mock-005",
+      "sourceHash": "26435591ed397d3667cbefeb0d953cc7413d52898ee8ccee8004b7543c72e241",
+      "pdfFile": "pdfs/mock-005.pdf",
+      "pageCount": 36
+    }
+  ]
+}

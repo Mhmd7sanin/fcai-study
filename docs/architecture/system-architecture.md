@@ -38,13 +38,13 @@ Browser (static files from any host)
 │     │                    └─ Dexie ──► IndexedDB "qb-prep"            │
 │     │                                                                │
 │     └─ src/content/*.json  (bundled at build time by sync-content)   │
-│  public/content/coa/... (PDFs, scans, guide PDFs)                   │
+│  public/content/<subject>/... (originals, guide and exam PDFs)       │
 │  public/pdfium.wasm (EmbedPDF engine, self-hosted)                  │
 └──────────────────────────────────────────────────────────────────────┘
         ▲ built by
 ┌───────┴──────────────────────────────────────────────────────────────┐
 │ Repo pipeline (Node): sync-content.mjs, copy-pdf-worker.mjs,         │
-│ scripts/* validation, Typst guide compilation, data/, subjects/      │
+│ scripts/* validation, Typst guide/exam PDF compilation, data/        │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -103,6 +103,7 @@ data/
 ├── materials/<id>/index.json           # original files catalog (+ sourceFile, text)
 ├── exams/<id>/index.json               # exams, mockTemplates
 ├── study-guides/<id>/index.json        # guide metadata → pdfUrl
+├── exam-companions/<subject>/pdfs/     # generated indexed-exam companion PDFs
 └── questions/<id>/
     ├── bank.json                       # { subjectId, version, generatedAt, questions[] }
     ├── parts/*.json                    # authored parts (source of bank.json)
@@ -110,10 +111,22 @@ data/
 ```
 
 `web/scripts/sync-content.mjs` copies these into `src/content/` (rewriting paths as
-needed), copies raw subject files to `public/content/<id>/originals/…` and guide PDFs to
-`public/content/<id>/study-guides/…`, and writes `src/content/index.ts` with typed getters:
+needed), copies raw subject files to `public/content/<id>/originals/`, guide PDFs to
+`public/content/<id>/study-guides/`, and exam companion PDFs to
+`public/content/<id>/exam-companions/`. It writes `src/content/index.ts` with typed getters:
 `getSubjects()`, `getSubject(id)`, `getMaterialsIndex(id)`, `getExamsIndex(id)`,
 `getGuidesIndex(id)`, `getBank(id)`.
+
+Exam companions are generated from each available subject's indexed historical exams and
+fixed seeded mocks. Their artifact convention is
+`data/exam-companions/<subject>/pdfs/<exam-id>.pdf`, published at
+`/content/<subject>/exam-companions/<exam-id>.pdf`. The shared root command
+`npm run build:exam-companions` resolves historical question IDs in index order and fixed
+mocks with the app's deterministic selection logic. Browser-created mocks are user-local,
+not indexed, and have no static companion. A generated manifest fingerprints the inputs;
+`npm run validate:content` rejects missing or stale artifacts. See the
+[exam companion authoring workflow](../content-pipeline/exam-companion-pdfs.md) for
+provenance and document-quality rules.
 
 Example keys in `data/subjects/coa.subject.json`:
 
@@ -216,6 +229,7 @@ web/out/
 ├── _next/static/...                       # JS/CSS chunks
 ├── content/coa/originals/...              # original PDFs, JPG scans
 ├── content/coa/study-guides/*.pdf         # 4 guide PDFs
+├── content/<subject>/exam-companions/*.pdf # indexed historical and fixed-mock companions
 └── pdfium.wasm
 ```
 
@@ -224,6 +238,9 @@ web/out/
   manual checks of the exported build.
 - Any static host works (GitHub Pages, Netlify, S3/CDN, Nginx). `trailingSlash: true` makes
   directory-index resolution predictable.
+- Typst is an authoring-time prerequisite for `npm run build:guides` and
+  `npm run build:exam-companions`, not a web-build or deployment dependency. Generated PDFs
+  are validated and synced as static files; deployment does not compile them.
 - No runtime environment variables, secrets or server code.
 
 ---

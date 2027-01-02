@@ -5,6 +5,7 @@
  *   data/subjects/*.subject.json          -> src/content/subjects.json
  *   data/materials/<id>/index.json        -> src/content/<id>/materials.json
  *   data/exams/<id>/index.json            -> src/content/<id>/exams.json
+ *   data/exam-companions/<id>/pdfs/*.pdf  -> public/content/<id>/exam-companions/...
  *   data/study-guides/<id>/index.json     -> src/content/<id>/guides.json
  *   data/questions/<id>/bank.json         -> src/content/<id>/questions.json
  *   subject raw files (materials.url)     -> public/content/<id>/originals/...
@@ -95,8 +96,24 @@ for (const subject of subjects) {
   // --- Exams ----------------------------------------------------------------
   const examIndexPath = join(dataDir, "exams", id, "index.json");
   if (existsSync(examIndexPath)) {
-    writeJson(join(contentOut, id, "exams.json"), readJson(examIndexPath));
+    const examIndex = readJson(examIndexPath);
+    writeJson(join(contentOut, id, "exams.json"), examIndex);
     registry.exams[id] = true;
+
+    const fixedExams = (examIndex.exams ?? []).filter(
+      (exam) => exam.group === "midterm" || exam.group === "final" || exam.group === "mock"
+    );
+    for (const exam of fixedExams) {
+      const file = `${exam.id}.pdf`;
+      const source = join(dataDir, "exam-companions", id, "pdfs", file);
+      const dest = join(publicOut, "content", id, "exam-companions", file);
+      if (!existsSync(source)) {
+        errors.push(`exam companion ${id}/${exam.id}: PDF not found: ${source}`);
+        continue;
+      }
+      mkdirSync(dirname(dest), { recursive: true });
+      copyFileSync(source, dest);
+    }
   }
 
   // --- Study guides --------------------------------------------------------
